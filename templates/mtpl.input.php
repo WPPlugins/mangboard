@@ -1,0 +1,170 @@
+<?php
+// Input 태그 템플릿
+
+if(!function_exists('mbw_get_input_template')){
+	function mbw_get_input_template($mode, $data){
+		global $mdb,$mstore,$mb_languages,$mb_fields;
+		$template_start		= '';
+		$item_type			= $data["type"];
+
+		if(strpos($item_type,'file')===0){
+			if($item_type=='file_download'){			
+				$file_data			= $mstore->get_board_files(mbw_get_board_item("fn_pid"));
+				global $mb_fields;
+				if(!empty($file_data)){
+					foreach($file_data as $file){
+						$file_size		= mbw_set_format($file[$mb_fields["files"]["fn_file_size"]],"file_size");							
+						$template_start	.= '<a'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].')"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
+					}
+				}
+			}else{
+				//수정 모드에서 업로드 파일이 있을 경우 삭제버튼 표시
+				if(mbw_get_param("board_action")=="modify"){
+					$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));
+					
+					if(!empty($file)){
+						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="file_delete_pid[]" id="'.$data["item_id"].'" value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';
+						$template_start	.= '<label>['.$mb_languages["W_DELETE"].'] <span>'.$file[$mb_fields["files"]["fn_file_name"]].'</span></label>';
+						$template_start	.= '<input name="file_list_pid[]" id="'.$data["item_id"].'_pid" value="'.($file[$mb_fields["files"]["fn_pid"]]).'" type="hidden" />';
+
+						if(!empty($data["sequence"])){
+							if($data["sequence"]=="number")
+								$template_start	.= ' <input style="width:45px !important;height:28px !important;text-align:center;font-size:12px;" maxlength="4" name="file_list_sequence[]" value="'.($file[$mb_fields["files"]["fn_file_sequence"]]).'" type="text" onkeydown="return inputOnlyNumber(event)" />';
+						}
+					}
+				}
+				if(empty($template_start)){
+					$camera_code		= '';
+					if(mbw_get_vars("device_type")=="mobile") $camera_code		= ' accept="image/*" capture="camera"';
+					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$camera_code.' type="file"/>';
+				}
+			}
+		}else if(strpos($item_type,'img')===0){
+			if(!empty($data["value"]) && mbw_is_image_file($data["value"])){
+				if(!empty($data["size"])) $data["size"]		= "&size=".$data["size"];
+				else $data["size"]		= "";
+				if(empty($data["width"])) $data["width"]			= "50px";
+				if(empty($data["height"])) $data["height"]		= $data["width"];
+				
+				$file_attr					= "";
+				if(!empty($data["value"])) {
+					$file_name		= $data["value"];
+					$index1			= strpos($file_name,"_")+1;
+					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);						
+					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
+					if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
+				}
+
+				if($item_type=='img'){						
+					$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.mbw_get_image_url("path",$data["value"]).$data["size"].$file_attr.'" />';
+				}else if($item_type=='img_ratio'){
+					$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.mbw_get_image_url("path",$data["value"]).$data["size"].'"'.$file_attr.'/>';
+				}else if($item_type=='img_bg'){
+					if(empty($data["background-size"])) $data["background-size"] = "cover";
+					if(empty($data["background-position"])) $data["background-position"] = "center center";
+					$template_start	= '<div'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";background-image:url(".mbw_get_image_url("path",$data["value"]).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+				}
+			}
+		}else if(strpos($item_type,'text')===0){
+			if($item_type!='textarea'){
+				if($data["value"]!="" && (strpos($data["value"],"'")!==false || strpos($data["value"],'"')!==false))
+					$data["value"]			= mbw_htmlspecialchars($data["value"]);
+			}		
+
+			if($item_type=='textarea'){
+				if(empty($data["width"])) $data["width"]	= "100%";
+				if(empty($data["height"])) $data["height"]	= "60px";
+
+				$template_start	= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
+			}else if($item_type=='text_static'){
+				$template_start	= '<span>'.$data["value"].'</span><input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="hidden" />';
+			}else{
+				$add_attribute		= "";
+				if($item_type=='text_readonly')
+					$add_attribute		= $add_attribute." readonly";				
+				if(!empty($data["maxlength"])) 
+					$add_attribute	= $add_attribute.' maxlength="'.intval($data["maxlength"]).'"';
+
+				$data["value"]				= str_replace("'",'"',$data["value"]);
+				if(empty($data["width"])) $data["width"]			= "90%";
+				$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="text"'.$add_attribute.' />';
+			}				
+
+		}else if($item_type=='button'){
+			$template_start	= mbw_get_btn_template($data);
+		}else if($item_type=='password'){
+			if(empty($data["width"])) $data["width"]			= "90%";
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="" type="password" />';
+
+		}else if($item_type=='hidden'){
+			if($data["value"]!="" && (strpos($data["value"],"'")!==false || strpos($data["value"],'"')!==false))
+					$data["value"]			= mbw_htmlspecialchars($data["value"]);
+
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="hidden" />';		
+		
+		//html5
+		}else if($item_type=='url' || $item_type=='tel' || $item_type=='search' || $item_type=='email' || $item_type=='color'){
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'" />';
+		}else if($item_type=='datetime-local' || $item_type=='time' || $item_type=='week' || $item_type=='date' || $item_type=='month'){
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'" />';
+
+		}else if($item_type=='number' || $item_type=='range'){
+			if(empty($data["min"])) $data["min"]			= "0";
+			if(empty($data["max"])) $data["max"]			= "100";
+			if(empty($data["step"])) $data["step"]			= "1";				
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'"  min="'.$data["min"].'" max="'.$data["max"].'" step="'.$data["step"].'" />';
+
+		}else if(strpos($item_type,'checkbox')===0){
+			$template_start	= '<label for="'.$data["item_id"].'"><input'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="1" type="checkbox" ';
+			if($data["value"]=="1") $template_start	.= ' checked ';
+			$template_start	.= '/>'.$data["label"]."</label>";
+		}else if(strpos($item_type,'radio')===0){
+			$t_data				= explode(",",$data["data"]);
+			$t_label				= explode(",",$data["label"]);
+			for($i=0;$i<count($t_data);$i++){
+				if(!isset($t_data[$i])) $t_data[$i]		= "";
+				if(!isset($t_label[$i])) $t_label[$i]		= "";
+
+				if($t_data[$i]==$data["value"]){
+					$checked		= ' checked ';					
+				}else $checked		= '';
+
+				$template_start	.= '<label for="'.$data["item_id"].($i+1).'"><input'.$data["ext"].__STYLE($data["style"]).' type="radio" name="'.$data["item_name"].'" id="'.$data["item_id"].($i+1).'" value="'.$t_data[$i].'" '.$checked.' />'.$t_label[$i].'</label>';
+			}
+		}else if(strpos($item_type,'select')===0){
+			if(!empty($data["width"])) $data["style"]		= "width:".$data["width"]." !important;".$data["style"];
+			if(!isset($data["label"]) && isset($data["data"])) $data["label"]		= $data["data"];
+			if(!isset($data["data"]) && isset($data["label"])) $data["data"]		= $data["label"];			
+			$t_data				= explode(",",$data["data"]);
+			$t_label				= explode(",",$data["label"]);
+			
+			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">';			
+			$item_check		= false;
+
+			for($i=0;$i<count($t_data);$i++){
+				if(!isset($t_data[$i])) $t_data[$i]			= "";
+				if(!isset($t_label[$i])) $t_label[$i]			= "";
+
+				if($t_data[$i]==$data["value"]){
+					$template_start	.= '<option value="'.$t_data[$i].'" selected>'.$t_label[$i].'</option>';
+					$item_check		= true;
+				}else{
+					$template_start	.= '<option value="'.$t_data[$i].'">'.$t_label[$i].'</option>';
+				}
+			}
+			if($data["value"]!="" && !$item_check)
+				$template_start	.= '<option value="'.$data["value"].'" selected>'.$data["value"].'</option>';
+			$template_start	.= '</select>';
+
+		}else if($item_type=='url_link'){
+			$template_start	= make_clickable($data["value"]);
+		}else if($item_type=='static' || $item_type=='view'){
+			$template_start	= $data["value"];
+		}else{
+			$template_start	= $data["value"];
+		}		
+
+		return $template_start;
+	}
+}
+?>

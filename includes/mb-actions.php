@@ -1,0 +1,192 @@
+<?php
+
+add_action('wp_head', 'mbw_head',6);
+function mbw_head(){
+	mbw_add_trace("mbw_head");
+	mbw_head_meta();	
+	mbw_analytics("today_visit");
+}
+
+function mbw_head_meta(){
+	if(mbw_get_trace("mbw_head_meta")==""){
+		mbw_add_trace("mbw_head_meta");
+		global $mstore,$mdb,$mb_admin_tables,$mb_fields;
+		global $post;
+
+		if(!is_singular()) return;
+
+		$title					= "";
+		$image_path		= "";
+		$description		= "";
+		$keywords			= "";
+		$site_name			= get_option('blogname');
+		
+		$page_url			= "http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"];
+
+		if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
+			$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
+			$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path"))));
+			$board_item		= mbw_get_board_item_query("select ".$select_field." from ".mbw_get_table_name($mstore->get_board_name()).$where_query." limit 1");
+			
+			if(!empty($board_item)){
+				$title		= mbw_get_board_item("fn_title");
+				if(mbw_get_board_item("fn_content")!="")
+					$description	= mbw_get_board_item("fn_content");				
+				if(mbw_get_board_item("fn_image_path")!="") 
+					$image_path	= mbw_get_image_url("path",mbw_get_board_item("fn_image_path"));
+			}
+		}else{
+			$seo				= mbw_get_seo_meta($post->ID);
+			$title				= $seo["mb_seo_title"];
+			$description	= $seo["mb_seo_description"];
+			$keywords		= $seo["mb_seo_keyword"];
+
+			if(empty($title)) $title				= get_the_title();
+			if(empty($description)) $description	= $site_name;
+			$image_path	= get_the_post_thumbnail($post->ID,'thumbnail');
+		}
+
+		$title				= str_replace("\"", "'", strip_tags($title));		
+		$description	= str_replace("\n", " ", strip_tags($description));
+		$description	= str_replace("\"", "'", $description);
+		$description	= mb_substr($description, 0,100);
+
+		$page_url			= mbw_check_url($page_url);
+
+		$script		= '<script type="text/javascript">';
+
+		$script		.= 'var shareData				= {"url":"","title":"","image":"","content":""};';
+		$script		.= 'shareData["url"]			= "'.$page_url.'";';
+		$script		.= 'shareData["title"]			= "'.$title.'";';
+		$script		.= 'shareData["image"]		= "'.$image_path.'";';	
+		$script		.= 'shareData["content"]	= "'.$description.'";';
+
+		if(mbw_get_option("use_seo")){
+			echo '<link rel="canonical" href="'.$page_url.'" />';
+			echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />';
+			echo '<meta property="og:type" content="article" />';
+			echo '<meta property="og:url" content="'.$page_url.'" />';
+			echo '<meta property="og:site_name" content="'.$site_name.'" />';
+
+			if(!empty($title)){
+				echo '<meta property="og:title" content="'.$title.'" />';
+				echo '<meta property="title" content="'.$title.'" />';
+			}
+			if(!empty($description)){
+				echo '<meta property="og:description" content="'.$description.'" />';
+				echo '<meta property="description" content="'.$description.'" />';
+			}
+			if(!empty($keywords)){
+				echo '<meta property="keywords" content="'.$keywords.'" />';
+			}
+			if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />';
+		}
+
+		$mb_user_level	= mbw_get_user("fn_user_level");
+		//복사 방지 스크립트		
+		if(mbw_get_option("prevent_content_copy") && $mb_user_level<mbw_get_option("admin_level")){
+			$script	.= mbw_get_prevent_content_copy();		
+		}
+		$script			.= '</script>';
+		echo $script;
+		
+		// 디비 버젼 체크
+		global $mb_db_version;		
+		if(mbw_get_option("db_version")!=$mb_db_version){
+			if(is_file(MBW_PLUGIN_PATH."includes/install/update.php"))
+				require(MBW_PLUGIN_PATH."includes/install/update.php");			
+		}
+
+		if($mstore->get_board_name()!="" && mbw_get_trace("mbw_check_shortcode")!="" && !empty($mb_fields["board_options"]["fn_post_id"])){
+			$post_id		= mbw_get_board_option("fn_post_id");
+			if(empty($post_id) && !empty($post->ID)) 
+				$mdb->query($mdb->prepare("update ".$mb_admin_tables["board_options"]." set ".$mb_fields["board_options"]["fn_post_id"]."=%d where `".$mb_fields["board_options"]["fn_board_name2"]."`=%s", $post->ID,$mstore->get_board_name()));
+		}
+	}	
+}
+
+
+add_action('wp_footer', 'mbw_footer',5);
+function mbw_footer(){
+	mbw_add_trace("mbw_footer");	
+	if(mbw_get_option("google_analytics_id")!=""){
+		echo '<script type="text/javascript">(function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)		})(window,document,"script","//www.google-analytics.com/analytics.js","ga");ga("create", "'.mbw_get_option("google_analytics_id").'", "auto");ga("send", "pageview");</script>';
+	}	
+	if(mbw_get_option("naver_analytics_id")!=""){	
+		echo '<script type="text/javascript" src="http://wcs.naver.net/wcslog.js"></script> <script type="text/javascript"> if(!wcs_add) var wcs_add = {}; wcs_add["wa"] = "'.mbw_get_option("naver_analytics_id").'"; wcs_do(); </script>';
+	}
+}
+
+add_action('wp_logout', 'mbw_wp_logout',5);
+function mbw_wp_logout(){	
+	mbw_add_trace("mbw_wp_logout");
+}
+
+add_filter('query_vars','mbw_plugin_add_trigger');
+function mbw_plugin_add_trigger($vars) {
+    $vars[] = 'mb_trigger';
+    return $vars;
+}
+
+add_action('template_redirect', 'mbw_plugin_trigger_check');
+function mbw_plugin_trigger_check() {
+    if((get_query_var('mb_trigger')) == "rss") {
+		require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
+		exit;
+	}
+}
+
+
+add_action( 'wp_ajax_mb_board', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_comment', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_user', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_heditor', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_template', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_uploader', 'mbw_api_callback' );
+
+add_action( 'wp_ajax_skin_mb_board', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_comment', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_user', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_heditor', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_template', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_shop', 'mbw_api_callback' );
+
+add_action( 'wp_ajax_nopriv_mb_board', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_comment', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_user', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_heditor', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_template', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_uploader', 'mbw_api_callback' );
+
+add_action( 'wp_ajax_nopriv_skin_mb_board', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_comment', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_user', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_heditor', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_template', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_shop', 'mbw_api_callback' );
+
+if(!function_exists('mbw_set_api_params')){
+	function mbw_api_callback() {
+		mbw_add_trace("mbw_api_callback");
+		global $mdb,$mstore,$mb_fields,$mb_request_mode,$mb_languages;
+		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;
+		$action		= mbw_get_param("action");
+		$file_name		= str_replace( "_", "-", $action).".php";
+
+		if($action=="mb_uploader"){
+			if(is_file(MBW_PLUGIN_PATH."includes/".$file_name))
+				require_once(MBW_PLUGIN_PATH."includes/".$file_name);
+		}else if(strpos($action, 'skin')===0){
+			$file_name		= str_replace( "skin-", "", $file_name);
+			if(is_file(MBW_SKIN_PATH."api/".$file_name))
+				require_once(MBW_SKIN_PATH."api/".$file_name);
+		}else{
+			if(is_file(MBW_PLUGIN_PATH."api/".$file_name))
+				require_once(MBW_PLUGIN_PATH."api/".$file_name);
+		}	
+	}
+}
+
+?>

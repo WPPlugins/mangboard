@@ -1,0 +1,493 @@
+<?php
+
+if(!function_exists('mbw_get_list_template')){
+	function mbw_get_list_template($data,$tag=null,$echo=true){
+		global $mstore;
+		global $mb_tags;
+		
+		if($tag==null)	
+			$tag					= array("t_tr"=>"tr","t_th"=>"th","t_td"=>"td");	
+		
+		$data					= mbw_init_item_data("list",$data,$tag);
+		
+		$template_start		= "";
+		$template_end		= "";
+		
+		if(!empty($tag["t_td"])){
+			$template_start	= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).'>';
+			$template_end	= '</'.$tag["t_td"].'>';
+		}
+		$link_url			= "";
+
+		if(!empty($data["link"])){
+			if($data["link"]=="view"){
+				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'));
+			}else{
+				$link_url		= $data["link"];
+			}
+			$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+			$template_end	= '</a>'.$template_end;
+		}
+
+		if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
+			
+		if($data["display"]=="hide"){
+			$data["td_style"]			= $data["td_style"].";display:none;";
+			$data["display"]		= "hide";
+		}else if($data["display"]=="none" || $data["type"]=="none" || $data["type"]=="search"){
+			return;
+		}
+		
+		if(!empty($data["type"])){
+			if($data["type"]=='date'){
+				//오늘 작성한 글일 경우 시간으로 출력
+				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+					$template_start	.= '<span>'.substr($data["value"],11,5).'</span>';
+				}else{
+					$template_start	.= '<span>'.substr($data["value"],0,10).'</span>';
+				}
+				
+			}else if($data["type"]=='gallery_date'){
+				//오늘 작성한 글일 경우 시간으로 출력
+				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+					$template_start	.= '<span>'.substr($data["value"],11,5).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
+				}else{
+					$template_start	.= '<span>'.substr($data["value"],0,10).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
+				}
+			}else if($data["type"]=='pid'){
+				if(intval(mbw_get_board_item("fn_is_notice"))==1) $data["value"]		= "<span class='notice notice-pid'>".__MW("W_NOTICE")."</span>";
+				$template_start	.= '<span>'.$data["value"].'</span>';
+			}else if($data["type"]=='list_check'){
+				$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
+
+			}else if($data["type"]=='hidden_pid'){
+				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.$data["item_name"].'_array[]" value="'.$data["value"].'" />';
+
+			}else if(strpos($data["type"],'title')===0){
+				$add_comment		= "";
+				$add_icon				= "";
+				$add_start_icon		= "";
+				$add_end_icon		= "";
+
+				if($data["type"]=="title_checkbox" && intval(mbw_get_board_option("fn_delete_level")) <= mbw_get_user("fn_user_level"))
+					$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
+
+				$reply_space		= mbw_get_icon("reply",intval(mbw_get_board_item("fn_reply_depth")));
+
+				//최근글일 경우 아이콘 표시
+				$write_date			= strtotime( mbw_get_board_item('fn_reg_date') );
+				if(time()-(60*60*24)<$write_date){
+					$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
+				}
+				if(intval(mbw_get_board_item("fn_is_notice"))==1){
+
+					if(mbw_get_vars("device_type")=="mobile" && mbw_get_param("list_type")=="list")
+						$data["value"]		= "<span class='icon_notice'>[".__MW("W_NOTICE")."] </span>".$data["value"];
+
+					$data["value"]		= "<span class='notice notice-title'>".$data["value"]."</span>";
+				}
+
+				//댓글 개수 표시하기
+				if(mbw_get_option("use_view_comment") && mbw_get_board_option("fn_use_comment") == 1 && intval(mbw_get_board_item("fn_comment_count"))>0){
+					$add_comment		= "<span class='cmt-count'> [<span class='cmt-count-num'>".mbw_get_board_item("fn_comment_count")."</span>]</span>";
+				}
+				//내용에 이미지가 있을 경우 아이콘 표시
+				if((mbw_get_board_item("fn_image_path"))!="") {
+					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+				}
+				//비밀글일 경우 아이콘 표시
+				if(intval(mbw_get_board_item("fn_is_secret"))==1) {
+					$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';
+				}
+				if(strpos(mbw_get_board_item("fn_agent"),"m_")===0){		//Mobile 접속글				
+					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+				}else if(strpos(mbw_get_board_item("fn_agent"),"t_")===0){		//Tablet 접속글				
+					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+				}else if(strpos(mbw_get_board_item("fn_agent"),"d_")===0){		//Web 접속글				
+					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+				}
+
+				if(!empty($data["onclick"])){
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+				}else{
+					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
+				}
+
+				$data["size"]		= "&size=middle";
+				$file_attr				= "";
+				$file_name			= mbw_get_board_item('fn_image_path');
+
+				if(empty($data["img_width"])) $data["img_width"]			= "50px";
+				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
+
+				if($data["type"]=="title_img" && $file_name!=""){
+					$index1			= strpos($file_name,"_")+1;
+					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
+					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
+					if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
+					if(empty($data["background-size"])) $data["background-size"] = "cover";
+					if(empty($data["background-position"])) $data["background-position"] = "center center";
+
+					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'">';
+					$template_start	.= '<div class="pull-left" style="margin-right:5px !important;"><div'.$data["ext"].__STYLE("width:".$data["img_width"].";height:".$data["img_height"].";background-image:url(".mbw_get_image_url("path",mbw_get_board_item('fn_image_path')).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div></div>';
+					$template_start	.= '</a>';
+				}
+
+				if(mbw_get_vars("device_type")=="mobile"){
+
+					if(mbw_get_param("list_type")=="list"){
+
+						if($add_comment=="")
+							$add_comment		= "<span class='cmt-count'>[<span class='cmt-count-num'>0</span>]</span>";
+
+						$reg_date		= mbw_get_board_item("fn_reg_date");
+					
+						if( strpos($reg_date, date("Y-m-d", time())) !== false){
+							$reg_date	= substr($reg_date,11,5);
+						}else{
+							$reg_date	= substr($reg_date,0,10);
+						}
+			
+						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_end_icon.'</span><br>';
+						$template_start	.= '<span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
+						$template_start	.= '</div></a>';
+
+						$template_start	.= '<div class="cmt-box"><a href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'" title="comment">'.$add_comment.'</a></div>';
+					}else 
+						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';
+						
+				}else if(mbw_get_vars("device_type")=="tablet"){
+					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';
+				}else{
+					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';				
+				}
+
+
+			}else{
+				$template_start	.= mbw_get_item_template("list",$data);
+			}
+		}else{
+			$template_start	.= '<span>'.$data["value"].'</span>';
+		}
+
+		if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
+		if(!empty($data["description"])) $template_start	.= '<span class="description">'.$data["description"].'</span>';
+		
+
+		$template_start	.= $template_end;
+		if($echo) echo $template_start;
+		else return $template_start;
+	}
+}
+
+
+if(!function_exists('mbw_get_view_template')){
+	function mbw_get_view_template($data,$tag=null,$echo=true){
+		global $mstore,$mb_tags;
+
+		if($tag==null)
+			$tag					= array("t_tr"=>"tr","t_th"=>"th","t_td"=>"td");
+			
+		$data					= mbw_init_item_data("view",$data,$tag);
+		
+		$template_start		= "";
+		$template_end		= "";
+		
+		if(!empty($data["tpl"]) && $data["tpl"]!="item"){
+			$template_start	= mbw_get_extension_template($data);		
+		}else{
+
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					if(!empty($tag["t_th"]))  $template_start	= '<'.$tag["t_th"].' scope="row"'.$data["th_class"].__STYLE($data["th_style"]).'><span>'.$data["name"].'</span></'.$tag["t_th"].'>';		
+					if(!empty($tag["t_td"])){
+						if(empty($data["colspan"]))
+							$template_start	.= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).'>';
+						else
+							$template_start	= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).' colspan="'.$data["colspan"].'">';		
+
+						$template_end	= '</'.$tag["t_td"].'>';
+					}
+				}
+			}
+
+			if(!empty($data["link"])){
+				$link_url			= $data["link"];
+				$template_start	.= '<a href="'.$link_url.'" title="'.strip_tags($data["name"]).'">';
+				$template_end	= '</a>'.$template_end;
+			}
+
+			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
+			
+			if($data["display"]=="hide"){
+				$data["tr_style"]			= $data["tr_style"].";display:none;";
+				$data["display"]		= "hide";
+			}else if($data["display"]=="none" || $data["type"]=="none"){
+				return ;
+			}
+
+			if(!empty($data["type"])){
+				if($data["type"]=='title'){
+					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:130px;">'.mbw_get_board_item('fn_reg_date').'</span>';
+				}else if($data["type"]=='content'){
+					$template_start	.= '<span>'.$data["value"].'</span>';
+				}else if($data["type"]=='category1'){				
+					$category_data		= mbw_get_board_option("fn_category_data");
+					if(empty($category_data)) return;
+
+					if(mbw_get_board_item("fn_category1")!=""){
+						$template_start	.= '<span>'.mbw_get_board_item("fn_category1").'</span>';
+					}
+					if(mbw_get_board_item("fn_category2")!=""){
+						$template_start	.= '<span> > '.mbw_get_board_item("fn_category2").'</span>';
+					}
+					if(mbw_get_board_item("fn_category3")!=""){
+						$template_start	.= '<span> > '.mbw_get_board_item("fn_category3").'</span>';
+					}
+				}else if($data["type"]=='date'){
+					$template_start	.= '<span>'.$data["value"].'</span>';
+				}else{
+					$item_template	= mbw_get_item_template("view",$data);
+					if(empty($item_template)) return;
+					$template_start	.= $item_template;
+				}
+			}else{
+				$template_start	.= '<span>'.$data["value"].'</span>';
+			}
+
+			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
+			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					$template_start		= '<'.$tag['t_tr'].' id="'.mbw_get_id_prefix().'tr_'.$data["item_name"].'"'.$data['tr_class'].__STYLE($data['tr_style']).'>'.$template_start.$template_end.'</'.$tag['t_tr'].'>';
+				}
+			}
+		}
+		if($echo) echo $template_start;
+		else return $template_start;
+	}
+}
+
+
+if(!function_exists('mbw_get_write_template')){
+	function mbw_get_write_template($data,$tag=null,$echo=true){
+		global $mstore,$mb_tags;
+		$board_name	= $mstore->get_board_name();
+		
+
+		if($tag==null)
+			$tag					= array("t_tr"=>"tr","t_th"=>"th","t_td"=>"td");
+
+		$editor_type		= "";
+		$data					= mbw_init_item_data("write",$data,$tag);		
+		
+		$template_start		= "";
+		$template_end		= "";
+
+		
+		if(!empty($data["tpl"]) && $data["tpl"]!="item"){
+			$template_start	= mbw_get_extension_template($data);
+			if($echo){
+				echo $template_start;
+				$template_start		= "";
+			}
+		// 기본 태그 만들기 
+		}else{
+			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
+			
+			if($data["display"]=="hide"){
+				$data["tr_style"]			= $data["tr_style"].";display:none;";
+				$data["display"]		= "hide";
+			}else if($data["display"]=="none" || $data["type"]=="none"){
+				return ;
+			}
+
+			$required_text		= "";
+			if(isset($data["required"])) $required_text		= $data["required"];
+
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					if(!empty($tag["t_th"]))  $template_start		= '<'.$tag["t_th"].' scope="row"'.$data["th_class"].__STYLE($data["th_style"]).'><label for="'.$data["item_id"].'">'.$data["name"].$required_text.'</label></'.$tag["t_th"].'>';
+					if(!empty($tag["t_td"])){
+						if(empty($data["colspan"]))
+							$template_start	.= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).'>';
+						else
+							$template_start	= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).' colspan="'.$data["colspan"].'">';
+
+						$template_end		= '</'.$tag["t_td"].'>';
+					}
+				}
+			}
+
+			if(!empty($data["link"])){
+				$link_url			= $data["link"];
+				$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+				$template_end	= '</a>'.$template_end;
+			}
+
+			if(!empty($data["type"])){			
+				if($data["type"]=='content'){
+
+					$editor_type		= mbw_get_board_option("fn_editor_type");
+					//관리자에서 글쓰기 폼이 설정되어 잇을 경우
+					if(mbw_get_param("board_action")=="write") {
+						if(mbw_get_board_option("fn_board_content_form")!=""){
+							$data["value"]		= mbw_get_board_option("fn_board_content_form");
+							if($editor_type == "N") $data["value"]		= strip_tags($data["value"]);		//에디터 미사용시 글쓰기 폼에서 태그 삭제
+						}
+					}else if(mbw_get_param("board_action")=="modify") {
+						$editor_type		= mbw_get_board_item("fn_editor_type");
+					}
+				}else if($data["type"]=='category1'){
+					$category_data		= mbw_get_board_option("fn_category_data");
+					if(empty($category_data)) return;
+
+					if(mbw_get_board_option("fn_category_data")!=""){
+						$template_start	.= mbw_get_category_template("SELECT",mbw_get_board_option("fn_category_data"));
+					}
+				}else{
+					$item_template	= mbw_get_item_template("write",$data);
+					if(empty($item_template)) return;
+					$template_start	.= $item_template;
+				}
+			}
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					$template_start		= '<'.$tag['t_tr'].' id="'.mbw_get_id_prefix().'tr_'.$data["item_name"].'"'.$data['tr_class'].__STYLE($data['tr_style']).'>'.$template_start;		
+					if($echo) echo $template_start;
+				}
+			}
+			
+
+			if(!empty($editor_type)){
+				if($editor_type == "N"){
+					echo mbw_get_default_editor($data);
+				}else{
+					if (has_action( 'mbw_editor_'.$editor_type) )
+						do_action('mbw_editor_'.$editor_type, mbw_get_param("board_action"), $data);
+					else
+						echo mbw_get_default_editor($data);
+				}
+			}
+
+			if(!empty($data["tooltip"])){
+				if($echo) echo " ".mbw_get_tooltip_template($data["tooltip"]);
+				else $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
+			}
+			if(!empty($data['description'])){
+				if($echo) echo '<span class="description">'.$data['description'].'</span>';
+				else $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			}
+
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					$template_end		= $template_end.'</'.$tag['t_tr'].'>';
+					if($echo) echo $template_end;
+				}
+			}
+		}
+		if(!$echo) return $template_start.$template_end;
+	}
+}
+
+
+if(!function_exists('mbw_get_comment_template')){
+	function mbw_get_comment_template($data,$tag=null,$echo=true,$action="list"){
+		global $mstore,$mb_fields,$mb_tags;	
+		$board_name	= $mstore->get_board_name();
+
+		if(!empty($action)) mbw_set_param("board_action",$action);
+
+		if($tag==null)
+			$tag					= array("t_tr"=>"tr","t_th"=>"th","t_td"=>"td");
+			
+		if(empty($data["type"])){
+			if($action=="list") $data["type"]		= "";
+			else $data["type"]		= "text";
+		}
+		$data					= mbw_init_item_data("comment",$data,$tag);	
+		
+		$template_start		= "";
+		$template_end		= "";
+
+		if(!empty($data["tpl"]) && $data["tpl"]!="item"){
+			$template_start	= mbw_get_extension_template($data);
+		}else{
+			
+			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
+			
+			if($data["display"]=="hide"){
+				$data["tr_style"]			= $data["tr_style"].";display:none;";
+				$data["display"]		= "hide";
+			}else if($data["display"]=="none" || $data["type"]=="none"){
+				return ;
+			}
+
+			$required_text		= "";
+			if(isset($data["required"])) $required_text		= $data["required"];
+
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					if(!empty($tag["t_th"]))  $template_start		= '<'.$tag["t_th"].' scope="row"'.$data["th_class"].__STYLE($data["th_style"]).'><label for="'.$data["item_id"].'">'.$data["name"].$required_text.'</label></'.$tag["t_th"].'>';
+					
+					if(!empty($tag["t_td"])){
+						if(empty($data["colspan"]))
+							$template_start	.= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).'>';
+						else
+							$template_start	= '<'.$tag["t_td"].$data["td_class"].__STYLE($data["td_style"]).' colspan="'.$data["colspan"].'">';
+
+						$template_end		= '</'.$tag["t_td"].'>';
+					}
+				}
+			}
+
+			if(!empty($data["link"])){
+				$link_url			= $data["link"];
+				$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+				$template_end	= '</a>'.$template_end;
+			}
+
+			if(!empty($data["type"])){
+				
+				if($data["type"]=='cw_name'){
+					$secret_checked		= "";
+					if(mbw_get_comment_item("fn_is_secret")=="1") $secret_checked		= " checked ";				
+
+					$template_start	.= '<span  style="float:left";>'.mbw_get_user("fn_user_name").'</span><span style="float:right;"><label><input title="'.__MW("W_SECRET").'" type="checkbox" name="is_secret" value="1" '.$secret_checked.'/>'.__MW("W_SECRET").'</label></span>';
+				}else if($data["type"]=='cw_content'){
+					$template_start	.= '<textarea'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
+					$send_action				= "'".$action."'";
+					if($action=="reply") $send_action		= "\'".$action."\'";
+
+				}else if($data["type"]=='cl_name_date'){
+					$template_start	.= "<div><span".__STYLE($data["style"]).">'+reply_sign+value['".$mb_fields["select_comment"][$data["field"]]."']+'</span><span class=\"cmt-date\">'+value['".$mb_fields["select_comment"]["fn_reg_date"]."']+'</span></div>";
+				}else if($data["type"]=='cl_content'){
+					$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+
+				}else{				
+					$template_start	.= mbw_get_item_template("comment",$data);
+				}
+
+			}else{
+				$template_start	.= '<span>'.$data["value"].'</span>';
+			}
+
+			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
+			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+
+
+			if(!empty($mb_tags)){
+				if($mb_tags[count($mb_tags)-1]=="table"){
+					$template_start		= '<'.$tag['t_tr'].$data['tr_class'].__STYLE($data['tr_style']).'>'.$template_start;
+					$template_start	.= $template_end.'</'.$tag['t_tr'].'>';
+				}
+			}
+		}
+		if($echo) echo $template_start;
+		else return $template_start;
+	}
+}
+
+
+?>

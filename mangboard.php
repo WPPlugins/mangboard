@@ -1,0 +1,159 @@
+<?php
+/**
+ * Plugin Name: MangBoard WP
+ * Plugin URI: http://www.mangboard.com/
+ * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
+ * Version: 1.0.3
+ * Author: Hometory
+ * Author URI: http://www.hometory.com/
+ */
+
+
+if ((! function_exists( 'add_filter' )) || (!is_admin() && (defined( 'DOING_AJAX' ) || defined('DOING_CRON')))){	
+	return;
+}
+
+if(PHP_VERSION >= '5.1.0'){	
+	$timezone			= get_option("timezone_string");
+	if(!empty($timezone)) date_default_timezone_set($timezone);
+}
+
+define("_MB_", true);
+
+$site_url		= site_url();
+if($_SERVER["SERVER_PORT"]!="80" && $_SERVER["SERVER_PORT"]!="8080" && $_SERVER["SERVER_PORT"]!="443")
+	$site_url		= $site_url.":".$_SERVER["SERVER_PORT"];
+if(is_ssl())
+	$site_url		= str_replace("http://", "https://", $site_url);
+define("MBW_SITE_URL", $site_url);
+define("MBW_CONTENT_URL", str_replace(site_url(), $site_url, content_url()));
+define("MBW_PLUGIN_URL", str_replace(site_url(), $site_url, plugins_url('', __FILE__))."/");
+
+$upload_dir = wp_upload_dir();
+define("MBW_UPLOAD_PATH", str_replace(site_url(), $site_url, $upload_dir['basedir'])."/mangboard/");
+define("MBW_PLUGIN_PATH", plugin_dir_path(__FILE__));
+define("MBW_PLUGIN_FILE", __FILE__);
+
+define("MBW_SECURE_AUTH_COOKIE", "mb_sec_".md5($site_url));
+define("MBW_AUTH_COOKIE", "mb_".md5($site_url));
+define("MBW_SHORTCODE_BOARD", "mb_board");
+define("MBW_QUERY_LOG", false);
+define("MBW_PARAM_LOG", false);
+
+require_once(MBW_PLUGIN_PATH."includes/mb-settings.php");
+if(empty($mstore)) return;
+
+function mbw_init(){	
+	mbw_add_trace("mbw_init");
+	global $mb_options;
+	global $mstore,$mb_vars;			
+	mbw_set_params();
+	
+	if(empty($_COOKIE["mb_access_token"])){		
+		mbw_generate_access_token();
+		if($mstore->is_login_cookie()) mbw_refresh_auth_cookie();
+	}
+	
+	if(function_exists ('load_plugin_textdomain')){
+		if($mb_options["wp_multi_language"])
+			load_plugin_textdomain ('mangboard', false, MBW_PLUGIN_PATH . '/includes/languages/');
+	}
+
+	global $current_user;
+	if(get_current_user_id()!=0){
+		if(!$mstore->is_login_cookie()){
+			mbw_generate_auth_cookie($current_user->data->user_login,"WP");
+		}
+
+	}else if($mstore->is_login_cookie()){
+		$cookie					= $mstore->get_login_cookie();
+		$cookie_elements		= explode('|', $cookie);
+		list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
+		mbw_set_wp_user_data($user_id);
+		if($user_mode=="WP") mbw_logout("MB");
+	}
+	if(is_admin()){
+		if(!empty($_GET["page"]) && strpos($_GET["page"], 'mbw_')===0){
+			$mstore->set_board_options(mbw_get_admin_board_name());
+		}
+	}
+}
+add_action('init', 'mbw_init', 1);
+
+// 사용자 javascript  파일 호출
+function mb_load_file(){
+	echo mbw_init_javascript();	
+}
+add_action('wp_enqueue_scripts', 'mb_load_file',1);
+
+// 관리자 javascript 파일 호출
+function mbw_admin_scripts(){
+	echo mbw_init_javascript();
+}
+add_action('admin_enqueue_scripts', 'mbw_admin_scripts',1);
+
+
+// 관리자 메뉴설정
+function mbw_create_board_menu(){
+	add_menu_page('MangBoard', 'MangBoard', 'administrator', 'mbw_board_options', 'mbw_manage_board');
+	add_submenu_page('mbw_board_options', __MW('W_MENU_BOARD'), __MW('W_MENU_BOARD'), 'administrator', 'mbw_board_options', 'mbw_manage_board');
+	add_submenu_page('mbw_board_options', __MW('W_MENU_USER'), __MW('W_MENU_USER'), 'administrator', 'mbw_users', 'mbw_manage_board');
+	add_submenu_page('mbw_board_options', __MW('W_MENU_OPTION'), __MW('W_MENU_OPTION'), 'administrator', 'mbw_options', 'mbw_manage_board');	
+	add_submenu_page('mbw_board_options', __MW('W_MENU_FILE'), __MW('W_MENU_FILE'), 'administrator', 'mbw_files', 'mbw_manage_board');	
+	add_submenu_page('mbw_board_options', __MW('W_MENU_ANALYTICS'), __MW('W_MENU_ANALYTICS'), 'administrator', 'mbw_analytics', 'mbw_manage_board');	
+	add_submenu_page('mbw_board_options', __MW('W_MENU_REFERER'), __MW('W_MENU_REFERER'), 'administrator', 'mbw_referers', 'mbw_manage_board');
+	add_submenu_page('mbw_board_options', __MW('W_MENU_LOG'), __MW('W_MENU_LOG'), 'administrator', 'mbw_logs', 'mbw_manage_board');
+}
+add_action('admin_menu', 'mbw_create_board_menu');
+
+
+function mbw_create_board($args){
+	mbw_add_trace("mbw_create_board");
+
+	global $mdb,$mstore;
+
+	if(!isset($args['name'])){
+		mbw_error_message("MSG_SEARCH_ERROR2", "ShortCode","1000");
+	}else{
+		if(mbw_get_param("board_name")!="" && $args['name']!=mbw_get_param("board_name")){
+			return;
+		}
+		mbw_set_board_params($args);
+	}
+	if(mbw_get_result_data("state")=="error"){
+		mbw_echo_error_message();
+		return;
+	}
+
+	$MangBoard		= new MangBoard($mdb,$mstore);
+	$MangBoard->get_board_panel($args);	
+}
+
+function mbw_check_shortcode($posts){
+	if(empty($posts) || mbw_get_trace("mbw_head")!="") return $posts;
+	mbw_add_trace("mbw_check_shortcode");
+
+	global $mstore;	
+	global $mb_board_name;
+
+	foreach($posts as $post){	
+		if(strpos($post->post_content, '['.MBW_SHORTCODE_BOARD) !== false){
+			$post_content			= $post->post_content;
+			$index1					= strpos($post_content,"name=")+6;
+			$index2					= strpos($post_content,"\"",$index1);
+			$mb_board_name	= substr($post_content,$index1,$index2-$index1);
+			if(!empty($mb_board_name))
+				mbw_init_board($mb_board_name);
+			
+		}
+		do_action('mbw_shortcode', $post->post_content);
+	}
+	add_shortcode(MBW_SHORTCODE_BOARD, 'mbw_create_board');
+	return $posts;
+}
+
+
+add_filter('the_posts', 'mbw_check_shortcode');
+
+
+?>

@@ -1,0 +1,56 @@
+<?php
+require("mb-config.php");
+
+if(!empty($_REQUEST['type']))
+	$type		= $_REQUEST['type'];
+else
+	$type		= "";
+
+
+function checkImagePath($path){
+	$size		= "";
+	if(!empty($_REQUEST['size']))
+		$size		= $_REQUEST['size'];
+
+	if($size=="small"){
+		$small_path		= substr($path,0,strrpos($path, "."))."_small".substr($path,strrpos($path, "."),strlen($path));
+		if(is_file($small_path)) $path		= $small_path;
+	}
+	return $path;
+}
+
+if(!empty($_REQUEST['path'])){
+	$path				= trim(strip_tags($_REQUEST['path']));	
+	$path				= str_replace("..","",$path);
+	$path				= str_replace("\\","",$path);
+	$file_path		= "../../../uploads/mangboard/".$path;
+
+	if(is_file($file_path))
+	{
+		$file_name		= basename($path); 
+		$file_name		= str_replace("#","＃",$file_name);
+		$file_name		= str_replace("%","％",$file_name);
+		$file_ext			= strtolower(array_pop(explode('.',$file_name)));
+
+		if($type=="download"){			
+			$check_ext		= $mb_board_upload_files;
+		}else{
+			$check_ext		= $mb_image_upload_files;
+		}
+
+		if(in_array($file_ext, $check_ext)){
+			$file_name		= mb_substr($file_name,strpos($file_name, '_')+1, strlen($file_name));				
+			if($type=="download"){			
+				header("Content-type: application/unknown");
+				header("Content-Disposition: attachment; filename=".urlencode($file_name));	
+				readfile(checkImagePath($file_path));
+			}else{
+				header("Content-type: image/".$file_ext);
+				header("Content-Disposition: inline; filename=".urlencode($file_name));			
+				header('Location: '. checkImagePath($file_path));
+			}
+		}
+	}
+}
+exit;
+?>

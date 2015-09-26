@@ -1,0 +1,105 @@
+<?php
+$desktop_model					= array();
+$tablet_model						= array();
+$mobile_model					= array();
+$desktop_model['version']		= "1.0.0";
+
+// Board Model
+$desktop_model['list']		= '
+{"type":"list_check","width":"50px","level":"10","class":"list_check"},
+{"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"20","maxtext":"..","td_class":"text-left"},
+{"field":"fn_user_name","name":"이름","width":"115px","class":"user_name"},
+{"field":"fn_content","name":"내용","type":"search"},
+{"field":"fn_reg_date","name":"날짜","width":"85px","type":"date","class":"date","responsive":"mb-hide-mobile"},
+{"field":"fn_hit","name":"조회","width":"60px","class":"hit","responsive":"mb-hide-mobile mb-hide-tablet"}
+';
+
+$desktop_model['list_gallery']		= '
+{"field":"fn_image_path","name":"이미지","width":"100%","height":"250px","type":"img_ratio","class":"img","td_class":"img-border","link":"view","td_class":"gallery-item-img"},
+{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"7","maxtext":"..","td_class":"text-left"},
+{"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"date"},
+{"field":"fn_user_name","name":"이름","width":"115px","td_class":"name"}
+';
+$desktop_model['list_calendar']		= '
+{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"8","maxtext":"..","td_class":"text-left"}
+';
+
+
+//글보기 스킨 수정
+$desktop_model['view']		= '
+{"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"20%,*","mobile_width":"80px,*","class":"table table-view"},
+{"field":"fn_title","name":"제목","width":"100px","type":"title","class":"text-left"},
+{"field":"fn_user_name","name":"이름","width":"200px","class":"user_name"},
+{"field":"fn_phone","name":"연락처","width":"200px","class":"user_phone"},
+{"field":"file_download","name":"첨부파일","width":"100px","type":"file_download","class":"file-download"},
+{"field":"fn_content","name":"내용","width":"60px","type":"content","td_class":"content-box","colspan":"2"},
+{"tpl":"tag","tag_name":"table","type":"end"}
+';
+
+//글작성 스킨 수정
+$desktop_model['write']		= '
+{"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
+{"field":"fn_user_name","name":"이름","width":"200px","login":"user_name","maxlength":"20","required":"(*)","class":"user_name"},
+{"field":"fn_phone","name":"연락처","width":"200px","class":"user_phone","maxlength":"20"},
+{"field":"fn_title","name":"제목","width":"100%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2"},
+{"field":"fn_content","name":"내용","width":"100%","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2"},
+{"field":"fn_file1","name":"첨부파일","width":"160px","type":"file","class":"file"},
+{"tpl":"tag","tag_name":"table","type":"end"}
+';
+
+
+// Comment Model
+$desktop_model['comment_list']		= '
+{"field":"fn_user_name","name":"이름","width":"100px","class":"cmt-name","type":"cl_name_date"},
+{"field":"fn_content","name":"내용","width":"60px","type":"content","class":"cmt-content","type":"cl_content"}
+';
+
+$desktop_model['comment_write']		= '
+{"tpl":"tag","tag_name":"table","type":"start","name":"댓글","width":"20%,*","mobile_width":"80px,*","class":"tbl_comment_style1"},
+{"field":"fn_user_name","name":"작성자","width":"100px","login":"cw_name","required":"(*)","class":"user_name"},
+{"field":"fn_passwd","name":"비밀번호","width":"100px","login":"none","type":"password","required":"(*)","class":"passwd"},
+{"type":"kcaptcha_img","name":"자동등록방지","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(자동등록방지 숫자를 순서대로 입력해 주세요)"},
+{"field":"fn_content","name":"내용","width":"100%","type":"cw_content","required":"(*)","class":"comment","required_error":"MSG_FIELD_EMPTY_ERROR2"},
+{"tpl":"tag","tag_name":"table","type":"end"}
+';
+$desktop_model['comment_reply']	= $desktop_model['comment_write'];
+
+
+// Tablet Model
+$tablet_model					= $desktop_model;
+
+// Mobile Model
+$mobile_model				= $desktop_model;
+
+$mobile_model['list']		= '
+{"type":"list_check","width":"50px","level":"10","class":"list_check"},
+{"field":"fn_title","name":"제목","width":"","type":"title_img","maxlength":"20","maxtext":"..","td_class":"list-title text-left"},
+{"field":"fn_user_name","name":"작성자","type":"search"},
+{"field":"fn_content","name":"내용","type":"search"}
+';
+
+
+mbw_set_filter("filter_swear","18아,18놈,18새끼,18년,18뇬,18노,18것,18넘,개년,개놈,개뇬,개새,개색끼,개세끼,개세이,개쉐이,개쉑,개쉽,개시키,개자식,개좆,게색기,게색끼,광뇬,뇬,눈깔,뉘미럴,니귀미,니기미,니미,도촬,되질래,뒈져라,뒈진다,디져라,디진다,디질래,병쉰,병신,뻐큐,뻑큐,뽁큐,삐리넷,새꺄,쉬발,쉬밸,쉬팔,쉽알,스패킹,스팽,시벌,시부랄,시부럴,시부리,시불,시브랄,시팍,시팔,시펄,실밸,십8,십쌔,십창,싶알,쌉년,썅놈,쌔끼,쌩쑈,썅,써벌,썩을년,쎄꺄,쎄엑,쓰바,쓰발,쓰벌,쓰팔,씨8,씨댕,씨바,씨발,씨뱅,씨봉알,씨부랄,씨부럴,씨부렁,씨부리,씨불,씨브랄,씨빠,씨빨,씨뽀랄,씨팍,씨팔,씨펄,씹,아가리,아갈이,엄창,접년,잡놈,재랄,저주글,조까,조빠,조쟁이,조지냐,조진다,조질래,존나,존니,좀물,좁년,좃,좆,좇,쥐랄,쥐롤,쥬디,지랄,지럴,지롤,지미랄,쫍빱,凸,퍽큐,뻑큐,빠큐,ㅅㅂㄹㅁ");
+mbw_set_filter("filter_admin","admin,administrator,관리자,운영자");
+
+mbw_set_pattern("email","/^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i");
+
+
+if(mbw_get_request_mode()=="Frontend"){
+	if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
+		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가
+		add_action('mbw_board_skin_header', 'mbw_get_copy_move_template');			// 이동, 복사 템플릿 추가
+	}else{			
+		//게시판 처음 화면을 글쓰기 화면으로 이동
+		mbw_set_param("mode","write");
+
+		//글작성이 완료되면 다시 글작성 페이지로 이동
+		mbw_set_option("write_next_page","write");
+
+		//글보기 화면에서 목록 이동버튼 감추기
+		mbw_set_board_option("fn_list_level",99);
+	}
+}
+
+?>

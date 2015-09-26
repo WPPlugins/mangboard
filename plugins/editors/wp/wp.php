@@ -1,0 +1,13 @@
+<?php
+// 워드프레스 기본 에디터 액션 등록
+$editor_type							= "W";
+$editor_name							= "WP 에디터";
+$mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(tinyMCE)!=='undefined' && typeof(tinyMCE.get(mb_options['table_prefix']+'i_content').getContent)!=='undefined'){ jQuery('#data_type').val('html');sendBoardWriteData(tinyMCE.get(mb_options['table_prefix']+'i_content').getContent());}else{sendBoardWriteData();}");
+
+function mbw_editor_wp_template($action, $data){
+	$settings		= array('textarea_name' => $data["item_name"],'textarea_rows' => 10,'media_buttons' => false,'tinymce' => true,'quicktags' => false);
+	wp_editor($data['value'], $data["item_id"], $settings);
+	echo '<input type="hidden" name="data_type" id="data_type" value="text" />';
+}
+add_action('mbw_editor_'.$editor_type, 'mbw_editor_wp_template',5,2);
+?>

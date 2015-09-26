@@ -1,0 +1,68 @@
+<?php
+define("MBW_REQUEST_MODE", "API");
+if(!defined('_MB_')) exit();
+
+$mode			= "";
+if(isset($_REQUEST["mode"])) $mode		= $_REQUEST["mode"];
+
+$file_name			= "";
+$file_url				= "";
+$file_ext				= "";
+
+$uploadPath		= MBW_UPLOAD_PATH;
+$error_check		= false;
+$datePath			= date("Y/m/d/");
+$file_pid				= "";
+
+if($mode=="html5"){
+	$file_data	= file_get_contents("php://input");
+	$file_name	= str_replace("\0", "", rawurldecode($_SERVER["file_name"]));
+	$file_size	= $_SERVER["file_size"];
+	$file_type	= $_SERVER["file_type"];
+
+	$newPath = $uploadPath.iconv("utf-8", "cp949", $file_name);
+		
+	if(file_put_contents($newPath, $file_data)) {
+		$sFileInfo .= "&bNewLine=true";
+		$sFileInfo .= "&sFileName=".$file_name;
+		$sFileInfo .= "&sFileURL=".mbw_get_image_url($datePath.mbw_get_file_name($file_pid,$file_name));
+		echo $sFileInfo;
+
+		$datePath.mbw_get_file_name($pid,$name);
+	}
+}else if($mode=="flash"){
+	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {
+		$file_name		= $_FILES["Filedata"]["name"];
+		$file_pid			= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+
+		if($mstore->get_result_data("state")=="error"){
+			echo mbw_data_encode($mstore->result_data);
+		}else{
+			$file_data					= array();
+			$file_data["name"]		= $file_name;
+			$file_data["url"]			= mbw_get_image_url("path",$datePath.mbw_get_file_name($file_pid,$file_name));
+
+			$mstore->set_result_data(array("data"=>$file_data));
+			echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	
+		}
+	}else if($mstore->get_result_data("state")=="error"){
+		echo mbw_data_encode($mstore->result_data);
+	}
+}else{
+	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) { 		
+		$file_name		= $_FILES["Filedata"]["name"];
+		$file_pid			= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+
+		$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];
+		
+		$url .= "&bNewLine=true";
+		$url .= "&sFileName=".urlencode(urlencode($file_name));
+		$url .= "&sFileURL=".mbw_get_image_url("path",$datePath.mbw_get_file_name($file_pid,$file_name));
+		header('Location: '. $url);
+				
+	}else if($mstore->get_result_data("state")=="error"){
+		echo mbw_data_encode($mstore->result_data);
+	}
+}
+exit;
+?>

@@ -1,0 +1,33 @@
+.pop p{margin:0px !important;padding:0 !important;}
+.pop ul{margin:0px !important;padding:6px 8px 4px !important;}
+.pop ul.list-unstyled{list-style:none !important;}
+.pop li{margin:0px !important;padding:0 0 2px !important;line-height:16px !important;}
+
+.pop{display:none; position:absolute;left:0;top:0; border:1px solid #888;color:#6A6A6A !important;background-color:#FAFAFA;text-align:center !important;}
+.pop .pop-title-head{font-size:14px;padding-bottom:10px !important;}
+.pop .pop-title-message{font-size:13px;}
+
+.pop-info{z-index:3990;}
+.pop-confirm{z-index:3992;}
+.pop-alert{z-index:3993;}
+
+.pop-bg{display:none;background-image: url(../images/bg_popup_black.png); position: absolute; width:100%; left:0; top:0;z-index: 3991;}
+.pop .pop-title{padding:0px 0px 5px !important;font-weight:bold;}
+
+.pop .pop-form{margin:0px !important;padding:0px !important;}
+.pop .btn-box{padding:10px 0 0 !important;}
+.pop-input-passwd{width: 180px !important;margin:0 auto !important;vertical-align: middle;text-align:center;} 
+
+
+.pop .pop-info-head{margin:0px 3px !important;padding:3px 0px  2px !important;border-bottom:1px solid #BBB;}
+.pop .pop-info-body{padding:5px 8px !important;text-align:left;font-size:12px;}
+.pop .pop-info-body li{padding-top:3px !important;}
+
+.pop ul.list-unstyled{list-style:none !important;}
+
+.mb-board .pop-alert, .mb-board .pop-confirm{width:280px; padding:25px 10px 20px !important;}
+
+/* mobile style start*/
+.mb-board .mb-mobile .pop-alert,.mb-board .mb-mobile .pop-confirm{width:240px !important;}
+/* mobile style end */
+

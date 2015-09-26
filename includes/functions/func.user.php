@@ -1,0 +1,200 @@
+<?php
+
+if(!function_exists('mbw_set_user_point')){
+	function mbw_set_user_point($target,$action,$add_point=0){
+		global $mstore,$mdb;
+		global $mb_admin_tables,$mb_fields;
+		$point		= 0;
+		$sign			= "";
+		
+		if(mbw_is_login()){		
+			if($target=="comment"){
+				$point		= intval(mbw_get_board_option("fn_point_comment_write"));
+
+				if($action=="write")	$sign			= "+";
+				else if($action=="delete")	$sign			= "-";
+			}else if($target=="board"){
+				$sign			= "+";
+
+				if($action=="write")	$point		= intval(mbw_get_board_option("fn_point_board_write"));
+				else if($action=="reply")	$point		= intval(mbw_get_board_option("fn_point_board_reply"));
+				else if($action=="delete"){
+					$sign			= "-";
+					$point		= intval(mbw_get_board_option("fn_point_board_write"));
+				}
+			}else if($target=="user"){
+				$sign			= "+";
+				if($action=="join")	$point		= intval(mbw_get_option("user_join_point"));
+				if($action=="login")	$point		= intval(mbw_get_option("user_login_point"));
+			}
+			//User 포인트가 차감 포인트 보다 작을 경우 0포인트로 설정
+			if($sign=="-"){
+				$user_point		= intval(mbw_get_user("fn_user_point"));
+				if($point>$user_point) $point		= $user_point;
+			}
+
+			if($sign!="" && $point!=0){
+				$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",mbw_get_user("fn_pid")));				
+				//포인트 로그 남기기
+				if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,array("mode"=>"user","board_action"=>$action,"board_name"=>"users"));
+			}
+		}
+	}
+}
+
+
+if(!function_exists('mbw_set_wp_user_data')){
+	function mbw_set_wp_user_data($user_id=NULL){
+		mbw_add_trace("mbw_set_wp_user_data");
+		global $mstore,$mdb;
+		global $mb_admin_tables,$mb_fields;
+
+		$send_data			= array();
+		$where_data		= array();
+		$cookie				= "";
+		$user_mode		= "WP";
+		
+		if(empty($user_id)){
+			if($mstore->is_login_cookie()){				
+				$cookie					= $mstore->get_login_cookie();
+				$cookie_elements		= explode('|', $cookie);
+				list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
+			}
+		}
+
+		if(!empty($user_id)){
+			$today_date			= $mstore->get_current_date();
+			$point_type				= "";
+			$log_type				= "";
+			
+			if(empty($cookie)){
+				$user_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["users"]), array(array("field"=>$mb_fields["users"]["fn_user_id"],"value"=>$user_id)))));	
+
+				if($user_check==0 && function_exists('wp_get_current_user')){
+					$user																				= wp_get_current_user();
+					$send_data[$mb_fields["users"]["fn_wp_user_pid"]]					= $user->data->ID;
+					$send_data[$mb_fields["users"]["fn_user_id"]]						= $user->data->user_login;
+					$send_data[$mb_fields["users"]["fn_user_email"]]					= $user->data->user_email;
+					if(!empty($user->data->user_email))
+						$send_data[$mb_fields["users"]["fn_reg_mail"]]					= 1;
+
+					if(mbw_is_admin_page) $send_data[$mb_fields["users"]["fn_user_level"]]	= 10;
+
+					$send_data[$mb_fields["users"]["fn_user_platform"]]				= "wp";
+					$send_data[$mb_fields["users"]["fn_user_name"]]					= $user->data->display_name;
+					$send_data[$mb_fields["users"]["fn_user_picture"]]					= $user->data->user_url;
+					$send_data[$mb_fields["users"]["fn_passwd"]]						= $user->data->user_pass;
+					$send_data[$mb_fields["users"]["fn_user_auth_key"]]				= mbw_get_user_auth_key();
+					$send_data[$mb_fields["users"]["fn_reg_date"]]						= mbw_get_current_time();
+					$send_data[$mb_fields["users"]["fn_last_login"]]						= mbw_get_current_time();
+					$send_data[$mb_fields["users"]["fn_user_access_token"]]			= mbw_generate_access_token();
+
+					$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
+					mbw_analytics("today_join");
+
+					$log_type																					= "join";
+					if(intval(mbw_get_option("user_join_point"))>0) $point_type			= $log_type;
+					
+				}else{
+					$log_type																					= "login";
+					$user_data					= $mdb->get_row($mdb->prepare("select ".$mb_fields["users"]["fn_last_login"].",".$mb_fields["users"]["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=",$user_id),ARRAY_A);
+					if(!empty($user_data)){
+						$user_last_login			= $user_data[$mb_fields["users"]["fn_last_login"]];
+						$user_login_count		= intval($user_data[$mb_fields["users"]["fn_login_count"]]);
+
+						if((mbw_get_option("user_login_point"))>0){						
+							if(strpos($user_last_login,$today_date)===false){
+								$point_type			= $log_type;
+							}
+						}
+
+						//마지막 로그인 시간 수정
+						$send_data[$mb_fields["users"]["fn_last_login"]]									= mbw_get_current_time();
+						$send_data[$mb_fields["users"]["fn_user_auth_key"]]							= mbw_get_user_auth_key();
+						$send_data[$mb_fields["users"]["fn_login_count"]]								= $user_login_count+1;										
+						$send_data[$mb_fields["users"]["fn_user_access_token"]]						= mbw_generate_access_token();
+						$where_data[$mb_fields["users"]["fn_user_id"]]									= $user_id;
+
+						$mdb->db_query("UPDATE",$mb_admin_tables["users"], $send_data, $where_data);
+					}
+				}
+			}
+			
+			//회원 데이타 디비에서 가져오기
+			$mstore->set_user_data($user_id);
+			do_action('mbw_user_login');
+
+			//로그인 포인트 설정
+			if(!empty($point_type))	mbw_set_user_point("user",$point_type);			
+			if(!empty($log_type) && mbw_get_option("login_log")) mbw_set_log($log_type,"",array("mode"=>"user","board_action"=>$log_type,"board_name"=>"users"));
+		}
+	}
+}
+
+if(!function_exists('mbw_get_user_auth_key')){
+	function mbw_get_user_auth_key(){		
+		return md5(mbw_generate_access_token());
+	}
+}
+
+if(!function_exists('mbw_wp_insert_user')){
+	function mbw_wp_insert_user($userdata){
+		return wp_insert_user( $userdata );
+	}
+}
+
+
+
+if(!function_exists('mbw_is_user_join')){
+	function mbw_is_user_join(){
+		global $mstore;
+		if(mbw_get_option("show_user_picture") || mbw_get_option("show_user_level"))
+			return true;
+		else 
+			return false;
+	}
+}
+
+
+if(!function_exists('mbw_get_user_url')){
+	function mbw_get_user_url($type=""){
+		global $mstore;
+		$user_mode		= strtoupper(mbw_get_option("user_mode"));
+		$user_url			= array();
+		$site_url				= mbw_get_ssl_url(MBW_SITE_URL);
+		
+		if($user_mode=="MB"){			
+			$user_url["login"]					= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
+			$user_url["register"]				= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
+			$user_url["lost_password"]		= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
+			$user_url["user_info"]			= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
+		}else{
+			$user_url["register"]				= $site_url.'/wp-login.php?action=register';
+			$user_url["lost_password"]		= $site_url.'/wp-login.php?action=lostpassword';
+			$user_url["login"]					= $site_url.'/wp-login.php';
+			$user_url["user_info"]			= "";
+		}
+		if(empty($type)) return $user_url;
+		else return $user_url[$type];
+	}
+}
+
+if(!function_exists('mbw_get_level_item')){
+	function mbw_get_level_item($level){
+		return "[".$level."]";
+	}
+}
+
+
+
+	
+if(!function_exists('mbw_logout')){
+	function mbw_logout($mode="WP"){
+		if(mbw_is_login()) mbw_set_log("logout","",array("mode"=>"user","board_action"=>"logout","board_name"=>"users"));
+		if(has_action('mbw_user_logout')) do_action('mbw_user_logout');
+		mbw_clear_auth_cookie();
+		if($mode!="MB") wp_logout();
+	}
+}
+
+?>

@@ -1,0 +1,80 @@
+<?php
+
+if(!function_exists('mbw_get_category_template')){
+	function mbw_get_category_template($type, $data=""){
+		$board_name		= mbw_get_board_name();	
+		$add_script			= "";
+
+		// 계층 구조가 있는지 여부 파악
+		if(strpos($data, '{')===false)
+			$hierarchical		= false;
+		else
+			$hierarchical		= true;
+		if($data=="") 
+			$type		= "NONE";
+		
+
+		$template_category			= '<div class="category">';
+		// SELECT 박스로 카테고리 보여주기
+		if(strpos($type, "SELECT")===0 && $data!=""){
+			$add_event			= "";
+			if($type=="SELECT_AJAX"){
+				$add_event		= "sendListTemplateData();";
+			}else if($type=="SELECT_RELOAD"){
+				$add_event			= "sendSearchData();";
+			}
+			
+			if(!$hierarchical){
+				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category1","item_id"=>$board_name."_category1","event"=>"onchange='".$add_event."'","type"=>"select","data"=>$data,"value"=>mbw_get_param("category1")));
+				$template_category	.= '<input type="hidden" name="category2" value="' . mbw_get_param("category2") . '" />';
+				$template_category	.= '<input type="hidden" name="category3" value="' . mbw_get_param("category3") . '" />';
+			}else{
+				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category1","item_id"=>$board_name."_category1","event"=>"onchange='category_select(1);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));
+				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category2","item_id"=>$board_name."_category2","event"=>"onchange='category_select(2);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));
+				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category3","item_id"=>$board_name."_category3","event"=>"onchange='category_select(3);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));	
+				
+				$add_script		= '<script type="text/javascript">category_select(0);</script>';
+			}
+		// 카테고리를 탭메뉴로 보여주기
+		}else if(strpos($type, "TAB")===0 && $data!=""){
+
+			$tab_menu				= array();
+			if(mbw_get_param("category1")=="") $tab_menu_class			= "tab-menu-on";
+			else $tab_menu_class			= "tab-menu-off";
+			if($type=="TAB_RELOAD"){
+				$template_category	.= mbw_get_btn_template(array("name"=>"All","onclick"=>"sendSearchData('category1=')","class"=>$tab_menu_class));
+			}else if($type=="TAB_AJAX"){
+				$template_category	.= mbw_get_btn_template(array("name"=>"All","onclick"=>"selectTabMenu(this,'')","class"=>$tab_menu_class));
+			}
+
+			if(!$hierarchical){
+				$tab_menu				= explode(",",$data);
+			}else{
+				$data		= mbw_json_decode($data);
+				foreach($data[0] as $key => $value){
+					$tab_menu[]				= $key;
+				}
+			}
+			$tab_menu_class								= "tab-menu-off";
+			foreach($tab_menu as $value){
+				if($value==mbw_get_param("category1")) $tab_menu_class			= "tab-menu-on";
+				else $tab_menu_class			= "tab-menu-off";						
+				if($type=="TAB_RELOAD"){
+					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendSearchData('category1=".$value."')","class"=>$tab_menu_class));
+				}else if($type=="TAB_AJAX"){
+					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".$value."')","class"=>$tab_menu_class));
+				}
+			}
+		}else{
+			$template_category	.= '<input type="hidden" name="category1" value="' . htmlspecialchars(mbw_get_param("category1")) . '" />';
+			$template_category	.= '<input type="hidden" name="category2" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';
+			$template_category	.= '<input type="hidden" name="category3" value="' . htmlspecialchars(mbw_get_param("category3")) . '" />';
+		}			
+		$template_category	.= "</div>";
+		$template_category	.= $add_script;				
+		return $template_category;
+	}
+}
+
+
+?>

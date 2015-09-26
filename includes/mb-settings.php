@@ -1,0 +1,131 @@
+<?php
+if(!function_exists('mbw_get_require_path')){
+	function mbw_get_require_path($dir_name,$type="dir"){
+		$path					= MBW_PLUGIN_PATH.$dir_name;
+		$dir					= dir($path);
+		$require_path		= array();
+		if($type=="dir"){
+			while (false !== ($entry = $dir->read())){
+				if(is_dir($path."/".$entry)){
+					if(is_file($path."/".$entry."/".$entry.".php"))
+						$require_path[]		= $path."/".$entry."/".$entry.".php";			
+					else if(is_file($path."/".$entry."/index.php"))
+						$require_path[]		= $path."/".$entry."/index.php";			
+				}
+			}
+		}else if($type=="file"){
+			while (false !== ($entry = $dir->read())){				
+				if(is_file($path.$entry))
+					$require_path[]		= $path.$entry;
+			}
+		}
+		return $require_path;
+	}
+}
+require(MBW_PLUGIN_PATH."includes/mb-version.php");
+require(MBW_PLUGIN_PATH."includes/mb-config.php");
+require(MBW_PLUGIN_PATH."includes/mb-fields.php");			
+require(MBW_PLUGIN_PATH."includes/mb-options.php");
+
+
+if(preg_match('/(iPad|Android 3.0|Xoom|SCH-I800|Playbook|Tablet|Kindle)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+	$mb_vars["user_agent"]				= "t_".$matches[0];
+	$mb_vars["device_type"]			= "tablet";
+	$mb_vars["pagination_type"]		= "large";
+}else if(preg_match('/(iPhone|iPad|iPod|Android|Opera Mini|Opera Mobi|SymbianOS|Windows CE|BlackBerry|UP.Browser|Silk|Nokia|SonyEricsson|webOS|PalmOS|Windows Phone|IEMobile|POLARIS|Mobile)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+	$mb_vars["user_agent"]				= "m_".$matches[0];
+	$mb_vars["device_type"]			= "mobile";
+	$mb_vars["pagination_type"]		= "small";
+}else if(preg_match('/(MSIE|Firefox|Safari|Chrome|Trident)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+	$mb_vars["user_agent"]				= "d_".$matches[0];
+	$mb_vars["device_type"]			= "desktop";	
+	$mb_vars["pagination_type"]		= "large";
+}else{
+	$mb_vars["user_agent"]				= "d_".substr($_SERVER['HTTP_USER_AGENT'],0,25);
+	$mb_vars["device_type"]			= "desktop";
+	$mb_vars["pagination_type"]		= "large";
+}
+
+require_once(MBW_PLUGIN_PATH."includes/mb-actions.php");
+
+if(is_file(MBW_PLUGIN_PATH."includes/languages/mb-languages-".$mb_options["locale"].".php")){
+	require_once(MBW_PLUGIN_PATH."includes/languages/mb-languages-".$mb_options["locale"].".php");
+}else if(is_file(MBW_PLUGIN_PATH."includes/languages/mb-languages.php")){
+	require_once(MBW_PLUGIN_PATH."includes/languages/mb-languages.php");
+}
+
+// func directory files include
+require_once(MBW_PLUGIN_PATH."includes/functions/func.admin.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.api.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.board.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.store.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.template.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.plugin.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.table.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.user.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.util.php");
+
+
+require_once(MBW_PLUGIN_PATH."includes/class.db.php");					// DB Class
+require_once(MBW_PLUGIN_PATH."includes/class.store.php");				// Store Class
+
+
+//플러그인 활성화일 경우 설치파일 불러옴
+if(is_admin() && !empty($_REQUEST["action"])){
+	if($_REQUEST["action"]=="activate"){
+		require(MBW_PLUGIN_PATH."includes/install/basic-install.php");
+		$require_files		= mbw_get_require_path("includes/install/plugins/","file");
+		if(!empty($require_files)){
+			foreach($require_files  as $value){
+				log_trace($value);
+				require_once($value);
+			}
+		}
+		return;
+	}else if($_REQUEST["action"]=="deactivate"){
+	}else if($_REQUEST["action"]=="delete-selected"){
+	}
+}
+
+if(empty($wpdb)) return;
+$mdb					= new DBConnect($wpdb);
+$mstore					= new MStore($mdb,$mb_options);
+$mstore->set_messages($mb_languages);
+
+if(!is_admin()){
+	if($mstore->table_exists($mb_admin_tables["access_ip"])){
+		mbw_is_access_ip($_SERVER["REMOTE_ADDR"]);		//접근 허용한 IP인지 검사
+	}
+}else{	
+}
+$require_files		= mbw_get_require_path("plugins/");
+
+if(!empty($require_files)){
+	foreach($require_files  as $value){
+		require_once($value);
+	}
+}
+ 
+
+if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUEST["action"])){	
+	// Api mode
+	$mb_request_mode			= "API";
+	mbw_set_params();	
+}else{
+	require_once(MBW_PLUGIN_PATH."includes/class.board.php");			// Board Class
+}
+
+$require_files		= array();
+if(mbw_get_option("editor_mode")&& $mb_request_mode=="Frontend")
+	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/editors/"));
+if(mbw_get_option("widget_mode")&& $mb_request_mode=="Frontend")
+	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/widgets/"));
+
+if(!empty($require_files)){
+	foreach($require_files  as $value){
+		require_once($value);
+	}
+}
+
+if(MBW_PARAM_LOG) log_trace("ALL_REQUEST");
+?>
