@@ -1,0 +1,207 @@
+<?php 
+if(!defined('_MB_')) exit();
+$dashboard_data			= array();
+$rss = fetch_feed("http://demo.mangboard.com/dashboard_rss.php");
+if(!empty($rss)){
+	foreach ( $rss->get_items( 0, $items ) as $item ) {
+		$data						= array();
+		$data["link"]			= @html_entity_decode( $item->get_link(), ENT_QUOTES, get_option( 'blog_charset' ) );	
+		$data["title"]			= esc_html( trim( strip_tags( $item->get_title() ) ) );
+		$data["desc"]			= @html_entity_decode( $item->get_description(), ENT_QUOTES, get_option( 'blog_charset' ) );
+		$dashboard_data[]	= $data;
+	}
+	$rss->__destruct();
+	unset($rss);
+}
+?>
+
+<style type="text/css">
+.mb-dash table {border-collapse: collapse;table-layout: fixed;word-break: break-all;min-height:227px;}
+.mb-dash table td{padding:3px 2px 2px;border:1px solid #eee;}
+.mb-dash table th{background-color:#F6F6F6;border:1px solid #eee;}
+.mb-dash .text-left{text-align:left;padding-left:8px !important;}
+</style>
+
+
+<div id="wpbody" role="main" class="mb-dash">
+<div id="wpbody-content" aria-label="메인 컨텐트" tabindex="0" style="overflow: hidden;">
+
+	<div id="welcome-panel" class="welcome-panel">
+	<div class="welcome-panel-content">
+		
+		<div>
+			<h3 style="float:left;">망보드 대시보드</h3>
+			<div style="float:right;width:250px;">
+				<div class="button"><a href="http://www.mangboard.com" target="_blank">망보드 홈페이지</a></div>
+				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank">커뮤니티</a></div>
+			</div>
+		</div>
+		
+		<p class="about-description"></p>
+		<div class="welcome-panel-column-container">
+			<div class="welcome-panel-column">
+				<h4>미니 통계</h4>
+				<div style="text-align:center;width:90%;">
+					<?php
+					$items		= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
+					if(count($items)==1) $items[]	= array("today_page_view"=>0,"today_write"=>0,"today_comment"=>0,"today_join"=>0,"today_upload"=>0,"today_visit"=>0,"total_visit"=>0);
+					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
+					echo '<colgroup><col style="40%"><col style="width:30%"><col style="width:30%"></colgroup>';
+					echo '<thead><tr><th scope="col">구분</th><th scope="col">어제</th><th scope="col">오늘</th></tr></thead>';
+					echo '<tbody>';					
+					echo '<tr><td>페이지 뷰</td><td>'.$items[1]["today_page_view"].'</td><td>'.$items[0]["today_page_view"].'</td></tr>';
+					echo '<tr><td>게시물 수</td><td>'.(intval($items[1]["today_write"])+intval($items[1]["today_reply"])).'</td><td>'.(intval($items[0]["today_write"])+intval($items[0]["today_reply"])).'</td></tr>';
+					echo '<tr><td>댓글 수</td><td>'.$items[1]["today_comment"].'</td><td>'.$items[0]["today_comment"].'</td></tr>';
+					echo '<tr><td>신규 회원</td><td>'.$items[1]["today_join"].'</td><td>'.$items[0]["today_join"].'</td></tr>';
+					echo '<tr><td>파일 업로드</td><td>'.$items[1]["today_upload"].'</td><td>'.$items[0]["today_upload"].'</td></tr>';
+					echo '<tr><td>방문 횟수</td><td>'.$items[1]["today_visit"].'</td><td>'.$items[0]["today_visit"].'</td></tr>';
+					echo '</tbody></table>';
+
+					?>
+				</div>
+				<div style="padding:15px 0px;"></div>
+			</div>
+			<div class="welcome-panel-column welcome-panel-last">
+				<h4>최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></h4>
+				<div style="text-align:center;width:90%;">
+					<?php
+					$search_date		= date("Y-m-d H:i:s", (time()-(60*60*24*7)));
+					$field			= $mb_fields["referers"]["fn_referer_host"];
+					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
+					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
+					echo '<colgroup><col style="20%"><col style="width:60%"><col style="width:20%"></colgroup>';
+					echo '<thead><tr><th scope="col">순위</th><th scope="col">사이트 URL</th><th scope="col">횟수</th></tr></thead>';
+					echo '<tbody>';				
+					$rank		= 1;
+					foreach($url_items as $item){
+						echo '<tr><td>'.$rank.'</td><td class="text-left">'.$item[$field].'</td><td>'.$item["count(".$field.")"].'</td></tr>';
+						$rank++;
+					}					
+					echo '</tbody></table>';
+					?>
+				</div>
+				<div style="padding:15px 0px;"></div>
+			</div>
+			<div class="welcome-panel-column">
+				<h4>망보드 현황</h4>
+				<div style="text-align:center;width:90%;">
+					<?php
+					
+					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
+					echo '<colgroup><col style="40%"><col style="width:60%"></colgroup>';
+					echo '<thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>';
+					echo '<tbody>';				
+					echo '<tr><td>망보드 버젼</td><td>'.mbw_get_option("mb_version").'</td></tr>';					
+					echo '<tr><td>디비 버젼</td><td>'.mbw_get_option("db_version").'</td></tr>';					
+					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';
+					echo '<tr><td>전체 회원</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
+					echo '<tr><td>전체 파일</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';
+					echo '<tr><td>전체 방문</td><td>'.$items[0]["total_visit"].'</td></tr>';					
+					echo '</tbody></table>';
+
+					?>
+				</div>
+				<div style="padding:15px 0px;"></div>				
+			</div>
+		</div>
+	</div>
+	</div>
+
+	<?php $index		= 1; $maxlength= 50;?>
+	<div id="dashboard-widgets-wrap"><div id="dashboard-widgets" class="metabox-holder">
+		
+		<!-- 최근 글 리스트 -->
+		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
+		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
+			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
+			<h3 class="hndle ui-sortable-handle"><span><?php echo "최근 글" ?></span></h3>
+			<div class="inside">				
+				<div class="rss-widget">
+					<ul>
+					<?php 
+					$option_name				= "mb_latest_board_data";			
+					$latest_data					= get_option($option_name);
+					if(!empty($latest_data) && is_array($latest_data)) $latest_data		= array_reverse($latest_data);
+					$is_admin_page			= mbw_is_admin_page();
+
+					foreach($latest_data as $data){						
+						$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
+						if($is_admin_page){
+							$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["pid"];
+						}else {
+							$latest_permalink		= get_permalink($item["post_id"]);
+							if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
+							else 	$latest_permalink		= $latest_permalink."&";
+							$url		= $latest_permalink."mode=view&board_pid=".$item["pid"];
+						}
+						$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board"]["fn_title"]." FROM ".$item["table"]." where ".$mb_fields["board"]["fn_pid"]."=%d limit 1",$item["pid"]));		
+						if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
+						if(!empty($title)) echo '<li><a class="rsswidget" 
+						href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+					}
+					?>
+					</ul>
+				</div>
+			</div>
+		</div></div>
+		</div>
+
+		<?php $index++;	?>
+		<!-- 최근 댓글 리스트 -->
+		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
+		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
+			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
+			<h3 class="hndle ui-sortable-handle"><span><?php echo "최근 댓글" ?></span></h3>
+			<div class="inside">				
+				<div class="rss-widget">
+					<ul>
+					<?php 
+					$option_name				= "mb_latest_comment_data";			
+					$latest_data					= get_option($option_name);
+					if(!empty($latest_data) && is_array($latest_data)) $latest_data		= array_reverse($latest_data);
+					$is_admin_page			= mbw_is_admin_page();
+
+					foreach($latest_data as $data){						
+						$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
+						if($is_admin_page){
+							$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["parent_pid"];
+						}else {							
+							$latest_permalink		= get_permalink($item["post_id"]);
+							if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
+							else 	$latest_permalink		= $latest_permalink."&";
+							$url		= $latest_permalink."mode=view&board_pid=".$item["parent_pid"];
+						}
+						$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["comment"]["fn_content"]." FROM ".$item["table"]." where ".$mb_fields["comment"]["fn_pid"]."=%d limit 1",$item["pid"]));		
+						if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
+						if(!empty($title)) echo '<li><a class="rsswidget" 
+						href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+					}
+					?>
+					</ul>
+				</div>
+			</div>
+		</div></div>
+		</div>
+
+	<!-- 망보드 RSS -->	
+	<?php if(!empty($dashboard_data)){ $index++;foreach($dashboard_data  as $data){	?>
+		<!-- widget1 start -->
+		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
+		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
+			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
+			<h3 class="hndle ui-sortable-handle"><span><?php echo $data["title"];?></span></h3>
+			<div class="inside">				
+				<div class="rss-widget">
+					<?php $default_args = array( 'show_author' => 0, 'show_date' => 1, 'show_summary' => 0 ); wp_widget_rss_output(trim($data["link"]),$default_args); ?>
+				</div>
+			</div>
+		</div></div>
+		</div>
+		<!-- widget1 end -->
+	<?php $index++; }}?>
+
+
+	</div></div><!-- dashboard-widgets-wrap -->
+
+<div class="clear"></div></div><!-- wpbody-content -->
+<div class="clear"></div></div>

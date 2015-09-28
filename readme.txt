@@ -4,20 +4,22 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 제공하는 게시판(board) Plugin입니다)
+Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 제공하는 한국형 게시판 플러그인입니다)
 
 == Description ==
 
 **Mang Board WP란??**
+
 * Mang Board WP는 워드프레스 플러그인 형태로 제공되는 프로그램으로
 자료실 게시판, 갤러리(Gallery) 게시판, 캘린더(Calendar) 게시판, 회원관리, 통계관리, 쇼핑몰, 
 소셜로그인, 소셜공유, 검색엔진최적화(SEO) 등의 다양한 기능을 제공합니다.
 
 **Mang Board 의 장점**
+
 * 빠르게 변화하는 기술, 플랫폼에 보다 쉽게 대응할 수 있다
 * 커스터마이징을 위한 게시판으로 구조를 쉽게 변현할 수 있다
 * 데스크탑, 태블릿, 모바일 등 다양한 디바이스에 맞는 반응형웹 구축이 가능하다
@@ -25,6 +27,7 @@ Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 �
 * 다국어 기능 및 보안 인증서(SSL) 기능을 지원한다
 
 **Mang Board Support**
+
 * Homepage: http://www.mangboard.com
 * Naver Cafe: http://cafe.naver.com/wpschool
 * Demo: http://demo.mangboard.com
@@ -44,6 +47,10 @@ Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 �
 
 == Changelog ==
 
+
+= 1.0.6 =
+* 대시보드 버그 수정
+* 워드프레스 플러그인 readme.txt 파일 수정
 
 = 1.0.5 =
 * 대시보드 기능 추가
