@@ -7,9 +7,9 @@ $desktop_model['version']		= "1.0.0";
 $desktop_model['list']		= '
 {"type":"list_check","width":"40px","level":"10","class":"list_check"},
 {"field":"fn_board_name2","name":"게시판 이름","width":"","type":"admin_board_name","td_class":"text-left"},
-{"field":"fn_skin_name","name":"스킨/모델","width":"130px","type":"admin_skin_model"},
-{"type":"admin_board_level","name":"권한","width":"160px","td_class":"text-left"},
-{"type":"admin_board_analytics","name":"게시물 현황","width":"80px"},
+{"field":"fn_skin_name","name":"스킨/모델","width":"130px","type":"admin_skin_model","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"type":"admin_board_level","name":"권한","width":"160px","td_class":"text-left","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"type":"admin_board_analytics","name":"게시물 현황","width":"80px","responsive":"mb-hide-mobile"},
 {"field":"admin_btn","name":"","name_btn":"설정","width":"60px","type":"admin_board_modify"}
 ';
 

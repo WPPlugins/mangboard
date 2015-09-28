@@ -77,12 +77,13 @@ if(is_admin() && !empty($_REQUEST["action"])){
 		$require_files		= mbw_get_require_path("includes/install/plugins/","file");
 		if(!empty($require_files)){
 			foreach($require_files  as $value){
-				log_trace($value);
 				require_once($value);
 			}
 		}
 		return;
 	}else if($_REQUEST["action"]=="deactivate"){
+		@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "");
+		@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "");		
 	}else if($_REQUEST["action"]=="delete-selected"){
 	}
 }

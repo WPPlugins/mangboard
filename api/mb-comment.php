@@ -2,7 +2,6 @@
 define("MBW_REQUEST_MODE", "API");
 if(!defined('_MB_')) exit();
 
-
 do_action('mbw_comment_api_init');
 
 if(!mbw_verify_nonce()){
@@ -46,7 +45,8 @@ if(mbw_get_param("board_action")=="reply"){
 }else if(mbw_get_param("board_action")=="write"){
 	$query_command												= "INSERT";
 	$comment_pid		= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_comment_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
-	$board_user_pid			= intval($mdb->get_var("select ".$api_fields["fn_user_pid"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$parent_pid."' limit 1"));
+	$board_user_pid		= intval($mdb->get_var("select ".$api_fields["fn_user_pid"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$parent_pid."' limit 1"));
+	mbw_set_param("comment_pid",$comment_pid);
 
 	if(isset($api_fields["fn_pid"]))		$send_data[$api_fields["fn_pid"]]							= $comment_pid;
 	if(isset($api_fields["fn_gid"]))		$send_data[$api_fields["fn_gid"]]							= $comment_pid;

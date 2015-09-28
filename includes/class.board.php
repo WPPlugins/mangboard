@@ -21,9 +21,10 @@ class MangBoard
 			else mbw_set_param("mode", "list");
 			if(!empty($args['board_action'])) mbw_set_param("board_action", $args['board_action']);
 			else if(!empty($args['action'])) mbw_set_param("board_action", $args['action']);
-			if(!empty($args['board_pid'])) mbw_set_param("board_pid", $args['board_pid']);
-			if(!empty($args['list_type'])) mbw_set_param("list_type", $args['list_type']);
+			if(!empty($args['board_pid'])) mbw_set_param("board_pid", $args['board_pid']);			
 		}
+		if(mbw_get_param("list_type")=="")
+			if(!empty($args['list_type'])) mbw_set_param("list_type", $args['list_type']);
 		if(mbw_get_param("category1")==""){
 			if(!empty($args['category1'])) mbw_set_param("category1", $args['category1']);
 			if(!empty($args['category2'])) mbw_set_param("category2", $args['category2']);

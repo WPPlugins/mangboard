@@ -124,7 +124,7 @@ function sendBoardListDataHandler(response, state)
 			
 			<colgroup><?php echo $list_data["width"];?></colgroup>
 			<?php
-				if(intval(mbw_get_board_option("fn_use_list_title"))==1 && mbw_get_vars("device_type")!="mobile"){
+				if(intval(mbw_get_board_option("fn_use_list_title"))==1 && mbw_get_vars("device_type")!="mobile" || mbw_get_board_option("fn_board_type")=="admin"){
 					echo "<thead><tr>".$list_data["title"]."</tr></thead>";
 				}
 			?>

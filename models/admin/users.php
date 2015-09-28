@@ -6,16 +6,16 @@ $desktop_model['version']	= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
-{"field":"fn_user_id","name":"ID","width":"","width":"100px","type":"title"},
-{"field":"fn_user_name","name":"이름","width":"100px","type":"view"},
+{"field":"fn_user_id","name":"ID","width":"","width":"100px","mobile_width":"70px","link":"view"},
+{"field":"fn_user_name","name":"이름","width":"100px","mobile_width":"70px","type":"view"},
 {"field":"fn_user_level","name":"레벨","width":"30px"},
-{"field":"fn_user_group","name":"그룹","width":"50px"},
-{"field":"fn_login_count","name":"로그인","width":"40px"},
-{"field":"fn_write_count","name":"글쓰기","width":"40px"},
-{"field":"fn_reply_count","name":"답변","width":"40px"},
-{"field":"fn_comment_count","name":"댓글","width":"40px"},
-{"field":"fn_user_point","name":"포인트","width":"85px"},
-{"field":"fn_reg_date","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login"},
+{"field":"fn_user_group","name":"그룹","width":"50px","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_login_count","name":"로그인","width":"40px","responsive":"mb-hide-mobile"},
+{"field":"fn_write_count","name":"글쓰기","width":"40px","responsive":"mb-hide-mobile"},
+{"field":"fn_reply_count","name":"답변","width":"40px","responsive":"mb-hide-mobile"},
+{"field":"fn_comment_count","name":"댓글","width":"40px","responsive":"mb-hide-mobile"},
+{"field":"fn_user_point","name":"포인트","width":"85px","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_reg_date","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"admin_btn","name":"","name_btn":"수정","width":"60px","type":"admin_user_modify"}
 ';
 

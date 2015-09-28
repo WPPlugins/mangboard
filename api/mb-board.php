@@ -238,6 +238,7 @@ if(mbw_get_param("board_action")=="modify"){
 }else if(mbw_get_param("board_action")=="write"){
 	$query_command												= "INSERT";
 	$board_pid		= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_board_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
+	mbw_set_param("board_pid",$board_pid);
 
 	if(isset($api_fields["fn_pid"]))		$send_data[$api_fields["fn_pid"]]							= $board_pid;
 	if(isset($api_fields["fn_gid"])){
@@ -248,11 +249,7 @@ if(mbw_get_param("board_action")=="modify"){
 			$send_data[$api_fields["fn_gid"]]							= $board_pid;
 		}		
 	}
-
 	$mstore->set_result_data(array("data"=>array("pid"=>$board_pid)));
-
-
-
 }else if(mbw_get_param("board_action")=="file_download"){	
 	$file_pid		= intval(mbw_get_param("file_pid"));
 	if(!empty($file_pid)){

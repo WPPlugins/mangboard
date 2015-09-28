@@ -194,7 +194,7 @@
 .mb-mobile .info_group>span{display:inline-block;margin-right:12px !important;font-size:13px !important;color:#999}
 .mb-mobile .cmt-box{position:absolute; top:15px; right:10px;}
 .mb-mobile .cmt-count{font-size:15px !important;color:#999 !important;}
-.mb-mobile .category{text-align:center;}
+.mb-mobile .category{text-align:center;padding-bottom:10px;}
 .mb-mobile .category select{width:100% !important;margin-bottom:5px !important}
 .mb-mobile .list-search{text-align:right;padding-bottom:5px !important}
 /* mobile style end */

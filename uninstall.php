@@ -36,7 +36,7 @@ if(true)
 		}
 	}
 
-	//테이블 삭제 기능 추가
+	//업로드 파일 삭제
 	if(is_dir(MBW_UPLOAD_PATH)){
 		$rm = "rm -rf ".MBW_UPLOAD_PATH;
 		exec($rm);

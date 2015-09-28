@@ -7,14 +7,14 @@ $desktop_model['version']		= "1.0.0";
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
 {"field":"fn_date","name":"날짜","width":"120px"},
-{"field":"fn_today_join","name":"가입자 수","width":"70px"},
-{"field":"fn_today_write","name":"게시물 수","width":"70px"},
-{"field":"fn_today_reply","name":"답글 수","width":"70px"},
-{"field":"fn_today_comment","name":"덧글 수","width":"70px"},
-{"field":"fn_today_upload","name":"업로드 수","width":"70px"},
+{"field":"fn_today_join","name":"가입자 수","width":"70px","responsive":"mb-hide-mobile"},
+{"field":"fn_today_write","name":"게시물 수","width":"70px","responsive":"mb-hide-mobile"},
+{"field":"fn_today_reply","name":"답글 수","width":"70px","responsive":"mb-hide-mobile"},
+{"field":"fn_today_comment","name":"덧글 수","width":"70px","responsive":"mb-hide-mobile"},
+{"field":"fn_today_upload","name":"업로드 수","width":"70px","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_today_page_view","name":"페이지 뷰","width":"90px"},
 {"field":"fn_today_visit","name":"방문 횟수","width":"90px"},
-{"field":"fn_total_visit","name":"누적 방문 횟수","width":"100px"}
+{"field":"fn_total_visit","name":"누적 방문 횟수","width":"100px","responsive":"mb-hide-mobile mb-hide-tablet"}
 ';
 
 //글보기 스킨 수정

@@ -9,10 +9,10 @@ $desktop_model['version']		= "1.0.0";
 $desktop_model['list']		= '
 {"type":"list_check","width":"40px","level":"10","class":"list_check"},
 {"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-show-desktop-large"},
-{"field":"fn_board_name","name":"게시판 이름","width":"120px"},
+{"field":"fn_board_name","name":"게시판 이름","width":"120px","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_action","name":"Action","width":"80px","type":"admin_action_type"},
 {"field":"fn_content","name":"내 용","width":"","td_class":"text-left"},
-{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date"},
+{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"},
 ';
 
 //글보기 스킨 수정

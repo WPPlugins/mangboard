@@ -14,7 +14,7 @@ if(!function_exists('mbw_get_category_template')){
 			$type		= "NONE";
 		
 
-		$template_category			= '<div class="category">';
+		$template_category			= '<div>';
 		// SELECT 박스로 카테고리 보여주기
 		if(strpos($type, "SELECT")===0 && $data!=""){
 			$add_event			= "";

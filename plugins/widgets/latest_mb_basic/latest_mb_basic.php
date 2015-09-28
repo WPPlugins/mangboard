@@ -40,13 +40,12 @@ function mbw_latest_mb_basic_css(){
 
 if(!function_exists('mbw_get_latest_mb_basic')){
 	function mbw_get_latest_mb_basic($mode,$data){		
-		global $mdb,$mstore;		
+		global $mdb,$mstore,$mb_admin_tables,$mb_fields;		
 		
 		if(empty($data['name'])) return;
 		else $name			= str_replace('"','',$data['name']);
 		if(empty($data['post_id'])){
-			global $wpdb;
-			$post_id				= $mdb->get_var("SELECT ID FROM " . $wpdb->prefix . "posts where post_status='publish' and post_content like '%".MBW_SHORTCODE_BOARD." name=".$name."%' order by ID DESC limit 1");
+			$post_id				= $mdb->get_var("SELECT ".$mb_fields["board_options"]["fn_post_id"]." FROM ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_name2"]."='".$name."' limit 1");
 		}else $post_id			= $data['post_id'];
 		if(empty($data['list_size'])) $list_size			= "5";
         else $list_size			= $data['list_size'];
@@ -105,6 +104,7 @@ add_action( 'widgets_init', 'register_latest_mb_basic' );
 
 class mbw_latest_mb_basic extends WP_Widget {
 
+	//4.3.0 버젼부터 __construct() 함수로 사용해야 함
     function mbw_latest_mb_basic() {
 		mbw_latest_mb_basic_css();
         $widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 

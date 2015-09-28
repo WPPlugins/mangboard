@@ -132,10 +132,12 @@ if(!function_exists('mbw_init_item_property')){
 		}
 		
 		//"device_속성"이 지정되어 있을 경우 해당 device에서 실행시 해당하는 속성으로 설정
-		if($mb_vars["device_type"]!="desktop"){			
+		if(mbw_get_vars("device_type")!="desktop"){			
 			$device_data		= array("type","width","height","img_width","img_height","maxlength","name","label","data","class","th_class","td_class","style","th_style","td_style","parent","display","event","title","description");
 			foreach($device_data as $key){
-				if(!empty($data[$mb_vars["device_type"]."_".$key])) $data[$key]			= $data[$mb_vars["device_type"]."_".$key];
+				if(!empty($data[mbw_get_vars("device_type")."_".$key])){
+					$data[$key]			= $data[mbw_get_vars("device_type")."_".$key];
+				}
 			}
 		}
 
@@ -292,7 +294,7 @@ if(!function_exists('mbw_create_search_template')){
 			echo '</p>';
 		}else if($type=="date_range"){		
 			echo '<p>';
-			if($mb_vars["device_type"]!="mobile"){
+			if(mbw_get_vars("device_type")!="mobile"){
 				echo '<label for="search_range_today"><input type="radio" name="search_range" id="search_range_today" onclick="setSearchDate(\'today\')">'.__MW("W_TODAY").'</label>';
 				echo '<label for="search_range_week"><input type="radio" name="search_range" id="search_range_week" onclick="setSearchDate(\'week\')">'.__MW("W_ONE_WEEK").'</label>';
 				echo '<label for="search_range_month"><input type="radio" name="search_range" id="search_range_month" onclick="setSearchDate(\'month\')">'.__MW("W_ONE_MONTH").'</label>';
@@ -365,8 +367,10 @@ if(!function_exists('mbw_get_list_setup_data')){
 
 				if(!isset($data["field"])) $data["field"] = "";
 				if(!isset($data["name"])) $data["name"] = "";
-				if(!isset($data["width"])) $data["width"] = "50px";
-				
+
+				if(!empty($data[mbw_get_vars("device_type")."_width"])) $data["width"]		= $data[mbw_get_vars("device_type")."_width"];
+				else if(!isset($data["width"])) $data["width"] = "50px";
+						
 				if(!empty($data["display"])) $item_display		= $data["display"];
 				else $item_display		= "";
 				if(!empty($data["type"])) $item_type		= $data["type"];

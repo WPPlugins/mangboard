@@ -91,11 +91,12 @@ function mbw_head_meta(){
 		echo $script;
 		
 		// 디비 버젼 체크
-		global $mb_db_version;		
+		global $mb_version,$mb_db_version;		
 		if(mbw_get_option("db_version")!=$mb_db_version){
 			if(is_file(MBW_PLUGIN_PATH."includes/install/update.php"))
 				require(MBW_PLUGIN_PATH."includes/install/update.php");			
 		}
+		if(mbw_get_option("mb_version")!=$mb_version) mbw_update_option('mb_version',$mb_version);
 
 		if($mstore->get_board_name()!="" && mbw_get_trace("mbw_check_shortcode")!="" && !empty($mb_fields["board_options"]["fn_post_id"])){
 			$post_id		= mbw_get_board_option("fn_post_id");
@@ -188,5 +189,55 @@ if(!function_exists('mbw_set_api_params')){
 		}	
 	}
 }
+
+//최근 게시물 데이타 저장
+function mbw_latest_api_body(){	
+	global $mdb,$mb_fields,$mb_admin_tables,$mstore;
+	global $mb_board_table_name,$mb_comment_table_name;
+	$where_query			= "";
+	$query_command	= "";
+
+	if(mbw_get_param("board_action")=="write"){
+		$option_name		= "";
+		$board_pid			= 0;
+		$data					= array();
+		$latest_data			= array();
+
+		$board_name					= mbw_get_param("board_name");
+		$data["title"]					= "";
+		$data["time"]					= time();
+		$data["post_id"]				= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board_options"]["fn_post_id"]." FROM ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_name2"]."=%s limit 1",$board_name));		
+		
+		if(mbw_get_param("mode")=="comment"){
+			$option_name				= "mb_latest_comment_data";
+			$data["parent_pid"]		= intval(mbw_get_param("parent_pid"));
+			$data["pid"]				= intval(mbw_get_param("comment_pid"));
+			$data["table"]				= $mb_comment_table_name;
+			$data["name"]				= $board_name;
+		}else if(mbw_get_param("mode")=="write"){		
+			$option_name				= "mb_latest_board_data";			
+			$data["pid"]				= intval(mbw_get_param("board_pid"));
+			$data["table"]				= $mb_board_table_name;
+			$data["name"]				= $board_name;
+		}
+		if(!empty($option_name)){
+			$latest_data		= get_option($option_name);
+			if($latest_data === false || empty($latest_data) ||  !is_array($latest_data)) $latest_data				= array();		
+			
+			//삭제되서 중복된 데이타가 있으면 제거하기
+			foreach($latest_data as $key=>$value){				
+				if($value["table"]==$data["table"] && $value["pid"]==$data["pid"]){
+					unset($latest_data[$key]);
+				}
+			}
+			$latest_data[]		= $data;
+			if(count($latest_data)>20) array_shift($latest_data);
+			update_option($option_name,$latest_data);
+		}
+	}	
+}
+add_action('mbw_board_api_body', 'mbw_latest_api_body',5);
+add_action('mbw_comment_api_body', 'mbw_latest_api_body',5); 
+
 
 ?>

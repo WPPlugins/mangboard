@@ -6,13 +6,13 @@ $desktop_model['version']		= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"40px","level":"10","class":"list_check"},
-{"field":"fn_pid","name":"번호","width":"60px"},
+{"field":"fn_pid","name":"번호","width":"60px","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_file_path","name":"이미지","width":"50px","height":"50px","search":"false","type":"img_ratio","size":"small"},
 
-{"field":"fn_board_name","name":"게시판(Pid)","width":"120px","type":"admin_board_name_pid"},
+{"field":"fn_board_name","name":"게시판(Pid)","width":"120px","type":"admin_board_name_pid","responsive":"mb-hide-mobile"},
 {"field":"fn_file_name","name":"파일 이름","width":"","type":"admin_file_name_size","td_class":"text-left"},
 {"field":"fn_download_count","name":"다운로드 수","width":"80px"},
-{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date"}
+{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"}
 ';
 
 //글보기 스킨 수정
