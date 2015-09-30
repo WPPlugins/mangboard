@@ -51,7 +51,7 @@ if(!function_exists('mbw_check_filter')){
 if(!function_exists('mbw_set_api_params')){
 	function mbw_set_api_params($fields){
 		mbw_add_trace("mbw_set_api_params");
-		global $mstore,$mdb,$mb_vars;
+		global $mstore,$mdb,$mb_vars,$mb_admin_tables;
 		global $mb_board_table_name,$mb_comment_table_name;
 		$api_fields					= $fields;		
 		$send_data					= array();
@@ -121,6 +121,9 @@ if(!function_exists('mbw_set_api_params')){
 					}
 				}
 			}
+			if(isset($api_fields["fn_user_picture"]) && $mb_board_table_name==$mb_admin_tables["users"]){
+				if(empty($send_data[$api_fields["fn_user_picture"]])) unset($send_data[$api_fields["fn_user_picture"]]);				
+			}
 
 		}else if(isset($api_fields["fn_passwd"]) && !empty($send_data[$api_fields["fn_passwd"]])){
 			$send_data[$api_fields["fn_passwd"]]			= mbw_hash_password($send_data[$api_fields["fn_passwd"]]);
@@ -175,11 +178,15 @@ if(!function_exists('mbw_check_api_required')){
 			$mb_user_level			= mbw_get_user("fn_user_level");
 			foreach($model_data as $data){
 				//필수 입력 검사
-				if(isset($data["required"])){
+
+				if(isset($data["required"])){					
+
 					if(!empty($data["required_field"]))
 						$data["field"]		= $data["required_field"];
 
-					if(!empty($data["type"]) && $data["type"]=="file"){		//파일 타입에 required 설정했을 경우
+					if(!empty($data["required_action"]) && $data["required_action"]!=mbw_get_param("board_action")){
+						//required_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리
+					}else if(!empty($data["type"]) && $data["type"]=="file"){		//파일 타입에 required 설정했을 경우
 						$name		= str_replace("fn_", "", $data["field"]);
 						if(isset($_POST[$name]) && empty($_FILES[$name])){
 							if(isset($data["required_error"])){
@@ -197,7 +204,7 @@ if(!function_exists('mbw_check_api_required')){
 					}else if(empty($send_data[$api_fields[$data["field"]]])){		//field 값이 비어있을 경우 에러 출력			
 						$check_required		= true;
 						//회원 정보 수정시 비밀번호가 없으면 예외처리
-						if($data["field"]=="fn_passwd" && mbw_get_param("board_action")=="modify" && mbw_get_param("board_name")=="users"){
+						if($data["field"]=="fn_passwd" && mbw_get_param("board_action")=="modify" && $mb_board_table_name==$mb_admin_tables["users"]){
 							$mb_user_pid							= mbw_get_user("fn_pid");
 							if($mb_user_pid==mbw_get_param("board_pid") || $mb_user_level>=mbw_get_option("admin_level")){	//본인의 회원정보 수정 or 관리자에 의한 회원정보 수정 허용
 								$check_required		= false;
@@ -236,16 +243,21 @@ if(!function_exists('mbw_check_api_required')){
 				}
 				//입력 패턴 검사
 				if(!empty($data["pattern"]) && $send_data[$api_fields[$data["field"]]]!=""){
-					$pattern_text		= $send_data[$api_fields[$data["field"]]];
-					if(isset($data["field"]) && $data["field"]=="fn_passwd") $pattern_text		= $_POST["passwd"];
-					if(!mbw_check_pattern($data["pattern"],$pattern_text)){
-						if(isset($data["pattern_error"])){
-							$error_message		= mbw_get_message($data["pattern_error"]);
-						}else{
-							$error_message		= "MSG_PATTERN_ERROR";
+
+					if(!empty($data["pattern_action"]) && $data["pattern_action"]!=mbw_get_param("board_action")){
+						//pattern_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리
+					}else{
+						$pattern_text		= $send_data[$api_fields[$data["field"]]];
+						if(isset($data["field"]) && $data["field"]=="fn_passwd") $pattern_text		= $_POST["passwd"];
+						if(!mbw_check_pattern($data["pattern"],$pattern_text)){
+							if(isset($data["pattern_error"])){
+								$error_message		= mbw_get_message($data["pattern_error"]);
+							}else{
+								$error_message		= "MSG_PATTERN_ERROR";
+							}
+							mbw_error_message($error_message, $data["name"],"1203",str_replace("fn_", "", $data["field"]));
+							break;
 						}
-						mbw_error_message($error_message, $data["name"],"1203",str_replace("fn_", "", $data["field"]));
-						break;
 					}
 				}
 

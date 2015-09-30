@@ -87,19 +87,18 @@ if(!function_exists('mbw_init_item_data')){
 			}
 
 			//글자 길이 제한 설정
-			if(isset($data["maxlength"])){
-				if($mode!="write" && intval($data["maxlength"])<mb_strlen($data["value"])){
+			if(isset($data["maxlength"])){				
+				$value		= mbw_htmlspecialchars_decode($data["value"]);
+				if($mode!="write" && intval($data["maxlength"])<mb_strlen($value)){
 					if(!isset($data["maxtext"])){
 						$data["maxtext"]		= "...";
 					}
-					$data["value"]		= mb_substr($data["value"], 0, $data["maxlength"]).$data["maxtext"];
+					$data["value"]		= mbw_htmlspecialchars(mb_substr($value, 0, $data["maxlength"]).$data["maxtext"]);
 				}else{
 					$data["attribute"]		= $data["attribute"]." maxlength='".$data["maxlength"]."'";
 				}
 			}
-
 			$data					= apply_filters("mf_template_item",$data);
-
 		}else{
 			if(!isset($data["value"]))
 				$data["value"]			= "";

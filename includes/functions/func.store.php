@@ -253,7 +253,7 @@ if(!function_exists('mbw_set_board_option')){
 if(!function_exists('mbw_get_board_option')){
 	function mbw_get_board_option($field){
 		global $mstore;
-		return $mstore->get_board_option($field);
+		return mbw_htmlspecialchars_decode($mstore->get_board_option($field));
 	}	
 }
 

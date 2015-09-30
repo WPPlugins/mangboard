@@ -344,7 +344,7 @@ if(!empty($query_command)){
 			mbw_analytics("today_reply");
 		}else if(mbw_get_param("board_action")=="write"){
 			if(mbw_is_login())	 $query_data[]		= $mdb->prepare( "UPDATE ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_write_count"]."=".$mb_fields["users"]["fn_write_count"]."+1 where ".$mb_fields["users"]["fn_pid"]."=%d", mbw_get_user("fn_pid") );
-			mbw_analytics("today_write");
+			if($mb_board_table_name!=$mb_admin_tables["users"]) mbw_analytics("today_write");
 		}
 		if(isset($api_fields["fn_image_path"])){			
 			//대표 이미지 경로가 있을 경우

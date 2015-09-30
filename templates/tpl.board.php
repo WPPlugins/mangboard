@@ -136,10 +136,6 @@ if(!function_exists('mbw_get_list_template')){
 				if(mbw_get_vars("device_type")=="mobile"){
 
 					if(mbw_get_param("list_type")=="list"){
-
-						if($add_comment=="")
-							$add_comment		= "<span class='cmt-count'>[<span class='cmt-count-num'>0</span>]</span>";
-
 						$reg_date		= mbw_get_board_item("fn_reg_date");
 					
 						if( strpos($reg_date, date("Y-m-d", time())) !== false){
@@ -148,11 +144,11 @@ if(!function_exists('mbw_get_list_template')){
 							$reg_date	= substr($reg_date,0,10);
 						}
 			
-						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_end_icon.'</span><br>';
+						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span><br>';
 						$template_start	.= '<span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
 						$template_start	.= '</div></a>';
 
-						$template_start	.= '<div class="cmt-box"><a href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'" title="comment">'.$add_comment.'</a></div>';
+						//$template_start	.= '<div class="cmt-box"><a href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'" title="comment">'.$add_comment.'</a></div>';
 					}else 
 						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';
 						

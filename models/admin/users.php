@@ -15,7 +15,7 @@ $desktop_model['list']		= '
 {"field":"fn_reply_count","name":"답변","width":"40px","responsive":"mb-hide-mobile"},
 {"field":"fn_comment_count","name":"댓글","width":"40px","responsive":"mb-hide-mobile"},
 {"field":"fn_user_point","name":"포인트","width":"85px","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_reg_date","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_reg_date","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet","search":"false"},
 {"field":"admin_btn","name":"","name_btn":"수정","width":"60px","type":"admin_user_modify"}
 ';
 
@@ -33,8 +33,7 @@ $desktop_model['view']		= '
 {"field":"fn_user_money","name":"코인","width":"300px"},
 {"field":"fn_user_birthday","name":"생년월일","width":"300px"},
 {"field":"fn_user_phone","name":"연락처","width":"300px"},
-{"field":"fn_user_picture","name":"사진","width":"300px"},
-{"field":"fn_user_icon","name":"아이콘","width":"300px"},
+{"field":"fn_user_picture","name":"사진","width":"50px","type":"img"},
 {"field":"fn_user_messenger","name":"메신져","width":"300px"},
 {"field":"fn_user_homepage","name":"홈페이지","width":"300px"},
 {"field":"fn_user_blog","name":"블로그","width":"300px"},
@@ -58,7 +57,7 @@ $desktop_model['view']		= '
 
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"회원 정보 편집","width":"15%,*","mobile_width":"90px,*","class":"table table-write"},
-{"field":"fn_user_id","name":"회원 ID","width":"300px","required":"(*)","unique":"","modify":"text_static","maxlength":"20","pattern":"pattern_en_num_4ge","pattern_error":"회원 ID는 영문으로 시작하는 4~20자<br> \'영문\',\'숫자\',\'_\' 조합이여야 합니다"},
+{"field":"fn_user_id","name":"회원 ID","width":"300px","required":"(*)","required_action":"write","unique":"","modify":"static","maxlength":"20","pattern":"pattern_en_num_4ge","pattern_error":"회원 ID는 영문으로 시작하는 4~20자<br> \'영문\',\'숫자\',\'_\' 조합이여야 합니다"},
 {"field":"fn_user_name","name":"이름","width":"300px","required":"(*)","maxlength":"30","pattern":"pattern_2ge","pattern_error":"이름은 최소 2자리 이상 입력하셔야 합니다"},
 {"field":"fn_passwd","name":"비밀번호","width":"300px","type":"password","required":"(*)","maxlength":"16","pattern":"pattern_4ge","pattern_error":"비밀번호는 최소 4자리 이상 입력하셔야 합니다"},
 {"field":"fn_user_group","name":"그룹","width":"300px","maxlength":"50"},

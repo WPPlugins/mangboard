@@ -98,6 +98,7 @@ function sendBoardListDataHandler(response, state)
 </script>
 <div class="mb-style1 calendar-list">
 	<form name="<?php echo $mb_board_name;?>_form_board_search" id="<?php echo $mb_board_name;?>_form_board_search" method="post">
+	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
 	<?php do_action('mbw_board_skin_search'); ?>
 		<div class="list-head">
 

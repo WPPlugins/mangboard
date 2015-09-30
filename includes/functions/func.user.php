@@ -45,6 +45,8 @@ if(!function_exists('mbw_set_user_point')){
 
 if(!function_exists('mbw_set_wp_user_data')){
 	function mbw_set_wp_user_data($user_id=NULL){
+		if(mbw_get_trace("mbw_set_wp_user_data")!="") return;
+
 		mbw_add_trace("mbw_set_wp_user_data");
 		global $mstore,$mdb;
 		global $mb_admin_tables,$mb_fields;
@@ -54,14 +56,14 @@ if(!function_exists('mbw_set_wp_user_data')){
 		$cookie				= "";
 		$user_mode		= "WP";
 		
-		if(empty($user_id)){
+		if(empty($user_id)){		
 			if($mstore->is_login_cookie()){				
 				$cookie					= $mstore->get_login_cookie();
 				$cookie_elements		= explode('|', $cookie);
 				list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
 			}
 		}
-
+		
 		if(!empty($user_id)){
 			$today_date			= $mstore->get_current_date();
 			$point_type				= "";
@@ -78,7 +80,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 					if(!empty($user->data->user_email))
 						$send_data[$mb_fields["users"]["fn_reg_mail"]]					= 1;
 
-					if(mbw_is_admin_page) $send_data[$mb_fields["users"]["fn_user_level"]]	= 10;
+					if(mbw_is_admin_page()) $send_data[$mb_fields["users"]["fn_user_level"]]	= 10;
 
 					$send_data[$mb_fields["users"]["fn_user_platform"]]				= "wp";
 					$send_data[$mb_fields["users"]["fn_user_name"]]					= $user->data->display_name;
@@ -97,7 +99,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 					
 				}else{
 					$log_type																					= "login";
-					$user_data					= $mdb->get_row($mdb->prepare("select ".$mb_fields["users"]["fn_last_login"].",".$mb_fields["users"]["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=",$user_id),ARRAY_A);
+					$user_data					= $mdb->get_row($mdb->prepare("select ".$mb_fields["users"]["fn_last_login"].",".$mb_fields["users"]["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=%s",$user_id),ARRAY_A);
 					if(!empty($user_data)){
 						$user_last_login			= $user_data[$mb_fields["users"]["fn_last_login"]];
 						$user_login_count		= intval($user_data[$mb_fields["users"]["fn_login_count"]]);

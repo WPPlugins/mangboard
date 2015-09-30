@@ -397,7 +397,7 @@ if(!function_exists('mbw_is_permission_level')){
 			
 		//레벨 권한 체크
 		$permission_level						= 0;
-		$permission_name					= "";
+		$permission_name					= __MW("W_ACCESS");
 		$mb_user_level						= mbw_get_user("fn_user_level");
 
 		if(mbw_get_param("mode")=="view"){
@@ -465,7 +465,7 @@ if(!function_exists('mbw_is_permission_level')){
 
 		if(intval($permission_level) > $mb_user_level){
 			mbw_set_result_data(array("state"=>"error","script"=>mbw_get_move_script("permission_login")));
-			mbw_error_message(array("MSG_PERMISSION_ERROR",$permission_name." ".__MW("W_LEVEL").": ".$permission_level,__MW("W_USER_LEVEL").": ".$mb_user_level.""), $permission_name,"1102"); 			
+			mbw_error_message(array("MSG_PERMISSION_ERROR","- ".$permission_name." ".__MW("W_LEVEL").": ".$permission_level,"- ".__MW("W_USER_LEVEL").": ".$mb_user_level.""), $permission_name,"1102"); 			
 		}
 		return true;
 	}
@@ -492,6 +492,12 @@ if(!function_exists('mbw_set_log')){
 
 		if(!empty($args["board_name"])) $send_data[$mb_fields["logs"]["fn_board_name"]]		= $args["board_name"];
 		else $send_data[$mb_fields["logs"]["fn_board_name"]]					= mbw_get_param("board_name");
+
+		if(!empty($args["user_pid"])) $send_data[$mb_fields["logs"]["fn_user_pid"]]		= $args["user_pid"];
+		else $send_data[$mb_fields["logs"]["fn_user_pid"]]					= mbw_get_param("user_pid");
+
+		if(!empty($args["user_name"])) $send_data[$mb_fields["logs"]["fn_user_name"]]		= $args["user_name"];
+		else $send_data[$mb_fields["logs"]["fn_user_name"]]					= mbw_get_param("user_name");
 
 		if(strpos($send_data[$mb_fields["logs"]["fn_board_name"]], $mb_table_prefix)===0) $send_data[$mb_fields["logs"]["fn_board_name"]]		= str_replace($mb_table_prefix, "", $send_data[$mb_fields["logs"]["fn_board_name"]]);
 
@@ -902,7 +908,6 @@ if(!function_exists('mbw_analytics')){
 					$referer_url		= $_SERVER['HTTP_REFERER'];
 
 					if(strpos(MBW_SITE_URL, $referer_host) === false){
-						if(!empty($parse_url['query'])) $referer_url		= $referer_url."?".$parse_url['query'];
 						$referer_field		= $mstore->get_board_select_fields(array("fn_date","fn_reg_date","fn_referer_host","fn_referer_url","fn_ip","fn_agent"),"referers");
 						$mdb->query($mdb->prepare("INSERT INTO ".$mb_admin_tables["referers"]." (".implode( ",", $referer_field).") VALUES (%s,%s,%s,%s,%s,%s)",$today,mbw_get_current_time(),$referer_host,$referer_url,$ip,$mb_vars["user_agent"]));
 					}					

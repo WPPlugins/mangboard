@@ -57,7 +57,7 @@ function mbw_basic_install(){
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
-	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.0.6', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.0.7', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['db_version']					= "('setup', 'board', '디비 버젼', 'db_version', '1.0.1', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['admin_email']					= "('setup', 'board', '관리자 이메일', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
 	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 통계 ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";

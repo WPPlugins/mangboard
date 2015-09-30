@@ -40,30 +40,43 @@ if(!function_exists('mbw_get_input_template')){
 				}
 			}
 		}else if(strpos($item_type,'img')===0){
-			if(!empty($data["value"]) && mbw_is_image_file($data["value"])){
+			if(!empty($data["value"])){
+				$img_url			= "";
+				$file_name		= "";
 				if(!empty($data["size"])) $data["size"]		= "&size=".$data["size"];
 				else $data["size"]		= "";
 				if(empty($data["width"])) $data["width"]			= "50px";
 				if(empty($data["height"])) $data["height"]		= $data["width"];
-				
-				$file_attr					= "";
-				if(!empty($data["value"])) {
-					$file_name		= $data["value"];
-					$index1			= strpos($file_name,"_")+1;
-					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);						
-					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
-					if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
+
+				if(mbw_is_image_file($data["value"])){					
+					$file_attr					= "";
+					if(!empty($data["value"])) {
+						$file_name		= $data["value"];
+						$index1			= strpos($file_name,"_")+1;
+						$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
+					}
+					$img_url		= mbw_get_image_url("path",$data["value"]).$data["size"];
+				}else if(strpos($data["value"],'http')===0){
+					$img_url			= $data["value"];
 				}
 
-				if($item_type=='img'){						
-					$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.mbw_get_image_url("path",$data["value"]).$data["size"].$file_attr.'" />';
-				}else if($item_type=='img_ratio'){
-					$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.mbw_get_image_url("path",$data["value"]).$data["size"].'"'.$file_attr.'/>';
-				}else if($item_type=='img_bg'){
-					if(empty($data["background-size"])) $data["background-size"] = "cover";
-					if(empty($data["background-position"])) $data["background-position"] = "center center";
-					$template_start	= '<div'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";background-image:url(".mbw_get_image_url("path",$data["value"]).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+				if(!empty($img_url)){
+					if(!empty($file_name)){
+						if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
+						if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
+					}
+
+					if($item_type=='img'){						
+						$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.' />';
+					}else if($item_type=='img_ratio'){
+						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
+					}else if($item_type=='img_bg'){
+						if(empty($data["background-size"])) $data["background-size"] = "cover";
+						if(empty($data["background-position"])) $data["background-position"] = "center center";
+						$template_start	= '<div'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+					}
 				}
+
 			}
 		}else if(strpos($item_type,'text')===0){
 			if($item_type!='textarea'){
