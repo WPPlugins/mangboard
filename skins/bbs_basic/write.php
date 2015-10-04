@@ -3,7 +3,7 @@
 
 	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply"){
 		$column		= "*";
-		if(mbw_get_param("board_action") == "reply") $column		= $mb_fields["select_board"]["fn_gid"].",".$mb_fields["select_board"]["fn_reply"].",".$mb_fields["select_board"]["fn_reply_depth"].",".$mb_fields["select_board"]["fn_title"];
+		if(mbw_get_param("board_action") == "reply") $column		= $mb_fields["select_board"]["fn_gid"].",".$mb_fields["select_board"]["fn_reply"].",".$mb_fields["select_board"]["fn_reply_depth"].",".$mb_fields["select_board"]["fn_title"].",".$mb_fields["select_board"]["fn_category1"].",".$mb_fields["select_board"]["fn_category2"].",".$mb_fields["select_board"]["fn_category3"];
 
 		$select_query				= mbw_get_add_query(array("column"=>$column), array(array("field"=>"fn_pid","value"=>mbw_get_param("board_pid"))));
 		$board_item				= mbw_get_board_item_query($select_query);
@@ -156,7 +156,7 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 
 <script type="text/javascript">
 <?php
-if(mbw_get_param("mode") == "write" && mbw_get_param("board_action") == "modify"){
+if(mbw_get_param("mode") == "write" && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")){
 	echo 'mb_categorys["value1"]	= "'.mbw_get_board_item("fn_category1").'";';
 	echo 'mb_categorys["value2"]	= "'.mbw_get_board_item("fn_category2").'";';
 	echo 'mb_categorys["value3"]	= "'.mbw_get_board_item("fn_category3").'";';

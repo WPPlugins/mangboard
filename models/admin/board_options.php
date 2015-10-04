@@ -149,38 +149,40 @@ function mbw_board_options_api_body(){
 	$where_query			= "";
 	$query_command	= "";
 	$field						= $mb_fields["board_options"];
-	//게시판 추가시 디비 테이블 추가 액션
-	if(mbw_get_param("board_action")=="write"){		
-		$query_command												= "INSERT";	
-		if(empty($_POST["table_link"]) && mbw_get_param("board_name2")!=""){
-			$board_table_name			= mbw_get_table_name(mbw_get_param("board_name2"),"board","mb");
+	if(mbw_is_admin()){
+		//게시판 추가시 디비 테이블 추가 액션
+		if(mbw_get_param("board_action")=="write"){		
+			$query_command												= "INSERT";	
+			if(empty($_POST["table_link"]) && mbw_get_param("board_name2")!=""){
+				$board_table_name			= mbw_get_table_name(mbw_get_param("board_name2"),"board","mb");
 
-			if(!$mstore->table_exists($board_table_name))	//게시판 테이블이 존재하지 않으면
-				mbw_create_board_table(mbw_get_param("board_name2"));		//게시판 테이블 생성
-		}
-	//게시판 삭제시 디비 테이블 삭제하는 액션
-	}else if(mbw_get_param("board_action")=="delete"){
-		$query_command		= "DELETE";	
-		$where_query				= " WHERE ".$field["fn_pid"]."=".mbw_get_param("board_pid");
-	}else if(mbw_get_param("board_action")=="multi_delete"){
-		$query_command		= "DELETE";	
-		$pid_array					= mbw_get_param("check_array");		
-		$where_query				= " WHERE ".$field["fn_pid"]." in (".implode(",",$pid_array).")";		
-	}
-
-	if($query_command=="DELETE"){
-		$select_query				= "SELECT * FROM ".$mb_admin_tables["board_options"].$where_query;
-		$items						= $mdb->get_results($select_query,ARRAY_A);
-
-		foreach($items as $item){
-			if($item[$field["fn_table_link"]]=="" && $item[$field["fn_board_type"]]=="board"){
-				$board_table_name			= mbw_get_table_name($item[$field["fn_board_name2"]]);
-				$comment_table_name		= mbw_get_table_name($item[$field["fn_board_name2"]],"comment");
-
-				if($mstore->table_exists($board_table_name))	mbw_drop_query($board_table_name);
-				if($mstore->table_exists($comment_table_name))	mbw_drop_query($comment_table_name);				
+				if(!$mstore->table_exists($board_table_name))	//게시판 테이블이 존재하지 않으면
+					mbw_create_board_table(mbw_get_param("board_name2"));		//게시판 테이블 생성
 			}
-		}	
+		//게시판 삭제시 디비 테이블 삭제하는 액션
+		}else if(mbw_get_param("board_action")=="delete"){
+			$query_command		= "DELETE";	
+			$where_query				= " WHERE ".$field["fn_pid"]."=".mbw_get_param("board_pid");
+		}else if(mbw_get_param("board_action")=="multi_delete"){
+			$query_command		= "DELETE";	
+			$pid_array					= mbw_get_param("check_array");		
+			$where_query				= " WHERE ".$field["fn_pid"]." in (".implode(",",$pid_array).")";		
+		}
+
+		if($query_command=="DELETE"){
+			$select_query				= "SELECT * FROM ".$mb_admin_tables["board_options"].$where_query;
+			$items						= $mdb->get_results($select_query,ARRAY_A);
+
+			foreach($items as $item){
+				if($item[$field["fn_table_link"]]=="" && $item[$field["fn_board_type"]]=="board"){
+					$board_table_name			= mbw_get_table_name($item[$field["fn_board_name2"]]);
+					$comment_table_name		= mbw_get_table_name($item[$field["fn_board_name2"]],"comment");
+
+					if($mstore->table_exists($board_table_name))	mbw_drop_query($board_table_name);
+					if($mstore->table_exists($comment_table_name))	mbw_drop_query($comment_table_name);				
+				}
+			}	
+		}
 	}
 }
 add_action('mbw_board_api_body', 'mbw_board_options_api_body',5); 

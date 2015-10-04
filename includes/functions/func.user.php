@@ -68,28 +68,29 @@ if(!function_exists('mbw_set_wp_user_data')){
 			$today_date			= $mstore->get_current_date();
 			$point_type				= "";
 			$log_type				= "";
+			$field						= $mb_fields["users"];
 			
 			if(empty($cookie)){
-				$user_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["users"]), array(array("field"=>$mb_fields["users"]["fn_user_id"],"value"=>$user_id)))));	
+				$user_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["users"]), array(array("field"=>$field["fn_user_id"],"value"=>$user_id)))));	
 
 				if($user_check==0 && function_exists('wp_get_current_user')){
 					$user																				= wp_get_current_user();
-					$send_data[$mb_fields["users"]["fn_wp_user_pid"]]					= $user->data->ID;
-					$send_data[$mb_fields["users"]["fn_user_id"]]						= $user->data->user_login;
-					$send_data[$mb_fields["users"]["fn_user_email"]]					= $user->data->user_email;
+					$send_data[$field["fn_wp_user_pid"]]					= $user->data->ID;
+					$send_data[$field["fn_user_id"]]						= $user->data->user_login;
+					$send_data[$field["fn_user_email"]]					= $user->data->user_email;
 					if(!empty($user->data->user_email))
-						$send_data[$mb_fields["users"]["fn_reg_mail"]]					= 1;
+						$send_data[$field["fn_reg_mail"]]					= 1;
 
-					if(mbw_is_admin_page()) $send_data[$mb_fields["users"]["fn_user_level"]]	= 10;
+					if(mbw_is_admin_page()) $send_data[$field["fn_user_level"]]	= 10;
 
-					$send_data[$mb_fields["users"]["fn_user_platform"]]				= "wp";
-					$send_data[$mb_fields["users"]["fn_user_name"]]					= $user->data->display_name;
-					$send_data[$mb_fields["users"]["fn_user_picture"]]					= $user->data->user_url;
-					$send_data[$mb_fields["users"]["fn_passwd"]]						= $user->data->user_pass;
-					$send_data[$mb_fields["users"]["fn_user_auth_key"]]				= mbw_get_user_auth_key();
-					$send_data[$mb_fields["users"]["fn_reg_date"]]						= mbw_get_current_time();
-					$send_data[$mb_fields["users"]["fn_last_login"]]						= mbw_get_current_time();
-					$send_data[$mb_fields["users"]["fn_user_access_token"]]			= mbw_generate_access_token();
+					$send_data[$field["fn_user_platform"]]				= "wp";
+					$send_data[$field["fn_user_name"]]					= $user->data->display_name;
+					$send_data[$field["fn_user_picture"]]					= $user->data->user_url;
+					$send_data[$field["fn_passwd"]]						= $user->data->user_pass;
+					$send_data[$field["fn_user_auth_key"]]				= mbw_get_user_auth_key();
+					$send_data[$field["fn_reg_date"]]						= mbw_get_current_time();
+					$send_data[$field["fn_last_login"]]						= mbw_get_current_time();
+					$send_data[$field["fn_user_access_token"]]			= mbw_generate_access_token();
 
 					$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
 					mbw_analytics("today_join");
@@ -99,10 +100,10 @@ if(!function_exists('mbw_set_wp_user_data')){
 					
 				}else{
 					$log_type																					= "login";
-					$user_data					= $mdb->get_row($mdb->prepare("select ".$mb_fields["users"]["fn_last_login"].",".$mb_fields["users"]["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=%s",$user_id),ARRAY_A);
+					$user_data					= $mdb->get_row($mdb->prepare("select ".$field["fn_last_login"].",".$field["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$field["fn_user_id"]."`=%s",$user_id),ARRAY_A);
 					if(!empty($user_data)){
-						$user_last_login			= $user_data[$mb_fields["users"]["fn_last_login"]];
-						$user_login_count		= intval($user_data[$mb_fields["users"]["fn_login_count"]]);
+						$user_last_login			= $user_data[$field["fn_last_login"]];
+						$user_login_count		= intval($user_data[$field["fn_login_count"]]);
 
 						if((mbw_get_option("user_login_point"))>0){						
 							if(strpos($user_last_login,$today_date)===false){
@@ -111,11 +112,11 @@ if(!function_exists('mbw_set_wp_user_data')){
 						}
 
 						//마지막 로그인 시간 수정
-						$send_data[$mb_fields["users"]["fn_last_login"]]									= mbw_get_current_time();
-						$send_data[$mb_fields["users"]["fn_user_auth_key"]]							= mbw_get_user_auth_key();
-						$send_data[$mb_fields["users"]["fn_login_count"]]								= $user_login_count+1;										
-						$send_data[$mb_fields["users"]["fn_user_access_token"]]						= mbw_generate_access_token();
-						$where_data[$mb_fields["users"]["fn_user_id"]]									= $user_id;
+						$send_data[$field["fn_last_login"]]									= mbw_get_current_time();
+						$send_data[$field["fn_user_auth_key"]]							= mbw_get_user_auth_key();
+						$send_data[$field["fn_login_count"]]								= $user_login_count+1;										
+						$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
+						$where_data[$field["fn_user_id"]]									= $user_id;
 
 						$mdb->db_query("UPDATE",$mb_admin_tables["users"], $send_data, $where_data);
 					}
@@ -130,6 +131,51 @@ if(!function_exists('mbw_set_wp_user_data')){
 			if(!empty($point_type))	mbw_set_user_point("user",$point_type);			
 			if(!empty($log_type) && mbw_get_option("login_log")) mbw_set_log($log_type,"",array("mode"=>"user","board_action"=>$log_type,"board_name"=>"users"));
 		}
+	}
+}
+
+if(!function_exists('mbw_synchronize_wp_user_data')){
+	function mbw_synchronize_wp_user_data($user_id=NULL){
+		mbw_add_trace("mbw_synchronize_wp_user_data");
+		global $mstore,$mdb;
+		global $mb_admin_tables,$mb_fields;
+		
+		$where_data				= array();
+		$size							= 1000;
+		$synchronize_count		= 0;
+
+		$synchronize_index				= get_option("mb_user_synchronize_index");
+		if(empty($synchronize_index)) $synchronize_index		= 0;
+		$synchronize_index				= intval($synchronize_index);
+
+		$wp_users			= $mdb->get_results("select * from ".$mdb->wp_prefix."users order by ID ASC limit ".$synchronize_index	.",".$size, ARRAY_A);
+		$field					= $mb_fields["users"];		
+
+		foreach($wp_users as $user){
+			$user_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["users"]), array(array("field"=>$field["fn_user_id"],"value"=>$user["user_login"])))));	
+
+			if($user_check==0){
+				$send_data						= array();
+				$send_data[$field["fn_wp_user_pid"]]					= $user["ID"];
+				$send_data[$field["fn_user_id"]]							= $user["user_login"];
+				$send_data[$field["fn_user_email"]]						= $user["user_email"];
+				if(!empty($user["user_email"]))
+					$send_data[$field["fn_reg_mail"]]					= 1;
+				$send_data[$field["fn_user_platform"]]					= "wp";
+				$send_data[$field["fn_user_name"]]						= $user["display_name"];
+				$send_data[$field["fn_user_picture"]]					= $user["user_url"];
+				$send_data[$field["fn_passwd"]]							= $user["user_pass"];
+				$access_token			= wp_generate_password( 20, false );
+				$send_data[$field["fn_user_access_token"]]			= $access_token;
+				$send_data[$field["fn_user_auth_key"]]					= md5($access_token);
+				$send_data[$field["fn_reg_date"]]						= mbw_get_current_time();
+				$send_data[$field["fn_last_login"]]						= mbw_get_current_time();				
+				$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
+				$synchronize_count++;
+			}
+		}		
+		update_option("mb_user_synchronize_index",($synchronize_index+count($wp_users)));
+		return $synchronize_count;
 	}
 }
 

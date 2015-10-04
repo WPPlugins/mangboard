@@ -3,7 +3,7 @@ if(!defined('_MB_')) exit();
 $dashboard_data			= array();
 $rss = fetch_feed("http://demo.mangboard.com/dashboard_rss.php");
 if(!empty($rss)){
-	foreach ( $rss->get_items( 0, $items ) as $item ) {
+	foreach ( $rss->get_items( 0, 10 ) as $item ) {
 		$data						= array();
 		$data["link"]			= @html_entity_decode( $item->get_link(), ENT_QUOTES, get_option( 'blog_charset' ) );	
 		$data["title"]			= esc_html( trim( strip_tags( $item->get_title() ) ) );
@@ -124,20 +124,28 @@ if(!empty($rss)){
 					if(!empty($latest_data) && is_array($latest_data)) $latest_data		= array_reverse($latest_data);
 					$is_admin_page			= mbw_is_admin_page();
 
-					foreach($latest_data as $data){						
-						$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
-						if($is_admin_page){
-							$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["pid"];
-						}else {
-							$latest_permalink		= get_permalink($item["post_id"]);
-							if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
-							else 	$latest_permalink		= $latest_permalink."&";
-							$url		= $latest_permalink."mode=view&board_pid=".$item["pid"];
+					if(!empty($latest_data)){
+						$list_size						= 10;
+						$list_index					= 0;
+						foreach($latest_data as $data){						
+							$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
+							if($is_admin_page){
+								$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["pid"];
+							}else {
+								$latest_permalink		= get_permalink($item["post_id"]);
+								if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
+								else 	$latest_permalink		= $latest_permalink."&";
+								$url		= $latest_permalink."mode=view&board_pid=".$item["pid"];
+							}
+							if(!mbw_is_admin_table($item["table"])){
+								$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board"]["fn_title"]." FROM ".$item["table"]." where ".$mb_fields["board"]["fn_pid"]."=%d limit 1",$item["pid"]));		
+								if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
+								if(!empty($title)) echo '<li><a class="rsswidget" 
+								href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+								$list_index++;
+							}							
+							if($list_index>=$list_size) break;
 						}
-						$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board"]["fn_title"]." FROM ".$item["table"]." where ".$mb_fields["board"]["fn_pid"]."=%d limit 1",$item["pid"]));		
-						if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
-						if(!empty($title)) echo '<li><a class="rsswidget" 
-						href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
 					}
 					?>
 					</ul>
@@ -160,21 +168,26 @@ if(!empty($rss)){
 					$latest_data					= get_option($option_name);
 					if(!empty($latest_data) && is_array($latest_data)) $latest_data		= array_reverse($latest_data);
 					$is_admin_page			= mbw_is_admin_page();
-
-					foreach($latest_data as $data){						
-						$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
-						if($is_admin_page){
-							$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["parent_pid"];
-						}else {							
-							$latest_permalink		= get_permalink($item["post_id"]);
-							if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
-							else 	$latest_permalink		= $latest_permalink."&";
-							$url		= $latest_permalink."mode=view&board_pid=".$item["parent_pid"];
+					if(!empty($latest_data)){
+						$list_size						= 10;
+						$list_index					= 0;
+						foreach($latest_data as $data){						
+							$item		= array_merge( array("title"=>"","post_id"=>"","parent_pid"=>"","pid"=>"","table"=>"","name"=>"","time"=>""), $data);
+							if($is_admin_page){
+								$url		= "admin.php?page=mbw_board_options&board_name=".$item["name"]."&mode=view&board_pid=".$item["parent_pid"];
+							}else {							
+								$latest_permalink		= get_permalink($item["post_id"]);
+								if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
+								else 	$latest_permalink		= $latest_permalink."&";
+								$url		= $latest_permalink."mode=view&board_pid=".$item["parent_pid"];
+							}
+							$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["comment"]["fn_content"]." FROM ".$item["table"]." where ".$mb_fields["comment"]["fn_pid"]."=%d limit 1",$item["pid"]));		
+							if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
+							if(!empty($title)) echo '<li><a class="rsswidget" 
+							href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+							$list_index++;
+							if($list_index>=$list_size) break;
 						}
-						$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["comment"]["fn_content"]." FROM ".$item["table"]." where ".$mb_fields["comment"]["fn_pid"]."=%d limit 1",$item["pid"]));		
-						if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
-						if(!empty($title)) echo '<li><a class="rsswidget" 
-						href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
 					}
 					?>
 					</ul>

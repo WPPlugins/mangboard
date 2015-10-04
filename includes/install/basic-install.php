@@ -57,7 +57,7 @@ function mbw_basic_install(){
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
-	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.0.7', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.0.8', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['db_version']					= "('setup', 'board', '디비 버젼', 'db_version', '1.0.1', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['admin_email']					= "('setup', 'board', '관리자 이메일', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
 	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 통계 ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
@@ -70,11 +70,11 @@ function mbw_basic_install(){
 	$options_rows['user_login_point']			= "('setup', 'user', '회원 로그인 포인트', 'user_login_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>로그인 포인트 (미사용시 0으로 설정)')";
 	$options_rows['user_join_point']				= "('setup', 'user', '회원 가입 포인트', 'user_join_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>회원 가입 포인트 (미사용시 0으로 설정)')";
 	$options_rows['ssl_port']						= "('setup', 'user', 'SSL 포트번호', 'ssl_port', '443', '', '', '', 'width:200px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"6\"', 'text', '<br>SSL 포트번호를 입력합니다 (443 포트는 생략 가능)')";
-	$options_rows['ssl_domain']					= "('setup', 'user', 'SSL 도메인주소', 'ssl_domain', '', '', '', '', '', '', '', 'text', '<br>SSL 도메인 주소를 입력합니다 (www.mangboard.com 접속 주소와 동이하면 생략 가능)')";
+	$options_rows['ssl_domain']					= "('setup', 'user', 'SSL 도메인주소', 'ssl_domain', '', '', '', '', '', '', '', 'text', '<br>SSL 도메인 주소를 입력합니다 (www.mangboard.com 접속 주소와 동일하면 생략 가능)')";
 	$options_rows['ssl_mode']						= "('setup', 'user', 'SSL 인증서', 'ssl_mode', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>SSL 인증서가 설치되어 있을 경우 회원 관련 주소에 인증서를 적용합니다')";
 
 	$options_rows['upload_file_size']				= "('setup', 'file', '업로드 파일 용량', 'upload_file_size', '2', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>파일 업로드 용량 (MB)')";
-	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '140', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"middle\") 사이즈 지정 가능, middle 이미지가 없으면 원본 이미지를 불러옴')";
+	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '140', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"small\") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['make_img_middle_size']	= "('setup', 'file', '이미지 크기(Middle)', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"middle\") 사이즈 지정 가능, middle 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['login_log']						= "('setup', 'log', '로그인 로그', 'login_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>로그인 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";
 	$options_rows['point_log']						= "('setup', 'log', '포인트 로그', 'point_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>포인트 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";

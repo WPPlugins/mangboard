@@ -5,7 +5,7 @@ $mb_filter_version					= "1.0.0";
 function mbw_filter_template_item($item){
 	global $mstore,$mb_fields;
 	//검색어 키워드 Highlight 효과 설정
-	if($item["field"]=="fn_title" && mbw_get_param("search_text")!=""){
+	if($item["field"]=="fn_title" && mbw_get_param("search_field")=="fn_title" && mbw_get_param("search_text")!=""){
 		$item["value"]		= mbw_search_text_highlight(mbw_htmlspecialchars(str_replace("'", "", mbw_get_param("search_text"))),$item["value"],'<span style="background-color:#FFFF66; color:#FF0000;">\1</span>');
 	}
 	return $item;
@@ -23,8 +23,8 @@ function mbw_filter_board_item($item,$data=null){
 		if(mbw_get_param("mode")=="write"){
 			return $item;
 		}
-		if(!empty($data["uid"])){
-			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["uid"]."','".$data[$mb_fields["users"]["fn_pid"]]."')","title"=>$item["value"]." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","class"=>"btn-user-info","type"=>"a"));
+		if(!empty($data["user_pid"])){
+			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["user_pid"]."','".$data[$mb_fields["users"]["fn_pid"]]."')","title"=>$item["value"]." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","class"=>"btn-user-info","type"=>"a"));
 		}else{
 			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"title"=>$item["value"]." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","class"=>"btn-user-info","type"=>"span"));
 		}

@@ -88,6 +88,32 @@ mbw_set_pattern("pattern_4ge","/^.{4,}$/");
 
 $mb_words["Write"]		= "W_USER_INSERT";
 
+function mbw_user_synchronize(){	
+	global $mstore;
+	if(mbw_is_admin()){
+		$synchronize_count		= mbw_synchronize_wp_user_data();
+		if($synchronize_count>0){
+			$mstore->set_result_data(array("message"=>$synchronize_count."명의 회원이 동기화 되었습니다"));
+		}else{
+			$mstore->set_result_data(array("message"=>"동기화 가능한 회원이 존재하지 않습니다"));
+		}
+	}
+}
+add_action('mbw_board_api_body', 'mbw_user_synchronize',5); 
 
+function mbw_get_synchronize_template(){
+	echo '<div class="border-bottom-ccc-1" style="margin-bottom:10px !important;padding:10px 0 !important;text-align:right;">';
+	echo mbw_get_btn_template(array("name"=>"워드프레스 회원 동기화","onclick"=>"sendBoardListData({'board_action':'user_wp_synchronize'})","class"=>"btn btn-default btn-search margin-left-5"));
+	echo '<span class="description"><br>(망보드 회원 데이타에 등록되지 않은 워드프레스 회원 데이타를 가져옵니다)</span>';
+	echo '</div>';
+}
+
+if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
+	if(mbw_get_request_mode()=="Frontend"){		// 게시판 모드일 경우에만
+		if(strtoupper(mbw_get_option("user_mode"))=="WP"){			
+			add_action('mbw_board_skin_search', 'mbw_get_synchronize_template');
+		}
+	}
+}
 
 ?>

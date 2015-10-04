@@ -90,7 +90,9 @@ function sendBoardListData(args){
 function sendBoardListDataHandler(response, state)
 {
 	if(response.state == "success"){
-		location.reload();
+		if(typeof(response.message)!=='undefined' && response.message!="") 
+			alert(response.message);
+		window.location.reload();
 	}else{			
 		showAlertPopup(response);
 	}
@@ -133,6 +135,8 @@ function sendBoardListDataHandler(response, state)
 				<?php				
 					echo '<span class="btn-box-left" style="float:left;">';				
 					echo mbw_get_left_button("list");
+					if(mbw_get_param("search_text")!="")
+						echo mbw_get_btn_template(array("name"=>"Back","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"list","page_size"=>"","search_text"=>"")),"class"=>"btn btn-default btn-list"));
 					echo '</span>';
 					if(intval(mbw_get_board_option("fn_delete_level")) <= $mb_user_level)
 						echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showDeleteConfirm()","class"=>"btn btn-default btn-delete"));

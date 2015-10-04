@@ -177,6 +177,14 @@ if(!function_exists('mbw_get_board_name')){
 		return $mstore->get_board_name();
 	}	
 }
+
+if(!function_exists('mbw_is_admin_table')){
+	function mbw_is_admin_table($name){
+		global $mstore;
+		return $mstore->is_admin_table($name);
+	}	
+}
+
 if(!function_exists('mbw_is_admin')){
 	function mbw_is_admin(){
 		global $mstore;

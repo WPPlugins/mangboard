@@ -34,17 +34,27 @@ if($mstore->get_result_data("state")=="error"){
 
 if(mbw_get_param("board_action")=="modify"){
 	$query_command												= "UPDATE";
-	if(isset($api_fields["fn_is_notice"]) && empty($send_data[$api_fields["fn_is_notice"]])){		
-		if(isset($api_fields["fn_gid"])){
-			$notice_state		= intval($mdb->get_var("select ".$api_fields["fn_is_notice"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$board_pid."' limit 1"));			
-			//공지사항 해제일 경우 gid 숫자를 내려서 정렬을 원위치 시킴
-			if($notice_state==1){
-				$send_data[$api_fields["fn_gid"]]							= $board_pid;
-			}
-		}
-		$send_data[$api_fields["fn_is_notice"]]							= 0;
-	}
 
+	if(intval(mbw_get_board_option("fn_use_notice")) == 1 && intval(mbw_get_user("fn_user_level"))>=mbw_get_option("admin_level") && isset($api_fields["fn_is_notice"])){
+		//공지사항 해제일 경우
+		if(empty($send_data[$api_fields["fn_is_notice"]])){		
+			if(isset($api_fields["fn_gid"])){
+				$notice_state		= intval($mdb->get_var("select ".$api_fields["fn_is_notice"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$board_pid."' limit 1"));			
+				//공지사항 해제일 경우 gid 숫자를 내려서 정렬을 원위치 시킴
+				if($notice_state==1)
+					$send_data[$api_fields["fn_gid"]]						= $board_pid;
+			}
+			$send_data[$api_fields["fn_is_notice"]]						= 0;
+		//공지사항 등록일 경우
+		}else{
+			if(isset($api_fields["fn_gid"])){
+				$notice_state		= intval($mdb->get_var("select ".$api_fields["fn_is_notice"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$board_pid."' limit 1"));			
+				if($notice_state==0)
+					$send_data[$api_fields["fn_gid"]]						= $board_pid+1000000;				
+			}		
+			$send_data[$api_fields["fn_is_notice"]]						= 1;
+		}
+	}
 	$where_data[$api_fields["fn_pid"]]			= $board_pid;
 }else if(mbw_get_param("board_action")=="multi_modify"){
 	//체크박스가 선택된 항목만 수정

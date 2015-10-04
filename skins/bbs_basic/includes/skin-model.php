@@ -8,21 +8,23 @@ $desktop_model['version']		= "1.0.0";
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
 {"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"20","maxtext":"..","td_class":"text-left"},
+{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"30","maxtext":"..","td_class":"text-left"},
 {"field":"fn_user_name","name":"작성자","width":"115px","class":"user_name"},
 {"field":"fn_content","name":"내용","type":"search"},
-{"field":"fn_reg_date","name":"날짜","width":"85px","type":"date","class":"date","responsive":"mb-hide-mobile"},
+{"field":"fn_reg_date","name":"날짜","width":"90px","type":"date","class":"date","responsive":"mb-hide-mobile"},
 {"field":"fn_hit","name":"조회","width":"60px","class":"hit","responsive":"mb-hide-mobile mb-hide-tablet"}
 ';
 
 $desktop_model['list_gallery']		= '
-{"field":"fn_image_path","name":"이미지","width":"100%","height":"250px","type":"img_ratio","class":"img","td_class":"img-border","link":"view","td_class":"gallery-item-img"},
+{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","td_class":"img-border","link":"view","td_class":"gallery-item-img","search":"false"},
 {"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"7","maxtext":"..","td_class":"gallery-title"},
+{"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},
 {"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}
 ';
 $desktop_model['list_calendar']		= '
-{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"8","maxtext":"..","td_class":"text-left"}
+{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"8","maxtext":"..","td_class":"text-left"},
+{"field":"fn_content","name":"내용","type":"search"}
 ';
 
 
@@ -42,8 +44,8 @@ $desktop_model['view']		= '
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
 {"field":"fn_category1","name":"카테고리","width":"100px","type":"category1","class":"category"},
-{"field":"fn_user_name","name":"작성자","width":"200px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name"},
-{"field":"fn_passwd","name":"비밀번호","width":"200px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
+{"field":"fn_user_name","name":"작성자","width":"150px","mobile_width":"100px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name"},
+{"field":"fn_passwd","name":"비밀번호","width":"150px","mobile_width":"100px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
 {"field":"fn_title","name":"제목","width":"100%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2"},
 {"field":"fn_content","name":"내용","width":"100%","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2"},
 {"field":"fn_tag","name":"태그","width":"100%","class":"tag","description":"<br>(태그를 입력하는 공간입니다)"},

@@ -69,7 +69,7 @@ if(!function_exists('mbw_get_input_template')){
 					if($item_type=='img'){						
 						$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.' />';
 					}else if($item_type=='img_ratio'){
-						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
+						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";

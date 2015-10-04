@@ -596,7 +596,7 @@ if(!function_exists('mbw_init_javascript')){
 		wp_enqueue_script('jquery-form');		
 		wp_enqueue_script('jquery-ui-core');
 		wp_enqueue_script('jquery-ui-datepicker');
-		wp_enqueue_style("jquery-ui-css", "http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/themes/smoothness/jquery-ui.css");
+		wp_enqueue_style("jquery-ui-css", "http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css");
 
 		$path					= MBW_PLUGIN_PATH.'assets/js/';
 		$dir					= dir($path);
@@ -689,7 +689,7 @@ if(!function_exists('mbw_is_secret')){
 			}
 		}
 		//비밀번호가 일치할 경우
-		if(mbw_get_param("secret_passwd")!="" && $passwd==mbw_hash_password(mbw_get_param("secret_passwd"))){
+		if(mbw_get_param("secret_passwd")!="" && mbw_check_password(mbw_get_param("secret_passwd"),$passwd)){
 			return false;
 		}
 		return true;

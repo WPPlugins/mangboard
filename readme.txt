@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,15 @@ Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 �
 
 
 == Changelog ==
+
+= 1.0.8 =
+* 대시보드 최근글 목록 20개=>10개로 수정 및 버그 수정
+* 비밀글 비밀번호 일치하지 않는 버그 수정 (snu2han님 감사합니다)
+* 답글 작성시 카테고리 설정 기능 추가 (snu2han님 감사합니다)
+* 최근 게시물 위젯 등록 안되는 버그 수정 (snu2han님 감사합니다)
+* 관리자 회원 동기화 기능 추가
+* 댓글 개행 문자 기능 추가
+* minor bug 수정
 
 = 1.0.7 =
 * 관리자 검색 버그 수정

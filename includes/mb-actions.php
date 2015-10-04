@@ -219,6 +219,7 @@ function mbw_latest_api_body(){
 			$data["pid"]				= intval(mbw_get_param("board_pid"));
 			$data["table"]				= $mb_board_table_name;
 			$data["name"]				= $board_name;
+			if(mbw_is_admin_table($mb_board_table_name)) return;
 		}
 		if(!empty($option_name)){
 			$latest_data		= get_option($option_name);

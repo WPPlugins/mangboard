@@ -22,11 +22,6 @@ if(true)
 
 	require(MBW_PLUGIN_PATH."includes/mb-config.php");
 
-	//관리자 테이블 삭제
-	foreach($mb_admin_tables as $key=>$value){
-		@$wpdb->query( "DROP TABLE IF EXISTS " . $mb_admin_tables[$key]);
-	}	
-
 	//게시판 테이블 삭제
 	$items						= $wpdb->get_results("SELECT * FROM ".$mb_admin_tables["board_options"]." WHERE table_link='' and board_type!='admin'", ARRAY_A);
 	foreach($items as $item){
@@ -35,6 +30,11 @@ if(true)
 			@$wpdb->query( "DROP TABLE IF EXISTS " . $mb_table_prefix.$item["board_name"].$mb_table_comment_suffix);
 		}
 	}
+
+	//관리자 테이블 삭제
+	foreach($mb_admin_tables as $key=>$value){
+		@$wpdb->query( "DROP TABLE IF EXISTS " . $mb_admin_tables[$key]);
+	}	
 
 	//업로드 파일 삭제
 	if(is_dir(MBW_UPLOAD_PATH)){

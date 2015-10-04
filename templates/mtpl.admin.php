@@ -101,13 +101,16 @@ if(!function_exists('mbw_get_admin_template')){
 				$data["label"]		= $data["data"];
 			}else if($item_type=='admin_select_board_link'){
 				$table_list		= mbw_get_table_list("board");
-				if(empty($table_list)) return "";
-				global $mb_table_prefix;
-				$data["data"]		= implode(",",$table_list);
-				$data["label"]		= $data["data"];
+				if(empty($table_list)){
+					$data["data"]		= ",custom";
+					$data["label"]		= "연결안함,직접입력";
+				}else{
+					$data["data"]		= implode(",",$table_list);
+					$data["label"]		= $data["data"];
 
-				$data["data"]		= ",".$data["data"].",custom";
-				$data["label"]		= "연결안함,".$data["label"].",직접입력";
+					$data["data"]		= ",".$data["data"].",custom";
+					$data["label"]		= "연결안함,".$data["label"].",직접입력";
+				}
 			}
 			$template_start	.= mbw_get_input_template("admin",$data);
 

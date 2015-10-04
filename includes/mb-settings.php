@@ -119,7 +119,7 @@ if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUES
 $require_files		= array();
 if(mbw_get_option("editor_mode")&& $mb_request_mode=="Frontend")
 	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/editors/"));
-if(mbw_get_option("widget_mode")&& $mb_request_mode=="Frontend")
+if(mbw_get_option("widget_mode"))
 	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/widgets/"));
 
 if(!empty($require_files)){

@@ -162,7 +162,9 @@ if(!empty($conntnet_items)){
 			$comment_item["content"]			= __MM("MSG_SECRET");
 			$comment_item["secret_type"]		= "lock";
 			$is_secret									= true;
-		}
+		}else{
+			$comment_item["content"]			= nl2br($comment_item["content"]);
+		}	
 
 		if(!$is_secret){
 			if(intval(mbw_get_board_option("fn_comment_level"))<=$mb_user_level)

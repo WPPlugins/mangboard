@@ -117,7 +117,7 @@ Class MStore
 		if(is_array($this->params)){
 			$check_param		= array("board_name","user_id","board_pid","board_page","mode","board_action");
 			foreach($check_param  as $key){
-				if($this->params[$key]){
+				if(!empty($this->params[$key])){
 					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $this->params[$key]);
 				}
 			}
@@ -598,7 +598,6 @@ Class MStore
 
 			$this->set_board_fields($mb_fields["select_board"]);
 			$this->set_comment_fields($mb_fields["select_comment"]);
-
 
 			if(mbw_get_request_mode()=="Frontend"){
 				if(is_dir(MBW_SKIN_PATH)){  //스킨 존재하는지 체크				

@@ -1,5 +1,5 @@
 <div class="secret-style1">
-	<div class="secret">
+	<div class="secret radius-4">
 		<div class="secret-title">
 			<?php
 				if(mbw_get_param("secret_passwd")=="") $message		= __MM("MSG_SECRET_PASSWD_INPUT");

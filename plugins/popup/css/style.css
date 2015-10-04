@@ -7,11 +7,11 @@
 .pop .pop-title-head{font-size:14px;padding-bottom:10px !important;}
 .pop .pop-title-message{font-size:13px;}
 
-.pop-info{z-index:3990;}
-.pop-confirm{z-index:3992;}
-.pop-alert{z-index:3993;}
+.pop-info{z-index:9990;}
+.pop-confirm{z-index:9992;}
+.pop-alert{z-index:9993;}
 
-.pop-bg{display:none;background-image: url(../images/bg_popup_black.png); position: absolute; width:100%; left:0; top:0;z-index: 3991;}
+.pop-bg{display:none;background-image: url(../images/bg_popup_black.png); position: absolute; width:100%; left:0; top:0;z-index: 9991;}
 .pop .pop-title{padding:0px 0px 5px !important;font-weight:bold;}
 
 .pop .pop-form{margin:0px !important;padding:0px !important;}

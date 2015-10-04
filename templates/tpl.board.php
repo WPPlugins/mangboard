@@ -224,7 +224,7 @@ if(!function_exists('mbw_get_view_template')){
 
 			if(!empty($data["type"])){
 				if($data["type"]=='title'){
-					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:130px;">'.mbw_get_board_item('fn_reg_date').'</span>';
+					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;">'.mbw_get_board_item('fn_reg_date').'</span>';
 				}else if($data["type"]=='content'){
 					$template_start	.= '<span>'.$data["value"].'</span>';
 				}else if($data["type"]=='category1'){				

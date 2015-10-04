@@ -3,12 +3,14 @@ Class DBConnect
 {
 
 	public $db;
-	public $field_types = array();
+	public $wp_prefix			= "";
+	public $field_types	= array();
 
 	public function __construct($db=NULL){	
 		if(!empty($db)){
-			$this->db	= $db;
-		}
+			$this->db				= $db;
+			$this->wp_prefix		= $db->prefix;
+		}		
 	}
 
 	public function query($query){
