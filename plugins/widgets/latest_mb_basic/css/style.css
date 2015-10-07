@@ -5,3 +5,4 @@
 .mb-latest .table-latest {border:none;width:100%;background:none !important;table-layout:fixed;word-wrap:break-word;word-break:break-all;margin:0 !important;}
 .mb-latest .table-latest td{border:none;border-bottom: 1px solid #ccc;background:none !important;}
 .mb-latest .table-latest tr{background:none !important;}
+.mb-latest .table-latest td{padding:4px 3px 2px;}

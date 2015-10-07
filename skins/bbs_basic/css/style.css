@@ -1,6 +1,6 @@
 @charset "utf-8"; 
 
-.mb-board div table {width:100%;table-layout:fixed; word-break:break-all;border-collapse: collapse;border:none;background:none;margin:0; padding:0;}
+.mb-board div table {width:100%;table-layout:fixed; word-break:break-all;font-size:12px; line-height:1.5em;border-collapse: collapse;border:none;background:none;margin:0; padding:0;}
 .mb-board div table th {font-weight:bold;vertical-align:middle !important;text-align:left;border:0 none !important;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
 .mb-board div table tr {border:0 none !important;margin: 0 !important; padding: 0;overflow:hidden;}
 .mb-board div table td {border:0 none !important;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
@@ -56,16 +56,24 @@
 
 .gallery-list .gallery-list-body .gallery-item-box{padding:10px 5px 0 5px !important;}
 .gallery-list .gallery-list-body .gallery-item-img{text-align:center !important;padding:10px !important;margin-bottom:2px !important;border: 1px solid #DDD !important;}
-.gallery-list .gallery-list-body .gallery-title {text-align:left;padding-left:2px;}
-.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;}
-.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;}
+.gallery-list .gallery-list-body .gallery-title {text-align:left;padding-left:2px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
+.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
+.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
 .gallery-list .gallery-list-body .cmt-count {font-size:10px;color:#AAA;}
 
 /* calendar list style*/
 
-.calendar-list .calendar-lnb {height:38px;padding-top:5px;text-align:center;font-weight:bold;}
-.calendar-list .calendar-lnb span {padding:0 8px !important;font-size:11px !important;}
-.calendar-list .calendar-lnb .calendar-date-text {font-size:16px !important;padding-top:20px;}
+.calendar-list .calendar-lnb {height:42px;padding-top:5px;text-align:center;font-weight:bold;}
+.calendar-list .calendar-lnb .lnb-prev-year,
+.calendar-list .calendar-lnb .lnb-prev-month,
+.calendar-list .calendar-lnb .lnb-next-year,
+.calendar-list .calendar-lnb .lnb-next-month{padding:0 6px !important;}
+
+.calendar-list .calendar-lnb img {padding-bottom:2px !important;}
+.calendar-list .calendar-lnb .calendar-date-text {font-size:17px !important;padding:5px 15px 0 !important;color:#777}
+.calendar-list .calendar-lnb .calendar-date-text .lnb-year-text{font-size:13px !important;padding:0 8px 0 3px !important;color:#888}
+.calendar-list .calendar-lnb .calendar-date-text .lnb-month-text{font-size:13px !important;padding:0 0 0 3px !important;color:#888}
+
 
 .calendar-list .table-list th{padding:3px;border: 1px solid #ccc !important;text-align:center;background-color:#F6F6F6;font-weight:bold;}
 .calendar-list .table-list td {padding:7px;min-height:80px;border: 1px solid #ccc !important;vertical-align:top !important;}

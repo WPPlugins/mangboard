@@ -208,15 +208,15 @@ if(!function_exists('log_trace')){
 	{
 		if(!is_dir(MBW_PLUGIN_PATH."log") || mbw_is_search_engine()) return;
 
-		$filename	=  date('ymd');
+		$filename	=  date('ymd',mbw_get_timestamp());
 		$file			=	@fopen(MBW_PLUGIN_PATH."log/log_".$filename.".txt","a+");
 		//@fwrite($file,date('y/m/d H:i:s')." : "."URL: ".$_SERVER["PHP_SELF"].":".$_SERVER["REMOTE_ADDR"].":".$_SERVER['HTTP_USER_AGENT']."\n");		
 
 		if(is_array($message)){
-			@fwrite($file,date('y/m/d H:i:s')." : ".print_r($message,true).$_SERVER["REMOTE_ADDR"]."\n");
+			@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : ".print_r($message,true).$_SERVER["REMOTE_ADDR"]."\n");
 		}else if($message!="ALL_REQUEST")
 		{
-			@fwrite($file,date('y/m/d H:i:s')." : ".$message." [".$_SERVER["REMOTE_ADDR"]."]\n");
+			@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : ".$message." [".$_SERVER["REMOTE_ADDR"]."]\n");
 		} else
 		{
 			$logText		= "";
@@ -226,7 +226,7 @@ if(!function_exists('log_trace')){
 					$logText		= $logText.$key.":".$value.", ";
 				
 				if($logText!="")
-					@fwrite($file,date('y/m/d H:i:s')." : "."GET: ".$logText." [".$_SERVER["REMOTE_ADDR"]."]\n"); 				
+					@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : "."GET: ".$logText." [".$_SERVER["REMOTE_ADDR"]."]\n"); 				
 			}
 			$logText		= "";
 			if(is_array($_POST)) 
@@ -236,7 +236,7 @@ if(!function_exists('log_trace')){
 						$logText		= $logText.$key.":".$value.", ";
 
 				if($logText!="")
-					@fwrite($file,date('y/m/d H:i:s')." : "."POST: ".$logText." [".$_SERVER["REMOTE_ADDR"]."]\n"); 					
+					@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : "."POST: ".$logText." [".$_SERVER["REMOTE_ADDR"]."]\n"); 					
 			}
 		}	
 

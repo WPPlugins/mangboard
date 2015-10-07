@@ -328,6 +328,12 @@ if(!function_exists('mbw_get_message')){
 	}	
 }
 
+if(!function_exists('mbw_get_timestamp')){
+	function mbw_get_timestamp(){
+		return current_time('timestamp');
+	}	
+}
+
 if(!function_exists('mbw_get_current_time')){
 	function mbw_get_current_time(){
 		global $mstore;

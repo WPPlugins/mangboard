@@ -23,7 +23,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 		<description><?php bloginfo_rss('description') ?></description>
 		<language><?php bloginfo_rss( 'language' ); ?></language>
 		<generator>WordPress Mangboard</generator>
-		<pubDate><?php echo gmdate(DATE_RSS, time())?></pubDate>
+		<pubDate><?php echo gmdate(DATE_RSS, mbw_get_timestamp())?></pubDate>
 <?php foreach($board_items as $item){
 			mbw_set_board_item($item); 			
 			if(intval(mbw_get_board_option("fn_view_level"))==0) $content		= mbw_get_board_item('fn_content');

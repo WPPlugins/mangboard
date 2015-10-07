@@ -222,8 +222,10 @@ function sendListTemplateDataHandler(response, state){
 	document.forms[listTemplateBoard+'_form_board_list'].board_action.value		= listTemplateAction;
 	if(listTemplateCheck){
 		if(response.state == "success"){
-			if(listTemplateMode!="append")
-				jQuery("#"+listTemplateBoard+"_board_body tr").remove();
+			if(listTemplateMode!="append"){
+				jQuery("#"+listTemplateBoard+"_board_body>tr").remove();
+				jQuery("#"+listTemplateBoard+"_board_body>div").remove();
+			}
 
 			if(response.data["body"]) jQuery("#"+listTemplateBoard+"_board_body").append(response.data["body"]);
 			if(response.data["pagination"]!="") jQuery('#'+listTemplateBoard+'_pagination_box').html(response.data["pagination"]);

@@ -31,7 +31,7 @@ $desktop_model['view']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"20%,*","mobile_width":"80px,*","class":"table table-view"},
 {"field":"fn_title","name":"제목","width":"100px","type":"title","class":"text-left"},
 {"field":"fn_user_name","name":"이름","width":"200px","class":"user_name"},
-{"field":"fn_phone","name":"연락처","width":"200px","class":"user_phone"},
+{"field":"fn_email","name":"이메일","width":"200px","class":""},
 {"field":"file_download","name":"첨부파일","width":"100px","type":"file_download","class":"file-download"},
 {"field":"fn_content","name":"내용","width":"60px","type":"content","td_class":"content-box","colspan":"2"},
 {"tpl":"tag","tag_name":"table","type":"end"}
@@ -41,7 +41,7 @@ $desktop_model['view']		= '
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
 {"field":"fn_user_name","name":"이름","width":"150px","mobile_width":"100px","login":"user_name","maxlength":"20","required":"(*)","class":"user_name"},
-{"field":"fn_phone","name":"연락처","width":"150px","mobile_width":"100px","class":"user_phone","maxlength":"20"},
+{"field":"fn_email","name":"이메일","width":"200px","mobile_width":"100px","required":"(*)","maxlength":"50","pattern":"email","pattern_error":"정상적인 이메일 주소가 아닙니다"},
 {"field":"fn_title","name":"제목","width":"100%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2"},
 {"field":"fn_content","name":"내용","width":"100%","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2"},
 {"field":"fn_file1","name":"첨부파일","width":"160px","type":"file","class":"file"},

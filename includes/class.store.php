@@ -695,7 +695,7 @@ Class MStore
 
 	public function get_current_time(){
 		if(empty($this->current_time))
-			$this->current_time		= date($this->get_option("date_format")." ".$this->get_option("time_format"), time());
+			$this->current_time		= date($this->get_option("date_format")." ".$this->get_option("time_format"), mbw_get_timestamp());
 		return $this->current_time;
 	}
 	public function get_current_date(){

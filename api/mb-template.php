@@ -103,8 +103,11 @@ if(mbw_get_param("mode")=="user"){
 			$list_html		= mbw_get_calendar_template("api",mbw_get_param("calendar_date"));
 			$board_data	= $list_html;
 		}else if(mbw_get_param("list_type")=="gallery"){
+			mbw_set_board_where(array("field"=>"fn_image_path", "value"=>"", "sign"=>"!="));		//이미지가 없는 글 제외
+			mbw_set_board_where(array("field"=>"fn_is_secret", "value"=>"0", "sign"=>"="));			//비밀글 제외
+
 			$list_model			= mbw_json_decode(mbw_get_model("list_gallery"));
-			$list_data			= mbw_get_list_data($list_model);
+			$list_data			= mbw_get_list_setup_data($list_model);
 
 			$select_query				= mbw_get_add_query(array("column"=>"*"), "where", "order")." limit ".$list_data["page_start"].", ".$list_data["page_size"];			
 			mbw_set_board_items_query($select_query);

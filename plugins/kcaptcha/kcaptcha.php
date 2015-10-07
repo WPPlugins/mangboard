@@ -10,14 +10,14 @@ function mbw_api_header_kcaptcha(){
 	$mode		= "mb";
 
 	if(isset($_REQUEST['kcaptcha_img']) && $_REQUEST['kcaptcha_img']==""){
-		mbw_error_message("MSG_FIELD_EMPTY_ERROR2", "W_KCAPTCHA","1201","kcaptcha");
+		mbw_error_message("MSG_FIELD_EMPTY_ERROR2", "W_KCAPTCHA","1201","kcaptcha_img");
 	}else if(!empty($_REQUEST['kcaptcha_img'])){
 		$session = @session_id();
 		if(empty($session)) @session_start();
 
 		if(!empty($_SESSION[$mode.'_captcha_keystring'])){
 			if($_SESSION[$mode.'_captcha_keystring'] !== $_REQUEST['kcaptcha_img']){
-				mbw_error_message("MSG_MATCH_ERROR", "W_KCAPTCHA","1206","kcaptcha");
+				mbw_error_message("MSG_MATCH_ERROR", "W_KCAPTCHA","1206","kcaptcha_img");
 			}
 		}
 	}

@@ -41,7 +41,7 @@ if(!function_exists('mbw_get_list_template')){
 		if(!empty($data["type"])){
 			if($data["type"]=='date'){
 				//오늘 작성한 글일 경우 시간으로 출력
-				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+				if( strpos($data["value"], date("Y-m-d", mbw_get_timestamp())) !== false){
 					$template_start	.= '<span>'.substr($data["value"],11,5).'</span>';
 				}else{
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span>';
@@ -49,7 +49,7 @@ if(!function_exists('mbw_get_list_template')){
 				
 			}else if($data["type"]=='gallery_date'){
 				//오늘 작성한 글일 경우 시간으로 출력
-				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+				if( strpos($data["value"], date("Y-m-d", mbw_get_timestamp())) !== false){
 					$template_start	.= '<span>'.substr($data["value"],11,5).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
 				}else{
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
@@ -76,7 +76,7 @@ if(!function_exists('mbw_get_list_template')){
 
 				//최근글일 경우 아이콘 표시
 				$write_date			= strtotime( mbw_get_board_item('fn_reg_date') );
-				if(time()-(60*60*24)<$write_date){
+				if(mbw_get_timestamp()-(60*60*24)<$write_date){
 					$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
 				}
 				if(intval(mbw_get_board_item("fn_is_notice"))==1){
@@ -120,7 +120,8 @@ if(!function_exists('mbw_get_list_template')){
 				if(empty($data["img_width"])) $data["img_width"]			= "50px";
 				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
 
-				if($data["type"]=="title_img" && $file_name!=""){
+				if($data["type"]=="title_img" && $file_name!="" && intval(mbw_get_board_item("fn_is_secret"))!=1){
+
 					$index1			= strpos($file_name,"_")+1;
 					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
 					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
@@ -138,7 +139,7 @@ if(!function_exists('mbw_get_list_template')){
 					if(mbw_get_param("list_type")=="list"){
 						$reg_date		= mbw_get_board_item("fn_reg_date");
 					
-						if( strpos($reg_date, date("Y-m-d", time())) !== false){
+						if( strpos($reg_date, date("Y-m-d", mbw_get_timestamp())) !== false){
 							$reg_date	= substr($reg_date,11,5);
 						}else{
 							$reg_date	= substr($reg_date,0,10);
@@ -224,7 +225,7 @@ if(!function_exists('mbw_get_view_template')){
 
 			if(!empty($data["type"])){
 				if($data["type"]=='title'){
-					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;">'.mbw_get_board_item('fn_reg_date').'</span>';
+					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
 				}else if($data["type"]=='content'){
 					$template_start	.= '<span>'.$data["value"].'</span>';
 				}else if($data["type"]=='category1'){				

@@ -6,7 +6,7 @@ if(!function_exists('mbw_get_calendar_template')){
 
 		$date_ym		= $date;
 
-		if(empty($date_ym)) $date_ym	= date("Y-m");
+		if(empty($date_ym)) $date_ym	= date("Y-m",mbw_get_timestamp());
 		if(strlen($date_ym)>7) $date_ym		= substr($date_ym,0,7);
 
 		$date_field					= $mb_fields["select_board"][$field];
@@ -17,7 +17,7 @@ if(!function_exists('mbw_get_calendar_template')){
 		
 		$calendar_data							= array();
 		$select_date								= explode("-",$date_ym);
-		$today_date								= date("Y-m-d");
+		$today_date								= date("Y-m-d",mbw_get_timestamp());
 
 		$calendar_data["year"]					= $select_date[0];
 		$calendar_data["month"]				= $select_date[1];

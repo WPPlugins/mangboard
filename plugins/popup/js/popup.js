@@ -211,6 +211,7 @@ function hideInfoBox() {
 }
 
 function hidePopupBox() {	
+	jQuery(".input_focus").removeClass("input_focus");
 	jQuery("#mb_pop_confirm").hide();
 	jQuery("#mb_pop_bg").hide();
 }
@@ -232,11 +233,12 @@ function hidePopupAlert(code,target_name) {
 			}else{
 				target		= document.getElementsByName(target_name);
 			}
+			jQuery(".input_focus").removeClass("input_focus");
 
 			if(typeof(target)!=='undefined'){
-				jQuery(target).css('border',"2px solid #D00");
+				jQuery(target).addClass("input_focus");
 				jQuery(target).focus();
-			}			
+			}
 		}
 	}	
 	jQuery("#mb_pop_alert").hide();

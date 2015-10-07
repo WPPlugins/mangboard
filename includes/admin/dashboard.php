@@ -65,7 +65,7 @@ if(!empty($rss)){
 				<h4>최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></h4>
 				<div style="text-align:center;width:90%;">
 					<?php
-					$search_date		= date("Y-m-d H:i:s", (time()-(60*60*24*7)));
+					$search_date		= date("Y-m-d H:i:s", (mbw_get_timestamp()-(60*60*24*7)));
 					$field			= $mb_fields["referers"]["fn_referer_host"];
 					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
@@ -140,9 +140,10 @@ if(!empty($rss)){
 							if(!mbw_is_admin_table($item["table"])){
 								$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board"]["fn_title"]." FROM ".$item["table"]." where ".$mb_fields["board"]["fn_pid"]."=%d limit 1",$item["pid"]));		
 								if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
-								if(!empty($title)) echo '<li><a class="rsswidget" 
-								href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
-								$list_index++;
+								if(!empty($title)){ 
+									echo '<li><a class="rsswidget" href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+									$list_index++;
+								}
 							}							
 							if($list_index>=$list_size) break;
 						}
@@ -183,9 +184,10 @@ if(!empty($rss)){
 							}
 							$title		= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["comment"]["fn_content"]." FROM ".$item["table"]." where ".$mb_fields["comment"]["fn_pid"]."=%d limit 1",$item["pid"]));		
 							if(mb_strlen($title)>$maxlength) $title		= mb_substr($title, 0,$maxlength)."...";
-							if(!empty($title)) echo '<li><a class="rsswidget" 
-							href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
-							$list_index++;
+							if(!empty($title)){
+								echo '<li><a class="rsswidget" href="'.$url.'">'.$title.'</a> <span class="rss-date">'.date( "Y-m-d H:i:s", $item["time"]	 ).'</span></li>';
+								$list_index++;
+							}
 							if($list_index>=$list_size) break;
 						}
 					}

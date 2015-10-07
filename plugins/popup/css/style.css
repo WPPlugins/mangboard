@@ -27,6 +27,9 @@
 
 .mb-board .pop-alert, .mb-board .pop-confirm{width:280px; padding:25px 10px 20px !important;}
 
+.mb-board .input_focus{border:2px solid #D00 !important;}
+
+
 /* mobile style start*/
 .mb-board .mb-mobile .pop-alert,.mb-board .mb-mobile .pop-confirm{width:240px !important;}
 /* mobile style end */

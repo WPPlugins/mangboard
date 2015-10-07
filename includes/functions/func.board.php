@@ -25,7 +25,7 @@ if(!function_exists('mbw_get_hash_key')){
 		else $access_toekn		= mbw_generate_access_token();
 
 		$auth_key			= md5(MBW_SITE_URL).$access_toekn;
-		if(($expiration+intval(mbw_get_option("cookie_expire")))<time()){			
+		if(($expiration+intval(mbw_get_option("cookie_expire")))<mbw_get_timestamp()){			
 			return;
 		}  
 
@@ -69,7 +69,7 @@ if(!function_exists('mbw_create_nonce')){
 	function mbw_create_nonce($type){
 		global $mstore,$current_user;
 
-		$time					= time();	
+		$time					= mbw_get_timestamp();	
 		$hash				= mbw_get_hash_key("nonce",$time);
 		$nonce				= $hash;
 
@@ -328,7 +328,7 @@ if(!function_exists('mbw_init_options')){
 					mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("search_date")." %", "sign"=>"like"));
 				}else if(mbw_get_param("start_date")!=""){
 					mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("start_date")."", "sign"=>">="));
-					if(mbw_get_param("end_date")!="" && mbw_get_param("end_date")!=date("Y-m-d"))
+					if(mbw_get_param("end_date")!="" && mbw_get_param("end_date")!=date("Y-m-d",mbw_get_timestamp()))
 						mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("end_date")." 99", "sign"=>"<="));
 				}else if(mbw_get_param("search_year")!=""){
 					$write_date			= mbw_get_param("search_year");
@@ -588,7 +588,7 @@ if(!function_exists('mbw_object_vars')){
 	}
 }
 
-			
+
 if(!function_exists('mbw_init_javascript')){
 	function mbw_init_javascript(){
 		mbw_add_trace("mbw_init_javascript");
@@ -596,7 +596,10 @@ if(!function_exists('mbw_init_javascript')){
 		wp_enqueue_script('jquery-form');		
 		wp_enqueue_script('jquery-ui-core');
 		wp_enqueue_script('jquery-ui-datepicker');
-		wp_enqueue_style("jquery-ui-css", "http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css");
+
+		if(mbw_is_admin_page()){
+			wp_enqueue_style("jquery-ui-css", "http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css");
+		}
 
 		$path					= MBW_PLUGIN_PATH.'assets/js/';
 		$dir					= dir($path);
@@ -775,7 +778,7 @@ if(!function_exists('mbw_generate_auth_cookie')){
 
 		$auth_cookie_name = $mstore->get_auth_cookie_name();
 		mbw_set_wp_user_data($user_id);
-		$expiration			= time() + intval(mbw_get_option("cookie_expire"));			
+		$expiration			= mbw_get_timestamp() + intval(mbw_get_option("cookie_expire"));			
 		$hash				= mbw_get_hash_key("cookie",$expiration,$user_id);
 		$auth_cookie		= $user_id. '|' . $expiration . '|' . $hash . '|' . $user_mode;
 		mbw_set_cookie($auth_cookie_name, $auth_cookie,$expire);
@@ -802,7 +805,7 @@ if(!function_exists('mbw_refresh_auth_cookie')){
 		$hash					= mbw_get_hash_key("cookie",$expiration,$user_id,$user_access_token);
 		
 		if($hmac==$hash){
-			$expire		= time() + 1209600;			
+			$expire		= mbw_get_timestamp() + 1209600;			
 			mbw_generate_auth_cookie($user_id,$user_mode,$expire);
 			$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_access_token"]."='".mbw_generate_access_token()."' where ".$mb_fields["users"]["fn_user_id"]."=%s",$user_id));
 		}
@@ -888,7 +891,7 @@ if(!function_exists('mbw_analytics')){
 		if(mbw_is_search_engine()) return;
 
 		global $mdb, $mstore, $mb_admin_tables,$mb_fields,$mb_vars;
-		$today					= date('Y-m-d');	
+		$today					= date('Y-m-d',mbw_get_timestamp());	
 		$counter_check		= intval($mdb->get_var($mdb->prepare("SELECT count(*) FROM ".$mb_admin_tables["analytics"]." WHERE ".$mb_fields["analytics"]["fn_date"]."=%s",$today)));
 		if($counter_check==0)
 		{
@@ -912,7 +915,7 @@ if(!function_exists('mbw_analytics')){
 						$mdb->query($mdb->prepare("INSERT INTO ".$mb_admin_tables["referers"]." (".implode( ",", $referer_field).") VALUES (%s,%s,%s,%s,%s,%s)",$today,mbw_get_current_time(),$referer_host,$referer_url,$ip,$mb_vars["user_agent"]));
 					}					
 				}				
-				mbw_set_cookie("mb_".$mode,"mb_".$mode, time()+(60*60*24));
+				mbw_set_cookie("mb_".$mode,"mb_".$mode, mbw_get_timestamp()+(60*60*24));
 				$mdb->query("UPDATE ".$mb_admin_tables["analytics"]." set ".$mode." = ".$mode."+".$value.",total_visit=total_visit+".$value." where ".$mb_fields["analytics"]["fn_date"]."='".$today."'");
 				do_action("mbw_".$mode);
 			}

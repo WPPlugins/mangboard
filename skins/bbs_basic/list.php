@@ -94,6 +94,7 @@ function sendBoardListDataHandler(response, state)
 
 	<form name="<?php echo $mb_board_name;?>_form_board_search" id="<?php echo $mb_board_name;?>_form_board_search" method="post">
 	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
+	<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
 	<?php do_action('mbw_board_skin_search'); ?>
 	<div class="list-head">
 	
@@ -112,6 +113,7 @@ function sendBoardListDataHandler(response, state)
 	<?php do_action('mbw_board_skin_header'); ?>	
 	<form name="<?php echo $mb_board_name;?>_form_board_list" id="<?php echo $mb_board_name;?>_form_board_list" method="post">	
 	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
+	<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
 	<input type="hidden" name="list_type" id="list_type" value="<?php echo mbw_get_param("list_type")?>" />
 	<input type="hidden" name="page" id="page" value="<?php echo mbw_get_param("page")?>" />
 	<input type="hidden" name="mode" id="mode" value="list" />

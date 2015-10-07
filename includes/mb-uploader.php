@@ -11,7 +11,7 @@ $file_ext				= "";
 
 $uploadPath		= MBW_UPLOAD_PATH;
 $error_check		= false;
-$datePath			= date("Y/m/d/");
+$datePath			= date("Y/m/d/",mbw_get_timestamp());
 $file_pid				= "";
 
 if($mode=="html5"){

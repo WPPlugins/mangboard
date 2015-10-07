@@ -205,7 +205,7 @@ function mbw_latest_api_body(){
 
 		$board_name					= mbw_get_param("board_name");
 		$data["title"]					= "";
-		$data["time"]					= time();
+		$data["time"]					= mbw_get_timestamp();
 		$data["post_id"]				= $mdb->get_var($mdb->prepare("SELECT ".$mb_fields["board_options"]["fn_post_id"]." FROM ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_name2"]."=%s limit 1",$board_name));		
 		
 		if(mbw_get_param("mode")=="comment"){

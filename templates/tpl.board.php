@@ -41,7 +41,7 @@ if(!function_exists('mbw_get_list_template')){
 		if(!empty($data["type"])){
 			if($data["type"]=='date'){
 				//오늘 작성한 글일 경우 시간으로 출력
-				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+				if( strpos($data["value"], date("Y-m-d", mbw_get_timestamp())) !== false){
 					$template_start	.= '<span>'.substr($data["value"],11,5).'</span>';
 				}else{
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span>';
@@ -49,7 +49,7 @@ if(!function_exists('mbw_get_list_template')){
 				
 			}else if($data["type"]=='gallery_date'){
 				//오늘 작성한 글일 경우 시간으로 출력
-				if( strpos($data["value"], date("Y-m-d", time())) !== false){
+				if( strpos($data["value"], date("Y-m-d", mbw_get_timestamp())) !== false){
 					$template_start	.= '<span>'.substr($data["value"],11,5).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
 				}else{
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
@@ -74,11 +74,7 @@ if(!function_exists('mbw_get_list_template')){
 
 				$reply_space		= mbw_get_icon("reply",intval(mbw_get_board_item("fn_reply_depth")));
 
-				//최근글일 경우 아이콘 표시
-				$write_date			= strtotime( mbw_get_board_item('fn_reg_date') );
-				if(time()-(60*60*24)<$write_date){
-					$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
-				}
+				
 				if(intval(mbw_get_board_item("fn_is_notice"))==1){
 
 					if(mbw_get_vars("device_type")=="mobile" && mbw_get_param("list_type")=="list")
@@ -91,20 +87,35 @@ if(!function_exists('mbw_get_list_template')){
 				if(mbw_get_option("use_view_comment") && mbw_get_board_option("fn_use_comment") == 1 && intval(mbw_get_board_item("fn_comment_count"))>0){
 					$add_comment		= "<span class='cmt-count'> [<span class='cmt-count-num'>".mbw_get_board_item("fn_comment_count")."</span>]</span>";
 				}
-				//내용에 이미지가 있을 경우 아이콘 표시
-				if((mbw_get_board_item("fn_image_path"))!="") {
-					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
-				}
-				//비밀글일 경우 아이콘 표시
-				if(intval(mbw_get_board_item("fn_is_secret"))==1) {
-					$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';
-				}
-				if(strpos(mbw_get_board_item("fn_agent"),"m_")===0){		//Mobile 접속글				
-					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
-				}else if(strpos(mbw_get_board_item("fn_agent"),"t_")===0){		//Tablet 접속글				
-					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
-				}else if(strpos(mbw_get_board_item("fn_agent"),"d_")===0){		//Web 접속글				
-					//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+
+				
+				$write_date			= strtotime( mbw_get_board_item('fn_reg_date') );
+
+				if(mbw_get_param("list_type")=="list"){
+					//최근글일 경우 아이콘 표시					
+					if(mbw_get_timestamp()-(60*60*24)<$write_date){
+						$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
+					}				
+					//내용에 이미지가 있을 경우 아이콘 표시
+					if((mbw_get_board_item("fn_image_path"))!="") {
+						//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+					}
+					//비밀글일 경우 아이콘 표시
+					if(intval(mbw_get_board_item("fn_is_secret"))==1) {
+						$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';
+					}
+					if(strpos(mbw_get_board_item("fn_agent"),"m_")===0){		//Mobile 접속글				
+						//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+					}else if(strpos(mbw_get_board_item("fn_agent"),"t_")===0){		//Tablet 접속글				
+						//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+					}else if(strpos(mbw_get_board_item("fn_agent"),"d_")===0){		//Web 접속글				
+						//$add_end_icon		= $add_end_icon.' <img class="list-i-img" alt="img" src="'.MBW_SKIN_URL.'images/icon_image.gif" />';
+					}
+				}else if(mbw_get_param("list_type")=="calendar"){
+					//최근글일 경우 아이콘 표시					
+					if(mbw_get_timestamp()-(60*60*24)<$write_date){
+						$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
+					}
 				}
 
 				if(!empty($data["onclick"])){
@@ -120,7 +131,8 @@ if(!function_exists('mbw_get_list_template')){
 				if(empty($data["img_width"])) $data["img_width"]			= "50px";
 				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
 
-				if($data["type"]=="title_img" && $file_name!=""){
+				if($data["type"]=="title_img" && $file_name!="" && intval(mbw_get_board_item("fn_is_secret"))!=1){
+
 					$index1			= strpos($file_name,"_")+1;
 					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
 					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
@@ -138,7 +150,7 @@ if(!function_exists('mbw_get_list_template')){
 					if(mbw_get_param("list_type")=="list"){
 						$reg_date		= mbw_get_board_item("fn_reg_date");
 					
-						if( strpos($reg_date, date("Y-m-d", time())) !== false){
+						if( strpos($reg_date, date("Y-m-d", mbw_get_timestamp())) !== false){
 							$reg_date	= substr($reg_date,11,5);
 						}else{
 							$reg_date	= substr($reg_date,0,10);
@@ -224,7 +236,7 @@ if(!function_exists('mbw_get_view_template')){
 
 			if(!empty($data["type"])){
 				if($data["type"]=='title'){
-					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;">'.mbw_get_board_item('fn_reg_date').'</span>';
+					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
 				}else if($data["type"]=='content'){
 					$template_start	.= '<span>'.$data["value"].'</span>';
 				}else if($data["type"]=='category1'){				

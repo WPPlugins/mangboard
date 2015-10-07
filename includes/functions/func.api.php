@@ -133,15 +133,15 @@ if(!function_exists('mbw_set_api_params')){
 		if(isset($api_fields["fn_agent"]))		$send_data[$api_fields["fn_agent"]]				= $mb_vars["user_agent"];
 
 		if(mbw_get_param("mode")=="comment"){	
-			if(isset($api_fields["fn_reg_date"]))	$send_data[$api_fields["fn_reg_date"]]			= $mstore->get_current_time();
+			if(isset($api_fields["fn_reg_date"]))	$send_data[$api_fields["fn_reg_date"]]			= mbw_get_current_time();
 
 		}else{
 			if(strpos(mbw_get_param("board_action"),"modify")!==false){	
-				if(isset($api_fields["fn_modify_date"]))	$send_data[$api_fields["fn_modify_date"]]	= $mstore->get_current_time();
+				if(isset($api_fields["fn_modify_date"]))	$send_data[$api_fields["fn_modify_date"]]	= mbw_get_current_time();
 				if(isset($api_fields["fn_calendar_date"]) && mbw_get_param("calendar_date")=="") unset($send_data[$api_fields["fn_calendar_date"]]);
 			}else{
-				if(isset($api_fields["fn_reg_date"]))	$send_data[$api_fields["fn_reg_date"]]			= $mstore->get_current_time();
-				if(isset($api_fields["fn_modify_date"]))	$send_data[$api_fields["fn_modify_date"]]	= $mstore->get_current_time();
+				if(isset($api_fields["fn_reg_date"]))	$send_data[$api_fields["fn_reg_date"]]			= mbw_get_current_time();
+				if(isset($api_fields["fn_modify_date"]))	$send_data[$api_fields["fn_modify_date"]]	= mbw_get_current_time();
 
 				if(isset($api_fields["fn_calendar_date"])){
 					if(mbw_get_param("calendar_date")!=""){
@@ -151,7 +151,7 @@ if(!function_exists('mbw_set_api_params')){
 						}
 						$send_data[$api_fields["fn_calendar_date"]]	= date(mbw_get_option("date_format")." ".mbw_get_option("time_format"),strtotime($calendar_date));
 					}else{
-						$send_data[$api_fields["fn_calendar_date"]]	= $mstore->get_current_time();
+						$send_data[$api_fields["fn_calendar_date"]]	= mbw_get_current_time();
 					}
 				}
 			}
@@ -477,7 +477,7 @@ if(!function_exists('mbw_file_upload')){
 		$file_name				= "";
 		$file_count				= count($_FILES);
 		$uploadPath			= MBW_UPLOAD_PATH;
-		$datePath				= date("Y/m/d/");
+		$datePath				= date("Y/m/d/",mbw_get_timestamp());
 
 		if(!is_dir($uploadPath.$datePath)){
 			@mkdir($uploadPath.$datePath, 0707, true);
@@ -499,7 +499,7 @@ if(!function_exists('mbw_file_upload')){
 		if(isset($api_fields["fn_board_pid"]))			$send_data[$api_fields["fn_board_pid"]]						= $args["board_pid"];
 		if(isset($api_fields["fn_ip"]))						$send_data[$api_fields["fn_ip"]]								= $_SERVER["REMOTE_ADDR"];
 		if(isset($api_fields["fn_agent"]))				$send_data[$api_fields["fn_agent"]]								= $mb_vars["user_agent"];
-		if(isset($api_fields["fn_reg_date"]))		$send_data[$api_fields["fn_reg_date"]]								= $mstore->get_current_time();
+		if(isset($api_fields["fn_reg_date"]))		$send_data[$api_fields["fn_reg_date"]]								= mbw_get_current_time();
 
 		if(mbw_is_login()){
 			if(isset($api_fields["fn_user_pid"]))			$send_data[$api_fields["fn_user_pid"]]						= mbw_get_user("fn_pid");

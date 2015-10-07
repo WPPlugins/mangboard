@@ -18,12 +18,11 @@ function setCalendar(date){
 
 function sendCalendarDataHandler(response, state){	
 	if(response.state == "success"){
-
 		var calendar_nav		= "";
 		calendar_nav	= calendar_nav+'<div class="calendar-lnb">';
-		calendar_nav	= calendar_nav+'<span class="lnb-prev-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_year"]+'\')"><<</a></span><span class="lnb-prev-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_month"]+'\')"><</a></span>';
-		calendar_nav	= calendar_nav+'<span class="calendar-date-text">'+response.data["year"]+' <?php echo __MM("W_YEAR");?> '+response.data["month"]+' <?php echo __MM("W_MONTH");?></span>';
-		calendar_nav	= calendar_nav+'<span class="lnb-next-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_month"]+'\')">></a></span><span class="lnb-next-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_year"]+'\')">>></a></span>';
+		calendar_nav	= calendar_nav+'<span class="lnb-prev-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_year"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_left2.gif"></a></span><span class="lnb-prev-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_month"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_left.gif"></a></span>';
+		calendar_nav	= calendar_nav+'<span class="calendar-date-text">'+response.data["year"]+'<span class="lnb-year-text"><?php echo __MM("W_YEAR");?></span>'+response.data["month"]+'<span class="lnb-month-text"><?php echo __MM("W_MONTH");?></span></span>';
+		calendar_nav	= calendar_nav+'<span class="lnb-next-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_month"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_right.gif"></a></span><span class="lnb-next-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_year"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_right2.gif"></a></span>';
 		calendar_nav	= calendar_nav+'</div>';
 		
 		var calendar_data		= '<div class="calendar-box">'+calendar_nav+response.data["start"]+response.data["thead"]+response.data["tbody"]+response.data["end"]+'</div>';
@@ -101,6 +100,7 @@ function sendBoardListDataHandler(response, state)
 <div class="mb-style1 calendar-list">
 	<form name="<?php echo $mb_board_name;?>_form_board_search" id="<?php echo $mb_board_name;?>_form_board_search" method="post">
 	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
+	<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
 	<?php do_action('mbw_board_skin_search'); ?>
 		<div class="list-head">
 
@@ -119,6 +119,7 @@ function sendBoardListDataHandler(response, state)
 		<?php do_action('mbw_board_skin_header'); ?>
 		<form name="<?php echo $mb_board_name;?>_form_board_list" id="<?php echo $mb_board_name;?>_form_board_list" method="post">		
 		<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
+		<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
 		<input type="hidden" name="list_type" id="list_type" value="<?php echo mbw_get_param("list_type")?>" />
 		<input type="hidden" name="page" id="page" value="<?php echo mbw_get_param("page")?>" />
 		<input type="hidden" name="mode" id="mode" value="list" />
@@ -143,6 +144,7 @@ function sendBoardListDataHandler(response, state)
 
 					echo mbw_get_right_button("list");
 				?>
+			</div>
 		</div>
 		<?php } ?>
 

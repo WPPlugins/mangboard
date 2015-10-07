@@ -40,7 +40,8 @@ function mbw_latest_mb_basic_css(){
 
 if(!function_exists('mbw_get_latest_mb_basic')){
 	function mbw_get_latest_mb_basic($mode,$data){		
-		global $mdb,$mstore,$mb_admin_tables,$mb_fields;		
+		global $mdb,$mstore,$mb_admin_tables,$mb_fields;
+		$title_max_length		= 13;
 		
 		if(empty($data['name'])) return;
 		else $name			= str_replace('"','',$data['name']);
@@ -70,7 +71,7 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 		}
 		$latest_list		= $mdb->get_results("SELECT * FROM " . $table_name . $where_query." order by ".$board_field["fn_pid"]." DESC limit 0,".$list_size, ARRAY_A);
 
-		$latest_html	= '<div class="mb-board">';
+		$latest_html	= '<div>';
 		$latest_html	= $latest_html.'<div'.$div_style.' class="mb-latest mb-'.$mode.'">';
 		$latest_html	= $latest_html.'<div class="mb-latest-title">'.$name.'</div>';
 
@@ -80,8 +81,12 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 
 		if(!empty($latest_list)){
 			foreach($latest_list as $latest_item){
+				$post_title		= mbw_htmlspecialchars_decode($latest_item[$board_field["fn_title"]]);
+				if(mb_strlen($post_title)>$title_max_length){
+					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
+				}
 				$latest_html	= $latest_html.'<tr><td>';
-				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.$latest_item[$board_field["fn_title"]].'"><span>'.$latest_item[$board_field["fn_title"]].'</span></a>';
+				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.$latest_item[$board_field["fn_title"]].'"><span>'.mbw_htmlspecialchars($post_title).'</span></a>';
 				$latest_html	= $latest_html.'</td></tr>';
 			}
 		}else{
@@ -156,7 +161,7 @@ class mbw_latest_mb_basic extends WP_Widget {
 			$list_size = count($mbw_list);
 			$option_html			= "";
 			$board_names			= array();
-			$title_max_length		= 15;
+			$title_max_length		= 13;
 			
 			for ($i = 0; $i < $list_size; $i++) {
 				$post_content		= $mbw_list[$i]->post_content;
@@ -168,7 +173,7 @@ class mbw_latest_mb_basic extends WP_Widget {
 				$board_name		= str_replace('"','',substr($post_content,$index1,$index2-$index1));				 
 
 				if(mb_strlen($post_title)>$title_max_length){
-					$post_title		= mb_substr($post_title, 0, $title_max_length)."..";
+					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
 				}
 				$post_title			= $post_title.' ['.$board_name.']';
 				
