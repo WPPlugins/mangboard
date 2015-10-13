@@ -56,7 +56,7 @@ $mb_options				= array("locale"=>get_locale(),		//ko_KR, en_US   (DB에서 설�
 										"make_img_small_size"=>"120",			//지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 ("field":"fn_image_path","size":"small") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴
 										"make_img_middle_size"=>0,			// 0 또는 "" 설정될 경우 이미지를 생성하지 않음
 
-										"manager_level"=>6,
-										"admin_level"=>8	// 관리자 레벨 설정(필터, 업로드 용량, 복사 방지 등 일부 제한기능 예외 적용됨)
+										"manager_level"=>7,
+										"admin_level"=>10	// 관리자 레벨 설정(필터, 업로드 용량, 복사 방지 등 일부 제한기능 예외 적용됨)
 										);
 ?>

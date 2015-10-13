@@ -183,6 +183,12 @@
 				<?php 
 					echo "if(value['secret_type']!='lock'){";
 
+						if(mbw_get_board_option("fn_use_comment_vote_good") == 1) 
+							echo "if(reply_class=='') comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Vote_Good","add_name"=>"('+value['".$mb_fields["select_comment"]["fn_vote_good_count"]."']+')","onclick"=>"sendCommentData(\'vote_good\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default  btn-cmt btn-vote-good"))."';" ;
+						
+						if(mbw_get_board_option("fn_use_comment_vote_bad") == 1)
+							echo "if(reply_class=='') comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Vote_Bad","add_name"=>"('+value['".$mb_fields["select_comment"]["fn_vote_bad_count"]."']+')","onclick"=>"sendCommentData(\'vote_bad\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default btn-cmt btn-vote-bad"))."';" ;		
+
 						echo "if(value['mode']=='list'){";
 							echo "comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"View","onclick"=>"moveViewPage('+value[fn_parent_pid]+',\'".mbw_get_param("board_name")."\',\'".mbw_get_param("page")."\')","class"=>"btn btn-default btn-cmt btn-modify"))."'; " ;
 						echo "}";
@@ -195,19 +201,13 @@
 
 						echo "if(value['modify_type']=='user' || value['modify_type']=='guest' ){";
 							echo "comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Modify","onclick"=>"showCommentForm(\'modify\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default btn-cmt btn-modify"))."'; " ;
-						echo "}";
-
-						
+						echo "}";						
 
 						echo "if(reply_class=='' && (value['reply_type']=='user' || value['reply_type']=='guest')){";
 							echo "comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Comment_Reply","onclick"=>"showCommentForm(\'reply\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default btn-cmt btn-reply"))."';" ;
 						echo "}";
-
-						if(mbw_get_board_option("fn_use_comment_vote_good") == 1) 
-							echo "if(reply_class=='') comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Vote_Good","add_name"=>"('+value['".$mb_fields["select_comment"]["fn_vote_good_count"]."']+')","onclick"=>"sendCommentData(\'vote_good\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default  btn-cmt btn-vote-good"))."';" ;
 						
-						if(mbw_get_board_option("fn_use_comment_vote_bad") == 1)
-							echo "if(reply_class=='') comment_item	= comment_item+'".mbw_get_btn_template(array("name"=>"Vote_Bad","add_name"=>"('+value['".$mb_fields["select_comment"]["fn_vote_bad_count"]."']+')","onclick"=>"sendCommentData(\'vote_bad\','+value[fn_pid]+','+select_index+')","class"=>"btn btn-default btn-cmt btn-vote-bad"))."';" ;			
+
 					echo "}";
 						
 				?>

@@ -258,7 +258,8 @@ function getPostcode(type) {
 				fullAddr += (extraAddr !== "" ? " ("+ extraAddr +")" : "");
 			}
 
-			document.getElementById(type+"_postcode").value = data.postcode1+"-"+data.postcode2;
+			//document.getElementById(type+"_postcode").value = data.postcode1+"-"+data.postcode2;
+			document.getElementById(type+"_postcode").value = data.zonecode;
 			document.getElementById(type+"_address1").value = fullAddr;
 			jQuery("#"+type+"_address2").focus();
 		}

@@ -335,7 +335,7 @@
     		sUploadURL;
     	
 		//sUploadURL= 'file_uploader_html5.php'; 	//upload URL
-		sUploadURL= "../../../../../../../../wp-admin/admin-ajax.php?mode=html5&action=mb_uploader";
+		sUploadURL= "../../../../../../../../wp-admin/admin-ajax.php?mode=html5&action=mb_uploader";		//mangboard wp edit
     	
     	//파일을 하나씩 보내고, 결과를 받음.
     	for(var j=0, k=0; j < nImageInfoCnt; j++) {
@@ -391,7 +391,12 @@
 	    	for (var i = 0; i < aTemp.length ; i++){
 	    		if( !!aTemp[i] && aTemp[i] != "" && aTemp[i].indexOf("=") > 0){
 	    			aSubTemp = aTemp[i].split("=");
-	    			htTemp[aSubTemp[0]] = aSubTemp[1];
+					//mangboard wp edit
+					if(typeof(aSubTemp[2])==='undefined'){
+						htTemp[aSubTemp[0]] = aSubTemp[1];
+					}else{
+						htTemp[aSubTemp[0]] = aSubTemp[1]+"="+aSubTemp[2];
+					}	    			
 	    		}
 	 		}
  		}catch(e){}
@@ -480,7 +485,7 @@
  	function callFileUploader (){
  		oFileUploader = new jindo.FileUploader(jindo.$("uploadInputBox"),{
  			//sUrl  : location.href.replace(/\/[^\/]*$/, '') + '/file_uploader.php',	//샘플 URL입니다.
-			sUrl  : "../../../../../../../../wp-admin/admin-ajax.php?mode=basic&action=mb_uploader",			
+			sUrl  : "../../../../../../../../wp-admin/admin-ajax.php?mode=basic&action=mb_uploader",			//mangboard wp edit
  	        sCallback : location.href.replace(/\/[^\/]*$/, '') + '/callback.html',	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
  	    	sFiletype : "*.jpg;*.png;*.bmp;*.gif",						//허용할 파일의 형식. ex) "*", "*.*", "*.jpg", 구분자(;)	
  	    	sMsgNotAllowedExt : 'JPG, GIF, PNG, BMP 확장자만 가능합니다',	//허용할 파일의 형식이 아닌경우에 띄워주는 경고창의 문구

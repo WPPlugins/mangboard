@@ -36,7 +36,7 @@ function mbw_filter_board_item($item,$data=null){
 
 			if(!empty($img_path)){
 				if(mbw_get_param("mode")!="list" || mbw_get_param("list_type")!="gallery"){		//갤러리 리스트가 아닐경우에만 회원 썸네일 표시
-					$add_icon1			= '<img style="vertical-align:middle;max-width:20px;max-height:20px;" src="'.$img_path.'" /> ';
+					$add_icon1			= '<img class="radius-3" style="vertical-align:middle;max-width:20px;max-height:20px;" src="'.$img_path.'" /> ';
 					$item["value"]				= $add_icon1.$item["value"];
 				}
 			}			

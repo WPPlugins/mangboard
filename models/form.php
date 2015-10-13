@@ -33,7 +33,7 @@ $desktop_model['view']		= '
 {"field":"fn_user_name","name":"이름","width":"200px","class":"user_name"},
 {"field":"fn_email","name":"이메일","width":"200px","class":""},
 {"field":"file_download","name":"첨부파일","width":"100px","type":"file_download","class":"file-download"},
-{"field":"fn_content","name":"내용","width":"60px","type":"content","td_class":"content-box","colspan":"2"},
+{"field":"fn_content","name":"내용","width":"60px","type":"content","td_class":"content-box text-left","colspan":"2"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 

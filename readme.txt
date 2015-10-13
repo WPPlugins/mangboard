@@ -4,11 +4,11 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 제공하는 한국형 게시판 플러그인입니다)
+Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능을 제공하는 한국형 게시판 플러그인입니다)
 
 == Description ==
 
@@ -34,18 +34,68 @@ Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 �
 
 == Installation ==
 
+**Mang Board Installation (Korean)**
+
+* 플러그인 압축파일을 다운로드 받아 워드프레스 “/wp-content/plugins” 폴더에 업로드 합니다
+* “/wp-content/plugins/mangboard” 폴더가 보이시면 워드프레스 설치된 플러그인 목록에 나타납니다
+* 워드프레스 관리자 화면에서 “플러그인>설치된 플러그인” 목록에서 “Mang Board WP” 플러그인을 찾아 활성화 버튼을 클릭합니다
+* 왼쪽에 있는 워드프레스 관리자 메뉴에서 “Mang Board” 메뉴가 보이시면 설치가 정상적으로 완료 되었습니다
+
+**Mang Board Installation (English)**
+
 * Upload the entire "mangboard" folder to the "/wp-content/plugins/" directory.
 * Activate the plugin through the 'Plugins' menu in WordPress.
 
- 
+
+== Frequently Asked Questions ==
+
+= Mang Board 라이센스는 어떻게 되나요? =
+
+* 상업적, 비상업적 용도에 상관없이 무료 사용 가능
+* 스킨 및 플러그인 등에는 제작자마다 개별적인 라이센스 적용 가능 
+* 기타 문제 발생시 GPL2 라이센스 내용 준수(http://www.gnu.org/licenses/gpl-2.0.html)
+
+= Mang Board 설치에 필요한 서버 환경은 어떻게 되나요? =
+
+* WordPress 3.8 or greater
+* PHP version 5.2.4 or greater
+* MySQL version 5.0 or greater
+
+= Mang Board 회원 권한 설정은 어떻게 되나요? =
+
+* 비회원 : Level 0
+* 회원 : Level 1~10
+* 관리자 : Level 10
+
+= Mang Board 동시 로그인을 지원하지 않나요? =
+
+네, 망보드는 보안을 위해 동시 로그인을 지원하지 않습니다. (한개의 브라우져에서 로그인한 상태에서 기타 다른 브라우져 또는 모바일에서 로그인을 하면 기존에 브라우져에서는 로그인 정보가 정상적으로 동작하지 않습니다)
+
+= Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
+
+*  “Mangboard>게시판 관리” 메뉴를 클릭하고 “게시판 추가” 버튼을 클릭합니다
+*  게시판 이름을 입력하고 기타 게시판 옵션들을 설정하고 “확인” 버튼을 클릭해서 게시판을 추가 합니다 ( 게시판 이름만 필수 입력 )
+*  게시판 목록에 추가된 게시판의 이름과 워드프레스 페이지에 추가할 수 있는 Shortcode 가 나타납니다
+*  원하는 형태의 Shortcode를 복사한 다음 관리자 메뉴 “페이지>새 페이지 추가” 메뉴를 클릭합니다
+*  페이지 제목을 입력하고 복사한 Shortcode를 에디터 텍스트 영역에 복사한 다음 “공개하기” 버튼을 클릭하면 망보드 게시판이 워드프레스 페이지에 등록됩니다
+*  등록된 페이지를 홈페이지 메뉴에 추가합니다
+
+
 == Screenshots == 
 
-1. Board Skin
-2. Gallery Skin
-3. Calendar SKin
+1. Mang Board > Board Skin
+2. Mang Board > Gallery Skin
+3. Mang Board > Calendar SKin
 
 
 == Changelog ==
+
+
+= 1.1.0 =
+* 자료실 스킨 리스트 제목 앞에 카테고리 표시 기능 추가
+* bbs_skin 아이콘 수정 및 CSS 수정
+* 일부 테마에서 로그아웃 안되는 버그 수정 (snu2han님 감사합니다)
+* minor bug 수정
 
 = 1.0.9 =
 * 시간대 : UTC+9 시간 설정시 시간 오류 수정 (snu2han님 감사합니다)
@@ -101,4 +151,4 @@ Mang Board is bulletin board (Homepage 제작에 필요한 다양한 기능을 �
 * 테스트 코드 삭제
 
 = 1.0.0 =
-* Release (2015.09.01)
+* Mang Board WP Release (2015.09.01)

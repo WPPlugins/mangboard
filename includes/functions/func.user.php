@@ -75,32 +75,36 @@ if(!function_exists('mbw_set_wp_user_data')){
 
 				if($user_check==0 && function_exists('wp_get_current_user')){
 					$user																				= wp_get_current_user();
-					$send_data[$field["fn_wp_user_pid"]]					= $user->data->ID;
-					$send_data[$field["fn_user_id"]]						= $user->data->user_login;
-					$send_data[$field["fn_user_email"]]					= $user->data->user_email;
-					if(!empty($user->data->user_email))
-						$send_data[$field["fn_reg_mail"]]					= 1;
+					if(!empty($user->data->user_login)){
+						$send_data[$field["fn_wp_user_pid"]]					= $user->data->ID;
+						$send_data[$field["fn_user_id"]]							= $user->data->user_login;
+						$send_data[$field["fn_user_email"]]						= $user->data->user_email;
+						if(!empty($user->data->user_email))
+							$send_data[$field["fn_reg_mail"]]					= 1;
 
-					if(mbw_is_admin_page()) $send_data[$field["fn_user_level"]]	= 10;
+						if(mbw_is_admin_page()) $send_data[$field["fn_user_level"]]	= 10;
 
-					$send_data[$field["fn_user_platform"]]				= "wp";
-					$send_data[$field["fn_user_name"]]					= $user->data->display_name;
-					$send_data[$field["fn_user_picture"]]					= $user->data->user_url;
-					$send_data[$field["fn_passwd"]]						= $user->data->user_pass;
-					$send_data[$field["fn_user_auth_key"]]				= mbw_get_user_auth_key();
-					$send_data[$field["fn_reg_date"]]						= mbw_get_current_time();
-					$send_data[$field["fn_last_login"]]						= mbw_get_current_time();
-					$send_data[$field["fn_user_access_token"]]			= mbw_generate_access_token();
+						$send_data[$field["fn_user_platform"]]					= "wp";
+						$send_data[$field["fn_user_name"]]						= $user->data->display_name;
+						$send_data[$field["fn_user_homepage"]]				= $user->data->user_url;
+						$send_data[$field["fn_user_picture"]]					= get_user_meta( $user->data->ID, "mb_thumbnail", true );
 
-					$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
-					mbw_analytics("today_join");
+						$send_data[$field["fn_passwd"]]							= $user->data->user_pass;
+						$send_data[$field["fn_user_auth_key"]]					= mbw_get_user_auth_key();
+						$send_data[$field["fn_reg_date"]]						= mbw_get_current_time();
+						$send_data[$field["fn_last_login"]]						= mbw_get_current_time();
+						$send_data[$field["fn_user_access_token"]]			= mbw_generate_access_token();
 
-					$log_type																					= "join";
-					if(intval(mbw_get_option("user_join_point"))>0) $point_type			= $log_type;
+						$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
+						mbw_analytics("today_join");
+
+						$log_type																					= "join";
+						if(intval(mbw_get_option("user_join_point"))>0) $point_type			= $log_type;
+					}
 					
 				}else{
 					$log_type																					= "login";
-					$user_data					= $mdb->get_row($mdb->prepare("select ".$field["fn_last_login"].",".$field["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$field["fn_user_id"]."`=%s",$user_id),ARRAY_A);
+					$user_data						= $mdb->get_row($mdb->prepare("select ".$field["fn_last_login"].",".$field["fn_login_count"]." from `".$mb_admin_tables["users"]."` where `".$field["fn_user_id"]."`=%s",$user_id),ARRAY_A);
 					if(!empty($user_data)){
 						$user_last_login			= $user_data[$field["fn_last_login"]];
 						$user_login_count		= intval($user_data[$field["fn_login_count"]]);
@@ -110,10 +114,19 @@ if(!function_exists('mbw_set_wp_user_data')){
 								$point_type			= $log_type;
 							}
 						}
+						if($user_mode=="WP" && function_exists('wp_get_current_user')){
+							$user															= wp_get_current_user();
+							if(!empty($user->data->user_email)){
+								$send_data[$field["fn_user_email"]]					= $user->data->user_email;
+								$send_data[$field["fn_reg_mail"]]					= 1;
+							}
+							if(!empty($user->data->display_name)) $send_data[$field["fn_user_name"]]					= $user->data->display_name;
+							if(!empty($user->data->user_pass)) $send_data[$field["fn_passwd"]]								= $user->data->user_pass;
+						}
 
 						//마지막 로그인 시간 수정
 						$send_data[$field["fn_last_login"]]									= mbw_get_current_time();
-						$send_data[$field["fn_user_auth_key"]]							= mbw_get_user_auth_key();
+						$send_data[$field["fn_user_auth_key"]]								= mbw_get_user_auth_key();
 						$send_data[$field["fn_login_count"]]								= $user_login_count+1;										
 						$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
 						$where_data[$field["fn_user_id"]]									= $user_id;
@@ -229,7 +242,9 @@ if(!function_exists('mbw_get_user_url')){
 
 if(!function_exists('mbw_get_level_item')){
 	function mbw_get_level_item($level){
-		return "[".$level."]";
+		$level_icon		= 'images/icon_level'.$level.'.gif';
+		if(is_file(MBW_SKIN_PATH.$level_icon)) return ' <img class="user-i-level level-'.$level.'" src="'.MBW_SKIN_URL.$level_icon.'" />';
+		else return "[".$level."]";
 	}
 }
 

@@ -104,7 +104,7 @@ if(!function_exists('mbw_init_item_data')){
 				$data["value"]			= "";
 		}
 		
-		if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && empty($data["value"]) && isset($data["default"])) $data["value"]		=  $data["default"];
+		if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && $data["value"]=="" && isset($data["default"])) $data["value"]		=  $data["default"];
 
 		$data["mb_data"]	= "init";
 		return $data;
@@ -376,13 +376,13 @@ if(!function_exists('mbw_get_list_setup_data')){
 				else $item_type		= "";
 
 				if(empty($data["th_style"])) $data["th_style"]		= "";
-				if(empty($data["class_c"])) $data["class_c"]		= "";
+				if(empty($data["col_class"])) $data["col_class"]		= "";
 				if(empty($data["th_class"])) $data["th_class"]		= "";
 				
 				if($item_display!="hide" && $item_display!="none" && $item_type!="none" && $item_type!="search"){
 					if(!empty($data["responsive"])){
 						$data["responsive"]		= " ".$data["responsive"];
-						$data["class_c"]		= $data["class_c"].$data["responsive"];
+						$data["col_class"]		= $data["col_class"].$data["responsive"];
 						$data["th_class"]		= $data["th_class"].$data["responsive"];
 					}
 
@@ -393,15 +393,15 @@ if(!function_exists('mbw_get_list_setup_data')){
 						$order_type		= "desc";
 					}
 
-					if(!empty($data["class_c"])) $data["class_c"]		= ' class="'.trim($data["class_c"]).'"';
+					if(!empty($data["col_class"])) $data["col_class"]		= ' class="'.trim($data["col_class"]).'"';
 					if($data["field"]==mbw_get_param("order_by") && !empty($data["th_class"])) $data["th_class"]		= $data["th_class"].' order-'.$order_type;
 					if(!empty($data["th_class"])) $data["th_class"]		= ' class="'.trim($data["th_class"]).'"';				
 
 
 					if($data["width"]!="" && $data["width"]!="*")
-						$template_list_width	.= '<col style="width:'.$data["width"].'"'.$data["class_c"].' />';
+						$template_list_width	.= '<col style="width:'.$data["width"].'"'.$data["col_class"].' />';
 					else
-						$template_list_width	.= '<col'.$data["class_c"].' />';						
+						$template_list_width	.= '<col'.$data["col_class"].' />';						
 
 					if(isset($data["order"]) && ($data["order"]=="false" || $data["order"]=="0")){
 						$template_list_title	.= '<th scope="col"'.$data["th_class"].__STYLE($data["th_style"]).'><span>'.$data["name"].'</span></th>';

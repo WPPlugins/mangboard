@@ -1,7 +1,7 @@
 <?php
 
-$mb_board_upload_files			= array("jpg","jpeg","png","gif","zip","ppt","xls","doc","pptx","xlsx","docx","pdf","hwp","psd","ai","mp3");
-$mb_image_upload_files			= array("jpg","jpeg","png","gif");
+$mb_board_upload_files			= array("jpg","jpeg","png","gif","bmp","zip","ppt","xls","doc","pptx","xlsx","docx","pdf","hwp","psd","ai","mp3");
+$mb_image_upload_files			= array("jpg","jpeg","png","gif","bmp");
 $mb_words								= array();
 $mb_languages						= array();
 

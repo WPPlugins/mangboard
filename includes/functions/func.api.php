@@ -465,7 +465,7 @@ if(!function_exists('mbw_check_api_file')){
 
 
 if(!function_exists('mbw_file_upload')){
-	function mbw_file_upload($args){
+	function mbw_file_upload($args,$html5_file=array()){
 		mbw_add_trace("mbw_file_upload");
 		global $mstore,$mdb;
 		global $mb_fields,$mb_admin_tables,$mb_board_table_name;
@@ -482,12 +482,12 @@ if(!function_exists('mbw_file_upload')){
 		if(!is_dir($uploadPath.$datePath)){
 			@mkdir($uploadPath.$datePath, 0707, true);
 			@chmod($uploadPath.$datePath, 0707);
-		}		
+		}
 
 		if($args["type"]=="editor"){
 			if(isset($api_fields["fn_is_download"]))		$send_data[$api_fields["fn_is_download"]]				= "0";
-			$check_ext		= $mb_image_upload_files;
-			$file_sequence		= 1000;			
+			$check_ext			= $mb_image_upload_files;
+			$file_sequence		= 1000;
 		}else{
 			if(isset($api_fields["fn_is_download"]))		$send_data[$api_fields["fn_is_download"]]				= "1";
 			$check_ext		= $mb_board_upload_files;
@@ -537,12 +537,13 @@ if(!function_exists('mbw_file_upload')){
 						if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
 						if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_data["type"];
 						if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $datePath.mbw_get_file_name($file_pid,$file_name);
+
+						$file_name				= mbw_get_file_name($file_pid,$file_name);
+						@move_uploaded_file($file_tmp, $uploadPath.$datePath.$file_name);
+						@chmod($uploadPath.$datePath.$file_name, 0707);
 						
 						$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);
-						mbw_analytics("today_upload");
-						$file_name		= mbw_get_file_name($file_pid,$file_name);
-						@move_uploaded_file($file_tmp, $uploadPath.$datePath.$file_name);
-						@chmod($file_tmp, $uploadPath.$datePath.$file_name, 0707);
+						mbw_analytics("today_upload");						
 
 						$img_small_size		= mbw_get_option("make_img_small_size");
 						$img_middle_size		= mbw_get_option("make_img_middle_size");
@@ -554,6 +555,49 @@ if(!function_exists('mbw_file_upload')){
 				}
 			}
 			return $file_pid-1;
+		}else if(!empty($html5_file)){
+			if(mbw_get_param("board_action") == "modify"){
+				$file_sequence		= intval($mdb->get_var("select ".$api_fields["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."='".$send_data[$api_fields["fn_board_pid"]]."' and ".$mb_fields["files"]["fn_table_name"]."='".$send_data[$api_fields["fn_table_name"]]."' ORDER BY ".$api_fields["fn_file_sequence"]." DESC limit 1"))+1;
+			}
+			$file_data			= file_get_contents("php://input");
+			$file_name			= str_replace("\0", "", rawurldecode($html5_file['file_name']));
+			$file_size			= $html5_file["file_size"];			
+			$limit_size			= intval(mbw_get_option("upload_file_size"))*1024*1000;				
+
+			$name_array		= explode('.',$file_name);
+			if(count($name_array)==1) return false;
+			$file_ext				= strtolower(array_pop($name_array));
+
+			if(!in_array($file_ext, $check_ext)){
+				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+				return false;
+			}else if($file_size>$limit_size){
+				mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+				return false;
+			}else{
+				if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]							= $file_pid;
+				if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]				= $file_name;
+				if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
+				if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
+				if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $html5_file["file_type"];
+				if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $datePath.mbw_get_file_name($file_pid,$file_name);
+
+				$file_name				= mbw_get_file_name($file_pid,$file_name);				
+				if(file_put_contents($uploadPath.$datePath.$file_name, $file_data)){
+					@chmod($uploadPath.$datePath.$file_name, 0707);
+					$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);
+					mbw_analytics("today_upload");					
+
+					$img_small_size		= mbw_get_option("make_img_small_size");
+					$img_middle_size		= mbw_get_option("make_img_middle_size");
+					if(!empty($img_small_size)) mbw_create_image($uploadPath.$datePath.$file_name,"small"); 
+					if(!empty($img_middle_size)) mbw_create_image($uploadPath.$datePath.$file_name,"middle"); 					
+				}else{
+					return false;
+				}
+				return $datePath.$file_name;
+			}			
+			return false;
 		}else if(!empty($_POST["img64"])){
 			$file_prefix			= "HE";
 			$file_name			= $file_prefix.$args["board_pid"].".jpg";

@@ -101,6 +101,8 @@ function sendBoardListDataHandler(response, state)
 	<form name="<?php echo $mb_board_name;?>_form_board_search" id="<?php echo $mb_board_name;?>_form_board_search" method="post">
 	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
 	<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
+	<input type="hidden" name="order_by" id="order_by" value="<?php echo mbw_get_param("order_by")?>" />
+	<input type="hidden" name="order_type" id="order_type" value="<?php echo mbw_get_param("order_type")?>" />
 	<?php do_action('mbw_board_skin_search'); ?>
 		<div class="list-head">
 

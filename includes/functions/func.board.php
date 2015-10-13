@@ -1,5 +1,5 @@
 <?php
-
+ 
 if(!function_exists('mbw_hash_password')){
 	function mbw_hash_password($password){
 		global $wp_hasher;
@@ -127,7 +127,10 @@ if(!function_exists('mbw_set_params')){
 					$mstore->check_post_param();
 				}
 				
-				if(mbw_get_param("redirect_to")!="") mbw_set_param("redirect_to",wp_validate_redirect(mbw_get_param("redirect_to"), mbw_check_url(MBW_SITE_URL)));
+				if(mbw_get_param("redirect_to")!=""){
+					if(function_exists('wp_validate_redirect'))
+						mbw_set_param("redirect_to",wp_validate_redirect(mbw_get_param("redirect_to"), mbw_check_url(MBW_SITE_URL)));
+				}
 				
 				if(mbw_get_param("board_name")!="")
 					mbw_set_board_params();

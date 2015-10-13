@@ -15,20 +15,27 @@ $datePath			= date("Y/m/d/",mbw_get_timestamp());
 $file_pid				= "";
 
 if($mode=="html5"){
-	$file_data	= file_get_contents("php://input");
-	$file_name	= str_replace("\0", "", rawurldecode($_SERVER["file_name"]));
-	$file_size	= $_SERVER["file_size"];
-	$file_type	= $_SERVER["file_type"];
 
-	$newPath = $uploadPath.iconv("utf-8", "cp949", $file_name);
-		
-	if(file_put_contents($newPath, $file_data)) {
-		$sFileInfo .= "&bNewLine=true";
-		$sFileInfo .= "&sFileName=".$file_name;
-		$sFileInfo .= "&sFileURL=".mbw_get_image_url($datePath.mbw_get_file_name($file_pid,$file_name));
-		echo $sFileInfo;
+	$sFileInfo = '';
+	$headers = array();	 
+	foreach($_SERVER as $k => $v) {
+		if(substr($k, 0, 9) == "HTTP_FILE") {
+			$k = substr(strtolower($k), 5);
+			$headers[$k] = $v;
+		} 
+	}
+	if(!empty($headers)){
+		$file_name		= str_replace("\0", "", rawurldecode($headers['file_name']));
+		$file_path		= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
 
-		$datePath.mbw_get_file_name($pid,$name);
+		if(!empty($file_path)){
+			$sFileInfo .= "&bNewLine=true";
+			$sFileInfo .= "&sFileName=".$file_name;
+			$sFileInfo .= "&sFileURL=".mbw_get_image_url("path",$file_path);
+			echo $sFileInfo;
+		}else{
+			echo "NOTALLOW_".$file_name;
+		}
 	}
 }else if($mode=="flash"){
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {

@@ -1,5 +1,6 @@
 @charset "utf-8"; 
 
+.mb-board div form {font-size:12px; line-height:1.5em;}
 .mb-board div table {width:100%;table-layout:fixed; word-break:break-all;font-size:12px; line-height:1.5em;border-collapse: collapse;border:none;background:none;margin:0; padding:0;}
 .mb-board div table th {font-weight:bold;vertical-align:middle !important;text-align:left;border:0 none !important;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
 .mb-board div table tr {border:0 none !important;margin: 0 !important; padding: 0;overflow:hidden;}
@@ -35,20 +36,21 @@
 /* list style start */
 .mb-style1 .search-field{display:inline-block !important;}
 .mb-style1 .search-text{width:130px !important;}
-
-
+.mb-style1 .user-i-level, .mb-style1 .list-i-new,
+.mb-style1 .list-i-img, .mb-style1 .list-i-file, .mb-style1 .list-i-secret{padding-bottom:2px;}
 
 
 /* board list style*/
 .board-list .table-list{border-top:solid 2px #dbdbdb !important;} 
-
 .board-list .table-list th {text-align:center !important;padding:8px 0px 7px !important;}
 .board-list .table-list td {text-align:center;padding:8px 0px 7px !important;}
 .board-list .table-list td.text-left {padding-left:5px !important;}
 .board-list .table-list td.text-right {padding-right:5px !important;}
 .board-list .table-list td .cmt-count {font-size:10px;color:#AAA;}
 .board-list .table-list .open_box td{text-align:left;padding:10px;}
+.board-list .table-list .category1-text{color:#999;}
 .board-list .table-list td .notice {font-weight:bold;color:#777;}
+
 
 /* gallery list style*/
 .gallery-list .gallery-list-head{border-top:solid 2px #dbdbdb !important;padding-bottom:5px !important;} 
@@ -147,6 +149,7 @@
 /* tab button style start */
 .mb-board .tab-menu-off{display:inline-block;min-width:80px;min-height:28px;padding-top:2px;border:solid 1px #dbdbdb;text-align:center !important;}
 .mb-board .tab-menu-on{display:inline-block;min-width:80px;min-height:28px;padding-top:2px;border:solid 1px #dbdbdb;text-align:center !important;background-color:#888 !important;color:#FFF !important;}
+.mb-board button.tab-menu-on:hover{background-color:#888 !important;}
 .mb-board .tab-menu-on span{color:#FFF !important;}
 /* tab button style end */
 
