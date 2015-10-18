@@ -213,6 +213,9 @@ if(mbw_get_param("board_action")=="modify"){
 		//선택된 게시물의 파일 복사
 		if(true){
 			$file_field		= $mb_fields["files"];
+			if(mbw_get_param("board_action")=="multi_copy"){
+				$mdb->query($mdb->prepare( "UPDATE ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_link_count"]."=".$mb_fields["files"]["fn_link_count"]."+1 WHERE `".$file_field["fn_board_pid"]."` in (".implode(",",$pid_format).") and ".$file_field["fn_table_name"]."='".$mb_board_table_name."' order by ".$file_field["fn_pid"]." asc", $pid_array));
+			}
 			$file_pid			= intval($mdb->get_var("select ".$file_field["fn_pid"]." from `".$mb_admin_tables["files"]."` ORDER BY ".$file_field["fn_pid"]." DESC limit 1"))+1;
 			$select_query	= $mdb->prepare( "SELECT * FROM ".$mb_admin_tables["files"]." WHERE `".$file_field["fn_board_pid"]."` in (".implode(",",$pid_format).") and ".$file_field["fn_table_name"]."='".$mb_board_table_name."' order by ".$file_field["fn_pid"]." asc", $pid_array);
 			$file_items		= $mdb->get_results($select_query,ARRAY_A);

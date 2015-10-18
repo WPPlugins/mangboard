@@ -211,7 +211,7 @@ function hideInfoBox() {
 }
 
 function hidePopupBox() {	
-	jQuery(".input_focus").removeClass("input_focus");
+	jQuery(".input-focus").removeClass("input-focus");
 	jQuery("#mb_pop_confirm").hide();
 	jQuery("#mb_pop_bg").hide();
 }
@@ -223,7 +223,7 @@ function showAlertCallback(code,target_name) {
 }
 
 function hidePopupAlert(code,target_name) {
-	if(typeof(code)!=='undefined'){
+	if(typeof(code)!=='undefined' && code!=='undefined'){
 		if(code.substr(0,2)=="12"){	//입력 관련 에러일 경우 포커스 설정
 			
 			var target;
@@ -233,14 +233,16 @@ function hidePopupAlert(code,target_name) {
 			}else{
 				target		= document.getElementsByName(target_name);
 			}
-			jQuery(".input_focus").removeClass("input_focus");
+			jQuery(".input-focus").removeClass("input-focus");
 
 			if(typeof(target)!=='undefined'){
-				jQuery(target).addClass("input_focus");
+				jQuery(target).addClass("input-focus");
 				jQuery(target).focus();
 			}
 		}
-	}	
+	}else{
+		jQuery(".input-focus").focus();
+	}
 	jQuery("#mb_pop_alert").hide();
 	if(jQuery("#mb_pop_confirm").css('display')=='none') jQuery("#mb_pop_bg").hide();
 }

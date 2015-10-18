@@ -6,7 +6,7 @@ $desktop_model['version']	= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
-{"field":"fn_user_id","name":"ID","width":"","width":"100px","mobile_width":"70px","link":"view"},
+{"field":"fn_user_id","name":"아이디","width":"","width":"100px","mobile_width":"70px","link":"view"},
 {"field":"fn_user_name","name":"이름","width":"100px","mobile_width":"70px","type":"view"},
 {"field":"fn_user_level","name":"레벨","width":"30px"},
 {"field":"fn_user_group","name":"그룹","width":"50px","responsive":"mb-hide-mobile mb-hide-tablet"},
@@ -23,7 +23,7 @@ $desktop_model['list']		= '
 
 $desktop_model['view']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"15%,*","mobile_width":"90px,*","class":"table table-view"},
-{"field":"fn_user_id","name":"회원 ID","width":"300px"},
+{"field":"fn_user_id","name":"아이디","width":"300px"},
 {"field":"fn_user_name","name":"이름","width":"300px","type":"view"},
 {"field":"fn_user_state","name":"상태 메시지","width":"300px"},
 {"field":"fn_user_level","name":"레벨","width":"300px"},
@@ -57,7 +57,7 @@ $desktop_model['view']		= '
 
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"회원 정보 편집","width":"15%,*","mobile_width":"90px,*","class":"table table-write"},
-{"field":"fn_user_id","name":"회원 ID","width":"300px","required":"(*)","required_action":"write","unique":"","modify":"static","maxlength":"20","pattern":"pattern_en_num_4ge","pattern_error":"회원 ID는 영문으로 시작하는 4~20자<br> \'영문\',\'숫자\',\'_\' 조합이여야 합니다"},
+{"field":"fn_user_id","name":"아이디","width":"300px","required":"(*)","required_action":"write","unique":"","modify":"static","maxlength":"20","pattern":"pattern_en_num_4ge","pattern_error":"아이디는 영문으로 시작하는 4~20자<br> \'영문\',\'숫자\',\'_\' 조합이여야 합니다"},
 {"field":"fn_user_name","name":"이름","width":"300px","required":"(*)","maxlength":"30","pattern":"pattern_2ge","pattern_error":"이름은 최소 2자리 이상 입력하셔야 합니다"},
 {"field":"fn_passwd","name":"비밀번호","width":"300px","type":"password","required":"(*)","maxlength":"16","pattern":"pattern_4ge","pattern_error":"비밀번호는 최소 4자리 이상 입력하셔야 합니다"},
 {"field":"fn_user_group","name":"그룹","width":"300px","maxlength":"50"},

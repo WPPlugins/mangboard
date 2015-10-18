@@ -44,7 +44,7 @@ if(!empty($rss)){
 				<div style="text-align:center;width:90%;">
 					<?php
 					$items		= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
-					if(count($items)==1) $items[]	= array("today_page_view"=>0,"today_write"=>0,"today_comment"=>0,"today_join"=>0,"today_upload"=>0,"today_visit"=>0,"total_visit"=>0);
+					if(count($items)==1) $items[]	= array("today_page_view"=>0,"today_write"=>0,"today_comment"=>0,"today_join"=>0,"today_upload"=>0,"today_visit"=>0,"total_visit"=>0,"today_reply"=>0);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="40%"><col style="width:30%"><col style="width:30%"></colgroup>';
 					echo '<thead><tr><th scope="col">구분</th><th scope="col">어제</th><th scope="col">오늘</th></tr></thead>';

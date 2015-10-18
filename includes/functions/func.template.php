@@ -345,7 +345,9 @@ if(!function_exists('mbw_is_display_item')){
 if(!function_exists('mbw_get_default_editor')){
 	function mbw_get_default_editor($data){
 		mbw_set_board_option("fn_editor_type","N");
-		return '<textarea'.$data["ext"].__STYLE("width:100%;height:150px;".$data["style"]).'  name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'" ">'.$data["value"].'</textarea><input type="hidden" name="data_type" id="data_type" value="text" /><script type="text/javascript">if(document.getElementById("editor_type")) document.getElementById("editor_type").value	= "N";</script>';
+		if(empty($data["width"])) $data["width"]			= '100%';
+		if(empty($data["height"])) $data["height"]		= '300px';
+		return '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).'  name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'" ">'.$data["value"].'</textarea><input type="hidden" name="data_type" id="data_type" value="text" /><script type="text/javascript">if(document.getElementById("editor_type")) document.getElementById("editor_type").value	= "N";</script>';
 	}
 }
 

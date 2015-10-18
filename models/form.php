@@ -84,6 +84,64 @@ mbw_set_filter("filter_admin","admin,administrator,관리자,운영자");
 mbw_set_pattern("email","/^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i");
 
 
+
+//폼 글 등록시 관리자에게 이메일 보내기
+//폼 답변시 작성자에게 이메일 보내기
+function mbw_board_send_mail_api_body(){	
+	global $mdb,$mb_fields,$mb_board_table_name,$mstore;
+	$where_query			= "";
+	$query_command	= "";
+	$field						= $mb_fields["select_board"];
+
+	if(mbw_get_param("mode")=="write"){
+		$from					= "";
+		$to						= "";
+		$title						= mbw_get_param("title");
+		$content				= mbw_get_param("content");
+
+		if(mbw_get_param("board_action")=="write"){		
+			$to				= mbw_get_option("admin_email");		//망보드 관리자 이메일
+			if(!empty($to)) $to		= get_option("admin_email");  //워드프레스 관리자 이메일
+		}else if(mbw_get_param("board_action")=="reply"){
+			$to				= $mdb->get_var($mdb->prepare("select ".$field["fn_email"]." from `".$mb_board_table_name."` where ".$field["fn_pid"]."=%d limit 1", mbw_get_param("board_gid")));		//작성자 이메일
+		}
+		if(!empty($to) && !empty($title) && !empty($content )){
+			//메일 발송 이메일 설정
+			add_filter( 'wp_mail_from', 'mbw_custom_wp_mail_from' );
+			function mbw_custom_wp_mail_from( $email ) {
+				$from		= "";
+				if(mbw_get_param("board_action")=="write"){		
+					$from			= mbw_get_param("email");			//작성자 이메일
+				}else if(mbw_get_param("board_action")=="reply"){
+					$from			= mbw_get_param("email");			//답변자 이메일
+					if(!empty($from)) $from	= mbw_get_option("admin_email");		//망보드 관리자 이메일	
+					if(!empty($from)) $from	= get_option("admin_email");				//워드프레스 관리자 이메일
+				}
+				return $from;				
+			}
+			//메일 발송 이름 설정
+			add_filter( 'wp_mail_from_name', 'mbw_custom_wp_mail_from_name' );
+			function mbw_custom_wp_mail_from_name( $email ) {
+				if(mbw_get_param("board_action")=="write"){
+					if(mbw_is_login())	
+						return mbw_get_user("fn_user_name");
+					else
+						return mbw_get_param("user_name");
+				}else if(mbw_get_param("board_action")=="reply"){
+					if(mbw_is_login())	
+						return mbw_get_user("fn_user_name");
+					else return "";
+				}
+			}
+			$headers = array('Content-Type: text/html; charset=UTF-8');
+			wp_mail( $to, wp_specialchars_decode($title), $content, $headers);
+		}
+	}	
+}
+add_action('mbw_board_api_body', 'mbw_board_send_mail_api_body',5); 
+
+
+
 if(mbw_get_request_mode()=="Frontend"){
 	if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
 		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가

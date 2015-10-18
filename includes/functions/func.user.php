@@ -63,7 +63,8 @@ if(!function_exists('mbw_set_wp_user_data')){
 				list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
 			}
 		}
-		
+
+		if(empty($mb_admin_tables["users"])) return;		
 		if(!empty($user_id)){
 			$today_date			= $mstore->get_current_date();
 			$point_type				= "";
@@ -71,11 +72,12 @@ if(!function_exists('mbw_set_wp_user_data')){
 			$field						= $mb_fields["users"];
 			
 			if(empty($cookie)){
+				
 				$user_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["users"]), array(array("field"=>$field["fn_user_id"],"value"=>$user_id)))));	
 
 				if($user_check==0 && function_exists('wp_get_current_user')){
-					$user																				= wp_get_current_user();
-					if(!empty($user->data->user_login)){
+					$user																	= wp_get_current_user();
+					if(!empty($user) && !empty($user->data->user_login)){
 						$send_data[$field["fn_wp_user_pid"]]					= $user->data->ID;
 						$send_data[$field["fn_user_id"]]							= $user->data->user_login;
 						$send_data[$field["fn_user_email"]]						= $user->data->user_email;
@@ -218,22 +220,42 @@ if(!function_exists('mbw_is_user_join')){
 
 
 if(!function_exists('mbw_get_user_url')){
-	function mbw_get_user_url($type=""){
+	function mbw_get_user_url($type="",$mode=""){
 		global $mstore;
-		$user_mode		= strtoupper(mbw_get_option("user_mode"));
+		if(!empty($mode)){
+			$user_mode		= $mode;
+		}else if(mbw_get_option("user_form_mode")!=""){
+			$user_mode		= strtoupper(mbw_get_option("user_form_mode"));
+			if(strtoupper(mbw_get_option("user_mode"))=="MB") $user_mode		= "MB";
+		}else{
+			$user_mode		= strtoupper(mbw_get_option("user_mode"));
+		}
 		$user_url			= array();
 		$site_url				= mbw_get_ssl_url(MBW_SITE_URL);
 		
 		if($user_mode=="MB"){			
-			$user_url["login"]					= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
-			$user_url["register"]				= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
-			$user_url["lost_password"]		= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
-			$user_url["user_info"]			= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
+			$user_url["login"]						= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
+			$user_url["register"]					= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
+			$user_url["lost_password"]			= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
+			$user_url["user_info"]				= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
+			$user_url["logout"]					= mbw_check_permalink(mbw_get_option("post_user_logout"), $site_url);
+
+			$user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
+			$user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
+			$user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
 		}else{
-			$user_url["register"]				= $site_url.'/wp-login.php?action=register';
-			$user_url["lost_password"]		= $site_url.'/wp-login.php?action=lostpassword';
-			$user_url["login"]					= $site_url.'/wp-login.php';
-			$user_url["user_info"]			= "";
+			$user_url["register"]					= $site_url.'/wp-login.php?action=register';
+			$user_url["lost_password"]			= $site_url.'/wp-login.php?action=lostpassword';
+			$user_url["login"]						= $site_url.'/wp-login.php';
+			$user_url["user_info"]				= "";
+			$user_url["logout"]					= $site_url.'/wp-login.php?action=logout';
+			$user_url["modify_password"]		= "";
+			$user_url["privacy_policy"]			= "";
+			$user_url["terms_service"]			= "";
+			if(mbw_get_option("post_user_modify_password")!="") $user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
+			if(mbw_get_option("post_user_privacy_policy")!="") $user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
+			if(mbw_get_option("post_user_terms_service")!="") $user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
+
 		}
 		if(empty($type)) return $user_url;
 		else return $user_url[$type];

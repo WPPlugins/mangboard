@@ -46,13 +46,16 @@ function mbw_head_meta(){
 			$image_path	= get_the_post_thumbnail($post->ID,'thumbnail');
 		}
 
-		$title				= str_replace("\"", "'", strip_tags($title));		
-		$description	= str_replace("\n", " ", strip_tags($description));
-		$description	= str_replace("\"", "'", $description);
+		$title				= str_replace("\"", "'", strip_tags(mbw_htmlspecialchars_decode($title)));		
+		$title				= trim(str_replace("&nbsp;", " ", $title));
+		$description	= str_replace("\r\n", " ", strip_tags(mbw_htmlspecialchars_decode($description)));
+		$description	= str_replace("\n", " ", $description);		
+		$description	= str_replace("&nbsp;", " ", $description);		
+		$description	= trim(str_replace("\"", "'", $description));
+
 		$description	= mb_substr($description, 0,100);
 
-		$page_url			= mbw_check_url($page_url);
-
+		$page_url	= mbw_check_url($page_url);
 		$script		= '<script type="text/javascript">';
 
 		$script		.= 'var shareData				= {"url":"","title":"","image":"","content":""};';
@@ -62,22 +65,22 @@ function mbw_head_meta(){
 		$script		.= 'shareData["content"]	= "'.$description.'";';
 
 		if(mbw_get_option("use_seo")){
-			echo '<link rel="canonical" href="'.$page_url.'" />';
+			echo '<link rel="canonical" href="'.esc_attr($page_url).'" />';
 			echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />';
 			echo '<meta property="og:type" content="article" />';
-			echo '<meta property="og:url" content="'.$page_url.'" />';
-			echo '<meta property="og:site_name" content="'.$site_name.'" />';
+			echo '<meta property="og:url" content="'.esc_attr($page_url).'" />';
+			echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />';
 
 			if(!empty($title)){
-				echo '<meta property="og:title" content="'.$title.'" />';
-				echo '<meta property="title" content="'.$title.'" />';
+				echo '<meta property="og:title" content="'.esc_attr($title).'" />';
+				echo '<meta property="title" content="'.esc_attr($title).'" />';
 			}
 			if(!empty($description)){
-				echo '<meta property="og:description" content="'.$description.'" />';
-				echo '<meta property="description" content="'.$description.'" />';
+				echo '<meta property="og:description" content="'.esc_attr($description).'" />';
+				echo '<meta property="description" content="'.esc_attr($description).'" />';
 			}
 			if(!empty($keywords)){
-				echo '<meta property="keywords" content="'.$keywords.'" />';
+				echo '<meta property="keywords" content="'.esc_attr($keywords).'" />';
 			}
 			if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />';
 		}
@@ -126,6 +129,7 @@ function mbw_wp_logout(){
 add_filter('query_vars','mbw_plugin_add_trigger');
 function mbw_plugin_add_trigger($vars) {
     $vars[] = 'mb_trigger';
+	$vars[] = 'mb_user';
     return $vars;
 }
 
@@ -134,9 +138,12 @@ function mbw_plugin_trigger_check() {
     if((get_query_var('mb_trigger')) == "rss") {
 		require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
 		exit;
+	}else if((get_query_var('mb_user')) == "logout") {
+		mbw_logout();
+		header('Location: '.mbw_check_url(MBW_SITE_URL));
+		exit;
 	}
 }
-
 
 add_action( 'wp_ajax_mb_board', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_comment', 'mbw_api_callback' );
@@ -171,7 +178,7 @@ add_action( 'wp_ajax_nopriv_skin_mb_shop', 'mbw_api_callback' );
 if(!function_exists('mbw_set_api_params')){
 	function mbw_api_callback() {
 		mbw_add_trace("mbw_api_callback");
-		global $mdb,$mstore,$mb_fields,$mb_request_mode,$mb_languages;
+		global $mdb,$mstore,$mb_fields,$mb_request_mode,$mb_languages,$send_data;
 		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;
 		$action		= mbw_get_param("action");
 		$file_name		= str_replace( "_", "-", $action).".php";
@@ -239,6 +246,26 @@ function mbw_latest_api_body(){
 }
 add_action('mbw_board_api_body', 'mbw_latest_api_body',5);
 add_action('mbw_comment_api_body', 'mbw_latest_api_body',5); 
+
+
+//Shortcode Action 등록
+function mbw_shortcode_image($content){
+	$mb_shortcode		= "mb_image";
+	if(strpos($content, '['.$mb_shortcode) !== false){		
+		add_shortcode($mb_shortcode, 'mbw_create_image_panel');
+	}
+}
+
+function mbw_create_image_panel($args){
+	$data			= mbw_init_item_data("image",$args);	
+	if(!empty($data["align"]))
+		echo '<div style="text-align:'.$data["align"].';">';
+	else 
+		echo '<div>';
+	echo mbw_get_input_template("image",$data);
+	echo '</div>';
+}
+add_action('mbw_shortcode', 'mbw_shortcode_image',5); 
 
 
 ?>

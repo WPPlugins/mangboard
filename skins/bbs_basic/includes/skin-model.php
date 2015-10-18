@@ -47,7 +47,7 @@ $desktop_model['write']		= '
 {"field":"fn_user_name","name":"작성자","width":"150px","mobile_width":"100px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name"},
 {"field":"fn_passwd","name":"비밀번호","width":"150px","mobile_width":"100px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
 {"field":"fn_title","name":"제목","width":"100%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2"},
-{"field":"fn_content","name":"내용","width":"100%","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2"},
+{"field":"fn_content","name":"내용","width":"100%","height":"360px","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2"},
 {"field":"fn_tag","name":"태그","width":"100%","class":"tag","description":"<br>(태그를 입력하는 공간입니다)"},
 {"field":"fn_file1","name":"파일1","width":"160px","type":"file","class":"file"},
 {"field":"fn_file2","name":"파일2","width":"160px","type":"file","class":"file"},

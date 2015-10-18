@@ -1,5 +1,5 @@
 <?php
- 
+
 if(!function_exists('mbw_hash_password')){
 	function mbw_hash_password($password){
 		global $wp_hasher;
@@ -840,11 +840,13 @@ if(!function_exists('mbw_validate_auth_cookie')){
 if(!function_exists('mbw_clear_auth_cookie')){
 	function mbw_clear_auth_cookie($name=""){
 		global $mstore;
-		if(!empty($name)){
+		if(!empty($name)){			
+			$auth_cookie_name = $name;			
+		}else{
 			$mstore->clear_cookie();
-			$auth_cookie_name = $name;
 			@setcookie("mb_access_token", "", 0, "/", "");
-		}else $auth_cookie_name = $mstore->get_auth_cookie_name();
+			$auth_cookie_name = $mstore->get_auth_cookie_name();
+		}
 		@setcookie($auth_cookie_name, "", 0, "/", "");		
 	}
 }

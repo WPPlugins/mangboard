@@ -107,15 +107,15 @@ Class MStore
 			$preg_exception		= array("search_text","redirect_to","category1","category2","category3");
 			foreach($this->params  as $key => $value){
 				if(in_array($key, $preg_exception)===false)
-					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $value);
-				
+					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $value);				
 			}
 		}
 	}
 
 	public function check_post_param(){
 		if(is_array($this->params)){
-			$check_param		= array("board_name","user_id","board_pid","board_page","mode","board_action");
+			$check_param		= array("board_name","board_pid","board_page","mode","board_action");
+
 			foreach($check_param  as $key){
 				if(!empty($this->params[$key])){
 					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $this->params[$key]);

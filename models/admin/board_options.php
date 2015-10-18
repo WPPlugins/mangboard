@@ -162,11 +162,15 @@ function mbw_board_options_api_body(){
 		//게시판 삭제시 디비 테이블 삭제하는 액션
 		}else if(mbw_get_param("board_action")=="delete"){
 			$query_command		= "DELETE";	
-			$where_query				= " WHERE ".$field["fn_pid"]."=".mbw_get_param("board_pid");
+			$where_query				= $mdb->prepare(" WHERE ".$field["fn_pid"]."=%d", mbw_get_param("board_pid") );
 		}else if(mbw_get_param("board_action")=="multi_delete"){
 			$query_command		= "DELETE";	
 			$pid_array					= mbw_get_param("check_array");		
-			$where_query				= " WHERE ".$field["fn_pid"]." in (".implode(",",$pid_array).")";		
+			$pid_format				= array();
+			foreach($pid_array as $key){
+				$pid_format[]			= "%d";
+			}
+			$where_query				= $mdb->prepare(" WHERE ".$field["fn_pid"]." in (".implode(",",$pid_format).")", $pid_array );	
 		}
 
 		if($query_command=="DELETE"){

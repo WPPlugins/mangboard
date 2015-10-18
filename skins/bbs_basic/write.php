@@ -20,6 +20,12 @@
 		mbw_set_param("board_action","write");
 	}
 	if(mbw_get_param("board_action") == "reply") mbw_set_board_item("fn_title","[re]".mbw_get_board_item("fn_title"));
+
+	if(mbw_get_param("board_action") == "write" || mbw_get_param("board_action") == "reply") {
+		if(mbw_is_login() && mbw_get_user("fn_user_email")!="")
+				mbw_set_board_item("fn_email",mbw_get_user("fn_user_email"));
+	}
+
 	mbw_set_board_item("fn_passwd","");
 ?>
 <script type="text/javascript">

@@ -58,9 +58,9 @@
 
 .gallery-list .gallery-list-body .gallery-item-box{padding:10px 5px 0 5px !important;}
 .gallery-list .gallery-list-body .gallery-item-img{text-align:center !important;padding:10px !important;margin-bottom:2px !important;border: 1px solid #DDD !important;}
-.gallery-list .gallery-list-body .gallery-title {text-align:left;padding-left:2px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
-.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
-.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
+.gallery-list .gallery-list-body .gallery-title {text-align:left;padding-left:2px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:18px;}
+.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:15px;}
+.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:15px;}
 .gallery-list .gallery-list-body .cmt-count {font-size:10px;color:#AAA;}
 
 /* calendar list style*/

@@ -210,7 +210,7 @@ if(!function_exists('log_trace')){
 
 		$filename	=  date('ymd',mbw_get_timestamp());
 		$file			=	@fopen(MBW_PLUGIN_PATH."log/log_".$filename.".txt","a+");
-		//@fwrite($file,date('y/m/d H:i:s')." : "."URL: ".$_SERVER["PHP_SELF"].":".$_SERVER["REMOTE_ADDR"].":".$_SERVER['HTTP_USER_AGENT']."\n");		
+		//@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : "."URL: ".$_SERVER["PHP_SELF"].":".$_SERVER["REMOTE_ADDR"].":".$_SERVER['HTTP_USER_AGENT']."\n");		
 
 		if(is_array($message)){
 			@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : ".print_r($message,true).$_SERVER["REMOTE_ADDR"]."\n");
@@ -384,7 +384,7 @@ if(!function_exists('mbw_set_format')){
 			if($value<(1024)){
 				$value		= (intval($value*10)/10)."KB";
 			}else{
-				$value		= (intval($value/10240)/10)."MB";
+				$value		= (intval($value/10.24)/100)."MB";
 			}
 		}
 	

@@ -46,7 +46,7 @@ function mbw_basic_install(){
 	$board_options_rows							= array();
 	$board_options_rows['board_options']		= "('board_options', '', 'bbs_basic', 'admin/board_options', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'TAB_AJAX', 'admin,board', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 0, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
 	$board_options_rows['users']					= "('users', '', 'bbs_basic', 'admin/users', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['files']					= "('files', '', 'bbs_basic', 'admin/files', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 99, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['files']					= "('files', '', 'bbs_basic', 'admin/files', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
 	$board_options_rows['options']				= "('options', '', 'bbs_basic', 'admin/options', '', '', '', '', '', 'N', 'mb', 30, 50, 10, 'TAB_RELOAD', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
 	$board_options_rows['h_editors']				= "('h_editors', '', 'bbs_basic', 'admin/heditors', '', '', '', '', '', 'N', 'mb', 10, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
 	$board_options_rows['cookies']				= "('cookies', '', 'bbs_basic', 'admin/cookies', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
@@ -57,7 +57,7 @@ function mbw_basic_install(){
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
-	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.1.0', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.1.1', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['db_version']					= "('setup', 'board', '디비 버젼', 'db_version', '1.0.1', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['admin_email']					= "('setup', 'board', '관리자 이메일', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
 	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 통계 ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";

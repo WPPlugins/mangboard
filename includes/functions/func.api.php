@@ -688,8 +688,15 @@ if(!function_exists('mbw_file_check')){
 
 			while(($index1= strpos($content,"mb-file.php",$index1))!==false)
 			{
-				$index1		= strpos($content,"%2FF",$index1)+4;
-				$index2		= strpos($content,"_",$index1);
+				if(strpos($content,"%2FF",$index1)!==false){
+					$index1		= strpos($content,"%2FF",$index1)+4;
+				}else if(strpos($content,"/F",$index1)!==false){
+					$index1		= strpos($content,"/F",$index1)+4;
+				}else break;
+
+				if(strpos($content,"_",$index1)!==false){
+					$index2		= strpos($content,"_",$index1);
+				}else break;
 
 				$file_pid				= intval(substr($content,$index1,$index2-$index1));
 				$table_name		= $mdb->get_var("select ".$mb_fields["files"]["fn_table_name"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_pid"]."=".$file_pid);

@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,10 +67,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 회원 : Level 1~10
 * 관리자 : Level 10
 
-= Mang Board 동시 로그인을 지원하지 않나요? =
-
-네, 망보드는 보안을 위해 동시 로그인을 지원하지 않습니다. (한개의 브라우져에서 로그인한 상태에서 기타 다른 브라우져 또는 모바일에서 로그인을 하면 기존에 브라우져에서는 로그인 정보가 정상적으로 동작하지 않습니다)
-
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
 
 *  “Mangboard>게시판 관리” 메뉴를 클릭하고 “게시판 추가” 버튼을 클릭합니다
@@ -90,6 +86,19 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 == Changelog ==
 
+= 1.1.1 =
+* 관리자 파일 관리 기능 수정 및 파일 삭제 기능 추가
+* 폼 게시판 글 등록시 관리자에게 이메일 보내기 기능 추가
+* 폼 게시판 답변시 작성자에게 이메일 보내기 기능 추가
+* 회원ID 중복 체크시 필터 기능 추가
+* 회원 정보 필터 기능 버그 수정
+* 파일 용량(0MB) 표시 버그 수정
+* 갤러리 이미지 정렬 버그 수정(스킨 CSS수정)
+* 회원 폼 모드 지원할 수 있는 기능 추가
+* 에디터 높이 모델에서 수정할 수 있도록 수정
+* 이미지 쇼트코드 기능 추가 [mb_image type="img" value="이미지 주소"  width="200px" height="200px" style="" class="" align="center"]
+* CK 에디터 기능 추가 및 모바일 디폴트 에디터로 설정
+* 고정 로그아웃 주소 추가 ( http://홈페이지/?mb_user=logout )
 
 = 1.1.0 =
 * 자료실 스킨 리스트 제목 앞에 카테고리 표시 기능 추가
