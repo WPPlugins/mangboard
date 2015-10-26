@@ -28,11 +28,11 @@ add_action('mbw_shortcode', 'mbw_shortcode_latest_mb_basic',5);
 
 
 function mbw_create_latest_mb_basic($args){
-	if(!isset($args['name'])){
-		mbw_error_message("MSG_SEARCH_ERROR2", "ShortCode");
-	}else{
+	if(!empty($args['echo'])){
 		echo mbw_get_latest_mb_basic("shortcode",$args);
-	}		
+	}else{
+		return mbw_get_latest_mb_basic("shortcode",$args);
+	}
 }
 function mbw_latest_mb_basic_css(){
 	loadStyle(MBW_PLUGIN_URL."plugins/widgets/latest_mb_basic/css/style.css");
@@ -41,7 +41,7 @@ function mbw_latest_mb_basic_css(){
 if(!function_exists('mbw_get_latest_mb_basic')){
 	function mbw_get_latest_mb_basic($mode,$data){		
 		global $mdb,$mstore,$mb_admin_tables,$mb_fields;
-		$title_max_length		= 13;
+		$title_max_length		= 50;
 		
 		if(empty($data['name'])) return;
 		else $name			= str_replace('"','',$data['name']);
@@ -50,6 +50,9 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 		}else $post_id			= $data['post_id'];
 		if(empty($data['list_size'])) $list_size			= "5";
         else $list_size			= $data['list_size'];
+		if(empty($data['title'])) $title			= "";
+        else $title			= $data['title'];
+
 		if(empty($data['category1'])) $category1			= "";
         else $category1			= $data['category1'];
 		if(empty($data['style'])) $div_style			= "";
@@ -73,7 +76,8 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 
 		$latest_html	= '<div>';
 		$latest_html	= $latest_html.'<div'.$div_style.' class="mb-latest mb-'.$mode.'">';
-		$latest_html	= $latest_html.'<div class="mb-latest-title">'.$name.'</div>';
+		if($mode!="widget" && !empty($title)) 
+			$latest_html	= $latest_html.'<div class="mb-latest-title"><a href="'.get_permalink($post_id).'" title="'.esc_attr($title).'">'.$title.'</a></div>';
 
 		$latest_html	= $latest_html.'<div class="mb-latest-box"><table  cellspacing="0" cellpadding="0" border="0" class="table table-latest">';
 		$latest_html	= $latest_html.'<colgroup><col style="width:100%" /></colgroup>';
@@ -86,7 +90,7 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
 				}
 				$latest_html	= $latest_html.'<tr><td>';
-				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.$latest_item[$board_field["fn_title"]].'"><span>'.mbw_htmlspecialchars($post_title).'</span></a>';
+				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.esc_attr($latest_item[$board_field["fn_title"]]).'"><span>'.mbw_htmlspecialchars($post_title).'</span></a>';
 				$latest_html	= $latest_html.'</td></tr>';
 			}
 		}else{
@@ -113,7 +117,7 @@ class mbw_latest_mb_basic extends WP_Widget {
     function mbw_latest_mb_basic() {
 		mbw_latest_mb_basic_css();
         $widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 
-        $this->WP_Widget('mbw_latest_mb_basic', __('Mangboard Latest','mangboard'), $widget_ops);
+        $this->WP_Widget('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
     } 
 
     function widget($args, $instance) {

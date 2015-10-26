@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,12 +61,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * PHP version 5.2.4 or greater
 * MySQL version 5.0 or greater
 
-= Mang Board 회원 권한 설정은 어떻게 되나요? =
-
-* 비회원 : Level 0
-* 회원 : Level 1~10
-* 관리자 : Level 10
-
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
 
 *  “Mangboard>게시판 관리” 메뉴를 클릭하고 “게시판 추가” 버튼을 클릭합니다
@@ -76,15 +70,40 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 *  페이지 제목을 입력하고 복사한 Shortcode를 에디터 텍스트 영역에 복사한 다음 “공개하기” 버튼을 클릭하면 망보드 게시판이 워드프레스 페이지에 등록됩니다
 *  등록된 페이지를 홈페이지 메뉴에 추가합니다
 
+= Mang Board 회원 권한 설정은 어떻게 되나요? =
+
+* 비회원 : Level 0
+* 회원 : Level 1~10
+* 관리자 : Level 10
+
+= Mang Board는 보안 인증서(SSL) 사용 포트는 어떻게 되나요? =
+
+* 망보드는 국내에서 유일하게 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
+
+= Mang Board 관련 문의는 어디로 하면 되나요? =
+
+* 망보드 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
+
 
 == Screenshots == 
 
-1. Mang Board > Board Skin
-2. Mang Board > Gallery Skin
-3. Mang Board > Calendar SKin
-
+1. Mang Board > Board
+2. Mang Board > Gallery
+3. Mang Board > Calendar
+4. Mang Board > Webzine
+5. Mang Board > Frequently Asked Questions
+6. Mang Board > Form
 
 == Changelog ==
+
+= 1.1.2 =
+* 최근 게시물 Shortcode 다른 HTML 태그안에 들어갈 수 있도록 수정 및 "title" 속성 추가 
+* CK 에디터 IE에서 안나오는 버그 수정(수카커뮤니티님 감사합니다)
+* 비밀글 해제 안되는 버그 수정(가이버님 감사합니다)
+* 외부 파일 읽어오는 쇼트코드 기능 추가 [mb_extension tpl="include_file" path="파일경로(skins/bbs_basic/)" file_name="파일이름"]
+* 자주 묻는 질문 게시판 모델 추가 (models/faq.php)
+* 웹진 게시판 모델 추가 (models/webzine.php)
+* minor bug 수정
 
 = 1.1.1 =
 * 관리자 파일 관리 기능 수정 및 파일 삭제 기능 추가

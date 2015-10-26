@@ -5,8 +5,8 @@
 if(mbw_get_option("resize_responsive")){			
 	echo mbw_get_resize_responsive(mbw_get_vars("device_type"));
 }
-
-echo "var category_text				= '".str_replace("'", '"', mbw_get_board_option("fn_category_data"))."';";
+$category_text							= str_replace("\r\n", "",mbw_get_board_option("fn_category_data"));
+echo "var category_text				= '".str_replace("'", '"', trim($category_text))."';";
 echo 'mb_categorys["value1"]	= "'.mbw_get_param("category1").'";';
 echo 'mb_categorys["value2"]	= "'.mbw_get_param("category2").'";';
 echo 'mb_categorys["value3"]	= "'.mbw_get_param("category3").'";';	 

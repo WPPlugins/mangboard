@@ -53,6 +53,10 @@ if(mbw_get_param("board_action")=="reply"){
 	if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $board_user_pid;
 
 }else if(mbw_get_param("board_action")=="modify"){
+	if(isset($api_fields["fn_is_secret"])){	
+		if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
+		else $send_data[$api_fields["fn_is_secret"]]	= 1;		
+	}
 	$query_command												= "UPDATE";
 	if(isset($api_fields["fn_parent_pid"]) && empty($send_data[$api_fields["fn_parent_pid"]]))		unset($send_data[$api_fields["fn_parent_pid"]]);
 	$where_data[$api_fields["fn_pid"]]			= $comment_pid;

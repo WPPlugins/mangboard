@@ -76,6 +76,13 @@ function checkCSSDisplayID(id){
 	}
 }
 
+function checkBoxDisplayID(obj, id){
+	if(jQuery(obj).prop('checked')){		
+		jQuery("#"+id).show();
+	}else{		
+		jQuery("#"+id).hide();
+	}
+}
 
 function set_category_data(data, id,value){
 	if(typeof(data)!=='undefined'){
@@ -188,16 +195,24 @@ var listTemplateBoard		= "";
 var listTemplateCheck		= true;
 var listTemplateAction		= "";
 
+function sendTabReload(data){
+	sendSearchData("category1="+encodeURIComponent(data));
+}
+function setEditorType(type){
+	if(document.getElementById("editor_type")){
+		document.getElementById("editor_type").value	= type;
+	}
+}
 function sendListTemplateData(data){
 	listTemplateCheck	= true;
 	if(typeof(data)==='undefined') data = {};
-	if(typeof(data.board_name)==='undefined') board_name = mb_options["board_name"];	
+	if(typeof(data.board_name)==='undefined' || data.board_name==='undefined') board_name = mb_options["board_name"];	
 	else board_name = data.board_name;	
-	if(typeof(data.mode)==='undefined') mode = "";
+	if(typeof(data.mode)==='undefined' || data.mode==='undefined') mode = "";
 	else mode = data.mode;
-	if(typeof(data.page)==='undefined') page = 1;
+	if(typeof(data.page)==='undefined' || data.page==='undefined') page = 1;
 	else page = data.page;	
-
+	
 	listTemplateBoard					= board_name;
 	listTemplateMode					= mode;
 	listTemplateAction				= document.forms[listTemplateBoard+'_form_board_list'].board_action.value;

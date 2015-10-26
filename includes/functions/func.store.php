@@ -103,13 +103,6 @@ if(!function_exists('mbw_get_model')){
 	}	
 }
 
-if(!function_exists('mbw_set_params')){
-	function mbw_set_params($params){
-		global $mstore;
-		$mstore->set_params($params);
-	}	
-}
-
 if(!function_exists('mbw_set_vars')){
 	function mbw_set_vars($key,$value){
 		global $mb_vars;

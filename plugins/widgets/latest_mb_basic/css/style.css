@@ -1,8 +1,7 @@
 .mb-latest a:link,.mb-latest a:visited,.mb-latest a:hover,.mb-latest a:active{font-family:inherit;color:#6A6A6A !important;}
 
-.mb-latest .mb-latest-title{padding:7px 10px !important;border: 1px solid #ccc;border-bottom:none;background-color:#F3F3F3;font-weight:bold;vertical-align:middle !important;text-align:left;}
-.mb-latest .mb-latest-box{padding:3px 10px 10px !important;border: 1px solid #ccc !important;}
+.mb-latest .mb-latest-title{padding:12px 10px !important;margin-bottom:7px !important;border-top: 1px solid #DDD;border-bottom: 1px solid #DDD;font-size:16px;font-weight:bold;vertical-align:middle !important;text-align:left;}
+.mb-latest .mb-latest-box{padding:3px 10px 10px !important;}
 .mb-latest .table-latest {border:none;width:100%;background:none !important;table-layout:fixed;word-wrap:break-word;word-break:break-all;margin:0 !important;}
-.mb-latest .table-latest td{border:none;border-bottom: 1px solid #ccc;background:none !important;}
+.mb-latest .table-latest td{padding:8px 7px 7px !important;border:none;border-bottom: 1px solid #EEE;background:none !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
 .mb-latest .table-latest tr{background:none !important;}
-.mb-latest .table-latest td{padding:4px 3px 2px;}

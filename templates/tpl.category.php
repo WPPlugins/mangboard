@@ -60,7 +60,7 @@ if(!function_exists('mbw_get_category_template')){
 				if($value==mbw_get_param("category1")) $tab_menu_class			= "tab-menu-on";
 				else $tab_menu_class			= "tab-menu-off";						
 				if($type=="TAB_RELOAD"){
-					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendSearchData('category1=".$value."')","class"=>$tab_menu_class));
+					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendTabReload('".$value."')","class"=>$tab_menu_class));
 				}else if($type=="TAB_AJAX"){
 					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".$value."')","class"=>$tab_menu_class));
 				}

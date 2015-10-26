@@ -17,8 +17,8 @@ function mbw_editor_smart_template($action, $data){
 	
 	if(mbw_get_vars("device_type")=="mobile" || mbw_get_vars("device_type")=="tablet"){		
 		if(function_exists('mbw_editor_ck_template')){
-			mbw_editor_ck_template($action, $data);			
-			echo '<script type="text/javascript">if(document.getElementById("editor_type")) document.getElementById("editor_type").value	= "C";</script>';
+			mbw_editor_ck_template($action, $data);
+			echo '<script type="text/javascript">setEditorType("C");</script>';
 		}else{
 			echo mbw_get_default_editor($data);
 		}

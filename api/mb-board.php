@@ -56,6 +56,11 @@ if(mbw_get_param("board_action")=="modify"){
 			$send_data[$api_fields["fn_is_notice"]]						= 1;
 		}
 	}
+	if(intval(mbw_get_board_option("fn_use_secret")) == 1 && isset($api_fields["fn_is_secret"])){	
+		if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
+		else $send_data[$api_fields["fn_is_secret"]]	= 1;		
+	}
+
 	$where_data[$api_fields["fn_pid"]]			= $board_pid;
 }else if(mbw_get_param("board_action")=="multi_modify"){
 	//체크박스가 선택된 항목만 수정

@@ -239,22 +239,31 @@ if(!function_exists('mbw_get_extension_template')){
 		$template_start		= "";
 		if($data["tpl"]=="tag"){
 			$template_start	= mbw_get_tag_template($data);
-		}else if($data["tpl"]=="html"){
-			if(!empty($data["text"])) $template_start	= $data["text"];
+		}else if($data["tpl"]=="html"){			
+			if(!empty($data["code"])) $template_start	= mbw_htmlspecialchars_decode($data["code"]);			
+			else if(!empty($data["text"])) $template_start	= mbw_htmlspecialchars_decode($data["text"]);
+			if(!empty($template_start)){
+				$template_start	= str_replace("'",'"',$template_start);
+				$template_start	= str_replace('script','',$template_start);
+			}
 		}else if($data["tpl"]=="include_file"){
-			$path		= MBW_SKIN_PATH;
+			$path		= MBW_PLUGIN_PATH;
 			if(!empty($data["path"])) $path		= MBW_PLUGIN_PATH.$data["path"];
-			if(!empty($data["file_name"])) include($path.$data["file_name"]);
+			if(!empty($data["file_name"])){
+				if(strpos($data["file_name"], 'http') === false){
+					include($path.$data["file_name"]);
+				}else if(function_exists('file_get_contents')){
+					$template_start	= @file_get_contents($data["file_name"]);
+				}
+			}
 		}else if($data["tpl"]=="filter"){
-			$template_start	= apply_filters($data["filter_name"], $data);
-		}else if($data["tpl"]=="board_action"){
-			$template_start	= do_action($data["action_name"], $data);
+			if(!empty($data["filter_name"])) $template_start	= apply_filters($data["filter_name"], $data);
+		}else if($data["tpl"]=="action"){
+			if(!empty($data["action_name"])) $template_start	= do_action($data["action_name"], $data);
 		}
 		return $template_start;
 	}
 }
-
-
 
 if(!function_exists('mbw_get_board_type_search_template')){
 	function mbw_get_board_type_search_template(){
@@ -347,7 +356,7 @@ if(!function_exists('mbw_get_default_editor')){
 		mbw_set_board_option("fn_editor_type","N");
 		if(empty($data["width"])) $data["width"]			= '100%';
 		if(empty($data["height"])) $data["height"]		= '300px';
-		return '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).'  name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'" ">'.$data["value"].'</textarea><input type="hidden" name="data_type" id="data_type" value="text" /><script type="text/javascript">if(document.getElementById("editor_type")) document.getElementById("editor_type").value	= "N";</script>';
+		return '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).'  name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'" ">'.$data["value"].'</textarea><input type="hidden" name="data_type" id="data_type" value="text" /><script type="text/javascript">setEditorType("N");</script>';
 	}
 }
 

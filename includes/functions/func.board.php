@@ -7,7 +7,7 @@ if(!function_exists('mbw_hash_password')){
 			require_once ABSPATH . WPINC . '/class-phpass.php';
 			$wp_hasher = new PasswordHash( 8, true );
 		}
-		return $wp_hasher->HashPassword($password);
+		return $wp_hasher->HashPassword(mbw_htmlspecialchars_decode($password));
 	}
 }
 if(!function_exists('mbw_check_password')){
@@ -816,7 +816,9 @@ if(!function_exists('mbw_refresh_auth_cookie')){
 }
 
 if(!function_exists('mbw_validate_auth_cookie')){
-	function mbw_validate_auth_cookie(){				
+	function mbw_validate_auth_cookie(){
+		if(mbw_get_trace("mbw_set_wp_user_data")!="") return true;
+
 		global $mstore,$mdb;
 		global $mb_admin_tables,$mb_fields;
 
@@ -883,7 +885,11 @@ if(!function_exists('mbw_generate_access_token')){
 		if(mbw_get_access_token()!=""){
 			return mbw_get_access_token();
 		}else{
-			$auth_key		= wp_generate_password( 20, false );			
+			if(function_exists('wp_generate_password')){
+				$auth_key		= wp_generate_password( 20, false );
+			}else{
+				$auth_key		= md5(time());
+			}
 			mbw_set_cookie("mb_access_token",$auth_key);
 			return $auth_key;
 		}		

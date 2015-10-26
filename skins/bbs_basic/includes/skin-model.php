@@ -8,7 +8,7 @@ $desktop_model['version']		= "1.0.0";
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
 {"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"30","maxtext":"..","td_class":"text-left"},
+{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"40","maxtext":"..","td_class":"text-left"},
 {"field":"fn_user_name","name":"작성자","width":"115px","class":"user_name"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"90px","type":"date","class":"date","responsive":"mb-hide-mobile"},

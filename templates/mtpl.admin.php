@@ -38,15 +38,15 @@ if(!function_exists('mbw_get_admin_template')){
 	
 			//게시판 타입에 맞게 ShortCode 표시
 			if($board_type=="admin"){			
-				$template_start	.= '<div>[mb_board name="'.$data["value"].'"]</div>';
+				$template_start	.= '<div>[mb_board name="'.$data["value"].'" style=""]</div>';
 			}else if($board_type=="board"){
-				$template_start	.= '<div>[mb_board name="'.$data["value"].'"]</div>';
-				$template_start	.= '<div>[mb_board name="'.$data["value"].'" list_type="gallery"]</div>';
-				$template_start	.= '<div>[mb_board name="'.$data["value"].'" list_type="calendar"]</div>';
-				$template_start	.= '<div>[mb_latest name="'.$data["value"].'" list_size="5" style="width:40%"] </div>';
+				$template_start	.= '<div>자료실: [mb_board name="'.$data["value"].'" style=""]</div>';
+				$template_start	.= '<div>갤러리: [mb_board name="'.$data["value"].'" list_type="gallery" style=""]</div>';
+				$template_start	.= '<div>캘린더: [mb_board name="'.$data["value"].'" list_type="calendar" style=""]</div>';
+				$template_start	.= '<div>최근 게시물: [mb_latest name="'.$data["value"].'" title="'.$data["value"].'" list_size="5" style=""] </div>';
 			}else{
 				if($board_type=="link" || $board_type=="custom") $board_type		= "board";
-				$template_start	.= '<div>[mb_'.$board_type.' name="'.$data["value"].'"]</div>';
+				$template_start	.= '<div>[mb_'.$board_type.' name="'.$data["value"].'" style=""]</div>';
 			}
 
 		}else if(strpos($item_type,'admin_select')===0){
@@ -180,9 +180,24 @@ if(!function_exists('mbw_get_admin_template')){
 			$type					= mbw_get_board_item("fn_type");
 			if(!empty($type)) $template_start	.= '<p style="font-size:11px;">('.$type.')</p>';
 		}else if($item_type=='admin_board_name_pid'){
-			$template_start	.= '<p>'.$data["value"].'</p>';
-			$pid					= mbw_get_board_item("fn_board_pid");
-			if(!empty($pid)) $template_start	.= '<p style="font-size:11px;">('.$pid.')</p>';
+
+			$is_admin_page			= mbw_is_admin_page();
+			$pid							= mbw_get_board_item("fn_board_pid");
+			$board_name				= $data["value"];
+			$link_url						= "";
+
+			if(!empty($board_name) && $board_name!="N"){
+				$link_url			= "admin.php?page=mbw_board_options&board_name=".$board_name;
+				if(!empty($pid)) $link_url	.= "&mode=view&board_pid=".$pid;
+
+				$template_start	.= '<a href="'.$link_url.'">';
+				$template_start	.= '<p>'.$data["value"].'</p>';			
+				if(!empty($pid)) $template_start	.= '<p style="font-size:11px;">('.$pid.')</p>';
+				$template_start	.= '</a>';
+			}else{
+				$template_start	.= $data["value"];
+			}
+
 		}else if($item_type=='admin_file_name_size'){
 			$template_start	.= '<p>'.$data["value"].'</p>';
 			$file_size			= mbw_set_format(mbw_get_board_item("fn_file_size"),"file_size");

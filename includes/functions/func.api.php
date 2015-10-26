@@ -107,11 +107,29 @@ if(!function_exists('mbw_set_api_params')){
 				}else{
 					//로그인 상태에서 비밀번호가 비어있을 경우
 					if(!$is_admin_table){
-						//일반 게시판일 경우 회원 PID로 대체
-						if(!isset($api_fields["fn_is_secret"]) || empty($send_data[$api_fields["fn_is_secret"]])){
-							$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
-						}else if(mbw_get_param("mode")=="comment" && (mbw_get_param("board_action")=="write" || mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply")){
-							$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
+
+						if(mbw_get_param("mode")=="comment"){
+							if(mbw_get_param("board_action")=="write" || mbw_get_param("board_action")=="reply"){
+								$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
+							}
+						}else{
+							if(isset($api_fields["fn_is_secret"])){
+								 if(empty($send_data[$api_fields["fn_is_secret"]])){
+									 if(mbw_get_param("board_action")=="modify"){
+										unset($send_data[$api_fields["fn_passwd"]]);
+									}else{
+										$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
+									}				
+								 }else{
+									 unset($send_data[$api_fields["fn_passwd"]]);
+								 }
+							}else{
+								if(mbw_get_param("board_action")=="modify"){
+									unset($send_data[$api_fields["fn_passwd"]]);
+								}else{
+									$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
+								}								
+							}
 						}
 					}else{
 						//어드민 테이블일 경우 비밀번호 값이 넘어오지 않으면 수정 안되도록 설정

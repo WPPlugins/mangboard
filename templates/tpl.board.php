@@ -63,6 +63,86 @@ if(!function_exists('mbw_get_list_template')){
 			}else if($data["type"]=='hidden_pid'){
 				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.$data["item_name"].'_array[]" value="'.$data["value"].'" />';
 
+			}else if($data["type"]=='title_faq'){
+				$add_comment		= "";
+				$add_icon				= "";
+				$add_start_icon		= "";
+				$add_end_icon		= "";
+
+				//카테고리 표시
+				if(mbw_get_param("list_type")=="list"){
+					if(mbw_get_board_item("fn_category1")!=""){
+						$data["value"]		= '<span class="category1-text">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
+					}
+				}
+				//댓글 개수 표시하기
+				if(mbw_get_option("use_view_comment") && mbw_get_board_option("fn_use_comment") == 1 && intval(mbw_get_board_item("fn_comment_count"))>0){
+					$add_comment		= "<span class='cmt-count'> [<span class='cmt-count-num'>".mbw_get_board_item("fn_comment_count")."</span>]</span>";
+				}
+				if(!empty($data["onclick"])){
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+				}else{
+					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
+				}
+
+				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';
+
+			}else if($data["type"]=='title_webzine'){
+				$add_comment		= "";
+				$add_icon				= "";
+				$add_start_icon		= "";
+				$add_end_icon		= "";
+
+				//카테고리 표시
+				if(mbw_get_param("list_type")=="list"){
+					if(mbw_get_board_item("fn_category1")!=""){
+						$data["value"]		= '<span class="category1-text">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
+					}
+				}
+				//댓글 개수 표시하기
+				if(mbw_get_option("use_view_comment") && mbw_get_board_option("fn_use_comment") == 1 && intval(mbw_get_board_item("fn_comment_count"))>0){
+					$add_comment		= "<span class='cmt-count'> [<span class='cmt-count-num'>".mbw_get_board_item("fn_comment_count")."</span>]</span>";
+				}
+				$write_date			= strtotime( mbw_get_board_item('fn_reg_date') );
+				//최근글일 경우 아이콘 표시					
+				if(mbw_get_timestamp()-(60*60*24)<$write_date)
+					$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
+
+				//비밀글일 경우 아이콘 표시
+				if(intval(mbw_get_board_item("fn_is_secret"))==1) 
+					$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';					
+								
+				if(!empty($data["onclick"])){
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+				}else{
+					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
+				}
+
+				$reg_date		= mbw_get_board_item("fn_reg_date");
+					
+				if( strpos($reg_date, date("Y-m-d", mbw_get_timestamp())) !== false){
+					$reg_date	= substr($reg_date,11,5);
+				}else{
+					$reg_date	= substr($reg_date,0,10);
+				}
+	
+				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
+				$webzine_content			= strip_tags(mbw_htmlspecialchars_decode(mbw_get_board_item("fn_content",false)));
+				$webzine_content			= trim(str_replace("&nbsp;", "", $webzine_content));
+				if(isset($data["maxlength"])){					
+					$maxlength				= intval($data["maxlength"]);
+					if($maxlength<mb_strlen($webzine_content)){
+						if(!isset($data["maxtext"])){
+							$data["maxtext"]		= "...";
+						}
+						$webzine_content		= mb_substr($webzine_content, 0, $maxlength).$data["maxtext"];
+					}
+				}
+				$template_start	.= $webzine_content;
+
+				$template_start	.= '</div></a><div class="webzine-item-info"><span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
+				$template_start	.= '</div>';			
+
 			}else if(strpos($data["type"],'title')===0){
 				$add_comment		= "";
 				$add_icon				= "";
@@ -127,6 +207,9 @@ if(!function_exists('mbw_get_list_template')){
 					if(mbw_get_timestamp()-(60*60*24)<$write_date){
 						$add_end_icon		= $add_end_icon.' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_SKIN_URL.'images/icon_new.gif" />';
 					}
+					//비밀글일 경우 아이콘 표시
+					if(intval(mbw_get_board_item("fn_is_secret"))==1) 
+						$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';
 				}
 
 				if(!empty($data["onclick"])){

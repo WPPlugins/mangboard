@@ -13,7 +13,8 @@ $desktop_model['list']		= '
 {"field":"fn_file_name","name":"파일 이름","width":"","type":"admin_file_name_size","td_class":"text-left"},
 {"field":"fn_download_count","name":"다운로드","width":"70px"},
 {"field":"fn_link_count","name":"링크","width":"50px","responsive":"mb-hide-mobile"},
-{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"}
+{"field":"fn_user_name","name":"회원/등록일","width":"140px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"},
+{"field":"fn_ip","name":"IP","width":"140px","type":"admin_ip_agent","responsive":"mb-show-desktop-large"}
 ';
 
 //글보기 스킨 수정

@@ -238,7 +238,8 @@ if(!function_exists('mbw_get_user_url')){
 			$user_url["register"]					= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
 			$user_url["lost_password"]			= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
 			$user_url["user_info"]				= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
-			$user_url["logout"]					= mbw_check_permalink(mbw_get_option("post_user_logout"), $site_url);
+			//$user_url["logout"]					= mbw_check_permalink(mbw_get_option("post_user_logout"), $site_url);
+			$user_url["logout"]					= $site_url.'/?mb_user=logout';
 
 			$user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
 			$user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);

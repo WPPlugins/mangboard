@@ -35,7 +35,8 @@ if(!function_exists('mbw_get_input_template')){
 				}
 				if(empty($template_start)){
 					$camera_code		= '';
-					if(mbw_get_vars("device_type")=="mobile") $camera_code		= ' accept="image/*" capture="camera"';
+					//카메라만 지원하도록 하는 코드
+					//if(mbw_get_vars("device_type")=="mobile") $camera_code		= ' accept="image/*"';
 					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$camera_code.' type="file"/>';
 				}
 			}
@@ -81,9 +82,14 @@ if(!function_exists('mbw_get_input_template')){
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";
-						$template_start	= '<div'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
 					}
 				}
+			}else{
+				if(empty($data["width"])) $data["width"]			= "50px";
+				if(empty($data["height"])) $data["height"]		= $data["width"];
+
+				$template_start	= '<div'.__STYLE("width:".$data["width"].";height:".$data["height"].";display:table;").' class=""><div style="display:table-cell;vertical-align:middle;">No image</div></div>';
 			}
 		}else if(strpos($item_type,'text')===0){
 			if($item_type!='textarea'){
@@ -178,6 +184,8 @@ if(!function_exists('mbw_get_input_template')){
 
 		}else if($item_type=='url_link'){
 			$template_start	= make_clickable($data["value"]);
+		}else if($item_type=='empty'){
+			$template_start	= "";
 		}else if($item_type=='static' || $item_type=='view'){
 			$template_start	= $data["value"];
 		}else{

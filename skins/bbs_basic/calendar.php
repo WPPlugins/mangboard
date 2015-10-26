@@ -39,14 +39,16 @@ function selectTabMenu(obj,category,name){
 	sendListTemplateData({"board_name":name,"category":category});
 }
 
-
 function sendSearchData(data){
 	var search_url					= mb_urls["search"];
 	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
 	if(typeof(data)!=='undefined'){
 		params					= params+"&"+data;
+		if(data.indexOf('category1')!=-1 && search_url.indexOf('category1')!=-1) {
+			search_url		= search_url.replace("category1","category_old");
+		}
 	}
-
+	
 	search_url						= search_url+"&"+params;
 	document.location.href		= search_url;	
 }
