@@ -9,9 +9,10 @@
 		$select_query				= mbw_get_add_query(array("column"=>$column), array(array("field"=>"fn_pid","value"=>mbw_get_param("board_pid"))));
 		$board_item				= mbw_get_board_item_query($select_query);
 
-		if(mbw_get_param("board_action") == "modify"){
-			if(mbw_get_board_item("fn_editor_type")!=mbw_get_board_option("fn_editor_type")){
-				mbw_set_board_option("fn_editor_type",mbw_get_board_item("fn_editor_type"));
+		if(mbw_get_param("board_action") == "modify" && mbw_get_board_option("fn_board_type")!="admin"){
+			$editor_type		= mbw_get_board_item("fn_editor_type");
+			if(!empty($editor_type) && $editor_type!=mbw_get_board_option("fn_editor_type")){
+				mbw_set_board_option("fn_editor_type",$editor_type);
 			}
 		}
 
@@ -122,8 +123,9 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 	
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">
 		<div class="pull-right">
-			<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>
-			<label><input name="is_secret" type="checkbox" value="1" onclick="checkBoxDisplayID(this,'<?php echo mbw_get_id_prefix()?>tr_passwd');" <?php if((mbw_get_board_item("fn_is_secret") == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
+			<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>			
+
+			<label><input name="is_secret" type="checkbox" value="1" <?php if(mbw_is_login()) echo ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  if((mbw_get_board_item("fn_is_secret") == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
 			<?php }
 				if(intval(mbw_get_board_option("fn_use_notice")) == 1 && $mb_user_level>=mbw_get_option("admin_level")){
 			?>

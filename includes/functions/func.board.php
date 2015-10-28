@@ -630,6 +630,9 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'var mb_languages		= new Array();';
 		$script		.= 'var mb_options			= new Array();';
 		$script		.= 'var mb_categorys		= new Array("","","");';
+		$script		.= 'var mb_is_login			= false;';
+		if(mbw_is_login()) $script		.= 'mb_is_login			= true;';
+
 		$script		.= 'mb_options["device_type"]	= "'.$mb_vars["device_type"].'";';
 		$script		.= 'mb_options["nonce"]			="'.mbw_create_nonce("param").'";';
 		$script		.= 'mb_languages["btn_ok"]		= "'.$mb_words["OK"].'";';

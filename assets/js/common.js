@@ -80,6 +80,7 @@ function checkBoxDisplayID(obj, id){
 	if(jQuery(obj).prop('checked')){		
 		jQuery("#"+id).show();
 	}else{		
+		jQuery("#"+id+" input").val("");
 		jQuery("#"+id).hide();
 	}
 }

@@ -33,7 +33,7 @@ $desktop_model['view']		= '
 {"field":"fn_user_money","name":"코인","width":"300px"},
 {"field":"fn_user_birthday","name":"생년월일","width":"300px"},
 {"field":"fn_user_phone","name":"휴대폰","width":"300px"},
-{"field":"fn_user_picture","name":"사진","width":"50px","type":"img"},
+{"field":"fn_user_picture","name":"사진","width":"60px","type":"img"},
 {"field":"fn_user_messenger","name":"메신져","width":"300px"},
 {"field":"fn_user_homepage","name":"홈페이지","width":"300px"},
 {"field":"fn_user_blog","name":"블로그","width":"300px"},

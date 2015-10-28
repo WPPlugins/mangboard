@@ -1,7 +1,7 @@
 <?php
 $editor_type							= "S";
 $editor_name							= "스마트 에디터";
-$mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(oEditors)!=='undefined'){ oEditors.getById[mb_options['table_prefix']+'i_content'].exec('UPDATE_CONTENTS_FIELD', []);sendBoardWriteData();}");
+$mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(oEditors)!=='undefined'){ oEditors.getById[mb_options['table_prefix']+'i_content'].exec('UPDATE_CONTENTS_FIELD', []);}; sendBoardWriteData();");
 
 function mbw_editor_smart_init(){
 	if(mbw_get_param("mode")=="write"){
