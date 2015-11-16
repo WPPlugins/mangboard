@@ -30,9 +30,10 @@ if(!empty($rss)){
 	<div class="welcome-panel-content">
 		
 		<div>
-			<h3 style="float:left;">망보드 대시보드</h3>
-			<div style="float:right;width:250px;">
-				<div class="button"><a href="http://www.mangboard.com" target="_blank">망보드 홈페이지</a></div>
+			<h3 style="float:left;font-weight:600;padding:2px 30px 0 0;">망보드 대시보드</h3>
+			<div style="float:left;width:300px;">
+				<div class="button"><a href="http://www.mangboard.com" target="_blank">홈페이지</a></div>
+				<div class="button"><a href="http://manual.mangboard.com" target="_blank">매뉴얼</a></div>
 				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank">커뮤니티</a></div>
 			</div>
 		</div>
@@ -91,9 +92,9 @@ if(!empty($rss)){
 					echo '<colgroup><col style="40%"><col style="width:60%"></colgroup>';
 					echo '<thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>';
 					echo '<tbody>';				
-					echo '<tr><td>망보드 버젼</td><td>'.mbw_get_option("mb_version").'</td></tr>';					
-					echo '<tr><td>디비 버젼</td><td>'.mbw_get_option("db_version").'</td></tr>';					
-					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';
+					echo '<tr><td>망보드 버젼</td><td>'.mbw_get_option("mb_version")." (DB:".mbw_get_option("db_version").')</td></tr>';					
+					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (File Upload:".ini_get("upload_max_filesize").')</td></tr>';
+					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';					
 					echo '<tr><td>전체 회원</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
 					echo '<tr><td>전체 파일</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';
 					echo '<tr><td>전체 방문</td><td>'.$items[0]["total_visit"].'</td></tr>';					

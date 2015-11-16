@@ -7,9 +7,23 @@
 	if(empty($board_item)){
 		echo mbw_error_message("MSG_ITEM_NOT_EXIST");return;
 	}
-	//비밀글인지 확인(비밀글의 답변글은 비밀글 작성자가 비밀번호 없이 볼 수 있도록 설정)
-	if(intval(mbw_get_board_item("fn_is_secret"))==1 && mbw_is_secret(array(mbw_get_board_item("fn_user_pid"),mbw_get_board_item("fn_parent_user_pid")),mbw_get_board_item("fn_passwd"))){		
-		require_once(MBW_SKIN_PATH."secret.php");return;
+
+	//비밀글인지 확인
+	if(intval(mbw_get_board_item("fn_is_secret"))==1){		
+		$is_secret_page			= true;
+		//비밀글의 답변글은 비밀글 작성자가 비밀번호 없이 볼 수 있도록 설정
+		if(!mbw_is_secret(array(mbw_get_board_item("fn_user_pid"),mbw_get_board_item("fn_parent_user_pid")),mbw_get_board_item("fn_passwd"))){
+			$is_secret_page			= false;		
+		}else if(intval(mbw_get_board_item("fn_reply_depth"))>0){		//답변글일 경우 부모글의 비밀번호와 일치하는지 확인
+			$parent_passwd		= $mdb->get_var("select ".$mb_fields["select_board"]["fn_passwd"]." from ".$mb_board_table_name." where ".$mb_fields["select_board"]["fn_pid"]."='".mbw_get_board_item("fn_gid")."' limit 1");			
+			//답변글이고 부모글의 비밀번호와 일치할 경우 비밀글의 내용 보여줌
+			if(mbw_get_param("secret_passwd")!="" && mbw_check_password(mbw_get_param("secret_passwd"),$parent_passwd)){
+				$is_secret_page			= false;
+			}
+		}
+		if($is_secret_page){
+			require_once(MBW_SKIN_PATH."secret.php");return;
+		}
 	}
 
 ?>
@@ -91,8 +105,8 @@ function sendBoardViewDataHandler(response, state)
 				}				
 
 				if(mbw_is_user_pid() || intval(mbw_get_board_option("fn_modify_level")) <= $mb_user_level){
-					//모바일에서 에디터로 작성된 글 수정 못하도록 설정
-					if((mbw_get_vars("device_type")!="mobile" && mbw_get_board_item("data_type")!="html"))
+					//모바일에서 CK이외의 에디터로 작성된 글 수정 못하도록 설정
+					if(((mbw_get_vars("device_type")!="mobile" && mbw_get_board_item("data_type")!="html")) || (mbw_get_board_item("fn_editor_type")=="C"))
 						echo mbw_get_btn_template(array("name"=>"Modify","href"=>mbw_get_url(array("mode"=>"write","board_gid"=>"","board_action"=>"modify")),"class"=>"btn btn-default btn-modify"));
 				}
 				

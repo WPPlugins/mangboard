@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,11 +25,13 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 데스크탑, 태블릿, 모바일 등 다양한 디바이스에 맞는 반응형웹 구축이 가능하다
 * 플러그인 기능을 통해 다양한 기능을 추가할 수 있다
 * 다국어 기능 및 보안 인증서(SSL) 기능을 지원한다
+* 다른 한국형 게시판(kboard,kingkong board)과 혼합해서 사용이 가능하다
 
 **Mang Board Support**
 
 * Homepage: http://www.mangboard.com
 * Naver Cafe: http://cafe.naver.com/wpschool
+* Manual: http://manual.mangboard.com
 * Demo: http://demo.mangboard.com
 
 == Installation ==
@@ -45,7 +47,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 * Upload the entire "mangboard" folder to the "/wp-content/plugins/" directory.
 * Activate the plugin through the 'Plugins' menu in WordPress.
-
 
 == Frequently Asked Questions ==
 
@@ -78,11 +79,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 = Mang Board는 보안 인증서(SSL) 사용 포트는 어떻게 되나요? =
 
-* 망보드는 국내에서 유일하게 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
+* Mang Board는 국내에서 유일하게 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
 
 = Mang Board 관련 문의는 어디로 하면 되나요? =
 
-* 망보드 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
+* Mang Board 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
 
 
 == Screenshots == 
@@ -96,12 +97,20 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 == Changelog ==
 
+= 1.1.4 =
+* 모바일에서 게시물 수정버튼 안보이는 버그 수정
+* 캘린더 게시판 검색 안되는 버그 수정(수까커뮤니티님 감사합니다)
+* 비밀글에 대한 비밀 답변글 내용을 비밀글의 패스워드로도 볼 수 있도록 수정
+* 대시보드> 최대 업로드 파일 용량 표시 기능 및 매뉴얼 버튼 추가
+* 통계기능 망보드 페이지뷰> 홈페이지 페이지뷰 기능으로 수정
+* bbs_basic 스킨 CSS 수정
+
 = 1.1.3 =
 * 관리자에서 게시판 설정 변경 및 회원 수정 안되는 버그 수정
 
 = 1.1.2 =
 * 최근 게시물 Shortcode 다른 HTML 태그안에 들어갈 수 있도록 수정 및 "title" 속성 추가 
-* CK 에디터 IE에서 안나오는 버그 수정(수카커뮤니티님 감사합니다)
+* CK 에디터 IE에서 안나오는 버그 수정(수까커뮤니티님 감사합니다)
 * 비밀글 해제 안되는 버그 수정(가이버님 감사합니다)
 * 외부 파일 읽어오는 쇼트코드 기능 추가 [mb_extension tpl="include_file" path="파일경로(skins/bbs_basic/)" file_name="파일이름"]
 * 자주 묻는 질문 게시판 모델 추가 (models/faq.php)

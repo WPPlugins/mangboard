@@ -241,7 +241,7 @@
 		<p class='cmt-count-box bold'><?php echo __MW("W_COMMENT")?><span class="cmt-count"> [<span class="cmt-count-num" id='mb_comment_totalcount'><?php echo $comment_total_count;?></span>]</span></p>
 		
 		<?php if(intval(mbw_get_board_option("fn_comment_level")) <= $mb_user_level && mbw_get_param("board_pid")!=""){ ?>
-		<div id="mb_comment_write_box"class="cmt-input-box">
+		<div id="mb_comment_write_box" class="cmt-input-box">
 			<div class="cmt-input-head">
 				<form name="<?php echo $mb_board_name;?>_form_comment_write" id="<?php echo $mb_board_name;?>_form_comment_write" method="post" action="">
 					<?php

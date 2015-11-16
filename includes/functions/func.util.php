@@ -93,6 +93,15 @@ if(!function_exists('mbw_check_url')){
 	}
 }
 
+if(!function_exists('mbw_get_current_url')){
+	function mbw_get_current_url(){
+		$url	= $_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"]; 
+		if(mbw_is_ssl()) $url			= "https://".$url;
+		else $url			= "http://".$url;
+		return $url;
+	}
+}
+
 if(!function_exists('mbw_get_ssl_url')){
 	function mbw_get_ssl_url($url){
 		$ssl_url		= "";

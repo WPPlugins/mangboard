@@ -34,10 +34,10 @@ if(!function_exists('mbw_get_input_template')){
 					}
 				}
 				if(empty($template_start)){
-					$camera_code		= '';
+					$file_type		= '';
 					//카메라만 지원하도록 하는 코드
-					//if(mbw_get_vars("device_type")=="mobile") $camera_code		= ' accept="image/*"';
-					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$camera_code.' type="file"/>';
+					if(mbw_get_vars("device_type")=="mobile" && $item_type=='file_image') $file_type		= ' accept="image/*"';
+					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$file_type.' type="file"/>';
 				}
 			}
 		}else if(strpos($item_type,'img')===0){

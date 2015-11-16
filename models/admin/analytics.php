@@ -52,10 +52,4 @@ $tablet_model									= $desktop_model;
 $mobile_model								= $desktop_model;
 mbw_set_fields("select_board",$mb_fields["analytics"]);
 
-if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
-	if(mbw_get_request_mode()=="Frontend"){		// 게시판 모드일 경우에만
-		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가
-	}
-}
-
 ?>

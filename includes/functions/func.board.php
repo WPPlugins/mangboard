@@ -713,10 +713,10 @@ if(!function_exists('mbw_get_move_script')){
 
 		$mstore->set_result_data(array("state"=>"error"));
 		if($type=="login"){			
-			$login_url		= mbw_get_url(array('redirect_to'=>urlencode("http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"])),mbw_get_user_url("login"),"");
+			$login_url		= mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			$move_script	= 'alert("'.__MM('MSG_REQUIRE_LOGIN')." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
 		}else if($type=="permission_login"){			
-			$login_url		= mbw_get_url(array('redirect_to'=>urlencode("http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"])),mbw_get_user_url("login"),"");
+			$login_url		= mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			if(mbw_is_login()){
 				$move_script	= 'alert("'.__MM(MSG_PERMISSION_ERROR,__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back")';
 			}else{

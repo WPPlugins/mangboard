@@ -13,8 +13,6 @@ if(!function_exists('mbw_get_category_template')){
 		if($data=="") 
 			$type		= "NONE";
 		
-
-		$template_category			= '<div>';
 		// SELECT 박스로 카테고리 보여주기
 		if(strpos($type, "SELECT")===0 && $data!=""){
 			$add_event			= "";
@@ -70,7 +68,6 @@ if(!function_exists('mbw_get_category_template')){
 			$template_category	.= '<input type="hidden" name="category2" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';
 			$template_category	.= '<input type="hidden" name="category3" value="' . htmlspecialchars(mbw_get_param("category3")) . '" />';
 		}			
-		$template_category	.= "</div>";
 		$template_category	.= $add_script;				
 		return $template_category;
 	}

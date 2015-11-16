@@ -104,9 +104,11 @@
 /* gallery responsive style start */
 .col-543{float:left;position:relative;min-height: 1px;}
 .col-432{float:left;position:relative;min-height: 1px;}
+.col-321{float:left;position:relative;min-height: 1px;}
 .col-555{float:left;position:relative;min-height: 1px;}
 .col-444{float:left;position:relative;min-height: 1px;}
 .col-333{float:left;position:relative;min-height: 1px;}
+
 .mb-desktop-large .gallery-list .col-543,
 .mb-desktop .gallery-list .col-543{width: 20%;}
 .mb-tablet .gallery-list .col-543{width: 25%;}
@@ -114,8 +116,13 @@
 
 .mb-desktop-large .gallery-list .col-432,
 .mb-desktop .gallery-list .col-432{width: 25%;}
-.mb-tablet .gallery-list .col-432{width: 30.3333%;}
+.mb-tablet .gallery-list .col-432{width: 33.3333%;}
 .mb-mobile .gallery-list .col-432{width: 50%;}
+
+.mb-desktop-large .gallery-list .col-321,
+.mb-desktop .gallery-list .col-321{width: 33.3333%;}
+.mb-tablet .gallery-list .col-321{width: 50%;}
+.mb-mobile .gallery-list .col-321{width: 100%;}
 
 .mb-desktop-large .gallery-list .col-555,
 .mb-desktop .gallery-list .col-555,
@@ -130,7 +137,7 @@
 .mb-desktop-large .gallery-list .col-333,
 .mb-desktop .gallery-list .col-333,
 .mb-tablet .gallery-list .col-333,
-.mb-mobile .gallery-list .col-333{width: 30.3333%;}
+.mb-mobile .gallery-list .col-333{width: 33.3333%;}
 
 
 /* gallery responsive style end */

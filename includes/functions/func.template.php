@@ -260,6 +260,10 @@ if(!function_exists('mbw_get_extension_template')){
 			if(!empty($data["filter_name"])) $template_start	= apply_filters($data["filter_name"], $data);
 		}else if($data["tpl"]=="action"){
 			if(!empty($data["action_name"])) $template_start	= do_action($data["action_name"], $data);
+		}else if($data["tpl"]=="function"){
+			$param			= "";
+			if(!empty($data["value"])) $param		= $data["value"];
+			if(!empty($data["function_name"]) && function_exists($data["function_name"])) $template_start	= call_user_func($data["function_name"],$param);
 		}
 		return $template_start;
 	}

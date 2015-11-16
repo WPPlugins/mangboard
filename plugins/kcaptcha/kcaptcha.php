@@ -10,7 +10,7 @@ function mbw_api_header_kcaptcha(){
 	$mode		= "mb";
 
 	if(isset($_REQUEST['kcaptcha_img']) && $_REQUEST['kcaptcha_img']==""){
-		mbw_error_message("MSG_FIELD_EMPTY_ERROR2", "W_KCAPTCHA","1201","kcaptcha_img");
+		mbw_error_message("MSG_FIELD_EMPTY_ERROR1", "W_KCAPTCHA","1201","kcaptcha_img");
 	}else if(!empty($_REQUEST['kcaptcha_img'])){
 		$session = @session_id();
 		if(empty($session)) @session_start();

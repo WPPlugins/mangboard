@@ -283,8 +283,7 @@ if(mbw_get_param("board_action")=="modify"){
 	if(isset($api_fields["fn_hit"])){		
 		$cookie_check		= mbw_check_cookie(array("type"=>"mb_board_hit","save"=>"file","name"=>"board_pid","value"=>mbw_get_param("board_pid")));
 		if($cookie_check=="success"){
-			$query_data[]		= $mdb->prepare( "UPDATE ".$mb_board_table_name." set ".$api_fields["fn_hit"]."=".$api_fields["fn_hit"]."+1 WHERE ".$api_fields["fn_pid"]."=%d", mbw_get_param("board_pid") );
-			mbw_analytics("today_page_view");
+			$query_data[]		= $mdb->prepare( "UPDATE ".$mb_board_table_name." set ".$api_fields["fn_hit"]."=".$api_fields["fn_hit"]."+1 WHERE ".$api_fields["fn_pid"]."=%d", mbw_get_param("board_pid") );			
 		}
 	}
 }else if(mbw_get_param("board_action")=="vote_good"){

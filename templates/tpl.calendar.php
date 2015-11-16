@@ -10,8 +10,13 @@ if(!function_exists('mbw_get_calendar_template')){
 		if(strlen($date_ym)>7) $date_ym		= substr($date_ym,0,7);
 
 		$date_field					= $mb_fields["select_board"][$field];
+		$where_query				= " date_format(".$date_field.", '%Y-%m') = '".$date_ym."'";
+		$add_where_query		= mbw_get_add_query("where");
 
-		$where_query					= " where date_format(".$date_field.", '%Y-%m') = '".$date_ym."'";
+		if(!empty($add_where_query)){
+			$where_query			= $add_where_query." and".$where_query;
+		}else $where_query		= " WHERE".$where_query;
+
 		$order_query					= " order by ".$date_field." asc";
 		mbw_set_board_items_query("select * from ".$mb_board_table_name.$where_query.$order_query);
 		

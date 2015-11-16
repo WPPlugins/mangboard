@@ -12,6 +12,7 @@ if(!function_exists('mbw_head_meta')){
 	function mbw_head_meta(){
 		if(mbw_get_trace("mbw_head_meta")==""){
 			mbw_add_trace("mbw_head_meta");
+			mbw_analytics("today_page_view");
 			global $mstore,$mdb,$mb_admin_tables,$mb_fields;
 			global $post;
 
@@ -296,4 +297,18 @@ if(!function_exists('mbw_create_extension_panel')){
 }
 add_action('mbw_shortcode', 'mbw_shortcode_extension',5);
 
+
+/*
+//WP Super Cache 플러그인 사용시 게시물,댓글 작성시에 캐시 초기화
+function mbw_super_cache_clear_cache(){
+	$clear_action			= array("write","modify","reply","delete","multi_modify","multi_delete","vote_good","vote_bad");	
+	if(in_array(mbw_get_param("board_action"), $clear_action)){
+		if(function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
+	}
+}
+if(defined('WP_CACHE') && WP_CACHE){
+	add_action('mbw_comment_api_body', 'mbw_super_cache_clear_cache',10); 
+	add_action('mbw_board_api_body', 'mbw_super_cache_clear_cache',10); 
+}
+*/
 ?>

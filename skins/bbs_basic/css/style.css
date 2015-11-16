@@ -26,9 +26,9 @@
 .mb-board legend {display: none !important;height: 0px !important;overflow: hidden;}
 .mb-board .hide-txt {position:absolute; top:0; left:0; text-indent:-9999px; visibility:hidden; overflow:hidden; font-size:0; line-height:0; width:0; height:0;}
 
-.mb-style1 tr,
-.mb-style1 th,
-.mb-style1 td {background:none;font-size:12px;vertical-align:middle !important;}
+.mb-style1 table tr,
+.mb-style1 table th,
+.mb-style1 table td {background:none;font-size:12px;vertical-align:middle !important;text-align:left;}
 .mb-style1 .sub-text11{font-size:11px;color:#AAA;line-height:15px;}
 .mb-style1 .sub-text12{font-size:12px;color:#999;line-height:16px;}
 .mb-style1 .description{font-size:11px;padding:0 5px !important;color:#AAA;}
@@ -95,7 +95,7 @@
 .board-list td.webzine-image-box{padding:12px 0px 12px 0px !important}
 .board-list td.webzine-image-box div{border:solid 1px #EEE !important;}
 .board-list td.webzine-item-box {padding:12px 5px 12px 12px !important;text-align:left !important;vertical-align: top !important;}
-.board-list .webzine-item-box .webzine-item-title {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding-top:1px;}
+.board-list .webzine-item-box .webzine-item-title {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding-top:1px;font-weight:bold !important;}
 .board-list .webzine-item-box .webzine-item-content {line-height:20px;min-height:30px;}
 
     

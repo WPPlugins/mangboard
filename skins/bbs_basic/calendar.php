@@ -11,7 +11,7 @@ function setCalendar(date){
 	select_date		= "";
 	if(typeof(date)!=='undefined') select_date		= date;
 
-	var data		= jQuery('#'+mb_options["board_name"]+'_form_board_list').serialize();
+	var data		= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
 	data			= data+"&board_action=load&calendar_date="+select_date+"&list_type="+mb_options["list_type"];
 	sendDataRequest(mb_urls["template_api"], data, sendCalendarDataHandler);			
 }
@@ -23,7 +23,7 @@ function sendCalendarDataHandler(response, state){
 		calendar_nav	= calendar_nav+'<span class="lnb-prev-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_year"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_left2.gif"></a></span><span class="lnb-prev-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["prev_month"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_left.gif"></a></span>';
 		calendar_nav	= calendar_nav+'<span class="calendar-date-text">'+response.data["year"]+'<span class="lnb-year-text"><?php echo __MM("W_YEAR");?></span>'+response.data["month"]+'<span class="lnb-month-text"><?php echo __MM("W_MONTH");?></span></span>';
 		calendar_nav	= calendar_nav+'<span class="lnb-next-month"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_month"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_right.gif"></a></span><span class="lnb-next-year"><a href="javascript:;" onclick="setCalendar(\''+response.data["next_year"]+'\')"><img src="<?php echo MBW_SKIN_URL;?>images/icon_arrow_right2.gif"></a></span>';
-		calendar_nav	= calendar_nav+'</div>';
+		calendar_nav	= calendar_nav+'<input type="hidden" name="mb_calendar_date" id="mb_calendar_date" value="'+response.data["year"]+"-"+response.data["month"]+'"></div>';
 		
 		var calendar_data		= '<div class="calendar-box">'+calendar_nav+response.data["start"]+response.data["thead"]+response.data["tbody"]+response.data["end"]+'</div>';
 		jQuery('#'+mb_options["board_name"]+'_board_box').html(calendar_data);
@@ -40,17 +40,7 @@ function selectTabMenu(obj,category,name){
 }
 
 function sendSearchData(data){
-	var search_url					= mb_urls["search"];
-	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
-	if(typeof(data)!=='undefined'){
-		params					= params+"&"+data;
-		if(data.indexOf('category1')!=-1 && search_url.indexOf('category1')!=-1) {
-			search_url		= search_url.replace("category1","category_old");
-		}
-	}
-	
-	search_url						= search_url+"&"+params;
-	document.location.href		= search_url;	
+	setCalendar(jQuery("#mb_calendar_date").val());
 }
 
 function showDeleteConfirm(){	
@@ -101,10 +91,10 @@ function sendBoardListDataHandler(response, state)
 </script>
 <div class="mb-style1 calendar-list">
 	<form name="<?php echo $mb_board_name;?>_form_board_search" id="<?php echo $mb_board_name;?>_form_board_search" method="post">
-	<input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name?>" />
-	<input type="hidden" name="page_id" id="page_id" value="<?php echo mbw_get_param("page_id")?>" />
-	<input type="hidden" name="order_by" id="order_by" value="<?php echo mbw_get_param("order_by")?>" />
-	<input type="hidden" name="order_type" id="order_type" value="<?php echo mbw_get_param("order_type")?>" />
+	<input type="hidden" name="board_name" value="<?php echo $mb_board_name?>" />
+	<input type="hidden" name="page_id" value="<?php echo mbw_get_param("page_id")?>" />
+	<input type="hidden" name="order_by" value="<?php echo mbw_get_param("order_by")?>" />
+	<input type="hidden" name="order_type" value="<?php echo mbw_get_param("order_type")?>" />
 	<?php do_action('mbw_board_skin_search'); ?>
 		<div class="list-head">
 

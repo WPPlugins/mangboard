@@ -37,7 +37,7 @@ if(!function_exists('mbw_get_list_template')){
 		}else if($data["display"]=="none" || $data["type"]=="none" || $data["type"]=="search"){
 			return;
 		}
-		
+		if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];		
 		if(!empty($data["type"])){
 			if($data["type"]=='date'){
 				//오늘 작성한 글일 경우 시간으로 출력
@@ -274,6 +274,7 @@ if(!function_exists('mbw_get_list_template')){
 
 		if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
 		if(!empty($data["description"])) $template_start	.= '<span class="description">'.$data["description"].'</span>';
+		if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 		
 
 		$template_start	.= $template_end;
@@ -328,6 +329,7 @@ if(!function_exists('mbw_get_view_template')){
 				return ;
 			}
 
+			if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];
 			if(!empty($data["type"])){
 				if($data["type"]=='title'){
 					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
@@ -359,6 +361,7 @@ if(!function_exists('mbw_get_view_template')){
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
 			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 			
 			if(!empty($mb_tags)){
 				if($mb_tags[count($mb_tags)-1]=="table"){
@@ -428,6 +431,7 @@ if(!function_exists('mbw_get_write_template')){
 				$template_end	= '</a>'.$template_end;
 			}
 
+			if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];
 			if(!empty($data["type"])){			
 				if($data["type"]=='content'){
 
@@ -481,6 +485,7 @@ if(!function_exists('mbw_get_write_template')){
 				if($echo) echo '<span class="description">'.$data['description'].'</span>';
 				else $template_start	.= '<span class="description">'.$data['description'].'</span>';
 			}
+			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 
 			if(!empty($mb_tags)){
 				if($mb_tags[count($mb_tags)-1]=="table"){
@@ -549,7 +554,7 @@ if(!function_exists('mbw_get_comment_template')){
 				$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
 				$template_end	= '</a>'.$template_end;
 			}
-
+			if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];
 			if(!empty($data["type"])){
 				
 				if($data["type"]=='cw_name'){
@@ -577,6 +582,8 @@ if(!function_exists('mbw_get_comment_template')){
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
 			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
+			
 
 
 			if(!empty($mb_tags)){
