@@ -89,7 +89,6 @@ function sendBoardWriteDataErrorHandler(e){
 <input type="hidden" name="search_text" id="search_text" value="<?php echo mbw_get_param("search_text");?>" />
 
 <input type="hidden" name="board_page" id="board_page" value="<?php echo mbw_get_param("board_page");?>" />
-<input type="hidden" name="calendar_date" id="calendar_date" value="<?php echo mbw_get_param("calendar_date");?>" />
 <input type="hidden" name="board_action" id="board_action" value="<?php echo mbw_get_param("board_action");?>" />
 <input type="hidden" name="editor_type" id="editor_type" value="<?php echo mbw_get_board_option("fn_editor_type");?>" />
 
@@ -102,16 +101,20 @@ if($parent_user_pid=="") $parent_user_pid		= 0;
 <input type="hidden" name="parent_pid" id="parent_pid" value="<?php echo $parent_pid;?>" />
 <input type="hidden" name="parent_user_pid" id="parent_user_pid" value="<?php echo $parent_user_pid;?>" />
 
-<?php if(mbw_get_param("board_action") == "reply"){?>
+<?php 
+if(mbw_get_param("board_action") == "reply"){?>
 <input type="hidden" name="board_gid" id="board_gid" value="<?php echo mbw_get_board_item("fn_gid");?>" />
 <input type="hidden" name="board_reply" id="board_reply" value="<?php echo mbw_get_board_item("fn_reply");?>" />
 <input type="hidden" name="reply_depth" id="reply_depth" value="<?php echo mbw_get_board_item("fn_reply_depth");?>" />
 <input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
-<?php 
+<?php
 }
-if(mbw_get_param("board_action") == "modify"){
-?>
+if(mbw_get_param("board_action") == "modify"){ ?>
 <input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
+<?php 
+}else{ 
+?>
+<input type="hidden" name="calendar_date" id="calendar_date" value="<?php echo mbw_get_param("calendar_date");?>" />
 <?php 
 }
 if(mbw_is_login()) echo '<input type="password" style="display:none !important;">'; //로그인 상태에서 자동완성 기능 방지를 위해 추가 

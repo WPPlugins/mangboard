@@ -35,6 +35,9 @@ if(true)
 	foreach($mb_admin_tables as $key=>$value){
 		@$wpdb->query( "DROP TABLE IF EXISTS " . $mb_admin_tables[$key]);
 	}	
+	delete_option('mb_user_synchronize_index');
+	delete_option('mb_latest_board_data');
+	delete_option('mb_latest_comment_data');
 
 	//업로드 파일 삭제
 	if(is_dir(MBW_UPLOAD_PATH)){

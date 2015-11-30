@@ -61,7 +61,7 @@ $desktop_model['write']		= '
 {"field":"fn_user_name","name":"이름","width":"300px","required":"(*)","maxlength":"30","pattern":"pattern_2ge","pattern_error":"이름은 최소 2자리 이상 입력하셔야 합니다"},
 {"field":"fn_passwd","name":"비밀번호","width":"300px","type":"password","required":"(*)","maxlength":"16","pattern":"pattern_4ge","pattern_error":"비밀번호는 최소 4자리 이상 입력하셔야 합니다"},
 {"field":"fn_user_group","name":"그룹","width":"300px","maxlength":"50"},
-{"field":"fn_user_level","name":"레벨","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10","default":"0","description":""},
+{"field":"fn_user_level","name":"레벨","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10","default":"1","description":""},
 {"field":"fn_user_email","name":"이메일","width":"300px","maxlength":"100"},
 {"field":"fn_user_phone","name":"휴대폰","width":"300px"},
 {"field":"fn_user_birthday","name":"생년월일","width":"300px"},

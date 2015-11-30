@@ -57,11 +57,11 @@ function mbw_basic_install(){
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
-	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.1.4', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '1.1.6', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['db_version']					= "('setup', 'board', '디비 버젼', 'db_version', '1.0.1', '', '', '', 'width:300px;', '', '', 'text_static', '')";
 	$options_rows['admin_email']					= "('setup', 'board', '관리자 이메일', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
-	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 통계 ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
-	$options_rows['naver_analytics_id']			= "('setup', 'board', '네이버 통계 ID', 'naver_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
+	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 Analytics ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
+	$options_rows['naver_analytics_id']			= "('setup', 'board', '네이버 Analytics ID', 'naver_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
 	$options_rows['prevent_content_copy']	= "('setup', 'board', '콘텐츠 복사 방지 ', 'prevent_content_copy', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>마우스 우클릭 및 드래그 안되도록 설정(관리자 예외)')";
 	$options_rows['admin_level']					= "('setup', 'user', '관리자 레벨', 'admin_level', '10', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>관리자 레벨 설정(공지기능 사용 및 일부 제한 기능 예외됨)')";
 	$options_rows['show_user_level']				= "('setup', 'user', '회원 레벨 표시', 'show_user_level', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>회원 이름 옆에 레벨 표시')";

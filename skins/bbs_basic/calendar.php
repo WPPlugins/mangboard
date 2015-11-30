@@ -7,16 +7,21 @@
 var openTarget;
 var openPid		= 0;
 
-function setCalendar(date){	
+function setCalendar(date,category1){
 	select_date		= "";
 	if(typeof(date)!=='undefined') select_date		= date;
+	if(typeof(category1)=='undefined') category1		= mb_categorys["value1"];
 
 	var data		= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
+	if(data.indexOf('category1')==-1) {
+		data		= data+"&category1="+category1;
+	}
 	data			= data+"&board_action=load&calendar_date="+select_date+"&list_type="+mb_options["list_type"];
+	
 	sendDataRequest(mb_urls["template_api"], data, sendCalendarDataHandler);			
 }
 
-function sendCalendarDataHandler(response, state){	
+function sendCalendarDataHandler(response, state){		
 	if(response.state == "success"){
 		var calendar_nav		= "";
 		calendar_nav	= calendar_nav+'<div class="calendar-lnb">';
@@ -36,11 +41,24 @@ function sendCalendarDataHandler(response, state){
 function selectTabMenu(obj,category,name){
 	jQuery('.tab-menu-on').removeClass("tab-menu-on").addClass("tab-menu-off");
 	jQuery(obj).removeClass("tab-menu-off").addClass("tab-menu-on");
-	sendListTemplateData({"board_name":name,"category":category});
+	setCalendar(jQuery("#mb_calendar_date").val(),category);
+	//sendListTemplateData({"board_name":name,"category":category});
+}
+
+function sendSearchCalendarData(data){
+	setCalendar(jQuery("#mb_calendar_date").val());
 }
 
 function sendSearchData(data){
-	setCalendar(jQuery("#mb_calendar_date").val());
+	var search_url					= mb_urls["search"];	
+	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
+
+	if(typeof(data)!=='undefined') params					= params+"&"+data;		
+	if(params.indexOf('category1')!=-1 && search_url.indexOf('category1')!=-1) {
+		search_url		= search_url.replace("category1","category_old");
+	}	
+	search_url						= search_url+"&"+params;	
+	document.location.href		= search_url;	
 }
 
 function showDeleteConfirm(){	
@@ -105,7 +123,7 @@ function sendBoardListDataHandler(response, state)
 			?>
 
 			<div class="list-search">
-				<select id="search_field" name="search_field" class="search-field margin-right-5"><?php echo $list_data["search"];?></select><input id="search_text" class="search-text" type="text" name="search_text" accesskey="s" value="<?php echo mbw_htmlspecialchars(mbw_get_param("search_text"));?>" onkeypress="checkEnterKey(sendSearchData);"/><input style="display:none !important;" type="text"/><?php echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchData()","class"=>"btn btn-default btn-search margin-left-5")); ?>
+				<select id="search_field" name="search_field" class="search-field margin-right-5"><?php echo $list_data["search"];?></select><input id="search_text" class="search-text" type="text" name="search_text" accesskey="s" value="<?php echo mbw_htmlspecialchars(mbw_get_param("search_text"));?>" onkeypress="checkEnterKey(sendSearchCalendarData);"/><input style="display:none !important;" type="text"/><?php echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchCalendarData()","class"=>"btn btn-default btn-search margin-left-5")); ?>
 			</div>
 		</div>
 		</form>

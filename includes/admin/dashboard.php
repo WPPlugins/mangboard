@@ -1,8 +1,45 @@
 <?php 
 if(!defined('_MB_')) exit();
-$dashboard_data			= array();
-$rss = fetch_feed("http://demo.mangboard.com/dashboard_rss.php");
+$dashboard_data		= array();
+$mb_version			= mbw_get_option("mb_version");
+
+function mbw_dashboard_plugin_update($version){
+	if(empty($version)) return false;	
+	$update_file		= download_url("https://downloads.wordpress.org/plugin/mangboard.".$version.".zip");
+
+	if(is_wp_error($update_file)){@unlink($update_file);echo '<script>alert("MangBoard '.$version.' download failed");moveURL("admin.php?page=mbw_dashboard");</script>';exit;}
+
+	global $wp_filesystem;
+	$path			= trailingslashit($wp_filesystem->find_folder(WP_CONTENT_DIR.'/plugins'));
+	$unzipfile	= unzip_file( $update_file, $path);
+   
+	if($unzipfile){
+		if(mbw_get_option("mb_version")!=$version) mbw_update_option('mb_version',$version);
+		echo '<script>alert("MangBoard '.$version.' Update Completed");moveURL("admin.php?page=mbw_dashboard");</script>';
+	}else{
+		echo '<script>alert("MangBoard '.$version.' Update Failed");moveURL("admin.php?page=mbw_dashboard");</script>';exit;
+	}  
+	return true;
+}
+
+if(!empty($_GET["update_version"])){
+	if(!current_user_can('activate_plugins')){
+			echo '<script>alert("플러그인 업데이트 권한이 없습니다");moveURL("admin.php?page=mbw_dashboard");</script>';
+	}else{
+		$update_version	= $_GET["update_version"];
+		$url					= wp_nonce_url(admin_url("/admin.php?page=mbw_dashboard&update_version=".$update_version), 'mangboard-'.$update_version);
+		if(($creds=request_filesystem_credentials($url))===false) return;
+		if(!WP_Filesystem($creds)){request_filesystem_credentials($url);return;}
+
+		if(version_compare($mb_version, $update_version, '<'))
+			mbw_dashboard_plugin_update($update_version);
+	}
+}
+$rss						= fetch_feed("http://demo.mangboard.com/dashboard_rss.php");
+$latest_version			= '1.0.0';
+
 if(!empty($rss)){
+	$latest_version			= $rss->get_description();
 	foreach ( $rss->get_items( 0, 10 ) as $item ) {
 		$data						= array();
 		$data["link"]			= @html_entity_decode( $item->get_link(), ENT_QUOTES, get_option( 'blog_charset' ) );	
@@ -14,7 +51,13 @@ if(!empty($rss)){
 	unset($rss);
 }
 ?>
-
+<script type="text/javascript">
+function mbw_update_confirm(){		
+	if(confirm("업데이트 전에 추가 및 수정된 파일에 대한 백업을 확인해 주세요. 업데이트를 진행 하시겠습니까?")){
+		moveURL("admin.php?page=mbw_dashboard&update_version=<?php echo $latest_version; ?>");	
+	}	
+}
+</script>
 <style type="text/css">
 .mb-dash table {border-collapse: collapse;table-layout: fixed;word-break: break-all;min-height:227px;}
 .mb-dash table td{padding:3px 2px 2px;border:1px solid #eee;}
@@ -86,14 +129,18 @@ if(!empty($rss)){
 			<div class="welcome-panel-column">
 				<h4>망보드 현황</h4>
 				<div style="text-align:center;width:90%;">
-					<?php
-					
+					<?php					
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="40%"><col style="width:60%"></colgroup>';
 					echo '<thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>';
 					echo '<tbody>';				
-					echo '<tr><td>망보드 버젼</td><td>'.mbw_get_option("mb_version")." (DB:".mbw_get_option("db_version").')</td></tr>';					
-					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (File Upload:".ini_get("upload_max_filesize").')</td></tr>';
+					
+					$update_button		= '';
+					if(version_compare($mb_version, $latest_version, '<'))
+						$update_button		= '=&gt;<div class="button"><a href="javascript:;" onclick="mbw_update_confirm();return false;">'.$latest_version.' 업데이트</a></div>';
+					else $update_button		= '(DB:'.mbw_get_option("db_version").') ';
+					echo '<tr><td>망보드 버젼</td><td>'.$mb_version.' '.$update_button.'</td></tr>';
+					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (Max Upload:".ini_get("upload_max_filesize").')</td></tr>';
 					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';					
 					echo '<tr><td>전체 회원</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
 					echo '<tr><td>전체 파일</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';

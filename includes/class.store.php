@@ -43,7 +43,7 @@ Class MStore
 	public $item_index				= 0;
 	
 	
-	public $user;	
+	public $user						= array();	
 	public $user_fields;
 	public $user_login				= false;
 	public $auth_secure				= false;

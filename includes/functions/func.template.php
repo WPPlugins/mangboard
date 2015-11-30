@@ -60,13 +60,15 @@ if(!function_exists('mbw_init_item_data')){
 			if(!empty($data["type"]) && ($data["type"]=='view')) $item_filter		= false;
 			else if(strpos($data["type"],'text')===0) $item_filter		= false;
 			else $item_filter		= true;
-		
-			if($mode=="comment"){
-				$data["value"]			= mbw_get_comment_item($data["field"],$item_filter);				
-				$type						= "comment";
-			}else{
-				$data["value"]			= mbw_get_board_item($data["field"],$item_filter);								
-				$type						= "board";
+
+			if(!isset($data["value"])){
+				if($mode=="comment"){
+					$data["value"]			= mbw_get_comment_item($data["field"],$item_filter);				
+					$type						= "comment";
+				}else{
+					$data["value"]			= mbw_get_board_item($data["field"],$item_filter);								
+					$type						= "board";
+				}
 			}
 
 			if(!empty($data["format"])){
@@ -185,10 +187,12 @@ if(!function_exists('mbw_get_item_template')){
 				$template_start	.= mbw_create_template($mode, $data);								
 
 				$data							= array_merge($data,$combo_data);
-				if($mode=="comment"){
-					$data["value"]			= mbw_get_comment_item($data["field"]);				
-				}else{
-					$data["value"]			= mbw_get_board_item($data["field"]);				
+				if(!isset($data["value"])){
+					if($mode=="comment"){
+						$data["value"]			= mbw_get_comment_item($data["field"],false);				
+					}else{
+						$data["value"]			= mbw_get_board_item($data["field"],false);
+					}
 				}
 				if(empty($data["value"]) && $combo_data["match_type"]=="show") $data["style"]		= $data["style"].";display:none !important;";
 				$template_start	.= mbw_create_template($mode, $data);
@@ -240,10 +244,16 @@ if(!function_exists('mbw_get_extension_template')){
 		if($data["tpl"]=="tag"){
 			$template_start	= mbw_get_tag_template($data);
 		}else if($data["tpl"]=="html"){			
-			if(!empty($data["code"])) $template_start	= mbw_htmlspecialchars_decode($data["code"]);			
+			if(!empty($data["content"])) $template_start	= html_entity_decode($data["content"]);			
+			else if(!empty($data["code"])) $template_start	= mbw_htmlspecialchars_decode($data["code"]);			
 			else if(!empty($data["text"])) $template_start	= mbw_htmlspecialchars_decode($data["text"]);
-			if(!empty($template_start)){
-				$template_start	= str_replace("'",'"',$template_start);
+			if(!empty($template_start)){				
+				$template_start	= str_replace("“",'"',$template_start);
+				$template_start	= str_replace("”",'"',$template_start);
+				$template_start	= str_replace("″",'"',$template_start);				
+				$template_start	= str_replace("‘","'",$template_start);
+				$template_start	= str_replace("’","'",$template_start);
+				$template_start	= str_replace("′","'",$template_start);				
 				$template_start	= str_replace('script','',$template_start);
 			}
 		}else if($data["tpl"]=="include_file"){

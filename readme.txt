@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.3.1
-Stable tag: 1.1.4
+Stable tag: 1.1.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,9 +30,9 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 **Mang Board Support**
 
 * Homepage: http://www.mangboard.com
-* Naver Cafe: http://cafe.naver.com/wpschool
-* Manual: http://manual.mangboard.com
 * Demo: http://demo.mangboard.com
+* Manual: http://manual.mangboard.com
+* Community: http://cafe.naver.com/wpschool
 
 == Installation ==
 
@@ -96,6 +96,17 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.1.6 =
+* 회원관련 플러그인에서 수정한 회원 관련 URL(로그인,회원가입 등) 반영되도록 수정
+* 캘린더 게시판 일부 게시물 수정시 사라지는 버그 수정(호리a님 감사합니다)
+
+= 1.1.5 =
+* 대시보드 > 플러그인 업데이트 기능 추가
+* 일반 회원 본인이 작성한 글 수정 안되는 버그 수정(메르배너님 감사합니다)
+* 캘린더 게시판 카테고리 기능 버그 수정
+* HTML Shortcode 사용 방식 추가 (게시판 상단에 HTML 코드 추가시 사용)
+  [mb_extension tpl="html"]html tag[/mb_extension]
 
 = 1.1.4 =
 * 모바일에서 게시물 수정버튼 안보이는 버그 수정

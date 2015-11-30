@@ -115,16 +115,18 @@ if(!function_exists('mbw_set_api_params')){
 						}else{
 							if(isset($api_fields["fn_is_secret"])){
 								 if(empty($send_data[$api_fields["fn_is_secret"]])){
-									 if(mbw_get_param("board_action")=="modify"){
+									if(mbw_get_param("board_action")=="modify" && $mb_user_pid!=$board_user_pid){
 										unset($send_data[$api_fields["fn_passwd"]]);
 									}else{
 										$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
-									}				
+									}
 								 }else{
-									 unset($send_data[$api_fields["fn_passwd"]]);
+									if(mbw_get_param("board_action")=="modify" && $mb_user_pid!=$board_user_pid){
+										unset($send_data[$api_fields["fn_passwd"]]);
+									}
 								 }
 							}else{
-								if(mbw_get_param("board_action")=="modify"){
+								if(mbw_get_param("board_action")=="modify" && $mb_user_pid!=$board_user_pid){
 									unset($send_data[$api_fields["fn_passwd"]]);
 								}else{
 									$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");

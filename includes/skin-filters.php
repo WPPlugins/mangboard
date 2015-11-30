@@ -58,7 +58,7 @@ function mbw_filter_board_item($item,$data=null){
 
 		if(!empty($mb_fields["select_board"]["fn_editor_type"]) && !empty($data[$mb_fields["select_board"]["fn_editor_type"]]) && $data[$mb_fields["select_board"]["fn_editor_type"]]=="W"){
 			//워드프레스 에디터에서 작성된 게시물에만 shortcode 허용
-			$item["value"]				= do_shortcode($item["value"]);
+			//$item["value"]				= do_shortcode($item["value"]);
 		}		
 
 /*     wordpress-https 플러그인 기능에 포함되어 있어 주석처리  */

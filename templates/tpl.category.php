@@ -2,8 +2,9 @@
 
 if(!function_exists('mbw_get_category_template')){
 	function mbw_get_category_template($type, $data=""){
-		$board_name		= mbw_get_board_name();	
-		$add_script			= "";
+		$board_name			= mbw_get_board_name();	
+		$add_script				= "";
+		$template_category	= "";
 
 		// 계층 구조가 있는지 여부 파악
 		if(strpos($data, '{')===false)
@@ -17,7 +18,8 @@ if(!function_exists('mbw_get_category_template')){
 		if(strpos($type, "SELECT")===0 && $data!=""){
 			$add_event			= "";
 			if($type=="SELECT_AJAX"){
-				$add_event		= "sendListTemplateData();";
+				if(mbw_get_param("list_type")=="calendar") $add_event		= "sendSearchCalendarData();";
+				else $add_event		= "sendListTemplateData();";
 			}else if($type=="SELECT_RELOAD"){
 				$add_event			= "sendSearchData();";
 			}
