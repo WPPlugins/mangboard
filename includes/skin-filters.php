@@ -52,14 +52,14 @@ function mbw_filter_board_item($item,$data=null){
 		if(!empty($mb_fields["select_board"]["fn_data_type"]) && !empty($data[$mb_fields["select_board"]["fn_data_type"]]) && $data[$mb_fields["select_board"]["fn_data_type"]]=="html"){
 			//html 에디터로 작성된 글만 디코드
 			$item["value"]			= mbw_htmlspecialchars_decode($item["value"]);
-		}else{
+		}else if($item["type"]!="comment" && mbw_get_param("mode")!="write"){			
 			$item["value"]			= nl2br($item["value"]);			
 		}
 
 		if(!empty($mb_fields["select_board"]["fn_editor_type"]) && !empty($data[$mb_fields["select_board"]["fn_editor_type"]]) && $data[$mb_fields["select_board"]["fn_editor_type"]]=="W"){
 			//워드프레스 에디터에서 작성된 게시물에만 shortcode 허용
 			//$item["value"]				= do_shortcode($item["value"]);
-		}		
+		}
 
 /*     wordpress-https 플러그인 기능에 포함되어 있어 주석처리  */
 //		if(mbw_get_option("ssl_mode")){

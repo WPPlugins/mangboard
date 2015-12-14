@@ -542,6 +542,7 @@ Class MStore
 			$skin_name		= $this->get_board_option("fn_skin_name");
 			//모바일 스킨이 설정되어 있을 경우 모바일 스킨으로 적용
 			if($mb_vars["device_type"]!="desktop" && $this->get_board_option("fn_mobile_skin_name")!="") $skin_name		= $this->get_board_option("fn_mobile_skin_name");
+			if(has_filter('mf_board_skin_name')) $skin_name			= apply_filters("mf_board_skin_name",$skin_name);
 
 			define("MBW_SKIN_PATH", MBW_PLUGIN_PATH."skins/".$skin_name."/");
 			define("MBW_SKIN_URL", MBW_PLUGIN_URL."skins/".$skin_name."/");
@@ -566,14 +567,15 @@ Class MStore
 			}
 			if(is_file(MBW_SKIN_PATH."includes/skin-filters.php")) require_once(MBW_SKIN_PATH."includes/skin-filters.php");
 			else require_once(MBW_PLUGIN_PATH."includes/skin-filters.php");
-
 			
 			$mb_fields["select_board"]			= $mb_fields["board"];
 			$mb_fields["select_comment"]	= $mb_fields["comment"];
 
 			//Model 설정이 되어 있지 않으면 스킨의 디폴트 파일(skin-model.php)을 불러옴
 			$model_name		= mbw_get_board_option("fn_model_name");
-			if(!empty($model_name)) $model_path		= MBW_PLUGIN_PATH."models/".mbw_get_board_option("fn_model_name").".php";
+			if(has_filter('mf_board_model_name')) $model_name			= apply_filters("mf_board_model_name",$model_name);
+
+			if(!empty($model_name)) $model_path		= MBW_PLUGIN_PATH."models/".$model_name.".php";
 			else $model_path		= MBW_SKIN_PATH."includes/skin-model.php";
 
 			if(is_file($model_path)){  //모델 파일이 존재하는지 체크

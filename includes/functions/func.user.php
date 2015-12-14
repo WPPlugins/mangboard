@@ -243,13 +243,13 @@ if(!function_exists('mbw_get_user_url')){
 			$user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
 			$user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
 			$user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
-		}else{			
+		}else{
 
 			if(mbw_get_option("user_form_mode")=="" || !function_exists('mbw_login_url_filter')){
 				$user_url["register"]					= wp_registration_url();
 				$user_url["lost_password"]			= wp_lostpassword_url();
 				$user_url["login"]						= wp_login_url();
-				$user_url["logout"]					= wp_logout_url();			
+				$user_url["logout"]					= wp_logout_url();
 				$user_url["user_info"]				= get_edit_profile_url();
 			}else{
 				//이전 버젼 때문에 임시적으로 유지하는 코드, 차후 삭제 예정
@@ -268,9 +268,18 @@ if(!function_exists('mbw_get_user_url')){
 			if(mbw_get_option("post_user_terms_service")!="") $user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
 		}
 
-
-		if(empty($type)) return $user_url;
-		else return $user_url[$type];
+		if(empty($type)) {
+			if(has_filter('mf_user_login_url')) $user_url["login"]								= apply_filters("mf_user_login_url",$user_url["login"]);
+			if(has_filter('mf_user_register_url')) $user_url["register"]						= apply_filters("mf_user_register_url",$user_url["register"]);
+			if(has_filter('mf_user_lost_password_url')) $user_url["lost_password"]		= apply_filters("mf_user_lost_password_url",$user_url["lost_password"]);
+			if(has_filter('mf_user_modify_password_url')) $user_url["modify_password"]		= apply_filters("mf_user_modify_password_url",$user_url["modify_password"]);
+			if(has_filter('mf_user_logout_url')) $user_url["logout"]							= apply_filters("mf_user_logout_url",$user_url["logout"]);
+			if(has_filter('mf_user_user_info_url')) $user_url["user_info"]					= apply_filters("mf_user_user_info_url",$user_url["user_info"]);
+			return $user_url;
+		}else{
+			if(has_filter('mf_user_'.$type.'_url')) $user_url[$type]			= apply_filters("mf_user_".$type."_url",$user_url[$type]);
+			return $user_url[$type];
+		}
 	}
 }
 

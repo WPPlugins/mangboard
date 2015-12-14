@@ -1,5 +1,4 @@
 <?php
-
 //템플릿 함수 등록(템플릿 타입의 접두사, 템플릿 함수명)
 mbw_add_template("admin","mbw_get_admin_template");
 
@@ -210,14 +209,40 @@ if(!function_exists('mbw_get_admin_template')){
 		}else if($item_type=='admin_board_level'){
 
 			$level_data			= array();
-			$level_data[]		= __MW("W_LIST").":".mbw_get_board_item("fn_list_level");
-			$level_data[]		= __MW("W_WRITE").":".mbw_get_board_item("fn_write_level");
-			$level_data[]		= __MW("W_VIEW").":".mbw_get_board_item("fn_view_level");
-			$level_data[]		= "<br>".__MW("W_REPLY").":".mbw_get_board_item("fn_reply_level");
-			$level_data[]		= __MW("W_COMMENT").":".mbw_get_board_item("fn_comment_level");
-			$level_data[]		= __MW("W_MODIFY").":".mbw_get_board_item("fn_modify_level");
-			$level_data[]		= "<br>".__MW("W_SECRET").":".mbw_get_board_item("fn_secret_level");
-			$level_data[]		= __MW("W_DELETE").":".mbw_get_board_item("fn_delete_level");
+			$style					= ' style="color:#FF0000;"';
+			if(intval(mbw_get_board_item("fn_list_level"))>0) $style					= ' style="color:#FF0000;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_list_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_LIST").":".mbw_get_board_item("fn_list_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_view_level"))>0) $style					= ' style="color:#FF0000;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_view_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_VIEW").":".mbw_get_board_item("fn_view_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_comment_level"))>0) $style					= ' style="color:#FF0000;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_comment_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_COMMENT").":".mbw_get_board_item("fn_comment_level").'</span>';
+
+
+			if(intval(mbw_get_board_item("fn_write_level"))>0) $style					= ' style="color:#FF0000;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_write_level"))<90) $level_data[]		= "<br>".'<span'.$style.'>'.__MW("W_WRITE").":".mbw_get_board_item("fn_write_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_reply_level"))>0) $style					= ' style="color:#FF0000;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_reply_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_REPLY").":".mbw_get_board_item("fn_reply_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_modify_level"))<8) $style					= ' style="color:#0000FF;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_modify_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_MODIFY").":".mbw_get_board_item("fn_modify_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_secret_level"))<8) $style					= ' style="color:#0000FF;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_secret_level"))<90) $level_data[]		= "<br>".'<span'.$style.'>'.__MW("W_SECRET").":".mbw_get_board_item("fn_secret_level").'</span>';
+
+			if(intval(mbw_get_board_item("fn_delete_level"))<8) $style					= ' style="color:#0000FF;"';
+			else $style					= '';
+			if(intval(mbw_get_board_item("fn_delete_level"))<90) $level_data[]		= '<span'.$style.'>'.__MW("W_DELETE").":".mbw_get_board_item("fn_delete_level").'</span>';
+
 			$template_start	.= '<span style="font-size:11px;">'.implode(",",$level_data).'</span>';
 		}
 		return $template_start;

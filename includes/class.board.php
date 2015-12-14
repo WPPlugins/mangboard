@@ -44,8 +44,8 @@ class MangBoard
 			$file_path["prefix"]		= "";
 			$file_path["mode"]		= $board_mode;
 
-			if(has_filter("mf_board_skin_path"))
-				$file_path		= apply_filters("mf_board_skin_path",$board_mode,$file_path);
+			if(has_filter("mf_board_skin_path")) 
+				$file_path		= apply_filters("mf_board_skin_path",$file_path);
 			
 			echo '<div class="mb-'.$mb_vars["device_type"].'">';
 			echo '<div id="'.$mb_board_name.'_board" class="mb-board"'.$board_style.'>';

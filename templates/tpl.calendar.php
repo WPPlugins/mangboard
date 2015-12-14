@@ -5,7 +5,9 @@ if(!function_exists('mbw_get_calendar_template')){
 		global $mb_board_table_name,$mb_fields;
 
 		$date_ym		= $date;
-
+		$box_size		= 7;
+		if(mbw_get_vars("device_type")=="mobile") $box_size		= 2;
+		
 		if(empty($date_ym)) $date_ym	= date("Y-m",mbw_get_timestamp());
 		if(strlen($date_ym)>7) $date_ym		= substr($date_ym,0,7);
 
@@ -33,16 +35,21 @@ if(!function_exists('mbw_get_calendar_template')){
 
 		$select_t					= date("t",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]));
 		$select_n				= date("N",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]));
-
-		$empty_count			= $select_n%7;
-		$week_size				= ceil(($select_t+$empty_count)/7)-1;
-
+		
 		$template_start	= "";
-		$template_start	.= '<colgroup><col style="width:15%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:15%"></colgroup>';
-		$template_start	.= '<thead><tr>';
-		$template_start	.= '<th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>';
-		$template_start	.= '</tr></thead>';
-
+		$empty_check		= $select_n%7;
+		if($box_size==7){
+			$empty_count			= $select_n%7;			
+			$week_size				= ceil(($select_t+$empty_count)/7)-1;
+			$template_start	.= '<colgroup><col style="width:15%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:15%"></colgroup>';
+			$template_start	.= '<thead><tr>';
+			$template_start	.= '<th class="sunday" scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th class="saturday" scope="col">Sat</th>';
+			$template_start	.= '</tr></thead>';
+		}else{
+			$empty_count			= 0;
+			$week_size				= ceil($select_t/$box_size);
+		}
+		
 
 		$template_calendar	= '<tbody>';
 		$write_url			= mbw_get_url(array("board_pid"=>"","mode"=>"write","board_action"=>"write","calendar_date"=>""));
@@ -54,11 +61,11 @@ if(!function_exists('mbw_get_calendar_template')){
 
 		for($i=0;$i<=$week_size;$i++){
 			$template_calendar	.= '<tr>';
-				for($j=1;$j<=7;$j++){
-					$item_date					= (7*$i+$j)-$empty_count;				
+				for($j=1;$j<=$box_size;$j++){
+					$item_date					= ($box_size*$i+$j)-$empty_count;
 
 					if($item_date<=0 || $item_date>$select_t){ 
-						$template_calendar	.= '<td>';
+						if($box_size==7) $template_calendar	.= '<td><div></div></td>';
 					}else{
 						if(intval($item_date)<10)
 							$date_ymd					= $date_ym."-0".$item_date;
@@ -66,14 +73,22 @@ if(!function_exists('mbw_get_calendar_template')){
 							$date_ymd					= $date_ym."-".$item_date;
 
 						if($today_date==$date_ymd){
-							$template_calendar	.= '<td class="i-today">';
+							$template_calendar	.= '<td class="i-today"><div>';
 						}else{
-							$template_calendar	.= '<td>';
+							$template_calendar	.= '<td><div>';
 						}
 
-						$template_calendar	.= '<div class="i-date"><a href="'.$write_url.'&calendar_date='.$date_ymd.'">';
+						if(($empty_check+$item_date)%7==1){
+							$box_class		= ' class="i-date sunday"';
+						}else if(($empty_check+$item_date)%7==0){
+							$box_class		= ' class="i-date saturday"';
+						}else{
+							$box_class		= ' class="i-date"';
+						}
+						$template_calendar	.= '<div'.$box_class.'><a href="'.$write_url.'&calendar_date='.$date_ymd.'">';
 						$template_calendar	.= $item_date;
-						$template_calendar	.= '</a></div>';
+						$template_calendar	.= '</a></div>';						
+
 						$board_items				= mbw_get_board_items();
 						if(!empty($board_items)){
 							$item_check		= true;
@@ -92,11 +107,10 @@ if(!function_exists('mbw_get_calendar_template')){
 								}
 							}
 							if($item_check) $template_calendar	.= '<div class="i-empty"></div>';
-						}else{
-							$template_calendar	.= '<div class="i-empty"></div>';
 						}
+						$template_calendar	.= '</div></td>';
 					}
-					$template_calendar	.= '</td>';
+					
 				}
 			$template_calendar	.= '</tr>';			
 		}

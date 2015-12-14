@@ -28,8 +28,12 @@ if(!function_exists('mbw_manage_page')){
 		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;
 
 		echo "<div style='margin-top:20px;padding:0 15px 0 0;'>";
-		$page		= str_replace( "mbw_", "", mbw_get_param("page"));
-		require_once(MBW_PLUGIN_PATH."includes/admin/".$page.".php");
+		$page			= str_replace( "mbw_", "", mbw_get_param("page"));
+		$page_path		= MBW_PLUGIN_PATH."includes/admin/".$page.".php";
+
+		if(has_filter('mf_admin_menu_page')) $page_path			= apply_filters("mf_admin_menu_page",$page_path,$page);
+		if(is_file($page_path))
+			require_once($page_path);
 		echo "</div>";
 	}
 }

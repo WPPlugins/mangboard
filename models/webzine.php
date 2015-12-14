@@ -61,7 +61,7 @@ $desktop_model['comment_list']		= '
 ';
 
 $desktop_model['comment_write']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"댓글","width":"20%,*","mobile_width":"80px,*","class":"tbl_comment_style1"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"댓글","width":"20%,*","mobile_width":"80px,*","class":"table table-comment"},
 {"field":"fn_user_name","name":"작성자","width":"100px","login":"cw_name","required":"(*)","class":"user_name"},
 {"field":"fn_passwd","name":"비밀번호","width":"100px","login":"none","type":"password","required":"(*)","class":"passwd"},
 {"type":"kcaptcha_img","name":"자동등록방지","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(자동등록방지 숫자를 입력해 주세요)"},
@@ -79,7 +79,7 @@ $mobile_model				= $desktop_model;
 
 $mobile_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
-{"field":"fn_image_path","name":"이미지","width":"100px","height":"80px","search":"false","type":"img_bg","size":"small","link":"view"},
+{"field":"fn_image_path","name":"이미지","width":"100px","height":"80px","search":"false","type":"img_bg","size":"small","link":"view","td_class":"webzine-image-box"},
 {"field":"fn_title","name":"제목","width":"","type":"title_webzine","maxlength":"30","maxtext":"..","td_class":"webzine-item-box"},
 {"field":"fn_content","name":"내용","type":"search"}
 ';

@@ -13,14 +13,14 @@ $send_data					= array();
 $where_data				= array();
 $query_data				= array();
 
-
-
 do_action('mbw_template_api_header');
 
 if($mstore->get_result_data("state")=="error"){
 	echo mbw_data_encode($mstore->result_data);	
 	exit;
 }
+$mb_user_level			= mbw_get_user("fn_user_level");
+
 if(mbw_get_param("mode")=="user"){
 	if(mbw_get_param("board_action")=="menu"){
 		$menu_field		= "*";
@@ -51,8 +51,7 @@ if(mbw_get_param("mode")=="user"){
 	mbw_set_comment_item_query($select_query);
 	if(mbw_get_param("board_action")=="modify"){
 
-		$mb_user_pid							= intval(mbw_get_user("fn_pid"));
-		$mb_user_level						= mbw_get_user("fn_user_level");
+		$mb_user_pid							= intval(mbw_get_user("fn_pid"));		
 
 		//자신이 쓴 댓글이거나 수정 권한이 있을 경우에만 댓글 수정폼을 출력하고 아니면 에러 메시지 출력
 		if($mb_user_pid==mbw_get_comment_item("fn_user_pid") || intval(mbw_get_board_option("fn_modify_level")) <= $mb_user_level){
@@ -83,7 +82,8 @@ if(mbw_get_param("mode")=="user"){
 }else{
 	$board_pid			= intval(mbw_get_param("board_pid"));
 	
-	if(mbw_get_param("board_action")=="content"){
+	if(mbw_get_param("board_action")=="content" && intval(mbw_get_board_option("fn_view_level")) <= $mb_user_level){		
+
 		$select_query					= mbw_get_add_query(array("column"=>"*"), array(array("field"=>$mb_fields["select_board"]["fn_pid"],"value"=>mbw_get_param("board_pid"))));
 		mbw_get_board_item_query($select_query);
 		
@@ -95,7 +95,8 @@ if(mbw_get_param("mode")=="user"){
 		}
 
 		$mstore->set_result_data(array("data"=>$content));
-	}else if(mbw_get_param("board_action")=="load"){
+
+	}else if(mbw_get_param("board_action")=="load" && intval(mbw_get_board_option("fn_list_level")) <= $mb_user_level){
 		$list_html			= "";
 		$board_data		= array();
 
@@ -165,11 +166,8 @@ if(mbw_get_param("mode")=="user"){
 			$board_data["body"]						= $list_html;		
 			$board_data["foot"]						= "";		
 			$board_data["pagination"]				= mbw_get_pagination_template(array("total_count"=>$list_data["total_count"]));
-		}
-		
-		$mstore->set_result_data(array("data"=>$board_data));
-
-		
+		}		
+		$mstore->set_result_data(array("data"=>$board_data));		
 	}
 }
 

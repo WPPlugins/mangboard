@@ -63,6 +63,11 @@ function mbw_update_confirm(){
 .mb-dash table td{padding:3px 2px 2px;border:1px solid #eee;}
 .mb-dash table th{background-color:#F6F6F6;border:1px solid #eee;}
 .mb-dash .text-left{text-align:left;padding-left:8px !important;}
+.mb-dash .mb-dash-title{font-size: 21px;margin: 0;line-height: 1.2em;display: block;font-weight: 600;float:left;padding:2px 30px 0 0;}
+.mb-dash .mb-dash-panel-title{font-size: 16px;padding: 10px 0 0;margin: 0;line-height: 2.1em;display: block;font-weight: 600;}
+.mb-dash .mb-dash-box-title{font-size: 14px;padding: 8px 12px;margin: 0;line-height: 1.4em;border-bottom: 1px solid #eee;display: block;font-weight: 600;}
+
+
 </style>
 
 
@@ -73,7 +78,7 @@ function mbw_update_confirm(){
 	<div class="welcome-panel-content">
 		
 		<div>
-			<h3 style="float:left;font-weight:600;padding:2px 30px 0 0;">망보드 대시보드</h3>
+			<div class="mb-dash-title">망보드 대시보드</div>
 			<div style="float:left;width:300px;">
 				<div class="button"><a href="http://www.mangboard.com" target="_blank">홈페이지</a></div>
 				<div class="button"><a href="http://manual.mangboard.com" target="_blank">매뉴얼</a></div>
@@ -84,7 +89,7 @@ function mbw_update_confirm(){
 		<p class="about-description"></p>
 		<div class="welcome-panel-column-container">
 			<div class="welcome-panel-column">
-				<h4>미니 통계</h4>
+				<div class="mb-dash-panel-title">미니 통계</div>
 				<div style="text-align:center;width:90%;">
 					<?php
 					$items		= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
@@ -106,7 +111,7 @@ function mbw_update_confirm(){
 				<div style="padding:15px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column welcome-panel-last">
-				<h4>최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></h4>
+				<div class="mb-dash-panel-title">최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></div>
 				<div style="text-align:center;width:90%;">
 					<?php
 					$search_date		= date("Y-m-d H:i:s", (mbw_get_timestamp()-(60*60*24*7)));
@@ -127,7 +132,7 @@ function mbw_update_confirm(){
 				<div style="padding:15px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column">
-				<h4>망보드 현황</h4>
+				<div class="mb-dash-panel-title">망보드 현황</div>
 				<div style="text-align:center;width:90%;">
 					<?php					
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
@@ -162,7 +167,7 @@ function mbw_update_confirm(){
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
 			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
-			<h3 class="hndle ui-sortable-handle"><span><?php echo "최근 글" ?></span></h3>
+			<div class="mb-dash-box-title  ui-sortable-handle"><span><?php echo "최근 글" ?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">
 					<ul>
@@ -208,7 +213,7 @@ function mbw_update_confirm(){
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
 			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
-			<h3 class="hndle ui-sortable-handle"><span><?php echo "최근 댓글" ?></span></h3>
+			<div class="mb-dash-box-title ui-sortable-handle"><span><?php echo "최근 댓글" ?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">
 					<ul>
@@ -252,7 +257,7 @@ function mbw_update_confirm(){
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
 			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
-			<h3 class="hndle ui-sortable-handle"><span><?php echo $data["title"];?></span></h3>
+			<div class="mb-dash-box-title ui-sortable-handle"><span><?php echo $data["title"];?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">
 					<?php $default_args = array( 'show_author' => 0, 'show_date' => 1, 'show_summary' => 0 ); wp_widget_rss_output(trim($data["link"]),$default_args); ?>

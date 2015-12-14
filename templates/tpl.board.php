@@ -128,7 +128,7 @@ if(!function_exists('mbw_get_list_template')){
 	
 				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
 				$webzine_content			= strip_tags(mbw_htmlspecialchars_decode(mbw_get_board_item("fn_content",false)));
-				$webzine_content			= trim(str_replace("&nbsp;", "", $webzine_content));
+				$webzine_content			= trim(str_replace("&nbsp;", " ", $webzine_content));
 				if(isset($data["maxlength"])){					
 					$maxlength				= intval($data["maxlength"]);
 					if($maxlength<mb_strlen($webzine_content)){
@@ -226,7 +226,6 @@ if(!function_exists('mbw_get_list_template')){
 				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
 
 				if($data["type"]=="title_img" && $file_name!="" && intval(mbw_get_board_item("fn_is_secret"))!=1){
-
 					$index1			= strpos($file_name,"_")+1;
 					$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
 					if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
@@ -235,7 +234,7 @@ if(!function_exists('mbw_get_list_template')){
 					if(empty($data["background-position"])) $data["background-position"] = "center center";
 
 					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'">';
-					$template_start	.= '<div class="pull-left" style="margin-right:5px !important;"><div'.$data["ext"].__STYLE("width:".$data["img_width"].";height:".$data["img_height"].";background-image:url(".mbw_get_image_url("path",mbw_get_board_item('fn_image_path')).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div></div>';
+					$template_start	.= '<div class="pull-left" style="margin-right:5px !important;"><div class="border-eee-1"><div'.$data["ext"].__STYLE("width:".$data["img_width"].";height:".$data["img_height"].";background-image:url(".mbw_get_image_url("path",mbw_get_board_item('fn_image_path')).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div></div></div>';
 					$template_start	.= '</a>';
 				}
 
@@ -334,7 +333,7 @@ if(!function_exists('mbw_get_view_template')){
 				if($data["type"]=='title'){
 					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
 				}else if($data["type"]=='content'){
-					$template_start	.= '<span>'.$data["value"].'</span>';
+					$template_start	.= $data["value"];
 				}else if($data["type"]=='category1'){				
 					$category_data		= mbw_get_board_option("fn_category_data");
 					if(empty($category_data)) return;

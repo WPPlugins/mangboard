@@ -59,6 +59,7 @@ $desktop_model['view']		= '
 {"field":"fn_modify_level","name":"수정 권한","width":"100px"},
 {"field":"fn_secret_level","name":"비밀글 권한","width":"100px"},
 {"field":"fn_delete_level","name":"삭제 권한","width":"100px"},
+{"field":"fn_manage_level","name":"관리 권한","width":"100px"},
 
 {"tpl":"tag","tag_name":"table","type":"end"},
 

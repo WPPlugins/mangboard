@@ -22,17 +22,19 @@ if(!function_exists('mbw_head_meta')){
 			$image_path		= "";
 			$description		= "";
 			$keywords			= "";
+			$author				= "";			
 			$site_name			= get_option('blogname');
 			
 			$page_url			= "http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"];
 
 			if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
 				$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
-				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path"))));
+				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name"))));
 				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".mbw_get_table_name($mstore->get_board_name()).$where_query." limit 1");
 				
 				if(!empty($board_item)){
-					$title		= mbw_get_board_item("fn_title");
+					$title			= mbw_get_board_item("fn_title");
+					$author		= mbw_get_board_item("fn_user_name",false);
 					if(mbw_get_board_item("fn_content")!="")
 						$description	= mbw_get_board_item("fn_content");				
 					if(mbw_get_board_item("fn_image_path")!="") 
@@ -42,11 +44,12 @@ if(!function_exists('mbw_head_meta')){
 				$seo				= mbw_get_seo_meta($post->ID);
 				$title				= $seo["mb_seo_title"];
 				$description	= $seo["mb_seo_description"];
-				$keywords		= $seo["mb_seo_keyword"];
+				$keywords		= $seo["mb_seo_keyword"];				
 
 				if(empty($title)) $title				= get_the_title();
 				if(empty($description)) $description	= $site_name;
 				$image_path	= get_the_post_thumbnail($post->ID,'thumbnail');
+				$author			= get_the_author_meta('display_name', $post->post_author);
 			}
 
 			$title				= str_replace("\"", "'", strip_tags(mbw_htmlspecialchars_decode($title)));		
@@ -84,6 +87,9 @@ if(!function_exists('mbw_head_meta')){
 				}
 				if(!empty($keywords)){
 					echo '<meta property="keywords" content="'.esc_attr($keywords).'" />';
+				}
+				if(!empty($author)){
+					echo '<meta name="author" content="'.esc_attr($author).'" />';
 				}
 				if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />';
 			}
@@ -142,11 +148,15 @@ add_action('template_redirect', 'mbw_plugin_trigger_check');
 if(!function_exists('mbw_plugin_trigger_check')){	
 	function mbw_plugin_trigger_check() {
 		if((get_query_var('mb_trigger')) == "rss") {
-			require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
+			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss.php"))
+				require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
 			exit;
-		}else if((get_query_var('mb_user')) == "logout") {
+		}else if((get_query_var('mb_user')) == "logout") {			
+			$logout_redirect_to		= mbw_check_url(MBW_SITE_URL);
+			if(has_filter('mf_user_logout_redirect_to')) 
+				$logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
 			mbw_logout();
-			header('Location: '.mbw_check_url(MBW_SITE_URL));
+			header('Location: '.$redirect_to);
 			exit;
 		}
 	}

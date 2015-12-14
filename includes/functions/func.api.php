@@ -618,9 +618,15 @@ if(!function_exists('mbw_file_upload')){
 				return $datePath.$file_name;
 			}			
 			return false;
-		}else if(!empty($_POST["img64"])){
-			$file_prefix			= "HE";
-			$file_name			= $file_prefix.$args["board_pid"].".jpg";
+		}else if(!empty($_POST["img64"])){			
+			$file_prefix			= "HE";			
+			$file_ext				= "jpg";
+			$file_type			= "image/jpeg";
+			if(!empty($_POST["img_ext"])){
+				$file_ext		= $_POST["img_ext"];
+				if($file_ext!="jpg") $file_type	= "image/".$file_ext;
+			}
+			$file_name			= $file_prefix.$args["board_pid"].".".$file_ext;
 			$file_name2		= mbw_get_file_name($file_pid,$file_name);
 			$file_path			= "";
 
@@ -631,7 +637,7 @@ if(!function_exists('mbw_file_upload')){
 				if(isset($api_fields["fn_file_name"]))			$send_data[$api_fields["fn_file_name"]]					= $file_name;
 				if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
 				if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= strlen($_POST["img64"]);
-				if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= "image/jpeg";
+				if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_type;
 				if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $file_path;
 				$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);				
 			}else{
