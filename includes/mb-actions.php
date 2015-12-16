@@ -156,7 +156,7 @@ if(!function_exists('mbw_plugin_trigger_check')){
 			if(has_filter('mf_user_logout_redirect_to')) 
 				$logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
 			mbw_logout();
-			header('Location: '.$redirect_to);
+			header('Location: '.$logout_redirect_to);
 			exit;
 		}
 	}

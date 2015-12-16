@@ -84,7 +84,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 						if(!empty($user->data->user_email))
 							$send_data[$field["fn_reg_mail"]]					= 1;
 
-						if(mbw_is_admin_page()) $send_data[$field["fn_user_level"]]	= 10;
+						if(current_user_can("administrator")) $send_data[$field["fn_user_level"]]	= 10;
 
 						$send_data[$field["fn_user_platform"]]					= "wp";
 						$send_data[$field["fn_user_name"]]						= $user->data->display_name;

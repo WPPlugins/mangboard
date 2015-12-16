@@ -90,7 +90,7 @@ $mb_words["Write"]		= "W_USER_INSERT";
 
 function mbw_user_synchronize(){	
 	global $mstore;
-	if(mbw_is_admin()){
+	if(mbw_is_admin() && mbw_get_param("board_action")=="user_wp_synchronize"){
 		$synchronize_count		= mbw_synchronize_wp_user_data();
 		if($synchronize_count>0){
 			$mstore->set_result_data(array("message"=>$synchronize_count."명의 회원이 동기화 되었습니다"));
@@ -99,7 +99,7 @@ function mbw_user_synchronize(){
 		}
 	}
 }
-add_action('mbw_board_api_body', 'mbw_user_synchronize',5); 
+add_action('mbw_board_api_body', 'mbw_user_synchronize',5);
 
 function mbw_get_synchronize_template(){
 	echo '<div class="border-bottom-ccc-1" style="margin-bottom:10px !important;padding:10px 0 !important;text-align:right;">';
