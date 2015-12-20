@@ -714,8 +714,8 @@ Class MStore
 	public function is_user_pid($mode="equal"){		  
 		global $mb_admin_tables,$mb_table_prefix;
 		$mb_user_pid		= $this->get_user("fn_pid");
-
-		if($mb_table_prefix.$this->get_param("board_name")==$mb_admin_tables["users"]){
+		
+		if($mb_table_prefix.$this->get_param("board_name")==$mb_admin_tables["users"] || $mb_table_prefix.mbw_get_board_option("fn_table_link")==$mb_admin_tables["users"]){
 			$item_user_pid		= intval($this->get_param("board_pid"));
 		}else $item_user_pid		= -1;
 

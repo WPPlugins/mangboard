@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.1.8
+ * Version: 1.2.0
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -96,7 +96,9 @@ add_action('admin_enqueue_scripts', 'mbw_admin_scripts',1);
 
 // 관리자 메뉴설정
 function mbw_create_board_menu(){
-	add_menu_page('MangBoard', 'MangBoard', 'administrator', 'mbw_dashboard', 'mbw_manage_page');
+	$index		= 31;
+	while(!empty($GLOBALS['menu'][$index])) $index++;
+	add_menu_page('MangBoard', 'MangBoard', 'administrator', 'mbw_dashboard', 'mbw_manage_page', plugins_url('mangboard/assets/images/favicon.png'), $index);
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_DASHBOARD'), __MW('W_MENU_DASHBOARD'), 'administrator', 'mbw_dashboard', 'mbw_manage_page');
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_BOARD'), __MW('W_MENU_BOARD'), 'administrator', 'mbw_board_options', 'mbw_manage_board');
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_USER'), __MW('W_MENU_USER'), 'administrator', 'mbw_users', 'mbw_manage_board');
@@ -113,7 +115,7 @@ function mbw_create_board($args, $content=""){
 
 	global $mdb,$mstore;
 	if(!empty($content)) $args["content"]		= $content;
-
+	
 	if(!isset($args['name'])){
 		mbw_error_message("MSG_SEARCH_ERROR2", "ShortCode","1000");
 	}else{
@@ -122,14 +124,17 @@ function mbw_create_board($args, $content=""){
 		}
 		mbw_set_board_params($args);
 	}
+
+	if(empty($args['echo'])) ob_start();
 	if(mbw_get_result_data("state")=="error"){
 		mbw_echo_error_message();
-		return;
+	}else{	
+		$MangBoard		= new MangBoard($mdb,$mstore);
+		$MangBoard->get_board_panel($args);	
 	}
-
-	$MangBoard		= new MangBoard($mdb,$mstore);
-	$MangBoard->get_board_panel($args);	
+	if(empty($args['echo'])) return ob_get_clean();
 }
+
 
 function mbw_check_shortcode($posts){
 	if(empty($posts) || mbw_get_trace("mbw_head")!="") return $posts;

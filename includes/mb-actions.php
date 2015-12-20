@@ -286,7 +286,7 @@ if(!function_exists('mbw_create_image_panel')){
 			$image_html	= $image_html.'<div>';
 		$image_html	= $image_html.mbw_get_input_template("image",$data);
 		$image_html	= $image_html.'</div>';
-		echo $image_html;		
+		return $image_html;		
 	}
 }
 add_action('mbw_shortcode', 'mbw_shortcode_image',5); 
@@ -304,7 +304,10 @@ if(!function_exists('mbw_create_extension_panel')){
 	function mbw_create_extension_panel($args, $content=""){
 		if(!empty($content)) $args["content"]		= $content;
 		$extension		=  mbw_get_extension_template($args);		
-		if(!empty($extension)) echo $extension;
+		if(!empty($extension)){
+			if($args["tpl"]=="html") echo $extension;
+			else return $extension;
+		} else return "";
 	}
 }
 add_action('mbw_shortcode', 'mbw_shortcode_extension',5);

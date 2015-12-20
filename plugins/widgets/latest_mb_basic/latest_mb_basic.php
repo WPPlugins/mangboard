@@ -3,39 +3,40 @@
 Plugin Name: MangBoard 최근게시물
 Plugin URI: http://www.mangboard.com
 Description: MangBoard 최근게시물
-Version: 1.0
+Version: 1.1
 Author: Hometory
 Author URI: http://www.hometory.com
 */
 
 /*
-플러그인 수정시 현재 파일에 있는 "latest_mb_basic"을 전부 수정해서 사용하시면 됩니다 (폴더이름 포함)
-	플러그인 이름 : latest_아이디_스킨특징
-여러개의 최근 게시물 플러그인을 사용해야 할 경우 아래의 코드에서 mb_latest를 수정해서 사용하시면 됩니다
-	$mb_shortcode		= "mb_latest"; 
-	예) $mb_shortcode		= "mb_latest_blue";
+== 새로운 최근 게시물 위젯 추가하는 방법 ==
+1. 아래의 숏코드 설정을 찾아 "mb_latest" 숏코드 이름을 원하는 이름으로 수정합니다 ("mb_latest" 이름은 숏코드로 사용할 이름이며, 25번째 줄에 있는 한곳만 수정합니다)
+	- add_shortcode("mb_latest", 'mbw_create_latest_mb_basic'); 
+	예) add_shortcode("mb_latest_blue", 'mbw_create_latest_mb_basic');
+2. 현재 파일에 있는 "latest_mb_basic" 키워드를 전부 수정합니다 (폴더이름 포함)
+    예) latest_mb_blue (latest_아이디_스킨특징)
+3. "mb-latest" CSS 클래스를 찾아 수정합니다 (css/style.css 파일에 있는 CSS 클래스도 동일하게 수정합니다)
+
+== 새로 추가된 최근 게시물 위젯 숏코드 사용예 ==
+[mb_latest_blue name="board2" title="board2" list_size="5" style="width:300px"]
 */
 
-//Shortcode Action 등록
-function mbw_shortcode_latest_mb_basic($content){
-	$mb_shortcode		= "mb_latest";
-	if(stripos($content, '['.$mb_shortcode) !== false){
-		mbw_latest_mb_basic_css();
-		add_shortcode($mb_shortcode, 'mbw_create_latest_mb_basic');						
+//최근 게시물 Shortcode 등록
+add_shortcode("mb_latest", 'mbw_create_latest_mb_basic');
+
+if(!function_exists('mbw_create_latest_mb_basic')){
+	function mbw_create_latest_mb_basic($args){
+		if(!empty($args['echo'])){
+			echo mbw_get_latest_mb_basic("shortcode",$args);
+		}else{
+			return mbw_get_latest_mb_basic("shortcode",$args);
+		}
 	}
 }
-add_action('mbw_shortcode', 'mbw_shortcode_latest_mb_basic',5); 
-
-
-function mbw_create_latest_mb_basic($args){
-	if(!empty($args['echo'])){
-		echo mbw_get_latest_mb_basic("shortcode",$args);
-	}else{
-		return mbw_get_latest_mb_basic("shortcode",$args);
+if(!function_exists('mbw_latest_mb_basic_css')){
+	function mbw_latest_mb_basic_css(){
+		loadStyle(MBW_PLUGIN_URL."plugins/widgets/latest_mb_basic/css/style.css");
 	}
-}
-function mbw_latest_mb_basic_css(){
-	loadStyle(MBW_PLUGIN_URL."plugins/widgets/latest_mb_basic/css/style.css");
 }
 
 if(!function_exists('mbw_get_latest_mb_basic')){
@@ -104,114 +105,116 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 }
 
 
-function register_latest_mb_basic() {	
-    register_widget( 'mbw_latest_mb_basic' );
-}
-add_action( 'widgets_init', 'register_latest_mb_basic' );
+if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 
+	if(!function_exists('register_latest_mb_basic')){
+		function register_latest_mb_basic() {	
+			register_widget( 'mbw_latest_mb_basic' );
+		}
+	}
+	add_action( 'widgets_init', 'register_latest_mb_basic' );
 
+	class mbw_latest_mb_basic extends WP_Widget {
 
-class mbw_latest_mb_basic extends WP_Widget {
+		//4.3.0 버젼부터 __construct() 함수로 사용해야 함
+		function mbw_latest_mb_basic() {
+			mbw_latest_mb_basic_css();
+			$widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 
+			$this->WP_Widget('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
+		}
 
-	//4.3.0 버젼부터 __construct() 함수로 사용해야 함
-    function mbw_latest_mb_basic() {
-		mbw_latest_mb_basic_css();
-        $widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 
-        $this->WP_Widget('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
-    } 
+		function widget($args, $instance) {
+			extract($args);
+			echo $before_widget;
+			$title				= apply_filters('widget_title', $instance['title'] ); 
+			if ( !empty( $title ) ) { echo $before_title . $title . $after_title; };
+			echo mbw_get_latest_mb_basic("widget",$instance);
+			echo $after_widget;
+		}
 
-    function widget($args, $instance) {
-        extract($args);
-		echo $before_widget;
-        $title				= apply_filters('widget_title', $instance['title'] ); 
-        if ( !empty( $title ) ) { echo $before_title . $title . $after_title; };
-		echo mbw_get_latest_mb_basic("widget",$instance);
-		echo $after_widget;
-    }
+		 
+		function form($instance) {
+			global $wpdb;
+			$defaults			= array( 'title' => '','list_size' => '5', 'post_id' => '', 'name' => '', 'category1' => '' ); 
+			$size_options		= array(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15); 
+			$instance = wp_parse_args( (array) $instance, $defaults );
+			$title = strip_tags($instance['title']);
+			$name = strip_tags($instance['name']);
+			$category1 = strip_tags($instance['category1']);
+			$list_size = strip_tags($instance['list_size']);
+			$post_id = strip_tags($instance['post_id']);
 
-     
-    function form($instance) {
-		global $wpdb;
-        $defaults			= array( 'title' => '','list_size' => '5', 'post_id' => '', 'name' => '', 'category1' => '' ); 
-		$size_options		= array(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15); 
-        $instance = wp_parse_args( (array) $instance, $defaults );
-        $title = strip_tags($instance['title']);
-		$name = strip_tags($instance['name']);
-		$category1 = strip_tags($instance['category1']);
-		$list_size = strip_tags($instance['list_size']);
-        $post_id = strip_tags($instance['post_id']);
-
-		$mbw_list = $wpdb->get_results("SELECT * FROM " . $wpdb->prefix . "posts where post_status='publish' and post_content like '%".MBW_SHORTCODE_BOARD." name=%' order by ID DESC");
-        ?>
-         
-		<p><label><?php _e('Title','mangboard') ?>: <input class="widefat" name="<?php echo $this->get_field_name('title'); ?>"  type="text" value="<?php echo esc_attr($title); ?>" /></label></p>
-		<p><label><?php _e('Size','mangboard') ?>: 
-		<select class="widefat" name="<?php echo $this->get_field_name('list_size'); ?>">
-			<?php
-			$list_size = count($size_options);
-			$option_html			= "";
-			for ($i = 0; $i < $list_size; $i++){
-				$option_html		= $option_html.'<option value="'.$size_options[$i].'"';
-				if ($instance['list_size'] == $size_options[$i]) $option_html		= $option_html.' selected="selected"'; 
-				$option_html		= $option_html.'>'.$size_options[$i].'</option>';
-			}
-			echo $option_html;
+			$mbw_list = $wpdb->get_results("SELECT * FROM " . $wpdb->prefix . "posts where post_status='publish' and post_content like '%".MBW_SHORTCODE_BOARD." name=%' order by ID DESC");
 			?>
-		</select></label></p>
-
-		<p><label><?php _e('Target','mangboard') ?>: 
-		<select class="widefat" name="<?php echo $this->get_field_name('post_id'); ?>" onchange='mb_latest_target_change(this);'>
-			<?php
-			$list_size = count($mbw_list);
-			$option_html			= "";
-			$board_names			= array();
-			$title_max_length		= 13;
-			
-			for ($i = 0; $i < $list_size; $i++) {
-				$post_content		= $mbw_list[$i]->post_content;
-				$post_title			= $mbw_list[$i]->post_title;
-				$index1				= strpos($post_content,"name=")+5;
-				$index2				= strpos($post_content," ",$index1);
-				if($index2===false)
-					$index2				= strpos($post_content,'"',$index1+1);
-				$board_name		= str_replace('"','',substr($post_content,$index1,$index2-$index1));				 
-
-				if(mb_strlen($post_title)>$title_max_length){
-					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
+			 
+			<p><label><?php _e('Title','mangboard') ?>: <input class="widefat" name="<?php echo $this->get_field_name('title'); ?>"  type="text" value="<?php echo esc_attr($title); ?>" /></label></p>
+			<p><label><?php _e('Size','mangboard') ?>: 
+			<select class="widefat" name="<?php echo $this->get_field_name('list_size'); ?>">
+				<?php
+				$list_size = count($size_options);
+				$option_html			= "";
+				for ($i = 0; $i < $list_size; $i++){
+					$option_html		= $option_html.'<option value="'.$size_options[$i].'"';
+					if ($instance['list_size'] == $size_options[$i]) $option_html		= $option_html.' selected="selected"'; 
+					$option_html		= $option_html.'>'.$size_options[$i].'</option>';
 				}
-				$post_title			= $post_title.' ['.$board_name.']';
+				echo $option_html;
+				?>
+			</select></label></p>
+
+			<p><label><?php _e('Target','mangboard') ?>: 
+			<select class="widefat" name="<?php echo $this->get_field_name('post_id'); ?>" onchange='mb_latest_target_change(this);'>
+				<?php
+				$list_size = count($mbw_list);
+				$option_html			= "";
+				$board_names			= array();
+				$title_max_length		= 13;
 				
-				$option_html		= $option_html.'<option value="'.$mbw_list[$i]->ID.'"';
-				if ($instance['post_id'] == $mbw_list[$i]->ID) $option_html		= $option_html.' selected="selected"'; 
-				$option_html		= $option_html.'>'.$post_title.'</option>';
+				for ($i = 0; $i < $list_size; $i++) {
+					$post_content		= $mbw_list[$i]->post_content;
+					$post_title			= $mbw_list[$i]->post_title;
+					$index1				= strpos($post_content,"[".MBW_SHORTCODE_BOARD." name=")+15;
+					$index2				= strpos($post_content,'"',$index1+1);				
+					if($index2===false) $index2	= strpos($post_content," ",$index1);
+					$board_name		= str_replace('"','',substr($post_content,$index1,$index2-$index1));				 
 
-				if(empty($name)) $name		= $board_name;
-				$board_names[]		= "'".$board_name."'";
-			}
-			echo $option_html;
-			?>
-		</select></label></p>		
+					if(mb_strlen($post_title)>$title_max_length){
+						$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
+					}
+					$post_title			= $post_title.' ['.$board_name.']';
+					
+					$option_html		= $option_html.'<option value="'.$mbw_list[$i]->ID.'"';
+					if ($instance['post_id'] == $mbw_list[$i]->ID) $option_html		= $option_html.' selected="selected"'; 
+					$option_html		= $option_html.'>'.$post_title.'</option>';
 
-		<p><label><?php _e('Category','mangboard') ?>: <input class="widefat" name="<?php echo $this->get_field_name('category1'); ?>"  type="text" value="<?php echo esc_attr($category1); ?>" /></label></p>
+					if(empty($name)) $name		= $board_name;
+					$board_names[]		= "'".$board_name."'";				
+				}
+				echo $option_html;
+				?>
+			</select></label></p>		
 
-		<input class="mb-latest-name" name="<?php echo $this->get_field_name('name'); ?>" readonly type="hidden" value="<?php echo esc_attr($name); ?>" />
-		<script type='text/javascript'>
-			function mb_latest_target_change(objTarget){
-				var names		= new Array(<?php echo implode(",",$board_names);?>);
-				jQuery(".mb-latest-name").val(names[objTarget.selectedIndex]);
-			}
-		</script>
-        <?php
-    }
- 
-    function update($new_instance, $old_instance) {
-        $instance = $old_instance;
-        $instance['title']			= strip_tags($new_instance['title']);
-		$instance['name']			= strip_tags($new_instance['name']);
-		$instance['category1']		= strip_tags($new_instance['category1']);
-		$instance['list_size']		= strip_tags($new_instance['list_size']);
-        $instance['post_id']		= strip_tags($new_instance['post_id']); 
-        return $instance;
-    }    
+			<p><label><?php _e('Category','mangboard') ?>: <input class="widefat" name="<?php echo $this->get_field_name('category1'); ?>"  type="text" value="<?php echo esc_attr($category1); ?>" /></label></p>
+
+			<input class="mb-latest-name" name="<?php echo $this->get_field_name('name'); ?>" readonly type="hidden" value="<?php echo esc_attr($name); ?>" />
+			<script type='text/javascript'>
+				function mb_latest_target_change(objTarget){
+					var names		= new Array(<?php echo implode(",",$board_names);?>);
+					jQuery(".mb-latest-name").val(names[objTarget.selectedIndex]);
+				}
+			</script>
+			<?php
+		}
+	 
+		function update($new_instance, $old_instance) {
+			$instance = $old_instance;
+			$instance['title']			= strip_tags($new_instance['title']);
+			$instance['name']			= strip_tags($new_instance['name']);
+			$instance['category1']		= strip_tags($new_instance['category1']);
+			$instance['list_size']		= strip_tags($new_instance['list_size']);
+			$instance['post_id']		= strip_tags($new_instance['post_id']); 
+			return $instance;
+		}    
+	}
 }
 ?>

@@ -1,6 +1,5 @@
 <?php
 // Input 태그 템플릿
-
 if(!function_exists('mbw_get_input_template')){
 	function mbw_get_input_template($mode, $data){
 		global $mdb,$mstore,$mb_languages,$mb_fields;

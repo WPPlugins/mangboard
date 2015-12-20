@@ -17,7 +17,7 @@ if(!function_exists('mbw_manage_board')){
 	function mbw_manage_board(){
 		mbw_add_trace("mbw_manage_board");
 		echo "<div style='margin-top:20px;padding:0 15px 0 0;'><div style='background-color:#FFF;padding:20px 15px;border:1px solid #EEE;'>";
-		mbw_create_board(array("name"=>mbw_get_admin_board_name()));
+		mbw_create_board(array("name"=>mbw_get_admin_board_name(),"echo"=>"true"));
 		echo "</div></div>";
 	}
 }

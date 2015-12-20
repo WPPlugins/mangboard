@@ -35,7 +35,7 @@ if(!empty($_GET["update_version"])){
 			mbw_dashboard_plugin_update($update_version);
 	}
 }
-$rss						= fetch_feed("http://demo.mangboard.com/dashboard_rss.php");
+$rss						= fetch_feed("http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version);
 $latest_version			= '1.0.0';
 
 if(!empty($rss)){
