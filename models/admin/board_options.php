@@ -31,7 +31,7 @@ $desktop_model['view']		= '
 {"field":"fn_use_comment","name":"댓글 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
 {"field":"fn_use_notice","name":"공지 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
 {"field":"fn_use_secret","name":"비밀글 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
-
+{"field":"fn_post_id","name":"워드프레스 Post ID","width":"100px"},
 {"field":"fn_table_link","name":"게시판 연결","width":"195px","type":"admin_select_board_link","data":"","label":"","class":"ext1","combo":{"field":"fn_table_link2","width":"200px","match_type":"show","match_value":"custom"},"attribute":"disabled=\'true\'"},
 {"field":"fn_category_type","name":"카테고리 기능","width":"400px","type":"select","data":"NONE,TAB_RELOAD,TAB_AJAX,SELECT_NONE,SELECT_RELOAD,SELECT_AJAX","label":"사용안함,탭메뉴 (탭메뉴 클릭시 새로고침),탭메뉴 (탭메뉴 클릭시 AJAX 방식으로 데이타 불러옴),SELECT (검색 버튼 클릭시에만 카테고리 적용),SELECT (카테고리 변경시 새로고침),SELECT (카테고리 변경시 AJAX 방식으로 데이타 불러옴)","default":"NONE","attribute":"disabled=\'true\'"},
 {"field":"fn_category_data","name":"카테고리 데이타","width":"600px"},
@@ -85,11 +85,12 @@ $desktop_model['write']		= '
 
 {"field":"fn_page_size","name":"목록 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30","default":"20","description":"<br>(한페이지에서 보여줄 게시물 개수를 설정합니다)"},
 {"field":"fn_comment_size","name":"댓글 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30,35,40,45,50","default":"50","description":"<br>(한페이지에서 보여줄 댓글 개수를 설정합니다)"},
-{"field":"fn_block_size","name":"페이지 블럭 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10","default":"10","description":"<br>(페이지 블럭 개수를 설정합니다)"},
+{"field":"fn_block_size","name":"페이지 블럭 개수","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10,100","default":"10","description":"<br>(페이지 블럭 개수를 설정합니다, 100으로 설정시 \"더보기\" 버튼 방식으로 변경됩니다)"},
 {"field":"fn_use_list_title","name":"목록 제목바 표시","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","description":"<br>(게시물 목록에서 제목바 표시여부를 설정합니다)"},
 {"field":"fn_use_comment","name":"댓글 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1"},
 {"field":"fn_use_notice","name":"공지 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1"},
 {"field":"fn_use_secret","name":"비밀글 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1"},
+{"field":"fn_post_id","name":"워드프레스 Post ID","width":"100px","write":"none","description":"<br>(망보드 Shortcode가 들어있는 워드프레스 Post ID를 입력합니다)"},
 {"field":"fn_table_link","name":"게시판 연결","width":"195px","type":"admin_select_board_link","data":"","label":"","class":"ext1","combo":{"field":"fn_table_link2","width":"200px","match_type":"show","match_value":"custom"},"description":"<br>(게시판 연결은 기존에 생성한 게시판의 내용을 설정만 바꿔서 불러올 수 있는 기능입니다. \'연결안함\'을 선택할 경우 게시판 테이블을 새로 생성합니다)"},
 {"field":"fn_category_type","name":"카테고리 기능","width":"400px","type":"select","data":"NONE,TAB_RELOAD,TAB_AJAX,SELECT_NONE,SELECT_RELOAD,SELECT_AJAX","label":"사용안함,탭메뉴 (탭메뉴 클릭시 새로고침),탭메뉴 (탭메뉴 클릭시 AJAX 방식으로 데이타 불러옴),SELECT (검색 버튼 클릭시에만 카테고리 적용),SELECT (카테고리 변경시 새로고침),SELECT (카테고리 변경시 AJAX 방식으로 데이타 불러옴)","default":"NONE","description":"<br>(카테고리 데이타를 보여줄 방식을 선택합니다)"},
 {"field":"fn_category_data","name":"카테고리 데이타","width":"600px","type":"textarea","description":"<br>1단 (쉼표로 구분) : 111,222,333,444,555,666,777<br>2~3단 (JSON 타입) : { \"100\":{\"110\":{\"111\":\"111\",\"112\":\"112\"},\"120\":\"120\"}, \"200\":{\"210\":{\"211\":\"211\",\"212\":\"212\"},\"220\":\"220\"}, \"300\":\"300\"}"},

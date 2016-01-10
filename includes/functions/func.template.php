@@ -80,8 +80,8 @@ if(!function_exists('mbw_init_item_data')){
 				if(empty($data["data"]) && !empty($data["label"])) $data["data"]		= $data["label"];
 				$t_data				= explode(",",$data["data"]);
 				$t_label				= explode(",",$data["label"]);
-
-				for($i=0;$i<count($t_data);$i++){
+				$count				= count($t_data);
+				for($i=0;$i<$count;$i++){
 					if($data["value"]==$t_data[$i]){
 						if(isset($t_label[$i])) $data["value"]		= $t_label[$i];
 					}
@@ -158,7 +158,6 @@ if(!function_exists('mbw_init_item_property')){
 		$data["ext"]			= $data["class"].$data["attribute"].$data["title"].$data["placeholder"].$data["id"].$data["event"];	
 
 		return $data;
-
 	}
 }
 if(!function_exists('mbw_get_item_template')){
@@ -178,24 +177,34 @@ if(!function_exists('mbw_get_item_template')){
 				unset($data["combo"]);				
 				
 				if(empty($combo_data["match_type"])) $combo_data["match_type"]		= "show";
-				if(empty($combo_data["match_value"])) $combo_data["match_value"]		= "";					
+				if(!isset($combo_data["match_value"])) $combo_data["match_value"]		= "";					
 				$event_type		= "onchange";
 				if($data["type"]=="checkbox" || $data["type"]=="radio") $event_type		= "onclick";
 
 				$data["ext"]		= $data["ext"]." ".$event_type."=\"template_match_handler('".$data["type"]."',this,'".$combo_data["item_name"]."','".$combo_data["match_type"]."','".$combo_data["match_value"]."')\"";
 
-				$template_start	.= mbw_create_template($mode, $data);								
-
+				$value			= "";
+				if(isset($data["value"])) $value		= $data["value"];
+				$template_start			.= mbw_create_template($mode, $data);
 				$data							= array_merge($data,$combo_data);
-				if(!isset($data["value"])){
-					if($mode=="comment"){
-						$data["value"]			= mbw_get_comment_item($data["field"],false);				
-					}else{
-						$data["value"]			= mbw_get_board_item($data["field"],false);
-					}
+				if($mode=="comment"){
+					$data["value"]			= mbw_get_comment_item($data["field"],false);				
+				}else{
+					$data["value"]			= mbw_get_board_item($data["field"],false);
 				}
-				if(empty($data["value"]) && $combo_data["match_type"]=="show") $data["style"]		= $data["style"].";display:none !important;";
-				$template_start	.= mbw_create_template($mode, $data);
+				$style					= "";
+				$parent_tag			= "div";
+				if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"].";";
+				if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
+
+				if(isset($value)){					
+					if(($combo_data["match_type"]=="show" && $combo_data["match_value"]!=$value) || ($combo_data["match_type"]=="hide" && $combo_data["match_value"]==$value)){
+						$style		.= "display:none;";
+					}
+				}else{
+					if($combo_data["match_type"]=="show") $style		.= "display:none;";
+				}				
+				$template_start	.= '<'.$parent_tag.' id="combo_'.$combo_data["item_name"].'" style="'.$style.'">'.mbw_create_template($mode, $data).'</'.$parent_tag.'>';
 
 				return $template_start;
 			}else{
@@ -318,9 +327,12 @@ if(!function_exists('mbw_create_search_template')){
 			echo '<p>';
 			if(mbw_get_vars("device_type")!="mobile"){
 				echo '<label for="search_range_today"><input type="radio" name="search_range" id="search_range_today" onclick="setSearchDate(\'today\')">'.__MW("W_TODAY").'</label>';
+				echo '<label for="search_range_yesterday"><input type="radio" name="search_range" id="search_range_yesterday" onclick="setSearchDate(\'yesterday\')">'.__MW("W_YESTERDAY").'</label>';
 				echo '<label for="search_range_week"><input type="radio" name="search_range" id="search_range_week" onclick="setSearchDate(\'week\')">'.__MW("W_ONE_WEEK").'</label>';
 				echo '<label for="search_range_month"><input type="radio" name="search_range" id="search_range_month" onclick="setSearchDate(\'month\')">'.__MW("W_ONE_MONTH").'</label>';
+				echo '<label for="search_range_this_month"><input type="radio" name="search_range" id="search_range_this_month" onclick="setSearchDate(\'this_month\')">'.__MW("W_THIS_MONTH").'</label>';
 				echo '<label for="search_range_last_month"><input type="radio" name="search_range" id="search_range_last_month" onclick="setSearchDate(\'last_month\')">'.__MW("W_LAST_MONTH").'</label>';
+				echo '<label for="search_range_total"><input type="radio" name="search_range" id="search_range_total" onclick="setSearchDate(\'total\')">'.__MW("W_TOTAL").'</label>';
 			}
 			echo '<input type="text" id="start_date" class="show-datepicker" name="start_date" placeholder="'.__MW("W_START_DATE").'" value="'.mbw_get_param("start_date").'" /> ~ ';
 			echo '<input type="text" id="end_date" class="show-datepicker" name="end_date" placeholder="'.__MW("W_END_DATE").'" value="'.mbw_get_param("end_date").'" />';

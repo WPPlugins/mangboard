@@ -1,10 +1,13 @@
 <?php
 if(!function_exists('mbw_get_require_path')){
 	function mbw_get_require_path($dir_name,$type="dir"){
-		$path					= MBW_PLUGIN_PATH.$dir_name;
-		$dir					= dir($path);
-		$require_path		= array();
-		if($type=="dir"){
+		if(strpos($type, 'theme_')===0) $path					= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/".$dir_name;
+		else $path					= MBW_PLUGIN_PATH.$dir_name;				
+		$require_path				= array();
+		if(!is_dir($path)) return $require_path;
+
+		$dir							= dir($path);
+		if($type=="dir" || $type=="theme_dir"){
 			while (false !== ($entry = $dir->read())){
 				if(is_dir($path."/".$entry)){
 					if(is_file($path."/".$entry."/".$entry.".php"))
@@ -13,7 +16,7 @@ if(!function_exists('mbw_get_require_path')){
 						$require_path[]		= $path."/".$entry."/index.php";			
 				}
 			}
-		}else if($type=="file"){
+		}else if($type=="file" || $type=="theme_file"){
 			while (false !== ($entry = $dir->read())){				
 				if(is_file($path.$entry))
 					$require_path[]		= $path.$entry;
@@ -93,11 +96,10 @@ $mdb					= new DBConnect($wpdb);
 $mstore					= new MStore($mdb,$mb_options);
 $mstore->set_messages($mb_languages);
 
-if(!is_admin()){
+if(!mbw_is_admin_page()){
 	if($mstore->table_exists($mb_admin_tables["access_ip"])){
 		mbw_is_access_ip($_SERVER["REMOTE_ADDR"]);		//접근 허용한 IP인지 검사
 	}
-}else{	
 }
 $require_files		= mbw_get_require_path("plugins/");
 
@@ -108,10 +110,10 @@ if(!empty($require_files)){
 }
  
 
-if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUEST["action"])){	
+if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUEST["action"])){
 	// Api mode
 	$mb_request_mode			= "API";
-	mbw_set_params();	
+	mbw_set_params();
 }else{
 	require_once(MBW_PLUGIN_PATH."includes/class.board.php");			// Board Class
 }

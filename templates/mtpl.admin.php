@@ -186,7 +186,8 @@ if(!function_exists('mbw_get_admin_template')){
 			$link_url						= "";
 
 			if(!empty($board_name) && $board_name!="N"){
-				$link_url			= "admin.php?page=mbw_board_options&board_name=".$board_name;
+				global $mb_table_prefix;
+				$link_url			= "admin.php?page=mbw_board_options&board_name=".str_replace($mb_table_prefix,"", mbw_get_board_item("fn_table_name"));
 				if(!empty($pid)) $link_url	.= "&mode=view&board_pid=".$pid;
 
 				$template_start	.= '<a href="'.$link_url.'">';

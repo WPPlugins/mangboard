@@ -32,7 +32,7 @@
 
 var view_action			= "";
 function showDeleteConfirm(data){
-	showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM')?>", data, sendBoardDeleteData);
+	showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM');if(!mbw_is_login()) echo '<br>'.__MM('MSG_PASSWD_INPUT');?>", data, sendBoardDeleteData);	
 }
 function sendBoardDeleteData(){	
 	sendBoardViewData("delete");
@@ -46,7 +46,7 @@ function sendBoardViewData(action){
 }
 function sendBoardViewDataHandler(response, state)
 {
-	if(response.state == "success"){
+	if(response && response.state == "success"){
 		if(view_action=="delete"){
 			moveURL(<?php echo "\"".mbw_get_url(array("board_pid"=>"","mode"=>"list"))."\""; ?>);
 		}else if(view_action=="vote_good"){

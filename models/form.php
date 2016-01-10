@@ -142,8 +142,6 @@ add_action('mbw_board_api_body', 'mbw_board_send_mail_api_body',5);
 
 
 
-
-
 if(mbw_get_request_mode()=="Frontend"){
 	if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
 		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가
@@ -151,6 +149,7 @@ if(mbw_get_request_mode()=="Frontend"){
 	}else{			
 		//게시판 처음 화면을 글쓰기 화면으로 이동
 		mbw_set_param("mode","write");
+		mbw_set_param("board_action","write");
 
 		//글작성이 완료되면 다시 글작성 페이지로 이동
 		mbw_set_option("write_next_page","write");

@@ -4,14 +4,17 @@ if(!function_exists('mbw_get_tag_template')){
 	function mbw_get_tag_template($data){
 		global $mb_tags;
 		$template_tag	= "";
+		if(empty($data["tag_id"])) $data["tag_id"]	= "";
+
 		if($data["tag_name"]=="table"){
-			$template_start	= '<table  cellspacing="0" cellpadding="0" border="0" '.$data["ext"].__STYLE($data["style"]).'><caption>'.$data["name"].'</caption>';
+			$template_start	= '<table  cellspacing="0" cellpadding="0" border="0" id="'.$data["tag_id"].'" '.$data["ext"].__STYLE($data["style"]).'><caption>'.$data["name"].'</caption>';
 
 			if(!empty($data["width"])){
 				$template_start	.= '<colgroup>';
-				$cols_width				= explode(",",$data["width"]);
-				if(count($cols_width)>1){
-					for($i=0;$i<count($cols_width);$i++){
+				$cols_width			= explode(",",$data["width"]);
+				$cols_count		= count($cols_width);
+				if($cols_count>1){
+					for($i=0;$i<$cols_count;$i++){
 						if($cols_width[$i]!="" && $cols_width[$i]!="*")
 							$template_start	.= '<col style="width:'.$cols_width[$i].'"/>';
 						else
@@ -24,7 +27,7 @@ if(!function_exists('mbw_get_tag_template')){
 			$template_start	.= '<tbody>';
 			$template_end	= '</tbody></table>';			
 		}else{
-			$template_start	= '<'.$data["tag_name"].$data["ext"].__STYLE($data["style"]).'>';
+			$template_start	= '<'.$data["tag_name"].$data["ext"].__STYLE($data["style"]).' id="'.$data["tag_id"].'">';
 			if(!empty($data["text"])) $template_start	.= $data["text"];
 			$template_end	= '</'.$data["tag_name"].'>';
 		}

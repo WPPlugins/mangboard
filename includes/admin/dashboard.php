@@ -35,16 +35,22 @@ if(!empty($_GET["update_version"])){
 			mbw_dashboard_plugin_update($update_version);
 	}
 }
-$rss						= fetch_feed("http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version);
+$rss_url					= "http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version."&lang=".mbw_get_option("locale");
+$rss						= fetch_feed($rss_url);
 $latest_version			= '1.0.0';
 
 if(!empty($rss)){
-	$latest_version			= $rss->get_description();
+	$item								= $rss->get_items( 0, 1 );
+	$dashboard_charset			= get_option('blog_charset');		
+	$dashboard_title				= @html_entity_decode( $rss->get_title(), ENT_QUOTES, $dashboard_charset );	
+	$dashboard_desc				= @html_entity_decode( $item[0]->get_description(), ENT_QUOTES, $dashboard_charset );
+	$latest_version					= $rss->get_description();
+	
 	foreach ( $rss->get_items( 0, 10 ) as $item ) {
 		$data						= array();
-		$data["link"]			= @html_entity_decode( $item->get_link(), ENT_QUOTES, get_option( 'blog_charset' ) );	
+		$data["link"]			= @html_entity_decode( $item->get_link(), ENT_QUOTES, $dashboard_charset );	
 		$data["title"]			= esc_html( trim( strip_tags( $item->get_title() ) ) );
-		$data["desc"]			= @html_entity_decode( $item->get_description(), ENT_QUOTES, get_option( 'blog_charset' ) );
+		//$data["desc"]			= @html_entity_decode( $item->get_description(), ENT_QUOTES, $dashboard_charset );
 		$dashboard_data[]	= $data;
 	}
 	$rss->__destruct();
@@ -59,15 +65,16 @@ function mbw_update_confirm(){
 }
 </script>
 <style type="text/css">
-.mb-dash table {border-collapse: collapse;table-layout: fixed;word-break: break-all;min-height:227px;}
-.mb-dash table td{padding:3px 2px 2px;border:1px solid #eee;}
+.mb-dash table {border-collapse: collapse;table-layout: fixed;word-break: break-all;min-height:209px;}
+.mb-dash table td{padding:1px 2px 0px;border:1px solid #eee;font-size:13px;}
 .mb-dash table th{background-color:#F6F6F6;border:1px solid #eee;}
 .mb-dash .text-left{text-align:left;padding-left:8px !important;}
 .mb-dash .mb-dash-title{font-size: 21px;margin: 0;line-height: 1.2em;display: block;font-weight: 600;float:left;padding:2px 30px 0 0;}
 .mb-dash .mb-dash-panel-title{font-size: 16px;padding: 10px 0 0;margin: 0;line-height: 2.1em;display: block;font-weight: 600;}
 .mb-dash .mb-dash-box-title{font-size: 14px;padding: 8px 12px;margin: 0;line-height: 1.4em;border-bottom: 1px solid #eee;display: block;font-weight: 600;}
-
-
+.mb-dash .welcome-panel{margin:0px 0 0px;padding: 12px 0px 0;box-shadow:none; }
+.mb-dash .welcome-panel-content{margin-left:13px;max-width:1500px;}
+.mb-dash .mb-dash-box{border: 1px solid #e5e5e5;border-top:none;box-shadow: 0 1px 1px rgba(0,0,0,.04);background: #fff;}
 </style>
 
 
@@ -84,7 +91,11 @@ function mbw_update_confirm(){
 				<div class="button"><a href="http://manual.mangboard.com" target="_blank">매뉴얼</a></div>
 				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank">커뮤니티</a></div>
 			</div>
+			<div class="clear"></div>
 		</div>
+		<?php
+		if(!empty($dashboard_title)) echo "<div>".$dashboard_title."</div>";
+		?>		
 		
 		<p class="about-description"></p>
 		<div class="welcome-panel-column-container">
@@ -108,7 +119,7 @@ function mbw_update_confirm(){
 
 					?>
 				</div>
-				<div style="padding:15px 0px;"></div>
+				<div style="padding:6px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column welcome-panel-last">
 				<div class="mb-dash-panel-title">최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></div>
@@ -118,7 +129,7 @@ function mbw_update_confirm(){
 					$field			= $mb_fields["referers"]["fn_referer_host"];
 					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
-					echo '<colgroup><col style="20%"><col style="width:60%"><col style="width:20%"></colgroup>';
+					echo '<colgroup><col style="15%"><col style="width:65%"><col style="width:20%"></colgroup>';
 					echo '<thead><tr><th scope="col">순위</th><th scope="col">사이트 URL</th><th scope="col">횟수</th></tr></thead>';
 					echo '<tbody>';				
 					$rank		= 1;
@@ -129,14 +140,14 @@ function mbw_update_confirm(){
 					echo '</tbody></table>';
 					?>
 				</div>
-				<div style="padding:15px 0px;"></div>
+				<div style="padding:6px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column">
 				<div class="mb-dash-panel-title">망보드 현황</div>
 				<div style="text-align:center;width:90%;">
 					<?php					
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
-					echo '<colgroup><col style="40%"><col style="width:60%"></colgroup>';
+					echo '<colgroup><col style="38%"><col style="width:62%"></colgroup>';
 					echo '<thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>';
 					echo '<tbody>';				
 					
@@ -154,13 +165,16 @@ function mbw_update_confirm(){
 
 					?>
 				</div>
-				<div style="padding:15px 0px;"></div>				
+				<div style="padding:6px 0px;"></div>				
 			</div>
 		</div>
 	</div>
 	</div>
-
-	<?php $index		= 1; $maxlength= 50;?>
+	<?php
+		if(!empty($dashboard_desc)) echo $dashboard_desc;
+		$index		= 1; 
+		$maxlength= 50;
+	?>
 	<div id="dashboard-widgets-wrap"><div id="dashboard-widgets" class="metabox-holder">
 		
 		<!-- 최근 글 리스트 -->
@@ -256,7 +270,7 @@ function mbw_update_confirm(){
 		<!-- widget1 start -->
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
-			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
+			<div class="handlediv" title=""><br></div>
 			<div class="mb-dash-box-title ui-sortable-handle"><span><?php echo $data["title"];?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">

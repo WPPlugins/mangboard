@@ -32,6 +32,7 @@ $mb_languages["MSG_MOVE_SELECT_EMPTY"]					= "이동할 항목을 선택해 주�
 $mb_languages["MSG_COPY_SELECT_EMPTY"]					= "복사할 항목을 선택해 주세요";
 $mb_languages["MSG_DELETE_SELECT_EMPTY"]				= "삭제할 항목을 선택해 주세요";
 $mb_languages["MSG_DELETE_CONFIRM"]						= "삭제하시겠습니까?";
+$mb_languages["MSG_PASSWD_INPUT"]							= "비밀번호를 입력해 주세요";
 
 $mb_languages["MSG_MULTI_DELETE_CONFIRM"]				= "개의 항목을 삭제하시겠습니까?";  //3개의 게시물을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
 $mb_languages["MSG_MULTI_MOVE_CONFIRM"]				= "개의 항목을 이동하시겠습니까?";  //3개의 게시물을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
@@ -52,7 +53,7 @@ $mb_languages["MSG_SEND_WRITE_SUCCESS"]				= "정상적으로 등록되었습니
 
 
 $mb_languages["MSG_SECRET"]										= "비밀글입니다";
-$mb_languages["MSG_SECRET_PASSWD_INPUT"]				= "비밀글입니다!<br> 비밀번호를 입력해주세요";
+$mb_languages["MSG_SECRET_PASSWD_INPUT"]				= "비밀글입니다<br>비밀번호를 입력해 주세요";
 
 $mb_languages["MSG_SELECTBOX"]								= "전체";
 
@@ -135,8 +136,10 @@ $mb_languages["W_CURRENCY"]			= "원";
 $mb_languages["W_NUMBER_SUFFIX"]	= "개";
 
 $mb_languages["W_TODAY"]						= "오늘";
+$mb_languages["W_YESTERDAY"]				= "어제";
 $mb_languages["W_ONE_WEEK"]				= "1주일";
 $mb_languages["W_ONE_MONTH"]				= "1개월";
+$mb_languages["W_THIS_MONTH"]			= "이번달";
 $mb_languages["W_LAST_MONTH"]			= "지난달";
 
 

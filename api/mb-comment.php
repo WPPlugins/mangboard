@@ -100,8 +100,13 @@ if($mb_user_level>=mbw_get_option("admin_level") && $parent_pid==0) {
 	$where_query				= "";
 }
 
+if(!empty($query_command)){
+	if(has_filter('mf_comment_send_data')) $send_data		= apply_filters("mf_comment_send_data",$send_data);
+	$mdb->db_query($query_command,$mb_comment_table_name, $send_data, $where_data);	
+}
+
 $select_query		= mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_comment_table_name));
-$mdb->db_query($query_command,$mb_comment_table_name, $send_data, $where_data);	
+
 
 $comment_total_count		= $mdb->get_var($select_query.$where_query);
 $mstore->set_result_data(array("total_count"=>$comment_total_count));

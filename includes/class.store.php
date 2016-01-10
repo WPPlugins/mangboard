@@ -107,7 +107,7 @@ Class MStore
 			$preg_exception		= array("search_text","redirect_to","category1","category2","category3");
 			foreach($this->params  as $key => $value){
 				if(in_array($key, $preg_exception)===false)
-					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $value);				
+					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-,]/u", '', $value);				
 			}
 		}
 	}
@@ -118,7 +118,7 @@ Class MStore
 
 			foreach($check_param  as $key){
 				if(!empty($this->params[$key])){
-					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-]/u", '', $this->params[$key]);
+					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-,]/u", '', $this->params[$key]);
 				}
 			}
 		}
@@ -389,7 +389,9 @@ Class MStore
 							$field		= $this->get_board_field($data["field"]);
 						}else $field		= $data["field"];
 
-						$where_query		= $this->db->prepare($data["prefix"].$join_query.$field." ".$data["sign"]." %s ".$data["suffix"],$data["value"]);
+						if($data["sign"]=="in") $where_query		= $data["prefix"].$join_query.$field." ".$data["sign"]." ".$data["value"]." ".$data["suffix"];
+						else $where_query		= $this->db->prepare($data["prefix"].$join_query.$field." ".$data["sign"]." %s ".$data["suffix"],$data["value"]);
+						
 						if($index<$count) $where_query		= $where_query." ".$data["operator"]." ";
 						$add_data[]			= $where_query;
 					}
@@ -544,8 +546,15 @@ Class MStore
 			if($mb_vars["device_type"]!="desktop" && $this->get_board_option("fn_mobile_skin_name")!="") $skin_name		= $this->get_board_option("fn_mobile_skin_name");
 			if(has_filter('mf_board_skin_name')) $skin_name			= apply_filters("mf_board_skin_name",$skin_name);
 
-			define("MBW_SKIN_PATH", MBW_PLUGIN_PATH."skins/".$skin_name."/");
-			define("MBW_SKIN_URL", MBW_PLUGIN_URL."skins/".$skin_name."/");
+			$skin_path		= MBW_PLUGIN_PATH;
+			$skin_url			= MBW_PLUGIN_URL;
+			//테마에 망보드 스킨 폴더에 스킨이 존재하면 테마에 있는 스킨 적용			
+			if(is_dir(get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/skins/".$skin_name."/")){
+				$skin_path		= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/";
+				$skin_url			= get_stylesheet_directory_uri()."/".MBW_PLUGIN_DIR."/";
+			}
+			define("MBW_SKIN_PATH", $skin_path."skins/".$skin_name."/");
+			define("MBW_SKIN_URL", $skin_url."skins/".$skin_name."/");
 
 			if(is_file(MBW_SKIN_PATH."includes/languages/skin-languages-".$this->get_option("locale").".php")){
 				require_once(MBW_SKIN_PATH."includes/languages/skin-languages-".$this->get_option("locale").".php");
@@ -556,10 +565,13 @@ Class MStore
 			}
 
 			//스킨 템플릿 파일 읽어오기
-			if(is_file(MBW_SKIN_PATH."includes/skin-template.php")) require_once(MBW_SKIN_PATH."includes/skin-template.php");			
-			
-			//템플릿 폴더의 파일 전체 읽어오기
-			$require_files		= mbw_get_require_path("templates/","file");
+			if(is_file(MBW_SKIN_PATH."includes/skin-template.php")) require_once(MBW_SKIN_PATH."includes/skin-template.php");
+
+			$require_files		= array();
+			//테마 템플릿 폴더의 파일 읽어오기
+			$require_files		= mbw_get_require_path("templates/","theme_file");
+			//망보드 템플릿 폴더의 파일 읽어오기
+			$require_files		= array_merge($require_files,mbw_get_require_path("templates/","file"));
 			if(!empty($require_files)){
 				foreach($require_files  as $value){
 					require_once($value);
@@ -896,7 +908,7 @@ Class MStore
 			return $this->board_item;
 		}else return array();
 	}
-	public function set_board_item($field,$value=""){		
+	public function set_board_item($field,$value="",$index=1){		
 		if(!empty($field)){
 			if(is_string($field)){
 				if(isset($this->board_fields[$field])){
@@ -905,7 +917,7 @@ Class MStore
 					return true;
 				}
 			}else if(is_array($field)){
-				$this->item_index		= $this->item_index+1;
+				$this->item_index		= $this->item_index+$index;
 				$this->board_item		= $field;
 				return true;
 			}

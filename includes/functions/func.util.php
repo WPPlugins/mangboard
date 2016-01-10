@@ -169,17 +169,6 @@ if(!function_exists('mbw_is_search_engine')){
 
 
 
-if(!function_exists('mbw_htmlspecialchars')){
-	function mbw_htmlspecialchars($data){
-		if(is_array($data)){
-			foreach($data as $key => $value){				
-				$data[$key]			= htmlspecialchars(stripslashes($value), ENT_QUOTES, "UTF-8");
-			}
-		}else $data			= htmlspecialchars(stripslashes($data), ENT_QUOTES, "UTF-8");
-		return $data;
-	}
-}
-
 if(!function_exists('mbw_stripslashes')){
 	function mbw_stripslashes($data){
 		if(is_array($data)){
@@ -191,13 +180,27 @@ if(!function_exists('mbw_stripslashes')){
 	}
 }
 
+if(!function_exists('mbw_htmlspecialchars')){
+	function mbw_htmlspecialchars($data){
+		if(is_array($data)){
+			foreach($data as $key => $value){				
+				$data[$key]			= htmlspecialchars(stripslashes($value), ENT_QUOTES, "UTF-8");
+			}
+		}else $data			= htmlspecialchars(stripslashes($data), ENT_QUOTES, "UTF-8");
+		return $data;
+	}
+}
+
+
 if(!function_exists('mbw_htmlspecialchars_decode')){
 	function mbw_htmlspecialchars_decode($data){
 		if(is_array($data)){
 			foreach($data as $key => $value){				
-				$data[$key]			= htmlspecialchars_decode($value);
+				$data[$key]			= htmlspecialchars_decode($value, ENT_QUOTES);
 			}
-		}else $data			= htmlspecialchars_decode($data);
+		}else{
+			$data			= htmlspecialchars_decode($data, ENT_QUOTES);
+		}
 		return $data;
 	}
 }
@@ -243,6 +246,11 @@ if(!function_exists('log_trace')){
 				foreach($_POST  as $key => $value)
 					if(is_string($value))
 						$logText		= $logText.$key.":".$value.", ";
+					else if(is_array($value)){
+						foreach($value  as $key2 => $value2)
+							if(is_string($value2))
+								$logText		= $logText.$key2.":".$value2.", ";
+					}
 
 				if($logText!="")
 					@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : "."POST: ".$logText." [".$_SERVER["REMOTE_ADDR"]."]\n"); 					

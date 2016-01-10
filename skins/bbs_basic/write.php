@@ -59,17 +59,17 @@ function sendBoardWriteData(content){
 function sendBoardWriteDataHandler(response, state){
 	if(response.state == "success"){
 		if(response.board_action == "modify"){
-			document.location.href		= <?php echo "\"".mbw_get_url(array("mode"=>"view"))."\""; ?>;
+			<?php echo 'moveURL("'.mbw_get_url(array("mode"=>"view")).'")'; ?>;
 		}else{
 			<?php
 			if(mbw_get_option("write_next_page")=="write"){		//글쓰기 폼 형태로 사용시 글작성 후 알림창 뛰우고 현재 페이지 Reload
 				echo 'showAlertPopup({"message":"'.__MM('MSG_SEND_WRITE_SUCCESS').'"},function(){moveURL("reload");});';
 			}else{		//글목록 페이지로 이동
-				echo 'document.location.href		= "'.mbw_get_url(array("board_pid"=>"","mode"=>"list","board_page"=>"1")).'";';
+				echo 'moveURL("'.mbw_get_url(array("board_pid"=>"","mode"=>"list","board_page"=>"1")).'");';
 			}			
 			?>
 		}
-	}else{		
+	}else{
 		showAlertPopup(response);
 	}
 }

@@ -75,9 +75,9 @@
 		var addHtml		= "";
 		
 		if(action=="delete"){
-			showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM')?>", {"board_action":action,"pid":pid}, sendCommentDeleteHandler);
+			showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM');?>", {"board_action":action,"pid":pid}, sendCommentDeleteHandler);
 		}else if(action=="delete_passwd"){
-			showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM')?>", {"type":"passwd","board_action":"delete","pid":pid}, sendCommentDeleteHandler);
+			showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM').'<br>'.__MM('MSG_PASSWD_INPUT');?>", {"type":"passwd","board_action":"delete","pid":pid}, sendCommentDeleteHandler);
 		}else if(action=="modify"){
 
 			if(comment_index==idx && comment_action==action){

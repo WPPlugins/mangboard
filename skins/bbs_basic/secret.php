@@ -2,7 +2,7 @@
 	<div class="secret radius-4">
 		<div class="secret-title">
 			<?php
-				if(mbw_get_param("secret_passwd")=="") $message		= __MM("MSG_SECRET_PASSWD_INPUT");
+				if(mbw_get_param("secret_passwd")=="") $message		= __MM("MSG_SECRET")."<br>".__MM("MSG_PASSWD_INPUT");
 				else $message		= __MM("MSG_MATCH_ERROR", "W_PASSWORD");
 				echo $message;
 			?>

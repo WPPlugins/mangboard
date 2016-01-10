@@ -30,7 +30,8 @@ if(!function_exists('mbw_check_filter')){
 
 		if(strpos($data, '|')!==false){
 			$filter_key		= explode("|",$data);
-			for($i=0;$i<count($filter_key);$i++) {
+			$count			= count($filter_key);
+			for($i=0;$i<$count;$i++) {
 				if(!empty($filter_key[$i])){
 					$filter = array_merge( $filter, explode(",",mbw_get_filter($filter_key[$i])));
 				}
@@ -38,8 +39,8 @@ if(!function_exists('mbw_check_filter')){
 		}else{
 			$filter = array_merge( $filter, explode(",",mbw_get_filter($data)));
 		}
-		
-		for($i=0;$i<count($filter);$i++) {
+		$count			= count($filter);		
+		for($i=0;$i<$count;$i++) {
 			if(!empty($filter[$i])){
 				if(preg_match("/".$filter[$i]."/i", $text)) return $filter[$i];
 			}
@@ -59,11 +60,12 @@ if(!function_exists('mbw_set_api_params')){
 
 		//관리자 테이블에는 htmlspecialchars 기능 적용 안함
 		$check_htmlspecialchars			= true;
-		$is_admin_table					= false;
-
+		$is_admin_table						= false;
 		
-		if($mstore->is_admin_table($mb_board_table_name)){
+		if(mbw_is_admin_table($mb_board_table_name)){
 			$is_admin_table					= true;
+			if(mbw_is_admin() && mbw_get_param("board_name")=="options")
+				$check_htmlspecialchars		= false;
 		}
 		
 		foreach($api_fields as $key => $value){
@@ -149,7 +151,7 @@ if(!function_exists('mbw_set_api_params')){
 			$send_data[$api_fields["fn_passwd"]]			= mbw_hash_password($send_data[$api_fields["fn_passwd"]]);
 		}
 
-		if(isset($api_fields["fn_ip"]))				$send_data[$api_fields["fn_ip"]]					= $_SERVER["REMOTE_ADDR"];
+		if(isset($api_fields["fn_ip"]) && mbw_get_param("board_name")!="access_ip")				$send_data[$api_fields["fn_ip"]]					= $_SERVER["REMOTE_ADDR"];
 		if(isset($api_fields["fn_agent"]))		$send_data[$api_fields["fn_agent"]]				= $mb_vars["user_agent"];
 
 		if(mbw_get_param("mode")=="comment"){	
@@ -285,7 +287,7 @@ if(!function_exists('mbw_check_api_required')){
 					$filter		= mbw_check_filter($data["filter"], $send_data[$api_fields[$data["field"]]]);
 					if(!empty($filter)){
 						if(isset($data["filter_error"])){
-							$error_message		= "<p>".$filter."</p>".mbw_get_message($data["filter_error"]);
+							$error_message		= '<p>"'.$filter.'"</p>'.mbw_get_message($data["filter_error"]);
 						}else{
 							$error_message		= "MSG_FILTER_ERROR";
 						}
@@ -336,7 +338,7 @@ if(!function_exists('mbw_check_api_required')){
 								$filter		= mbw_check_filter($data["filter"], $send_data[$api_fields[$data["field"]]]);
 								if(!empty($filter)){
 									if(isset($data["filter_error"])){
-										$error_message		= "<p>".$filter."</p>".mbw_get_message($data["filter_error"]);
+										$error_message		= '<p>"'.$filter.'"</p>'.mbw_get_message($data["filter_error"]);
 									}else{
 										$error_message		= "MSG_FILTER_ERROR";
 									}
@@ -389,7 +391,7 @@ if(!function_exists('mbw_check_api_permission')){
 					if($board_item[$api_fields["fn_user_pid"]]=="0"){
 						if(!empty($api_fields["fn_passwd"])){
 							if(empty($send_data[$api_fields["fn_passwd"]])){
-								mbw_error_message("MSG_FIELD_EMPTY_ERROR2", $mb_languages["W_PASSWORD"],"1201");
+								mbw_error_message("MSG_FIELD_EMPTY_ERROR1", $mb_languages["W_PASSWORD"],"1201");
 							}else if(!mbw_check_password(mbw_get_param("passwd"), $board_item[$api_fields["fn_passwd"]])){
 								mbw_error_message("MSG_MATCH_ERROR", $mb_languages["W_PASSWORD"],"1206","passwd");
 							}
@@ -411,7 +413,7 @@ if(!function_exists('mbw_check_api_permission')){
 				if(!empty($api_fields["fn_user_pid"])){
 					if($board_item[$api_fields["fn_user_pid"]]=="0"){
 						if(empty($send_data[$api_fields["fn_passwd"]])){
-							mbw_error_message("MSG_FIELD_EMPTY_ERROR2", $mb_languages["W_PASSWORD"],"1201");
+							mbw_error_message("MSG_FIELD_EMPTY_ERROR1", $mb_languages["W_PASSWORD"],"1201");
 						}else if(!mbw_check_password(mbw_get_param("passwd"), $board_item[$api_fields["fn_passwd"]])){
 							mbw_error_message("MSG_MATCH_ERROR", $mb_languages["W_PASSWORD"],"1206","passwd");
 						}

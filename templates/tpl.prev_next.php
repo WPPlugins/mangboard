@@ -97,8 +97,9 @@ if(!function_exists('mbw_get_prev_next_html')){
 			
 			$prev_next_html	= $prev_next_html.'<div class="prev_next_style"><table cellspacing="0" cellpadding="0" border="0" class="table table-prev-next">';
 			$prev_next_html	= $prev_next_html.'<colgroup>';
-			$cols_width				= explode(",",$data["width"]);
-			for($i=0;$i<count($cols_width);$i++){
+			$cols_width			= explode(",",$data["width"]);
+			$count				= count($cols_width);
+			for($i=0;$i<$count;$i++){
 				if($cols_width[$i]!="" && $cols_width[$i]!="*")
 					$prev_next_html	= $prev_next_html.'<col style="width:'.$cols_width[$i].'"/>';
 				else

@@ -4,6 +4,8 @@ if(!function_exists('mbw_get_pagination_template')){
 	function mbw_get_pagination_template($data){
 		global $mstore,$mdb;
 
+		do_action('mbw_pagination_template_header');
+
 		$total_count		= 0;
 		if(isset($data["total_count"])) $total_count				= intval($data["total_count"]);
 
@@ -32,8 +34,13 @@ if(!function_exists('mbw_get_pagination_template')){
 				$block_size			= intval(mbw_get_param("block_size"));
 			}else{
 				$block_size			= intval(mbw_get_board_option("fn_block_size"));
+				if($block_size>=100){
+					mbw_set_vars("pagination_type","more");
+					$block_size		= 1;
+				}
 			}
 		}
+		if($block_size==0) return;
 
 		if(isset($data["board_page"])) $board_page			= intval($data["board_page"]);
 		else $board_page		= intval(mbw_get_param("board_page"));	
@@ -61,6 +68,8 @@ if(!function_exists('mbw_get_pagination_template')){
 		}
 
 		if($total_count > 0){
+			do_action('mbw_pagination_template_body');
+
 			if(mbw_get_vars("pagination_type")=="large"){
 				//리스트 페이지 네비게이션
 
@@ -153,12 +162,9 @@ if(!function_exists('mbw_get_pagination_template')){
 				if($total_page>$board_page) $template_page	.= ''.mbw_get_btn_template(array("name"=>"Next",$link_type=>$page_link["next"],"class"=>"btn btn-default")).'';
 				$template_page	.= '</div>';
 
-
-
-
 			}else if(mbw_get_vars("pagination_type")=="more"){
 				if($total_page>$board_page){
-					$template_page	.= '<div id="board_add_list" class="board-add-list">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendListTemplateData({'board_name':'".$board_name."','page':'".($board_page+1)."','page_type':'ajax','mode':'append'})","class"=>"btn btn-default btn-more")).'</div>';				
+					$template_page	.= '<div id="board_add_list" class="board-add-list">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendListTemplateData({'board_name':'".$board_name."','page':'".($board_page+1)."','page_type':'ajax','mode':'append'})","class"=>"btn btn-default btn-more")).'</div>';
 
 				}else{
 					$template_page		= "";
@@ -205,6 +211,7 @@ if(!function_exists('mbw_get_pagination_template')){
 				$template_page	.= '</ul><nav>';
 			}
 		}
+		do_action('mbw_pagination_template_footer');
 		return $template_page;
 	}
 }

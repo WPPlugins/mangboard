@@ -14,7 +14,7 @@ echo 'mb_categorys["value3"]	= "'.mbw_get_param("category3").'";';
 echo 'mb_urls["base"]						= "'.MBW_PLUGIN_URL.'";';
 echo 'mb_urls["image"]						= "'.mbw_get_image_url().'";';
 echo 'mb_urls["file"]							= "'.mbw_get_image_url().'";';
-echo 'mb_urls["search"]						= "'.mbw_get_url( array("board_pid"=>"","mode"=>"","list_type"=>"","board_page"=>"","board_name"=>"","search_field"=>"","search_text"=>"","order_by"=>"","order_type"=>"") ).'";';
+echo 'mb_urls["search"]						= "'.mbw_get_url( array("board_pid"=>"","mode"=>"list","list_type"=>"","board_page"=>"","board_name"=>"","search_field"=>"","search_text"=>"","order_by"=>"","order_type"=>"") ).'";';
 
 echo 'mb_options["device_type"]		= "'.mbw_get_vars("device_type").'";';
 echo 'mb_options["mode"]				= "'.mbw_get_param("mode").'";';

@@ -11,6 +11,7 @@
 function selectTabMenu(obj,category,name){
 	jQuery('.tab-menu-on').removeClass("tab-menu-on").addClass("tab-menu-off");
 	jQuery(obj).removeClass("tab-menu-off").addClass("tab-menu-on");
+	if(jQuery("input[name=category1]")) jQuery("input[name=category1]").val(category);
 	sendListTemplateData({"board_name":name,"category":category});
 }
 
@@ -21,8 +22,8 @@ function sendSearchData(data){
 	if(params.indexOf('category1')!=-1 && search_url.indexOf('category1')!=-1) {
 		search_url		= search_url.replace("category1","category_old");
 	}
-	search_url						= search_url+"&"+params;	
-	document.location.href		= search_url;	
+	search_url						= search_url+"&"+params;		
+	moveURL(search_url);
 }
 <?php
 if(intval(mbw_get_board_option("fn_use_list_title"))==1 && mbw_get_vars("device_type")!="mobile"){

@@ -30,7 +30,7 @@ function sendSearchData(data){
 		search_url		= search_url.replace("category1","category_old");
 	}
 	search_url						= search_url+"&"+params;
-	document.location.href		= search_url;	
+	moveURL(search_url);
 }
 
 

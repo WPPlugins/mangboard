@@ -20,12 +20,15 @@ function sendFormDataRequest(form, action, successCallback, errorCallback, type,
 		dataType : dataType, 
 		xhrFields:{withCredentials:true},
 		success:function(data, state){			
+			hideLoadingBox();
 			successCallback(data, state);
 		},error:function(e){			
-			//console.log(e);
+			//console.log(e);			
+			hideLoadingBox();			
 			errorCallback(e);
 		}
-	}); 
+	}); 	
+	showLoadingBox();
 	form.submit(); 
 }
 
@@ -42,15 +45,18 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page;
 		action	= ajax_object.ajax_url;
 	}
+	showLoadingBox();
 
 	jQuery.ajax({
 		url: action,
 		type: type,
 		data: param,
 		success:function(data,state){
+			hideLoadingBox();
 			successCallback(data, state);
 		},error:function(e){			
 			//console.log(e);
+			hideLoadingBox();			
 			errorCallback(e);
 		},timeout: 15000,
 		cache: false,
@@ -112,7 +118,7 @@ function set_category_data(data, id,value){
 		jQuery("#"+id).hide();
 	}
 }
-function movePage(url, param){
+function movePage(url, param){	
 	moveURL(url, param)
 }
 
@@ -124,6 +130,7 @@ function moveViewPage(pid,board_name,page){
 }
 
 function moveURL(url, param){
+	showLoadingBox();
 	if(typeof(param)!=='undefined' && param!=""){
 		if(url.indexOf('?')==-1){
 			url		= url+'?';
@@ -188,8 +195,6 @@ function sendBoardFileDataHandler(response, state)
 		showAlertPopup(response);
 	}
 }
-
-
 
 var listTemplateMode		= "";
 var listTemplateBoard		= "";
@@ -290,17 +295,15 @@ function template_match_handler(type,obj,name,match_type,match_value){
 	}
 	match_value	= ","+match_value+",";
 	value				= ","+value+",";
-	var target		= jQuery("input[name="+name+"]");
+	var target		= jQuery("#combo_"+name);
 	if(match_type=="show"){
 		if(match_value.indexOf(value)!=-1) target.show();
 		else{
-			target.attr('style','display:none !important');
-			target.val("");
+			target.hide();
 		}
 	}else if(match_type=="hide"){
 		if(match_value.indexOf(value)!=-1){
-			target.attr('style','display:none !important');
-			target.val("");
+			target.hide();
 		}else target.show();
 	}
 }
@@ -379,11 +382,18 @@ function setSearchDate(type){
 
 	if(type=="month"){
 		start_date			= date.getFullYear()+"-"+(date.getMonth()).to2()+"-"+(date.getDate()).to2();
+	}else if(type=="total" || type=="empty"){
+		start_date			= ""; end_date			= "";		
 	}else{
 		if(type=="today"){
 			start_date			= end_date;
+		}else if(type=="yesterday"){
+			date.setTime(date.getTime() - (24 * 60 * 60 * 1000));
+			end_date			= date.getFullYear()+"-"+(date.getMonth()+1).to2()+"-"+(date.getDate()).to2();
 		}else if(type=="week"){
-			date.setTime(date.getTime() - (24 * 60 * 60 * 1000 * 7));
+			date.setTime(date.getTime() - (24 * 60 * 60 * 1000 * 7));		
+		}else if(type=="this_month"){			
+			date					= new Date(date.getFullYear(),date.getMonth(),1);
 		}else if(type=="last_month"){			
 			date					= new Date(date.getFullYear(),date.getMonth(),0);
 			end_date			= date.getFullYear()+"-"+(date.getMonth()+1).to2()+"-"+(date.getDate()).to2();

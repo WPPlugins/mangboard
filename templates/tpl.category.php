@@ -65,6 +65,9 @@ if(!function_exists('mbw_get_category_template')){
 					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".$value."')","class"=>$tab_menu_class));
 				}
 			}
+			$template_category	.= '<input type="hidden" name="category1" value="' . htmlspecialchars(mbw_get_param("category1")) . '" />';
+			$template_category	.= '<input type="hidden" name="category2" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';
+			$template_category	.= '<input type="hidden" name="category3" value="' . htmlspecialchars(mbw_get_param("category3")) . '" />';
 		}else{
 			$template_category	.= '<input type="hidden" name="category1" value="' . htmlspecialchars(mbw_get_param("category1")) . '" />';
 			$template_category	.= '<input type="hidden" name="category2" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';

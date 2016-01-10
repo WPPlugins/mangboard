@@ -13,7 +13,7 @@ if(!function_exists('mbw_head_meta')){
 		if(mbw_get_trace("mbw_head_meta")==""){
 			mbw_add_trace("mbw_head_meta");
 			mbw_analytics("today_page_view");
-			global $mstore,$mdb,$mb_admin_tables,$mb_fields;
+			global $mstore,$mdb,$mb_admin_tables,$mb_fields,$mb_board_table_name;
 			global $post;
 
 			if(!is_singular()) return;
@@ -30,21 +30,23 @@ if(!function_exists('mbw_head_meta')){
 			if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
 				$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
 				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name"))));
-				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".mbw_get_table_name($mstore->get_board_name()).$where_query." limit 1");
+				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".$mb_board_table_name.$where_query." limit 1");
 				
 				if(!empty($board_item)){
 					$title			= mbw_get_board_item("fn_title");
 					$author		= mbw_get_board_item("fn_user_name",false);
-					if(mbw_get_board_item("fn_content")!="")
+					if(mbw_get_board_item("fn_content")!=""){
 						$description	= mbw_get_board_item("fn_content");				
+						if(mbw_get_board_item("fn_data_type")=="html") $description			= mbw_htmlspecialchars_decode($description);
+					}
 					if(mbw_get_board_item("fn_image_path")!="") 
 						$image_path	= mbw_get_image_url("path",mbw_get_board_item("fn_image_path"));
 				}
-			}else{
+			}else{				
 				$seo				= mbw_get_seo_meta($post->ID);
 				$title				= $seo["mb_seo_title"];
 				$description	= $seo["mb_seo_description"];
-				$keywords		= $seo["mb_seo_keyword"];				
+				$keywords		= $seo["mb_seo_keyword"];
 
 				if(empty($title)) $title				= get_the_title();
 				if(empty($description)) $description	= $site_name;
@@ -150,6 +152,16 @@ if(!function_exists('mbw_plugin_trigger_check')){
 		if((get_query_var('mb_trigger')) == "rss") {
 			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss.php"))
 				require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
+			exit;
+		}else if((get_query_var('mb_trigger')) == "file") {
+			$file_type		= "application/unknown";
+			if(mbw_get_param("file_type")!="") $file_type	= mbw_get_param("file_type");
+			header("Content-type: ".$file_type);
+			header("Content-charset=UTF-8");
+			header("Content-Disposition: attachment; filename=".urlencode(mbw_get_param("file_name")));
+			echo '<html><head><meta http-equiv="Content-Type" content="'.$file_type.'; charset=UTF-8"></head><body>';
+			echo mbw_get_param("file_content");
+			echo '</body></html>';
 			exit;
 		}else if((get_query_var('mb_user')) == "logout") {			
 			$logout_redirect_to		= mbw_check_url(MBW_SITE_URL);

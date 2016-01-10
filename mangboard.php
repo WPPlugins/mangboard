@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -25,6 +25,7 @@ define("MBW_CONTENT_URL", str_replace(site_url(), $site_url, content_url()));
 define("MBW_PLUGIN_URL", str_replace(site_url(), $site_url, plugins_url('', __FILE__))."/");
 
 $upload_dir = wp_upload_dir();
+define("MBW_PLUGIN_DIR", "mangboard");
 define("MBW_UPLOAD_PATH", str_replace(site_url(), $site_url, $upload_dir['basedir'])."/mangboard/");
 define("MBW_PLUGIN_PATH", plugin_dir_path(__FILE__));
 define("MBW_PLUGIN_FILE", __FILE__);
@@ -98,7 +99,7 @@ add_action('admin_enqueue_scripts', 'mbw_admin_scripts',1);
 function mbw_create_board_menu(){
 	$index		= 31;
 	while(!empty($GLOBALS['menu'][$index])) $index++;
-	add_menu_page('MangBoard', 'MangBoard', 'administrator', 'mbw_dashboard', 'mbw_manage_page', plugins_url('mangboard/assets/images/favicon.png'), $index);
+	add_menu_page('MangBoard', 'MangBoard', 'administrator', 'mbw_dashboard', 'mbw_manage_page', plugins_url(MBW_PLUGIN_DIR.'/assets/images/favicon.png'), $index);
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_DASHBOARD'), __MW('W_MENU_DASHBOARD'), 'administrator', 'mbw_dashboard', 'mbw_manage_page');
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_BOARD'), __MW('W_MENU_BOARD'), 'administrator', 'mbw_board_options', 'mbw_manage_board');
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_USER'), __MW('W_MENU_USER'), 'administrator', 'mbw_users', 'mbw_manage_board');
@@ -108,7 +109,7 @@ function mbw_create_board_menu(){
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_REFERER'), __MW('W_MENU_REFERER'), 'administrator', 'mbw_referers', 'mbw_manage_board');
 	add_submenu_page('mbw_dashboard', __MW('W_MENU_LOG'), __MW('W_MENU_LOG'), 'administrator', 'mbw_logs', 'mbw_manage_board');
 }
-add_action('admin_menu', 'mbw_create_board_menu');
+add_action('admin_menu', 'mbw_create_board_menu',31);
 
 function mbw_create_board($args, $content=""){
 	mbw_add_trace("mbw_create_board");

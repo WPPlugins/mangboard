@@ -3,8 +3,8 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
-Tested up to: 4.4
-Stable tag: 1.2.0
+Tested up to: 4.4.1
+Stable tag: 1.2.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +53,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 = Mang Board 라이센스는 어떻게 되나요? =
 
 * 상업적, 비상업적 용도에 상관없이 무료 사용 가능
-* 스킨 및 플러그인 등에는 제작자마다 개별적인 라이센스 적용 가능 
 * 기타 문제 발생시 GPL2 라이센스 내용 준수(http://www.gnu.org/licenses/gpl-2.0.html)
 
 = Mang Board 설치에 필요한 서버 환경은 어떻게 되나요? =
@@ -96,6 +95,14 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.2.1 =
+* 스킨, 템플릿 폴더 테마 연동 기능 추가(테마폴더에 mangboard/skins,mangboard/templates 폴더 복사해서 수정가능) 
+* 관리자 기간설정 검색 기능 수정(어제, 이번달, 전체 선택 기능 추가)
+* 게시판 페이지 블럭 설정기능 수정(0개, 더보기 방식 추가)
+* 템플릿 확장 기능 및 에러 메시지 기능 수정
+* 안정화 작업 및 데이타 로딩화면 기능 추가
+* minor bug 수정
 
 = 1.2.0 =
 * HTML 태그 및 퓨전빌더(아바다) 내부에서 숏코드 사용할 수 있도록 구조 수정

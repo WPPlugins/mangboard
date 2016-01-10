@@ -30,9 +30,9 @@ if(!function_exists('mbw_set_board_items')){
 }
 
 if(!function_exists('mbw_set_board_item')){
-	function mbw_set_board_item($field,$value=""){
+	function mbw_set_board_item($field,$value="",$index=1){
 		global $mstore;
-		$mstore->set_board_item($field,$value);
+		$mstore->set_board_item($field,$value,$index);
 	}	
 }
 

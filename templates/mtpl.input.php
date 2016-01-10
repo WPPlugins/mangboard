@@ -146,7 +146,8 @@ if(!function_exists('mbw_get_input_template')){
 		}else if(strpos($item_type,'radio')===0){
 			$t_data				= explode(",",$data["data"]);
 			$t_label				= explode(",",$data["label"]);
-			for($i=0;$i<count($t_data);$i++){
+			$count				= count($t_data);
+			for($i=0;$i<$count;$i++){
 				if(!isset($t_data[$i])) $t_data[$i]		= "";
 				if(!isset($t_label[$i])) $t_label[$i]		= "";
 
@@ -165,8 +166,9 @@ if(!function_exists('mbw_get_input_template')){
 			
 			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">';			
 			$item_check		= false;
+			$count				= count($t_data);
 
-			for($i=0;$i<count($t_data);$i++){
+			for($i=0;$i<$count;$i++){
 				if(!isset($t_data[$i])) $t_data[$i]			= "";
 				if(!isset($t_label[$i])) $t_label[$i]			= "";
 

@@ -639,6 +639,7 @@ if(!function_exists('mbw_init_javascript')){
 
 		$script		.= 'mb_options["device_type"]	= "'.$mb_vars["device_type"].'";';
 		$script		.= 'mb_options["nonce"]			="'.mbw_create_nonce("param").'";';
+		$script		.= 'mb_options["page"]				="'.mbw_get_param("page").'";';
 		$script		.= 'mb_languages["btn_ok"]		= "'.$mb_words["OK"].'";';
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
 		$script		.= 'mb_urls["ajax_url"]				= "'.mbw_check_url(admin_url( 'admin-ajax.php' )).'";';

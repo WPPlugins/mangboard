@@ -4,9 +4,9 @@ if(!defined('_MB_')) exit();
 
 do_action('mbw_board_api_init');
 if(!mbw_verify_nonce()){
+	if(mbw_get_param("board_action")=="board_hit") {echo mbw_data_encode($mstore->result_data);exit;}	
 	mbw_error_message("MSG_NONCE_MATCH_ERROR", "","1401");
 }
-
 
 
 $send_data					= array();
@@ -25,7 +25,6 @@ mbw_check_api_required($api_fields,$send_data);
 do_action('mbw_board_api_header');
 $file_check				= false;
 $upload_check		= mbw_check_api_file("board");
-
 
 
 if($mstore->get_result_data("state")=="error"){
@@ -80,6 +79,7 @@ if(mbw_get_param("board_action")=="modify"){
 			if(strpos($checked_pid, $pid_data[$i])!==false){			
 				foreach($send_data as $key => $value){
 					if(is_array($send_data[$key])){
+						if(isset($api_fields["fn_modify_date"]))	$modify_data[$api_fields["fn_modify_date"]]	= mbw_get_current_time();
 						$modify_data[$key]										= $send_data[$key][$i];
 						$where_data[$api_fields["fn_pid"]]					= $pid_data[$i];
 					}
@@ -319,6 +319,8 @@ mbw_set_user_point("board",mbw_get_param("board_action"));
 
 do_action('mbw_board_api_body');
 if(!empty($query_command)){
+
+	if(has_filter('mf_board_send_data')) $send_data		= apply_filters("mf_board_send_data",$send_data);
 	$mdb->db_query($query_command,$mb_board_table_name, $send_data, $where_data);
 	
 	if(mbw_get_param("mode")=="write"){
