@@ -129,8 +129,11 @@ function moveViewPage(pid,board_name,page){
 	moveURL("", param)
 }
 
-function moveURL(url, param){
-	showLoadingBox();
+function moveURL(url, param, loading){
+	var isLoading		= true;
+	if(typeof(loading)!=='undefined') isLoading = loading;
+	if(isLoading) showLoadingBox();
+
 	if(typeof(param)!=='undefined' && param!=""){
 		if(url.indexOf('?')==-1){
 			url		= url+'?';
@@ -190,7 +193,7 @@ function sendBoardFileDataHandler(response, state)
 {
 	if(response.state == "success"){
 		if(typeof(response.data)!=='undefined' && typeof(response.data.file_path)!=='undefined')
-			moveURL(mb_urls["file"],"path="+response.data.file_path+"&type=download");
+			moveURL(mb_urls["file"],"path="+response.data.file_path+"&type=download",false);
 	}else{
 		showAlertPopup(response);
 	}
