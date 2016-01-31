@@ -37,7 +37,7 @@ $desktop_model['view']		= '
 {"field":"fn_user_messenger","name":"메신져","width":"300px"},
 {"field":"fn_user_homepage","name":"홈페이지","width":"300px"},
 {"field":"fn_user_blog","name":"블로그","width":"300px"},
-{"field":"fn_home_address","name":"집 주소","width":"300px"},
+{"type":"user_home_address","name":"집 주소","width":"300px"},
 {"field":"fn_home_tel","name":"집 전화","width":"300px"},
 
 {"field":"fn_allow_mailing","name":"이메일 허용","width":"300px"},

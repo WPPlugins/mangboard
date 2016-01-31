@@ -79,9 +79,13 @@ function mbw_filter_board_item($item,$data=null){
 //				$item["value"]		= str_replace($search_text,$replace_text,$item["value"]);
 //			}
 //		}
-		
-		if(function_exists('make_clickable'))		// URL주소에 <a> 태그 링크 설정
+		if(function_exists('make_clickable')){		// URL주소에 <a> 태그 링크 설정
+			if($item["type"]=="comment"){
+				$item["value"]			= str_replace("&#039;", "'", $item["value"]);
+				$item["value"]			= str_replace("&quot;", '"', $item["value"]);
+			}
 			$item["value"]			= make_clickable($item["value"]);
+		}
 
 	}else if($item["field"]=="fn_title"){			//TITLE  FILTER
 	}

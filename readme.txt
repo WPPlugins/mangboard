@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.4.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 = Mang Board는 보안 인증서(SSL) 사용 포트는 어떻게 되나요? =
 
-* Mang Board는 국내에서 유일하게 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
+* Mang Board는 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
 
 = Mang Board 관련 문의는 어디로 하면 되나요? =
 
@@ -95,6 +95,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.2.3 =
+* 게시판 글쓰기 권한이 1일 경우 목록화면에서 글쓰기 버튼 표시하고, 비회원 클릭시 로그인 페이지로 이동하도록 수정
+* 게시판 설정 > 게시물 비밀글로 자동 설정 기능 추가
+* 보안 기능 수정
+* minor bug 수정
 
 = 1.2.2 =
 * 데이타 로딩화면 버그 수정

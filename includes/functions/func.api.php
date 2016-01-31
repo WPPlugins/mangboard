@@ -67,7 +67,11 @@ if(!function_exists('mbw_set_api_params')){
 			if(mbw_is_admin() && mbw_get_param("board_name")=="options")
 				$check_htmlspecialchars		= false;
 		}
-		
+		if($check_htmlspecialchars && mbw_get_param("mode")=="write" && mbw_get_param("data_type")=="html"){
+			if(mbw_get_param("content")!="" && strpos(mbw_get_param("content"), '<script')!==false){
+				mbw_set_param("content",mbw_htmlspecialchars(mbw_get_param("content"),ENT_NOQUOTES));
+			}
+		}		
 		foreach($api_fields as $key => $value){
 			$param_key		= str_replace("fn_", "",$key);	
 
@@ -79,6 +83,8 @@ if(!function_exists('mbw_set_api_params')){
 					$send_data[$api_fields[$key]]			= mbw_stripslashes($param_data);
 			}
 		}
+
+		
 
 		//회원 로그인 상태이면 회원 정보 설정
 		if(mbw_is_login()){
@@ -123,8 +129,12 @@ if(!function_exists('mbw_set_api_params')){
 										$send_data[$api_fields["fn_passwd"]]						= mbw_get_user("fn_pid");
 									}
 								 }else{
-									if(mbw_get_param("board_action")=="modify" && $mb_user_pid!=$board_user_pid){
-										unset($send_data[$api_fields["fn_passwd"]]);
+									if(mbw_get_param("board_action")=="modify"){
+										if($mb_user_pid!=$board_user_pid){
+											unset($send_data[$api_fields["fn_passwd"]]);
+										}else if(empty($send_data[$api_fields["fn_passwd"]])){
+											unset($send_data[$api_fields["fn_passwd"]]);
+										}
 									}
 								 }
 							}else{
@@ -207,8 +217,8 @@ if(!function_exists('mbw_check_api_required')){
 						$data["field"]		= $data["required_field"];
 
 					if(!empty($data["required_action"]) && $data["required_action"]!=mbw_get_param("board_action")){
-						//required_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리
-					}else if(!empty($data["type"]) && $data["type"]=="file"){		//파일 타입에 required 설정했을 경우
+						//required_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리						
+					}else if(!empty($data["type"]) && strpos($data["type"],'file')===0){		//파일 타입에 required 설정했을 경우
 						$name		= str_replace("fn_", "", $data["field"]);
 						if(isset($_POST[$name]) && empty($_FILES[$name])){
 							if(isset($data["required_error"])){

@@ -65,6 +65,7 @@ function mbw_update_confirm(){
 }
 </script>
 <style type="text/css">
+.mb-dash {margin-top:10px;}
 .mb-dash table {border-collapse: collapse;table-layout: fixed;word-break: break-all;min-height:209px;}
 .mb-dash table td{padding:1px 2px 0px;border:1px solid #eee;font-size:13px;}
 .mb-dash table th{background-color:#F6F6F6;border:1px solid #eee;}
@@ -77,7 +78,7 @@ function mbw_update_confirm(){
 .mb-dash .mb-dash-box{border: 1px solid #e5e5e5;border-top:none;box-shadow: 0 1px 1px rgba(0,0,0,.04);background: #fff;}
 </style>
 
-
+<?php if(!empty($dashboard_title)) echo "<div>".$dashboard_title."</div>"; ?>		
 <div id="wpbody" role="main" class="mb-dash">
 <div id="wpbody-content" aria-label="메인 컨텐트" tabindex="0" style="overflow: hidden;">
 
@@ -93,9 +94,7 @@ function mbw_update_confirm(){
 			</div>
 			<div class="clear"></div>
 		</div>
-		<?php
-		if(!empty($dashboard_title)) echo "<div>".$dashboard_title."</div>";
-		?>		
+		
 		
 		<p class="about-description"></p>
 		<div class="welcome-panel-column-container">

@@ -181,25 +181,25 @@ if(!function_exists('mbw_stripslashes')){
 }
 
 if(!function_exists('mbw_htmlspecialchars')){
-	function mbw_htmlspecialchars($data){
+	function mbw_htmlspecialchars($data, $flags=ENT_QUOTES){
 		if(is_array($data)){
 			foreach($data as $key => $value){				
-				$data[$key]			= htmlspecialchars(stripslashes($value), ENT_QUOTES, "UTF-8");
+				$data[$key]			= htmlspecialchars(stripslashes($value), $flags, "UTF-8");
 			}
-		}else $data			= htmlspecialchars(stripslashes($data), ENT_QUOTES, "UTF-8");
+		}else $data			= htmlspecialchars(stripslashes($data), $flags, "UTF-8");
 		return $data;
 	}
 }
 
 
 if(!function_exists('mbw_htmlspecialchars_decode')){
-	function mbw_htmlspecialchars_decode($data){
+	function mbw_htmlspecialchars_decode($data, $flags=ENT_QUOTES){
 		if(is_array($data)){
 			foreach($data as $key => $value){				
-				$data[$key]			= htmlspecialchars_decode($value, ENT_QUOTES);
+				$data[$key]			= htmlspecialchars_decode($value, $flags);
 			}
 		}else{
-			$data			= htmlspecialchars_decode($data, ENT_QUOTES);
+			$data			= htmlspecialchars_decode($data, $flags);
 		}
 		return $data;
 	}
@@ -393,9 +393,9 @@ if(!function_exists('mbw_set_format')){
 		$value						= floatval($value);
 
 		if($type=="currency"){
-			$value				= number_format($value).__MW("W_CURRENCY");
+			$value				= '<span class="mb-number">'.number_format($value).'</span><span class="mb-currency">'.__MW("W_CURRENCY")."</span>";
 		}else if($type=="count"){
-			$value				= $value.__MW("W_NUMBER_SUFFIX");
+			$value				= $value.'</span><span class="mb-number-suffix">'.__MW("W_NUMBER_SUFFIX")."</span>";
 		}else if($type=="file_size"){
 			$value		= floatval($value)/1024;
 			if($value<(1024)){
@@ -403,6 +403,8 @@ if(!function_exists('mbw_set_format')){
 			}else{
 				$value		= (intval($value/10.24)/100)."MB";
 			}
+		}else{
+			$value				= '<span class="mb-number">'.number_format($value).'</span>';
 		}
 	
 		return $value;

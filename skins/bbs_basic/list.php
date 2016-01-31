@@ -182,7 +182,7 @@ function sendBoardListDataHandler(response, state)
 				if(intval(mbw_get_board_option("fn_delete_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showDeleteConfirm()","class"=>"btn btn-default btn-delete"));
 
-				if(intval(mbw_get_board_option("fn_write_level")) <= $mb_user_level)
+				if(intval(mbw_get_board_option("fn_write_level"))==1 || intval(mbw_get_board_option("fn_write_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"Write","type"=>"button","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"write","board_action"=>"write")),"class"=>"btn btn-default btn-write"));
 
 				echo mbw_get_right_button("list");

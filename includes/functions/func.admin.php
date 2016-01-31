@@ -27,7 +27,7 @@ if(!function_exists('mbw_manage_page')){
 		global $mdb,$wpdb,$mstore,$mb_fields,$mb_request_mode,$mb_languages;
 		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;
 
-		echo "<div style='margin-top:20px;padding:0 15px 0 0;'>";
+		echo "<div style='margin-top:0px;padding:0 15px 0 0;'>";
 		$page			= str_replace( "mbw_", "", mbw_get_param("page"));
 		$page_path		= MBW_PLUGIN_PATH."includes/admin/".$page.".php";
 

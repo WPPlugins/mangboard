@@ -1,4 +1,5 @@
 <?php
+
 	$write_model				= mbw_json_decode(mbw_get_model("write"));
 
 	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply"){
@@ -127,8 +128,12 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">
 		<div class="pull-right">
 			<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>			
-
-			<label><input name="is_secret" type="checkbox" value="1" <?php if(mbw_is_login()) echo ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  if((mbw_get_board_item("fn_is_secret") == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
+				<label><input name="is_secret" type="checkbox" value="1" <?php if(mbw_is_login()) echo ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  if((mbw_get_board_item("fn_is_secret") == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
+			<?php }else if(intval(mbw_get_board_option("fn_use_secret")) == 2){
+				$click_event		= ' onclick="return false;"';
+				if(mbw_is_login() && mbw_get_param("board_action") == "modify") $click_event	= ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  			
+			?>			
+				<label><input name="is_secret" type="checkbox" value="1" <?php echo $click_event;?> checked /><?php echo __MW("W_SECRET")?></label> 
 			<?php }
 				if(intval(mbw_get_board_option("fn_use_notice")) == 1 && $mb_user_level>=mbw_get_option("admin_level")){
 			?>
@@ -174,6 +179,10 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 
 <script type="text/javascript">
 <?php
+if(mbw_get_param("board_action") == "write" && intval(mbw_get_board_option("fn_use_secret")) == 2){
+	echo 'checkBoxDisplayID(jQuery("input[name=\'is_secret\']"),"'.mbw_get_id_prefix().'tr_passwd");';
+}
+
 if(mbw_get_param("mode") == "write" && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")){
 	echo 'mb_categorys["value1"]	= "'.mbw_get_board_item("fn_category1").'";';
 	echo 'mb_categorys["value2"]	= "'.mbw_get_board_item("fn_category2").'";';

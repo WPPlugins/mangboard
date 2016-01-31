@@ -5,6 +5,9 @@ if(!function_exists('mbw_get_input_template')){
 		global $mdb,$mstore,$mb_languages,$mb_fields;
 		$template_start		= '';
 		$item_type			= $data["type"];
+		if(!isset($data["item_id"])) $data["item_id"]	= "";
+		if(!isset($data["item_name"])) $data["item_name"]	= "";
+		if(!isset($data["value"])) $data["value"]	= "";
 
 		if(strpos($item_type,'file')===0){
 			if($item_type=='file_download'){			
@@ -13,14 +16,18 @@ if(!function_exists('mbw_get_input_template')){
 				if(!empty($file_data)){
 					foreach($file_data as $file){
 						$file_size		= mbw_set_format($file[$mb_fields["files"]["fn_file_size"]],"file_size");							
-						$template_start	.= '<a'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].')"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
+						$template_start	.= '<a href="javascript:;"'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].');return false;"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
 					}
 				}
 			}else{
 				//수정 모드에서 업로드 파일이 있을 경우 삭제버튼 표시
 				if(mbw_get_param("board_action")=="modify"){
-					$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));
-					
+					$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));					
+					if($item_type=='file_image' && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
+						$mstore->add_board_file($file);
+						$file			= null;
+					}
+
 					if(!empty($file)){
 						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="file_delete_pid[]" id="'.$data["item_id"].'" value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';
 						$template_start	.= '<label>['.$mb_languages["W_DELETE"].'] <span>'.$file[$mb_fields["files"]["fn_file_name"]].'</span></label>';
@@ -28,14 +35,14 @@ if(!function_exists('mbw_get_input_template')){
 
 						if(!empty($data["sequence"])){
 							if($data["sequence"]=="number")
-								$template_start	.= ' <input style="width:45px !important;height:28px !important;text-align:center;font-size:12px;" maxlength="4" name="file_list_sequence[]" value="'.($file[$mb_fields["files"]["fn_file_sequence"]]).'" type="text" onkeydown="return inputOnlyNumber(event)" />';
+								$template_start	.= ' <input style="width:45px !important;height:28px !important;text-align:center;font-size:12px;" maxlength="4" name="file_list_sequence[]" value="'.($file[$mb_fields["files"]["fn_file_sequence"]]).'" type="number" onkeydown="return inputOnlyNumber(event)" />';
 						}
 					}
 				}
 				if(empty($template_start)){
 					$file_type		= '';
 					//카메라만 지원하도록 하는 코드
-					if(mbw_get_vars("device_type")=="mobile" && $item_type=='file_image') $file_type		= ' accept="image/*"';
+					if($item_type=='file_image') $file_type		= ' accept="image/*"';
 					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$file_type.' type="file"/>';
 				}
 			}

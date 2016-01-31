@@ -16,7 +16,7 @@ $desktop_model['list']		= '
 ';
 
 $desktop_model['list_gallery']		= '
-{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","td_class":"img-border","link":"view","td_class":"gallery-item-img"},
+{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img"},
 {"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"7","maxtext":"..","td_class":"text-left"},
 {"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"date"},
 {"field":"fn_user_name","name":"이름","width":"115px","td_class":"name"}

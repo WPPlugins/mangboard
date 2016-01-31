@@ -43,7 +43,7 @@ Class MStore
 	public $item_index				= 0;
 	
 	
-	public $user						= array();	
+	public $user						= array("user_id"=>"guest","user_name"=>"Guest");	
 	public $user_fields;
 	public $user_login				= false;
 	public $auth_secure				= false;
@@ -657,6 +657,11 @@ Class MStore
 			$this->file_index		= $this->file_index+1;
 			return $data;
 		}else return "";
+	}
+	public function add_board_file($file){
+		if(!empty($file)){
+			$this->board_files[]		= $file;
+		}
 	}
 
 	public function is_login(){

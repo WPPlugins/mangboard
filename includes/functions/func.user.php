@@ -11,11 +11,10 @@ if(!function_exists('mbw_set_user_point')){
 			if($target=="comment"){
 				$point		= intval(mbw_get_board_option("fn_point_comment_write"));
 
-				if($action=="write")	$sign			= "+";
+				if($action=="write" || $action=="reply")	$sign			= "+";
 				else if($action=="delete")	$sign			= "-";
 			}else if($target=="board"){
 				$sign			= "+";
-
 				if($action=="write")	$point		= intval(mbw_get_board_option("fn_point_board_write"));
 				else if($action=="reply")	$point		= intval(mbw_get_board_option("fn_point_board_reply"));
 				else if($action=="delete"){
@@ -26,17 +25,25 @@ if(!function_exists('mbw_set_user_point')){
 				$sign			= "+";
 				if($action=="join")	$point		= intval(mbw_get_option("user_join_point"));
 				if($action=="login")	$point		= intval(mbw_get_option("user_login_point"));
+			}else{
+				if($add_point>=0) $sign			= "+";
+				else{
+					$sign				= "-";
+					$add_point		= $add_point*(-1);
+				}
+				$point		= $add_point;
 			}
 			//User 포인트가 차감 포인트 보다 작을 경우 0포인트로 설정
 			if($sign=="-"){
 				$user_point		= intval(mbw_get_user("fn_user_point"));
 				if($point>$user_point) $point		= $user_point;
 			}
+			
 
 			if($sign!="" && $point!=0){
 				$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",mbw_get_user("fn_pid")));				
 				//포인트 로그 남기기
-				if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,array("mode"=>"user","board_action"=>$action,"board_name"=>"users"));
+				if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,array("mode"=>$target,"board_action"=>$action,"board_name"=>"users"));
 			}
 		}
 	}

@@ -3,7 +3,7 @@
 	$responsive_class		= "col-543";		//col-432, col-555, col-444, col-333
 	//갤러리 모델 설정
 	$gallery_model		= mbw_get_model("list_gallery");
-	if(empty($gallery_model)) $gallery_model		= '{"field":"fn_image_path","name":"이미지","width":"50px","height":"50px","type":"img_ratio","class":"img","td_class":"img-border","link":"view"},{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"10","maxtext":"..","td_class":"text-left"},{"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},{"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}';
+	if(empty($gallery_model)) $gallery_model		= '{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img","search":"false"},{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},{"field":"fn_content","name":"내용","type":"search"},{"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},{"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}';
 	$list_model			= mbw_json_decode($gallery_model);
 	$list_data			= mbw_get_list_setup_data($list_model);
 

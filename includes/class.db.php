@@ -1,7 +1,6 @@
 <?php
 Class DBConnect
 {
-
 	public $db;
 	public $wp_prefix			= "";
 	public $field_types	= array();
@@ -132,9 +131,11 @@ Class DBConnect
 			return false;
 
 		if($type=="INSERT"){
-			return $this->_insert_replace_helper( $table, $data, $format, $type );
+			$sql	=  $this->_insert_replace_sql( $table, $data, $format, $type );
+			return $this->query( $this->prepare( $sql, $data ) );
 		}else if($type=="REPLACE"){
-			return $this->_insert_replace_helper( $table, $data, $format, $type );
+			$sql	=  $this->_insert_replace_sql( $table, $data, $format, $type );
+			return $this->query( $this->prepare( $sql, $data ) );
 		}else if($type=="UPDATE"){
 			return $this->update( $table, $data, $where, $format, $where_format);
 		}else if($type=="DELETE"){
@@ -142,7 +143,20 @@ Class DBConnect
 		}
 	}
 
-	function _insert_replace_helper( $table, $data, $format = null, $type = 'INSERT' ) {
+	function get_query($type, $table, $data, $where=null, $format=null, $where_format = null){
+
+		$type		= strtoupper( $type );
+		if ( ! in_array( $type , array( 'REPLACE', 'INSERT', 'UPDATE', 'DELETE' ) ) )
+			return false;
+
+		if($type=="INSERT"){
+			return $this->_insert_replace_sql( $table, $data, $format, $type );
+		}else if($type=="REPLACE"){
+			return $this->_insert_replace_sql( $table, $data, $format, $type );
+		}
+	}
+
+	function _insert_replace_sql( $table, $data, $format = null, $type = 'INSERT' ) {
 		if ( ! in_array( strtoupper( $type ), array( 'REPLACE', 'INSERT' ) ) )
 			return false;
 		$formats = $format = (array) $format;
@@ -161,8 +175,8 @@ Class DBConnect
 
 		if(strpos($table, 'logs')===false && MBW_QUERY_LOG)
 			mbw_set_log("query",$this->prepare( $sql, $data ),array("mode"=>"db","board_action"=>$type,"board_name"=>$table));
-		
-		return $this->query( $this->prepare( $sql, $data ) );
+
+		return $sql;		
 	}
 	function update( $table, $data, $where, $format = null, $where_format = null ) {
 		if ( ! is_array( $data ) || ! is_array( $where ) )

@@ -58,16 +58,15 @@ if(is_file(MBW_PLUGIN_PATH."includes/languages/mb-languages-".$mb_options["local
 }
 
 // func directory files include
-require_once(MBW_PLUGIN_PATH."includes/functions/func.admin.php");
-require_once(MBW_PLUGIN_PATH."includes/functions/func.api.php");
-require_once(MBW_PLUGIN_PATH."includes/functions/func.board.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.util.php");
 require_once(MBW_PLUGIN_PATH."includes/functions/func.store.php");
 require_once(MBW_PLUGIN_PATH."includes/functions/func.template.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.admin.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.user.php");
+require_once(MBW_PLUGIN_PATH."includes/functions/func.api.php");
 require_once(MBW_PLUGIN_PATH."includes/functions/func.plugin.php");
 require_once(MBW_PLUGIN_PATH."includes/functions/func.table.php");
-require_once(MBW_PLUGIN_PATH."includes/functions/func.user.php");
-require_once(MBW_PLUGIN_PATH."includes/functions/func.util.php");
-
+require_once(MBW_PLUGIN_PATH."includes/functions/func.board.php");
 
 require_once(MBW_PLUGIN_PATH."includes/class.db.php");					// DB Class
 require_once(MBW_PLUGIN_PATH."includes/class.store.php");				// Store Class

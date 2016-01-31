@@ -1,6 +1,6 @@
 <?php
 //템플릿 함수 등록(템플릿 타입의 접두사, 템플릿 함수명)
-mbw_add_template("kcaptcha","mbw_get_kcaptcha_template");
+if(function_exists('mbw_add_template')) mbw_add_template("kcaptcha","mbw_get_kcaptcha_template");
 
 if(!function_exists('mbw_get_kcaptcha_template')){
 	function mbw_get_kcaptcha_template($mode, $data){

@@ -59,11 +59,12 @@ if(!function_exists('mbw_init_item_data')){
 
 			if(!empty($data["type"]) && ($data["type"]=='view')) $item_filter		= false;
 			else if(strpos($data["type"],'text')===0) $item_filter		= false;
+			else if(mbw_get_param("board_action")=="modify" && (mbw_get_param("mode")=="write" || mbw_get_param("mode")=="comment"))  $item_filter		= false;
 			else $item_filter		= true;
 
 			if(!isset($data["value"])){
 				if($mode=="comment"){
-					$data["value"]			= mbw_get_comment_item($data["field"],$item_filter);				
+					$data["value"]			= mbw_get_comment_item($data["field"],$item_filter);
 					$type						= "comment";
 				}else{
 					$data["value"]			= mbw_get_board_item($data["field"],$item_filter);								
@@ -240,7 +241,8 @@ if(!function_exists('mbw_create_template')){
 					break;
 				}
 			}
-			if(empty($template_start) && function_exists($templates[$key])) $template_start		= call_user_func("mbw_get_input_template",$mode, $data);			
+			if($template_start=="none" || $template_start=="empty") $template_start		= "";
+			else if(empty($template_start) && function_exists($templates[$key])) $template_start		= call_user_func("mbw_get_input_template",$mode, $data);			
 		}
 		return $template_start;
 	}
@@ -321,7 +323,7 @@ if(!function_exists('mbw_create_search_template')){
 			$input_keys			= ",".implode(",",$type_array);
 			$input_type			= "radio";				//select or radio
 			echo '<input type="hidden" name="search_add_field1" value="'.$search_field.'" />';
-			echo mbw_get_item_template("search","category",array("item_name"=>"search_add_text1","type"=>$input_type,"width"=>"100px","data"=>$input_keys,"label"=>$input_values,"value"=>mbw_get_param("search_add_text1")));
+			echo mbw_get_item_template("search",array("item_name"=>"search_add_text1","type"=>$input_type,"width"=>"100px","data"=>$input_keys,"label"=>$input_values,"value"=>mbw_get_param("search_add_text1")));
 			echo '</p>';
 		}else if($type=="date_range"){		
 			echo '<p>';
@@ -350,7 +352,6 @@ if(!function_exists('mbw_get_copy_move_template')){
 	}
 }
 
-
 if(!function_exists('mbw_add_template')){
 	function mbw_add_template($key,$func){
 		global $mstore;
@@ -365,7 +366,9 @@ if(!function_exists('mbw_is_display_item')){
 			$check_result		= false;
 			if($check_data[0]=="all"){
 				$check_result			= true;
-			}else if($check_data[0]=="empty" && mbw_get_board_item($data["field"])==""){
+			}else if($check_data[0]=="empty" && mbw_get_board_item($data["field"],false)==""){
+				$check_result			= true;
+			}else if($check_data[0]=="zero" && mbw_get_board_item($data["field"],false)=="0"){
 				$check_result			= true;
 			}else if($check_data[0]=="login" && mbw_is_login()){
 				$check_result			= true;
@@ -506,6 +509,17 @@ if(!function_exists('mbw_get_list_setup_data')){
 	}
 }
 
+if(!function_exists('mbw_get_template_path')){
+	function mbw_get_template_path($name,$type="plugin"){
+		if($type=='theme'){
+			$path					= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/templates/".$name.".php";
+			if(is_file($path)) return $path;			
+		}
+		$path					= MBW_PLUGIN_PATH."templates/".$name.".php";
+		if(is_file($path)) return $path;
+		return false;
+	}
+}
 
 
 ?>

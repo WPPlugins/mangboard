@@ -99,7 +99,10 @@ if($mb_user_level>=mbw_get_option("admin_level") && $parent_pid==0) {
 	$comment_mode			= "list";
 	$where_query				= "";
 }
-
+if($mstore->get_result_data("state")=="error"){
+	echo mbw_data_encode($mstore->result_data);	
+	exit;
+}
 if(!empty($query_command)){
 	if(has_filter('mf_comment_send_data')) $send_data		= apply_filters("mf_comment_send_data",$send_data);
 	$mdb->db_query($query_command,$mb_comment_table_name, $send_data, $where_data);	

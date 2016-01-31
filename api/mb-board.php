@@ -318,6 +318,12 @@ if(mbw_get_param("board_action")=="modify"){
 mbw_set_user_point("board",mbw_get_param("board_action"));
 
 do_action('mbw_board_api_body');
+
+if($mstore->get_result_data("state")=="error"){
+	echo mbw_data_encode($mstore->result_data);	
+	exit;
+}
+
 if(!empty($query_command)){
 
 	if(has_filter('mf_board_send_data')) $send_data		= apply_filters("mf_board_send_data",$send_data);
@@ -405,8 +411,6 @@ if(!empty($query_data)){
 		if(!empty($query_data[$i])) $mdb->query($query_data[$i]);		
 	}
 }
-
-
 
 if($mstore->get_result_data("state")=="error"){
 	echo mbw_data_encode($mstore->result_data);	

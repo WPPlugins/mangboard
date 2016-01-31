@@ -16,7 +16,7 @@ $desktop_model['list']		= '
 ';
 
 $desktop_model['list_gallery']		= '
-{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","td_class":"img-border","link":"view","td_class":"gallery-item-img","search":"false"},
+{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img","search":"false"},
 {"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},
@@ -97,8 +97,9 @@ mbw_set_pattern("email","/^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[
 
 
 
-if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
-	if(mbw_get_request_mode()=="Frontend"){		// 게시판 모드일 경우에만
+
+if(mbw_get_request_mode()=="Frontend"){		// 게시판 모드일 경우에만
+	if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
 		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가
 		add_action('mbw_board_skin_header', 'mbw_get_copy_move_template');			// 이동, 복사 템플릿 추가
 	}
