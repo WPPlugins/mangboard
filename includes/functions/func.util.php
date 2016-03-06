@@ -44,6 +44,15 @@ if(!function_exists('mbw_load_postcode_script')){
 	}
 }
 
+if(!function_exists('mbw_validate_redirect')){
+	function mbw_validate_redirect($redirect_to, $url=""){
+		if(!empty($url)) $site_url		= $url;
+		else $site_url		= mbw_check_url(MBW_SITE_URL);
+		return wp_validate_redirect($redirect_to, $site_url);
+	}
+}
+
+
 if(!function_exists('mbw_do_action')){
 	function mbw_do_action($type){
 		if (has_action($type))
@@ -395,7 +404,9 @@ if(!function_exists('mbw_set_format')){
 		if($type=="currency"){
 			$value				= '<span class="mb-number">'.number_format($value).'</span><span class="mb-currency">'.__MW("W_CURRENCY")."</span>";
 		}else if($type=="count"){
-			$value				= $value.'</span><span class="mb-number-suffix">'.__MW("W_NUMBER_SUFFIX")."</span>";
+			$value				= '<span class="mb-count">'.number_format($value).'</span><span class="mb-number-suffix">'.__MW("W_NUMBER_SUFFIX")."</span>";
+		}else if($type=="point"){
+			$value				= '<span class="mb-point">'.number_format($value).'</span><span>P</span>';
 		}else if($type=="file_size"){
 			$value		= floatval($value)/1024;
 			if($value<(1024)){
@@ -404,13 +415,27 @@ if(!function_exists('mbw_set_format')){
 				$value		= (intval($value/10.24)/100)."MB";
 			}
 		}else{
-			$value				= '<span class="mb-number">'.number_format($value).'</span>';
+			$value				= '<span class="mb-number">'.number_format($value).'</span><span>'.$type.'</span>';
 		}
 	
 		return $value;
 	}
 }
 
+
+if(!function_exists('mbw_iconv')){
+	function mbw_iconv($charset,$str){
+		$value	= $str;
+		if(function_exists('iconv')){
+			if($charset=="UTF-8"){
+				$value	= iconv("EUC-KR","UTF-8",$value);
+			}else if($charset=="EUC-KR"){
+				$value	= iconv("UTF-8","EUC-KR",$value);
+			}			
+		}
+		return $value;
+	}
+}
 
 if(!function_exists('mbw_get_icon')){
 	function mbw_get_icon($type,$option){

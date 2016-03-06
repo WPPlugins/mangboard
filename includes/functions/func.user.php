@@ -1,13 +1,13 @@
 <?php
 
 if(!function_exists('mbw_set_user_point')){
-	function mbw_set_user_point($target,$action,$add_point=0){
+	function mbw_set_user_point($target,$action,$add_point=0,$user_pid="0",$user_name=""){
 		global $mstore,$mdb;
 		global $mb_admin_tables,$mb_fields;
 		$point		= 0;
 		$sign			= "";
 		
-		if(mbw_is_login()){		
+		if(mbw_is_login() || !empty($user_pid)){		
 			if($target=="comment"){
 				$point		= intval(mbw_get_board_option("fn_point_comment_write"));
 
@@ -34,16 +34,23 @@ if(!function_exists('mbw_set_user_point')){
 				$point		= $add_point;
 			}
 			//User 포인트가 차감 포인트 보다 작을 경우 0포인트로 설정
-			if($sign=="-"){
+			if(mbw_is_login() && $sign=="-" && $user_pid=="0"){
 				$user_point		= intval(mbw_get_user("fn_user_point"));
 				if($point>$user_point) $point		= $user_point;
 			}
-			
 
 			if($sign!="" && $point!=0){
-				$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",mbw_get_user("fn_pid")));				
+				$options		= array("mode"=>$target,"board_action"=>$action,"board_name"=>"users");
+				if(empty($user_pid)) $user_pid		= mbw_get_user("fn_pid");				
+				else{
+					$options["user_pid"]			= $user_pid;
+					if(empty($user_name)) $options["user_name"]		= $mdb->get_var($mdb->prepare("select ".$mb_fields["users"]["fn_user_name"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_pid"]."`=%d limit 1", $user_pid));					
+					else $options["user_name"]		= $user_name;
+				}
+				
+				if(!empty($user_pid)) $mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",$user_pid));				
 				//포인트 로그 남기기
-				if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,array("mode"=>$target,"board_action"=>$action,"board_name"=>"users"));
+				if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,$options);
 			}
 		}
 	}
@@ -104,11 +111,18 @@ if(!function_exists('mbw_set_wp_user_data')){
 						$send_data[$field["fn_last_login"]]						= mbw_get_current_time();
 						$send_data[$field["fn_user_access_token"]]			= mbw_generate_access_token();
 
-						$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
-						mbw_analytics("today_join");
+						//회원 가입 포인트 지급
+						$join_point		= intval(mbw_get_option("user_join_point"));
+						if($join_point>0) $send_data[$field["fn_user_point"]]			= $join_point;
 
+						$mdb->db_query("INSERT",$mb_admin_tables["users"], $send_data, $where_data);
+						//회원 포인트 로그
+						if($join_point>0 && mbw_get_option("point_log")) {
+							$user_pid	= ($mdb->get_var("select ".$field["fn_pid"]." from `".$mb_admin_tables["users"]."` ORDER BY ".$field["fn_pid"]." DESC limit 1"));
+							mbw_set_log("point","+".$join_point,array("mode"=>"user","board_action"=>"join","board_name"=>"users","user_pid"=>$user_pid,"user_name"=>$user->data->display_name));
+						}
+						mbw_analytics("today_join");
 						$log_type																					= "join";
-						if(intval(mbw_get_option("user_join_point"))>0) $point_type			= $log_type;
 					}
 					
 				}else{
@@ -137,7 +151,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 						$send_data[$field["fn_last_login"]]									= mbw_get_current_time();
 						$send_data[$field["fn_user_auth_key"]]								= mbw_get_user_auth_key();
 						$send_data[$field["fn_login_count"]]								= $user_login_count+1;										
-						$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
+						//$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
 						$where_data[$field["fn_user_id"]]									= $user_id;
 
 						$mdb->db_query("UPDATE",$mb_admin_tables["users"], $send_data, $where_data);
@@ -150,7 +164,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 			do_action('mbw_user_login');
 
 			//로그인 포인트 설정
-			if(!empty($point_type))	mbw_set_user_point("user",$point_type);			
+			if(!empty($point_type))	mbw_set_user_point("user",$point_type);
 			if(!empty($log_type) && mbw_get_option("login_log")) mbw_set_log($log_type,"",array("mode"=>"user","board_action"=>$log_type,"board_name"=>"users"));
 		}
 	}

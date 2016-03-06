@@ -42,8 +42,12 @@ if(!function_exists('mbw_get_pagination_template')){
 		}
 		if($block_size==0) return;
 
-		if(isset($data["board_page"])) $board_page			= intval($data["board_page"]);
-		else $board_page		= intval(mbw_get_param("board_page"));	
+		if(isset($data["board_page"]))
+			$board_page					= intval($data["board_page"]);
+		else{
+			if(mbw_get_param("board_page")!="") $board_page			= intval(mbw_get_param("board_page"));
+			else $board_page			= 1;
+		}
 
 		if(!empty($data["board_name"])) $board_name			= $data["board_name"];
 		else $board_name		= (mbw_get_param("board_name"));	
@@ -106,7 +110,7 @@ if(!function_exists('mbw_get_pagination_template')){
 						if($link_type=="href"){
 							$link_page .= '<td class="btn-page"><a class="btn-page-num'.$first_class.'" '.$link_type.'="'.mbw_get_url(array("board_pid"=>"","board_page"=>$i)).'">'.$i.'</a></td>';
 						}else if($link_type=="onclick"){
-							$link_page .= '<td class="btn-page active"><a class="btn-page-num'.$first_class.'" '.$link_type."=\"sendListTemplateData({'board_name':'".$board_name."','page':'".$i."','page_type':'ajax'})\">".$i.'</a></td>';
+							$link_page .= '<td class="btn-page"><a class="btn-page-num'.$first_class.'" '.$link_type."=\"sendListTemplateData({'board_name':'".$board_name."','page':'".$i."','page_type':'ajax'})\">".$i.'</a></td>';
 						}				
 						//sendListTemplateData({'board_name':$board_name,'page':$i})					
 					}

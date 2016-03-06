@@ -49,7 +49,7 @@ function mbw_filter_board_item($item,$data=null){
 		}
 
 	}else if($item["field"]=="fn_content"){		//CONTENT FILTER
-		if(!empty($mb_fields["select_board"]["fn_data_type"]) && !empty($data[$mb_fields["select_board"]["fn_data_type"]]) && $data[$mb_fields["select_board"]["fn_data_type"]]=="html"){
+		if(!empty($mb_fields["select_board"]["fn_data_type"]) && !empty($data[$mb_fields["select_board"]["fn_data_type"]]) && ($data[$mb_fields["select_board"]["fn_data_type"]]=="html" || $data[$mb_fields["select_board"]["fn_data_type"]]=="script")){
 			//html 에디터로 작성된 글만 디코드
 			$item["value"]			= mbw_htmlspecialchars_decode($item["value"]);
 		}else if($item["type"]!="comment" && mbw_get_param("mode")!="write"){			

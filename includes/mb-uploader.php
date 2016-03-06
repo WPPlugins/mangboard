@@ -26,12 +26,12 @@ if($mode=="html5"){
 	}
 	if(!empty($headers)){
 		$file_name		= str_replace("\0", "", rawurldecode($headers['file_name']));
-		$file_path		= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
+		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
 
-		if(!empty($file_path)){
+		if(!empty($upload_data["path"])){
 			$sFileInfo .= "&bNewLine=true";
 			$sFileInfo .= "&sFileName=".$file_name;
-			$sFileInfo .= "&sFileURL=".mbw_get_image_url("path",$file_path);
+			$sFileInfo .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
 			echo $sFileInfo;
 		}else{
 			echo "NOTALLOW_".$file_name;
@@ -40,14 +40,14 @@ if($mode=="html5"){
 }else if($mode=="flash"){
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {
 		$file_name		= $_FILES["Filedata"]["name"];
-		$file_pid			= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
 
 		if($mstore->get_result_data("state")=="error"){
 			echo mbw_data_encode($mstore->result_data);
-		}else{
+		}else if(!empty($upload_data["path"])){
 			$file_data					= array();
 			$file_data["name"]		= $file_name;
-			$file_data["url"]			= mbw_get_image_url("path",$datePath.mbw_get_file_name($file_pid,$file_name));
+			$file_data["url"]			= mbw_get_image_url("path",$upload_data["path"]);
 
 			$mstore->set_result_data(array("data"=>$file_data));
 			echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	
@@ -58,14 +58,15 @@ if($mode=="html5"){
 }else{
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) { 		
 		$file_name		= $_FILES["Filedata"]["name"];
-		$file_pid			= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
 
-		$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];
-		
-		$url .= "&bNewLine=true";
-		$url .= "&sFileName=".urlencode(urlencode($file_name));
-		$url .= "&sFileURL=".mbw_get_image_url("path",$datePath.mbw_get_file_name($file_pid,$file_name));
-		header('Location: '. $url);
+		if(!empty($upload_data["path"])){
+			$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
+			$url .= "&bNewLine=true";
+			$url .= "&sFileName=".urlencode(urlencode($file_name));
+			$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
+			header('Location: '. $url);
+		}
 				
 	}else if($mstore->get_result_data("state")=="error"){
 		echo mbw_data_encode($mstore->result_data);

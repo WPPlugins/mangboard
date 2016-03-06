@@ -63,8 +63,14 @@ function sendBoardWriteDataHandler(response, state){
 			<?php echo 'moveURL("'.mbw_get_url(array("mode"=>"view")).'")'; ?>;
 		}else{
 			<?php
-			if(mbw_get_option("write_next_page")=="write"){		//글쓰기 폼 형태로 사용시 글작성 후 알림창 뛰우고 현재 페이지 Reload
+			if(mbw_get_option("write_next_page")=="write" || mbw_get_param("write_next_page")=="write"){		//글쓰기 폼 형태로 사용시 글작성 후 알림창 뛰우고 현재 페이지 Reload
 				echo 'showAlertPopup({"message":"'.__MM('MSG_SEND_WRITE_SUCCESS').'"},function(){moveURL("reload");});';
+			}else if(mbw_get_param("write_next_page")=="referer"){ //이전 페이지로 이동
+				echo 'moveURL("referer");';
+			}else if(mbw_get_option("write_next_url")!=""){
+				echo 'moveURL("'.mbw_get_option("write_next_url").'");';			
+			}else if(mbw_get_param("write_next_url")!=""){
+				echo 'moveURL("'.mbw_validate_redirect(mbw_get_param("write_next_url")).'");';
 			}else{		//글목록 페이지로 이동
 				echo 'moveURL("'.mbw_get_url(array("board_pid"=>"","mode"=>"list","board_page"=>"1")).'");';
 			}			
@@ -179,7 +185,7 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 
 <script type="text/javascript">
 <?php
-if(mbw_get_param("board_action") == "write" && intval(mbw_get_board_option("fn_use_secret")) == 2){
+if(mbw_get_param("board_action") != "modify" && intval(mbw_get_board_option("fn_use_secret")) == 2){
 	echo 'checkBoxDisplayID(jQuery("input[name=\'is_secret\']"),"'.mbw_get_id_prefix().'tr_passwd");';
 }
 

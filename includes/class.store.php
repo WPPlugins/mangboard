@@ -339,7 +339,7 @@ Class MStore
 					if(empty($mb_fields["select_board"]["fn_user_pid"])) $user_query		= "";
 				}
 
-				if(strpos($sData["column"],"count(")!==false) $user_query		= "";
+				if(strpos($sData["column"],"(")!==false) $user_query		= "";
 				else if($this->is_admin_table($sData["table"])) $user_query		= "";
 				else if($sData["join"]=="none") $user_query		= "";
 				

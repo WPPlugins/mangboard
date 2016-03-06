@@ -15,22 +15,21 @@ $desktop_model['list']		= '
 
 
 $desktop_model['view']		= '
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 게시판 설정</strong>","style":""},
 {"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"20%,*","mobile_width":"90px,*","class":"table table-view"},
 {"field":"fn_board_name2","name":"게시판 이름","width":"300px"},
 {"field":"fn_description","name":"게시판 설명","width":"300px"},
 
 {"field":"fn_skin_name","name":"스킨 이름","width":"250px"},
 {"field":"fn_model_name","name":"모델 이름","width":"250px","type":"admin_select_model_list","attribute":"disabled=\'true\'"},
-
 {"field":"fn_editor_type","name":"에디터 설정","width":"250px","type":"admin_select_editor_list","attribute":"disabled=\'true\'"},
-
-{"field":"fn_page_size","name":"목록 개수","width":"200px"},
-{"field":"fn_comment_size","name":"댓글 개수","width":"200px"},
-{"field":"fn_block_size","name":"페이지 블럭 개수","width":"200px"},
-{"field":"fn_use_list_title","name":"목록 제목바 표시","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
-{"field":"fn_use_comment","name":"댓글 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
-{"field":"fn_use_notice","name":"공지 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
-{"field":"fn_use_secret","name":"비밀글 기능","width":"100px","type":"select","data":"1,2,0","label":"사용(선택),사용(필수),사용안함","default":"1","attribute":"disabled=\'true\'"},
+{"field":"fn_page_size","name":"목록 개수","width":"200px","format":"count"},
+{"field":"fn_comment_size","name":"댓글 개수","width":"200px","format":"count"},
+{"field":"fn_block_size","name":"페이지 블럭 개수","width":"200px","format":"count"},
+{"field":"fn_use_list_title","name":"목록 제목바 표시","width":"100px","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
+{"field":"fn_use_comment","name":"댓글 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
+{"field":"fn_use_notice","name":"공지 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"1","attribute":"disabled=\'true\'"},
+{"field":"fn_use_secret","name":"비밀글 기능","width":"100px","data":"1,2,0","label":"사용(선택),사용(필수),사용안함","default":"1","attribute":"disabled=\'true\'"},
 {"field":"fn_post_id","name":"워드프레스 Post ID","width":"100px"},
 {"field":"fn_table_link","name":"게시판 연결","width":"195px","type":"admin_select_board_link","data":"","label":"","class":"ext1","combo":{"field":"fn_table_link2","width":"200px","match_type":"show","match_value":"custom"},"attribute":"disabled=\'true\'"},
 {"field":"fn_category_type","name":"카테고리 기능","width":"400px","type":"select","data":"NONE,TAB_RELOAD,TAB_AJAX,SELECT_NONE,SELECT_RELOAD,SELECT_AJAX","label":"사용안함,탭메뉴 (탭메뉴 클릭시 새로고침),탭메뉴 (탭메뉴 클릭시 AJAX 방식으로 데이타 불러옴),SELECT (검색 버튼 클릭시에만 카테고리 적용),SELECT (카테고리 변경시 새로고침),SELECT (카테고리 변경시 AJAX 방식으로 데이타 불러옴)","default":"NONE","attribute":"disabled=\'true\'"},
@@ -40,41 +39,41 @@ $desktop_model['view']		= '
 {"field":"fn_board_content_form","name":"글쓰기 폼","width":"600px"},
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-{"tpl":"tag","tag_name":"div","text":"추천/비추천 기능 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 추천/비추천 기능 설정</strong>","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"추천/비추천 기능 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
 
-{"field":"fn_use_board_vote_good","name":"게시판 추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
-{"field":"fn_use_board_vote_bad","name":"게시판 비추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
-{"field":"fn_use_comment_vote_good","name":"댓글 추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
-{"field":"fn_use_comment_vote_bad","name":"댓글 비추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
+{"field":"fn_use_board_vote_good","name":"게시판 추천 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
+{"field":"fn_use_board_vote_bad","name":"게시판 비추천 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
+{"field":"fn_use_comment_vote_good","name":"댓글 추천 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
+{"field":"fn_use_comment_vote_bad","name":"댓글 비추천 기능","width":"100px","data":"1,0","label":"사용,사용안함","default":"0","attribute":"disabled=\'true\'"},
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-{"tpl":"tag","tag_name":"div","text":"게시판 권한 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 게시판 권한 설정</strong> (0:비회원, 1~10:회원, 10:관리자)","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"게시판 권한 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
-{"field":"fn_list_level","name":"목록 권한","width":"100px"},
-{"field":"fn_write_level","name":"글쓰기 권한","width":"100px"},
-{"field":"fn_view_level","name":"글보기 권한","width":"100px"},
-{"field":"fn_reply_level","name":"답변 권한","width":"100px"},
-{"field":"fn_comment_level","name":"댓글 권한","width":"100px"},
-{"field":"fn_modify_level","name":"수정 권한","width":"100px"},
-{"field":"fn_secret_level","name":"비밀글 권한","width":"100px"},
-{"field":"fn_delete_level","name":"삭제 권한","width":"100px"},
-{"field":"fn_manage_level","name":"관리 권한","width":"100px"},
+{"field":"fn_list_level","name":"목록 권한","width":"100px","format":" Level"},
+{"field":"fn_write_level","name":"글쓰기 권한","width":"100px","format":" Level"},
+{"field":"fn_view_level","name":"글보기 권한","width":"100px","format":" Level"},
+{"field":"fn_reply_level","name":"답변 권한","width":"100px","format":" Level"},
+{"field":"fn_comment_level","name":"댓글 권한","width":"100px","format":" Level"},
+{"field":"fn_modify_level","name":"수정 권한","width":"100px","format":" Level"},
+{"field":"fn_secret_level","name":"비밀글 권한","width":"100px","format":" Level"},
+{"field":"fn_delete_level","name":"삭제 권한","width":"100px","format":" Level"},
+{"field":"fn_manage_level","name":"관리 권한","width":"100px","format":" Level"},
 
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-{"tpl":"tag","tag_name":"div","text":"포인트 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 포인트 설정</strong>","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"포인트 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
-{"field":"fn_point_board_read","name":"읽기 포인트","width":"100px"},
-{"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px"},
-{"field":"fn_point_board_reply","name":"답변 포인트","width":"100px"},
-{"field":"fn_point_comment_write","name":"댓글 포인트","width":"100px"},
+{"field":"fn_point_board_read","name":"읽기 포인트","width":"100px","format":"point"},
+{"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px","format":"point"},
+{"field":"fn_point_board_reply","name":"답변 포인트","width":"100px","format":"point"},
+{"field":"fn_point_comment_write","name":"댓글 포인트","width":"100px","format":"point"},
 
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
 $desktop_model['write']		= '
-{"tpl":"tag","tag_name":"div","text":"게시판 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 게시판 설정</strong>","style":""},
 {"tpl":"tag","tag_name":"table","type":"start","name":"게시판 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-write"},
 {"field":"fn_board_name2","name":"게시판 이름","width":"250px","required":"(*)","unique":"","modify":"text_static","maxlength":"30","pattern":"pattern_en_num_4ge","pattern_error":"게시판 이름은 영문으로 시작하는 4~30자<br> \'영문\',\'숫자\',\'_\' 조합이여야 합니다","description":"<br>(게시판 이름은 영문으로 시작하는 4~30자 \'영문\',\'숫자\',\'_\' 조합으로 입력합니다)"},
 {"field":"fn_description","name":"게시판 설명","width":"400px","description":"<br>(게시판에 대한 간단한 설명을 입력합니다)"},
@@ -99,7 +98,7 @@ $desktop_model['write']		= '
 {"field":"fn_board_content_form","name":"글쓰기 폼","width":"600px","type":"textarea","description":"<br>(글쓰기에서 기본으로 보여줄 글쓰기 폼을 입력합니다)"},
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-{"tpl":"tag","tag_name":"div","text":"추천/비추천 기능 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 추천/비추천 기능 설정</strong>","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"추천/비추천 기능 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
 {"field":"fn_use_board_vote_good","name":"게시판 추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0"},
 {"field":"fn_use_board_vote_bad","name":"게시판 비추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0"},
@@ -107,7 +106,7 @@ $desktop_model['write']		= '
 {"field":"fn_use_comment_vote_bad","name":"댓글 비추천 기능","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"0"},
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-{"tpl":"tag","tag_name":"div","text":"게시판 권한 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 게시판 권한 설정</strong> (0:비회원, 1~10:회원, 10:관리자)","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"게시판 권한 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
 {"field":"fn_list_level","name":"목록 권한","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10","default":"0","description":"<br>(게시물 목록을 볼 수 있는 권한을 설정합니다)"},
 {"field":"fn_write_level","name":"글쓰기 권한","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10","default":"0","description":"<br>(글쓰기 권한을 설정합니다)"},
@@ -121,7 +120,7 @@ $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"end"},
 
 
-{"tpl":"tag","tag_name":"div","text":"포인트 설정","style":"margin-top:20px;"},
+{"tpl":"tag","tag_name":"div","text":"<strong>■ 포인트 설정</strong>","style":"margin-top:20px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"포인트 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
 {"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px","default":"0","maxlength":"5","event":"onkeydown=\"return inputOnlyNumber(event)\"","description":"<br>(글작성시 지급할 포인트를 입력합니다)"},
 {"field":"fn_point_board_reply","name":"답변 포인트","width":"100px","default":"0","maxlength":"5","event":"onkeydown=\"return inputOnlyNumber(event)\"","description":"<br>(답변 작성시 지급할 포인트를 입력합니다)"},

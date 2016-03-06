@@ -153,6 +153,14 @@ if(!function_exists('mbw_plugin_trigger_check')){
 			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss.php"))
 				require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
 			exit;
+		}else if((get_query_var('mb_trigger')) == "rss2") {
+			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss2.php"))
+				require_once(MBW_PLUGIN_PATH."includes/mb-rss2.php");
+			exit;
+		}else if((get_query_var('mb_trigger')) == "rss3") {
+			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss3.php"))
+				require_once(MBW_PLUGIN_PATH."includes/mb-rss3.php");
+			exit;
 		}else if((get_query_var('mb_trigger')) == "file") {
 			$file_type		= "application/unknown";
 			if(mbw_get_param("file_type")!="") $file_type	= mbw_get_param("file_type");
@@ -178,7 +186,7 @@ add_action( 'wp_ajax_mb_comment', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_template', 'mbw_api_callback' );
-add_action( 'wp_ajax_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_commerce', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_uploader', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_skin_mb_board', 'mbw_api_callback' );
@@ -186,14 +194,14 @@ add_action( 'wp_ajax_skin_mb_comment', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_template', 'mbw_api_callback' );
-add_action( 'wp_ajax_skin_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_commerce', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_nopriv_mb_board', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_comment', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_template', 'mbw_api_callback' );
-add_action( 'wp_ajax_nopriv_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_commerce', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_uploader', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_nopriv_skin_mb_board', 'mbw_api_callback' );
@@ -201,7 +209,7 @@ add_action( 'wp_ajax_nopriv_skin_mb_comment', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_template', 'mbw_api_callback' );
-add_action( 'wp_ajax_nopriv_skin_mb_shop', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_commerce', 'mbw_api_callback' );
 
 if(!function_exists('mbw_api_callback')){
 	function mbw_api_callback() {

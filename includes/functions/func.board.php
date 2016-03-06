@@ -132,8 +132,8 @@ if(!function_exists('mbw_set_params')){
 				}
 				
 				if(mbw_get_param("redirect_to")!=""){
-					if(function_exists('wp_validate_redirect'))
-						mbw_set_param("redirect_to",wp_validate_redirect(mbw_get_param("redirect_to"), mbw_check_url(MBW_SITE_URL)));
+					if(function_exists('wp_validate_redirect'))						
+						mbw_set_param("redirect_to",mbw_validate_redirect(mbw_get_param("redirect_to")));
 				}
 				
 				if(mbw_get_param("board_name")!="")
@@ -528,8 +528,8 @@ if(!function_exists('mbw_set_log')){
 		$send_data[$mb_fields["logs"]["fn_reg_date"]]						= mbw_get_current_time();
 		
 		if(mbw_is_login()){
-			$send_data[$mb_fields["logs"]["fn_user_pid"]]					= mbw_get_user("fn_pid");
-			$send_data[$mb_fields["logs"]["fn_user_name"]]				= mbw_get_user("fn_user_name");
+			if(empty($send_data[$mb_fields["logs"]["fn_user_pid"]])) $send_data[$mb_fields["logs"]["fn_user_pid"]]					= mbw_get_user("fn_pid");
+			if(empty($send_data[$mb_fields["logs"]["fn_user_name"]])) $send_data[$mb_fields["logs"]["fn_user_name"]]				= mbw_get_user("fn_user_name");
 		}
 		$mdb->db_query("INSERT",$mb_admin_tables["logs"], $send_data, $where_data);
 	}

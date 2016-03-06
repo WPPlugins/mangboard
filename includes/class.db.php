@@ -150,9 +150,11 @@ Class DBConnect
 			return false;
 
 		if($type=="INSERT"){
-			return $this->_insert_replace_sql( $table, $data, $format, $type );
+			$sql	=  $this->_insert_replace_sql( $table, $data, $format, $type );
+			return $this->prepare( $sql, $data );
 		}else if($type=="REPLACE"){
-			return $this->_insert_replace_sql( $table, $data, $format, $type );
+			$sql	=  $this->_insert_replace_sql( $table, $data, $format, $type );
+			return $this->prepare( $sql, $data );
 		}
 	}
 

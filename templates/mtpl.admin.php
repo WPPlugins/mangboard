@@ -58,7 +58,7 @@ if(!function_exists('mbw_get_admin_template')){
 				$data["label"]		= $data["data"];
 			}else if($item_type=='admin_select_model_list'){
 				$board_type		= mbw_get_board_item("fn_board_type");
-				$dir_type			= array("admin","user","shop");
+				$dir_type			= array("admin","user","commerce");
 				$dir_name			= "";
 				$model_path		= "models";
 				

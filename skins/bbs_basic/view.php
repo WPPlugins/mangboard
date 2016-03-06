@@ -42,8 +42,10 @@ function sendBoardViewData(action){
 	view_action			= action;
 	var data				= "mode=view&board_action="+action+"&board_name="+mb_options["board_name"]+"&board_pid="+mb_options["pid"];
 	if(action=="delete") data		= data+"&passwd="+jQuery("#mb_confirm_passwd").val();
+	else if(action.indexOf('modify')==0) data		= data+"&"+jQuery('#'+mb_options["board_name"]+'_form_board_view').serialize();
 	sendDataRequest(mb_urls["board_api"], data, sendBoardViewDataHandler);
 }
+
 function sendBoardViewDataHandler(response, state)
 {
 	if(response && response.state == "success"){
@@ -53,6 +55,8 @@ function sendBoardViewDataHandler(response, state)
 			jQuery("#"+mb_options["board_name"]+"_vote_good").html("("+response.count+")");
 		}else if(view_action=="vote_bad"){
 			jQuery("#"+mb_options["board_name"]+"_vote_bad").html("("+response.count+")");
+		}else if(view_action.indexOf('modify')==0){
+			moveURL("reload");
 		}
 	}else{
 		showAlertPopup(response);

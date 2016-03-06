@@ -28,10 +28,10 @@ if(!function_exists('mbw_get_calendar_template')){
 
 		$calendar_data["year"]					= $select_date[0];
 		$calendar_data["month"]				= $select_date[1];
-		$calendar_data["prev_year"]			= date("Y-m",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]-1));
-		$calendar_data["prev_month"]		= date("Y-m",mktime(0,0,0,$calendar_data["month"]-1,1,$calendar_data["year"]));
-		$calendar_data["next_year"]			= date("Y-m",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]+1));
-		$calendar_data["next_month"]		= date("Y-m",mktime(0,0,0,$calendar_data["month"]+1,1,$calendar_data["year"]));
+		$calendar_data["prev_year"]			= date("Y-m",mktime(0,0,0,$calendar_data["month"],1,intval($calendar_data["year"]-1)));
+		$calendar_data["prev_month"]		= date("Y-m",mktime(0,0,0,intval($calendar_data["month"])-1,1,$calendar_data["year"]));
+		$calendar_data["next_year"]			= date("Y-m",mktime(0,0,0,$calendar_data["month"],1,intval($calendar_data["year"]+1)));
+		$calendar_data["next_month"]		= date("Y-m",mktime(0,0,0,intval($calendar_data["month"])+1,1,$calendar_data["year"]));
 
 		$select_t					= date("t",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]));
 		$select_n				= date("N",mktime(0,0,0,$calendar_data["month"],1,$calendar_data["year"]));

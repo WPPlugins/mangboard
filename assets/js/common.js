@@ -148,6 +148,8 @@ function moveURL(url, param, loading){
 		window.history.back();
 	else if(url=="forward")
 		window.history.forward();
+	else if(url=="referer" || url=="referrer")
+		window.location.href		= decodeURIComponent(document.referrer);
 	else
 		window.location.href		= decodeURIComponent(url);
 }
@@ -323,8 +325,8 @@ function checkEnterKey(callback,param){
 var openTarget;
 var openPid			= 0;
 var openColspan		= 0;
-function openContents(obj, name){	
-	openTarget		= jQuery(obj).parent().parent();	
+function openContents(obj, name){		
+	openTarget		= jQuery(obj).parents("tr");	
 	if(openTarget.next().attr("class")=="open_box"){
 		if(openTarget.next().css("display")=="none"){
 			openTarget.next().show();

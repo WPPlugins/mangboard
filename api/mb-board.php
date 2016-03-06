@@ -78,13 +78,12 @@ if(mbw_get_param("board_action")=="modify"){
 			$modify_data		= array();
 			if(strpos($checked_pid, $pid_data[$i])!==false){			
 				foreach($send_data as $key => $value){
-					if(is_array($send_data[$key])){
-						if(isset($api_fields["fn_modify_date"]))	$modify_data[$api_fields["fn_modify_date"]]	= mbw_get_current_time();
-						$modify_data[$key]										= $send_data[$key][$i];
-						$where_data[$api_fields["fn_pid"]]					= $pid_data[$i];
+					if(is_array($send_data[$key])){						
+						$modify_data[$key]										= $send_data[$key][$i];						
 					}
 				}
-				if(isset($api_fields["fn_modify_date"]))	$modify_data[$api_fields["fn_modify_date"]]	= $mstore->get_current_time();
+				$where_data[$api_fields["fn_pid"]]					= $pid_data[$i];
+				if(isset($api_fields["fn_modify_date"]))	$modify_data[$api_fields["fn_modify_date"]]	= mbw_get_current_time();
 				$mdb->db_query($query_command,$mb_board_table_name, $modify_data, $where_data);
 			}
 		}
@@ -314,15 +313,16 @@ if(mbw_get_param("board_action")=="modify"){
 	}
 }
 
-//회원 포인트 지급
-mbw_set_user_point("board",mbw_get_param("board_action"));
-
 do_action('mbw_board_api_body');
 
 if($mstore->get_result_data("state")=="error"){
 	echo mbw_data_encode($mstore->result_data);	
 	exit;
 }
+
+//회원 포인트 지급
+mbw_set_user_point("board",mbw_get_param("board_action"));
+
 
 if(!empty($query_command)){
 

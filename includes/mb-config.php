@@ -38,7 +38,7 @@ $mb_api_urls			= array(
 	'user_api'			=> "mb_user",
 	'heditor_api'		=> "mb_heditor",
 	'template_api'		=> "mb_template",
-	'shop_api'			=> "mb_shop",
+	'commerce_api'	=> "mb_commerce"
 );
 
 $mb_editors							= array();

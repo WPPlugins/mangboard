@@ -3,8 +3,8 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
-Tested up to: 4.4.1
-Stable tag: 1.2.3
+Tested up to: 4.4.2
+Stable tag: 1.2.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.2.4 =
+* 멀티사이트- 스마트 에디터 파일 업로드 경로 자동 설정 기능 추가
+* 비밀글(필수) 설정시 답글 안달리는 버그 수정
+* 템플릿 확장 기능 수정
+* 보안 기능 수정
 
 = 1.2.3 =
 * 게시판 글쓰기 권한이 1일 경우 목록화면에서 글쓰기 버튼 표시하고, 비회원 클릭시 로그인 페이지로 이동하도록 수정
