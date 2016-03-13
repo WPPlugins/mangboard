@@ -124,8 +124,8 @@ Class MStore
 		}
 	}
 
-	public function set_model($key,$value){
-		$this->board_models[$key]			= $value;
+	public function set_model($key,$value,$device="desktop"){
+		$this->board_models[$device][$key]			= $value;		
 	}
 	public function set_models($params){
 		$this->board_models		= array_merge($this->board_models,$params);
@@ -139,6 +139,8 @@ Class MStore
 
 		if(!empty($this->board_models[$mb_vars["device_type"]][$key])){
 			return $this->board_models[$mb_vars["device_type"]][$key];
+		}else if(!empty($this->board_models["desktop"][$key])){
+			return $this->board_models["desktop"][$key];
 		}else{
 			return "";
 		}

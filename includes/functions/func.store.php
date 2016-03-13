@@ -102,6 +102,18 @@ if(!function_exists('mbw_get_model')){
 		return $mstore->get_model($key);
 	}	
 }
+if(!function_exists('mbw_set_model')){
+	function mbw_set_model($key,$value,$device="desktop"){
+		global $mstore;
+		$mstore->set_model($key,$value,$device);
+	}	
+}
+if(!function_exists('mbw_set_models')){
+	function mbw_set_models($data){
+		global $mstore;
+		$mstore->set_models($data);
+	}	
+}
 
 if(!function_exists('mbw_set_vars')){
 	function mbw_set_vars($key,$value){

@@ -149,9 +149,9 @@ if(!function_exists('mbw_set_wp_user_data')){
 
 						//마지막 로그인 시간 수정
 						$send_data[$field["fn_last_login"]]									= mbw_get_current_time();
-						$send_data[$field["fn_user_auth_key"]]								= mbw_get_user_auth_key();
+						//$send_data[$field["fn_user_auth_key"]]								= mbw_get_user_auth_key();
 						$send_data[$field["fn_login_count"]]								= $user_login_count+1;										
-						//$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
+						$send_data[$field["fn_user_access_token"]]						= mbw_generate_access_token();
 						$where_data[$field["fn_user_id"]]									= $user_id;
 
 						$mdb->db_query("UPDATE",$mb_admin_tables["users"], $send_data, $where_data);

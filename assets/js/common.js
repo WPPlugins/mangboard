@@ -206,9 +206,13 @@ var listTemplateBoard		= "";
 var listTemplateCheck		= true;
 var listTemplateAction		= "";
 
-function sendTabReload(data){
-	sendSearchData("category1="+encodeURIComponent(data));
+
+function sendTabReload(data,idx){
+	if(typeof(idx)==='undefined') idx	= "1";
+	if(jQuery("input[name=category"+idx+"]")) jQuery("input[name=category"+idx+"]").val(data);
+	sendSearchData();
 }
+
 function setEditorType(type){
 	if(document.getElementById("editor_type")){
 		document.getElementById("editor_type").value	= type;

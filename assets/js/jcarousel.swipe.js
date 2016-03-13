@@ -22,13 +22,30 @@
 
         $('.jcarousel-control-prev')
             .jcarouselControl({
-                target: '-=1'
+                target: '=1'
             });
 
         $('.jcarousel-control-next')
             .jcarouselControl({
                 target: '+=1'
             });
+
+		$('.jcarousel-control-1')
+			.on('click', function(e) {
+                jcarousel.jcarousel('scroll', 0);
+            })
+		$('.jcarousel-control-2')
+            .on('click', function(e) {
+                jcarousel.jcarousel('scroll', 1);
+            })
+		$('.jcarousel-control-3')
+            .on('click', function(e) {
+                jcarousel.jcarousel('scroll', 2);
+            })
+		$('.jcarousel-control-4')
+            .on('click', function(e) {
+                jcarousel.jcarousel('scroll', 3);
+            })
 
         $('.jcarousel-pagination')
             .on('jcarouselpagination:active', 'a', function() {

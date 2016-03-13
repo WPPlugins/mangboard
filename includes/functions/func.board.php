@@ -644,6 +644,7 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
 		$script		.= 'mb_urls["ajax_url"]				= "'.mbw_check_url(admin_url( 'admin-ajax.php' )).'";';
 		$script		.= 'mb_urls["home"]					= "'.mbw_check_url(MBW_SITE_URL).'";';
+		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
 		foreach($mb_api_urls as $key => $value){
 			$script		.= 'mb_urls["'.$key.'"]			= "'.$mb_api_urls[$key].'";';

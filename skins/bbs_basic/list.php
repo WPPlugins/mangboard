@@ -8,10 +8,11 @@
 
 <script type="text/javascript">
 
-function selectTabMenu(obj,category,name){
+function selectTabMenu(obj,category,name,idx){
+	if(typeof(idx)==='undefined' || idx =='') idx	= "1";
 	jQuery('.tab-menu-on').removeClass("tab-menu-on").addClass("tab-menu-off");
 	jQuery(obj).removeClass("tab-menu-off").addClass("tab-menu-on");
-	if(jQuery("input[name=category1]")) jQuery("input[name=category1]").val(category);
+	if(jQuery("input[name=category"+idx+"]")) jQuery("input[name=category"+idx+"]").val(category);
 	sendListTemplateData({"board_name":name,"category":category});
 }
 
