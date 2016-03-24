@@ -63,7 +63,7 @@ $mb_schema["users"]		= "(
   `ext5` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`pid`),
   UNIQUE KEY `user_id` (`user_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 
 //파일 관리 스키마
@@ -99,7 +99,7 @@ $mb_schema["files"]			= "(
   KEY `file_sequence` (`file_sequence`),
   KEY `board_name` (`board_name`),
   KEY `table_name` (`table_name`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 
 //옵션 스키마 설정
@@ -126,7 +126,7 @@ $mb_schema["options"]		= "(
   INDEX `option_load` (`option_load`),
   INDEX `option_category` (`option_category`),
   INDEX `is_show` (`is_show`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 //Meta 스키마 설정
 $mb_schema["meta"]		= "(
@@ -138,7 +138,7 @@ $mb_schema["meta"]		= "(
   PRIMARY KEY (`pid`),
   KEY `meta_table` (`meta_table`),
   KEY `meta_pid` (`meta_pid`)  
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 
 //게시판 관리 옵션 스키마
@@ -196,7 +196,7 @@ $mb_schema["board_options"]	= "(
   KEY `reg_date` (`reg_date`),
   KEY `board_type` (`board_type`),
   KEY `table_link` (`table_link`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 //게시판 스키마 설정
 $mb_schema["board"]		= "(
@@ -272,7 +272,7 @@ $mb_schema["board"]		= "(
   KEY `user_pid` (`user_pid`),
   KEY `parent_pid` (`parent_pid`),
   KEY `parent_user_pid` (`parent_user_pid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 CHECKSUM=1 DELAY_KEY_WRITE=1 ROW_FORMAT=DYNAMIC COMMENT='board table';";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='board table';";
 									
 //댓글 스키마 설정
 $mb_schema["comment"]= "(
@@ -301,7 +301,7 @@ $mb_schema["comment"]= "(
   KEY `parent_pid` (`parent_pid`),
   KEY `user_pid` (`user_pid`),
   KEY `parent_user_pid` (`parent_user_pid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 CHECKSUM=1 DELAY_KEY_WRITE=1 ROW_FORMAT=DYNAMIC COMMENT='comment table';";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='comment table';";
 
 //에디터 스키마 설정
 $mb_schema["h_editors"]		= "(
@@ -320,7 +320,7 @@ $mb_schema["h_editors"]		= "(
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`pid`),
   KEY `reg_date` (`reg_date`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='h-editor table';";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='h-editor table';";
 
 //cookie 스키마 설정
 $mb_schema["cookies"]		= "(
@@ -339,7 +339,7 @@ $mb_schema["cookies"]		= "(
   KEY `user_pid` (`user_pid`,`board_name`),
   KEY `cookie_type` (`cookie_type`),
   KEY `reg_date` (`reg_date`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 
 //logs 스키마 설정
@@ -359,7 +359,7 @@ $mb_schema["logs"]		= "(
   KEY `board_name` (`board_name`),
   KEY `user_name` (`user_name`),
   KEY `reg_date` (`reg_date`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";				
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";				
 
 //analytics 스키마 설정
 $mb_schema["analytics"]		= "(
@@ -380,7 +380,7 @@ $mb_schema["analytics"]		= "(
   `ext3` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`pid`),
   KEY `date` (`date`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 									
 //referer 스키마 설정
@@ -397,7 +397,7 @@ $mb_schema["referers"]		= "(
   KEY `reg_date` (`reg_date`),
   KEY `referer_host` (`referer_host`),
   KEY `referer_url` (`referer_url`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 $mb_schema["access_ip"]		= "(
   `pid` int(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -407,6 +407,6 @@ $mb_schema["access_ip"]		= "(
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`pid`),
   KEY `type` (`type`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC;";
+) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 ?>

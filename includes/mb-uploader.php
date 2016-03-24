@@ -66,10 +66,9 @@ if($mode=="html5"){
 			$url .= "&sFileName=".urlencode(urlencode($file_name));
 			$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
 			header('Location: '. $url);
-		}
-				
+		}				
 	}else if($mstore->get_result_data("state")=="error"){
-		echo mbw_data_encode($mstore->result_data);
+		echo $mstore->get_result_data("message");
 	}
 }
 exit;

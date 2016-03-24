@@ -175,8 +175,6 @@ if(!function_exists('mbw_set_board_params')){
 			
 			if(!empty($board_name)){
 				mbw_init_options($board_name);
-				//사용자 레벨별 권한 체크
-				mbw_is_permission_level();	
 			}			
 			$mstore->set_result_data(array("mode"=>mbw_get_param("mode"),"board_action"=>mbw_get_param("board_action")));		
 		}
@@ -227,6 +225,13 @@ if(!function_exists('mbw_set_fields')){
 	function mbw_set_fields($type,$fields){
 		global $mb_fields;
 		$mb_fields[$type]		= $fields;
+	}
+}
+if(!function_exists('mbw_get_fields')){
+	function mbw_get_fields($type){
+		global $mb_fields;
+		if(!empty($mb_fields[$type])) return $mb_fields[$type];
+		return "";
 	}
 }
 
@@ -400,12 +405,13 @@ if(!function_exists('mbw_is_permission_level')){
 		mbw_add_trace("mbw_is_permission_level");
 		global $mstore,$mb_languages;
 		
-		if(mbw_is_admin()) return true;
+		if(mbw_is_admin() || mbw_get_param("board_name")=="") return true;
 			
 		//레벨 권한 체크
 		$permission_level						= 0;
 		$permission_name					= __MW("W_ACCESS");
 		$mb_user_level						= mbw_get_user("fn_user_level");
+		log_trace($mb_user_level);
 
 		if(mbw_get_param("mode")=="view"){
 			$permission_level					= mbw_get_board_option("fn_view_level");
@@ -595,18 +601,20 @@ if(!function_exists('mbw_object_vars')){
 	}
 }
 
-
 if(!function_exists('mbw_init_javascript')){
 	function mbw_init_javascript(){
+		global $wp_scripts;
+
 		mbw_add_trace("mbw_init_javascript");
 		wp_enqueue_script('jquery');
-		wp_enqueue_script('jquery-form');		
+		wp_enqueue_script('jquery-form');
 		wp_enqueue_script('jquery-ui-core');
 		wp_enqueue_script('jquery-ui-datepicker');
 
-		if(mbw_is_admin_page()){
-			wp_enqueue_style("jquery-ui-css", "http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css");
-		}
+		$jquery_ver		= "1.11.4";
+		if(!empty($wp_scripts->registered['jquery-ui-core']->ver)) $jquery_ver		= $wp_scripts->registered['jquery-ui-core']->ver;
+		wp_register_style('jquery-ui-css', "//ajax.googleapis.com/ajax/libs/jqueryui/".$jquery_ver."/themes/smoothness/jquery-ui.css");
+		if(mbw_is_admin_page()) wp_enqueue_style('jquery-ui-css');
 
 		$path					= MBW_PLUGIN_PATH.'assets/js/';
 		$dir					= dir($path);

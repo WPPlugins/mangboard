@@ -5,7 +5,7 @@
 .mb-board .jcarousel-wrapper {
     position: relative;    
 	overflow: hidden;
-	border: 3px solid #FFF;
+	border: 1px solid #FFF;
 	-webkit-box-shadow: 0 0 1px #4E443C;
     -moz-box-shadow: 0 0 1px #4E443C;
     box-shadow: 0 0 1px #4E443C;

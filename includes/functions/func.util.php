@@ -12,7 +12,7 @@ if(!function_exists('loadScript')){
 				$temp	= explode('/mangboard/', $src);
 				$handle	= str_replace("/", "-", $temp[1]);
 			}
-			$handle	= str_replace(".", "-", $handle);
+			$handle	= str_replace( array(".","_"), "-", $handle);
 		}
 		wp_enqueue_script($handle, $src);
 	}
@@ -28,7 +28,7 @@ if(!function_exists('loadStyle')){
 				$temp	= explode('/mangboard/', $src);
 				$handle	= str_replace("/", "-", $temp[1]);
 			}
-			$handle	= str_replace(".", "-", $handle);
+			$handle	= str_replace( array(".","_"), "-", $handle);
 		}
 		wp_enqueue_style($handle, $src);
 	}
@@ -216,10 +216,9 @@ if(!function_exists('mbw_htmlspecialchars_decode')){
 
 if(!function_exists('mbw_variable_type')){
 	function mbw_variable_type($value){
-		if(is_numeric($value))				
-			return intval($value);
-		else 
-			return $value;
+		if(is_numeric($value)){			
+			return floatval($value);
+		}else return $value;
 	}
 }
 

@@ -240,9 +240,9 @@ jindo.FileUploader = jindo.$Class({
     _appendIframe: function () {
         var sIframeName = 'tmpFrame_' + this._makeUniqueId();
         this._welIframe = jindo.$Element(jindo.$('<iframe name="' + sIframeName + '" src="' + this.option("sCallback") + '?blank">')).css({
-            width: '10px',
+            width: '100%',
+			height: '40px',
             border: '2px',
-            height: '10px',
             left: '10px',
             top: '10px'
         });

@@ -20,8 +20,8 @@ function sendSearchData(data){
 	var search_url					= mb_urls["search"];	
 	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
 	if(typeof(data)!=='undefined') params					= params+"&"+data;		
-	if(params.indexOf('category1')!=-1 && search_url.indexOf('category1')!=-1) {
-		search_url		= search_url.replace("category1","category_old");
+	if(params.indexOf('category')!=-1 && search_url.indexOf('category')!=-1) {
+		search_url		= search_url.replace(/category/g,"category_old");
 	}
 	search_url						= search_url+"&"+params;		
 	moveURL(search_url);

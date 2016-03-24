@@ -80,7 +80,7 @@ if(!function_exists('mbw_get_list_template')){
 					$add_comment		= "<span class='cmt-count'> [<span class='cmt-count-num'>".mbw_get_board_item("fn_comment_count")."</span>]</span>";
 				}
 				if(!empty($data["onclick"])){
-					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].';return false;" class="list_'.mbw_get_board_item('fn_pid').'"';
 				}else{
 					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
 				}
@@ -113,7 +113,7 @@ if(!function_exists('mbw_get_list_template')){
 					$add_start_icon		= $add_start_icon.' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';					
 								
 				if(!empty($data["onclick"])){
-					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].';return false;" class="list_'.mbw_get_board_item('fn_pid').'"';
 				}else{
 					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
 				}
@@ -215,7 +215,7 @@ if(!function_exists('mbw_get_list_template')){
 				}
 
 				if(!empty($data["onclick"])){
-					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].'" class="list_'.mbw_get_board_item('fn_pid').'"';
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].';return false;" class="list_'.mbw_get_board_item('fn_pid').'"';
 				}else{
 					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
 				}
@@ -557,28 +557,30 @@ if(!function_exists('mbw_get_comment_template')){
 			}
 			if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];
 			if(!empty($data["type"])){
-				
-				if($data["type"]=='cw_name'){
-					$secret_checked		= "";
-					if(mbw_get_comment_item("fn_is_secret")=="1") $secret_checked		= " checked ";				
 
-					$template_start	.= '<span  style="float:left";>'.mbw_get_user("fn_user_name").'</span><span style="float:right;"><label><input title="'.__MW("W_SECRET").'" type="checkbox" name="is_secret" value="1" '.$secret_checked.'/>'.__MW("W_SECRET").'</label></span>';
-				}else if($data["type"]=='cw_content'){
-					$template_start	.= '<textarea'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
-					$send_action				= "'".$action."'";
-					if($action=="reply") $send_action		= "\'".$action."\'";
-
-				}else if($data["type"]=='cl_name_date'){
-					$template_start	.= "<div><span".__STYLE($data["style"]).">'+reply_sign+value['".$mb_fields["select_comment"][$data["field"]]."']+'</span><span class=\"cmt-date\">'+value['".$mb_fields["select_comment"]["fn_reg_date"]."']+'</span></div>";
-				}else if($data["type"]=='cl_content'){
-					$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
-
-				}else{				
-					$template_start	.= mbw_get_item_template("comment",$data);
-				}
-
+				if($action=="list"){
+					if($data["type"]=='cl_name_date'){
+						$template_start	.= "<div><span".__STYLE($data["style"]).">'+reply_sign+value['".$mb_fields["select_comment"][$data["field"]]."']+'</span><span class=\"cmt-date\">'+value['".$mb_fields["select_comment"]["fn_reg_date"]."']+'</span></div>";
+					}else if($data["type"]=='cl_content'){
+						$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+					}else{
+						$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+					}
+				}else{
+					if($data["type"]=='cw_name'){
+						$secret_checked		= "";
+						if(mbw_get_comment_item("fn_is_secret")=="1") $secret_checked		= " checked ";
+						$template_start	.= '<span  style="float:left";>'.mbw_get_user("fn_user_name").'</span><span style="float:right;"><label><input title="'.__MW("W_SECRET").'" type="checkbox" name="is_secret" value="1" '.$secret_checked.'/>'.__MW("W_SECRET").'</label></span>';
+					}else if($data["type"]=='cw_content'){
+						$template_start	.= '<textarea'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
+						$send_action				= "'".$action."'";
+						if($action=="reply") $send_action		= "\'".$action."\'";
+					}else{
+						$template_start	.= mbw_get_item_template("comment",$data);
+					}
+				}				
 			}else{
-				$template_start	.= '<span>'.$data["value"].'</span>';
+				$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
 			}
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);

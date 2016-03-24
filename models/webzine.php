@@ -10,7 +10,8 @@ $desktop_model['list']		= '
 {"type":"empty","name":"","width":"7px","responsive":"mb-hide-mobile"},
 {"field":"fn_image_path","name":"이미지","width":"120px","height":"90px","search":"false","type":"img_bg","link":"view","td_class":"webzine-image-box"},
 {"field":"fn_title","name":"제목","width":"","type":"title_webzine","maxlength":"60","maxtext":"..","td_class":"webzine-item-box"},
-{"field":"fn_content","name":"내용","type":"search"}
+{"field":"fn_content","name":"내용","type":"search"},
+{"field":"fn_tag","name":"태그","type":"search"}
 ';
 
 $desktop_model['list_gallery']		= '

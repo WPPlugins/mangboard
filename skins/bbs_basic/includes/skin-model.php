@@ -12,7 +12,8 @@ $desktop_model['list']		= '
 {"field":"fn_user_name","name":"작성자","width":"115px","class":"user_name"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"90px","type":"date","class":"date","responsive":"mb-hide-mobile"},
-{"field":"fn_hit","name":"조회","width":"60px","class":"hit","responsive":"mb-hide-mobile mb-hide-tablet"}
+{"field":"fn_hit","name":"조회","width":"60px","search":"false","class":"hit","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_tag","name":"태그","type":"search"}
 ';
 
 $desktop_model['list_gallery']		= '

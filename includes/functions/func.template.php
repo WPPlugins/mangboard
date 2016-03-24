@@ -259,12 +259,8 @@ if(!function_exists('mbw_get_extension_template')){
 			else if(!empty($data["code"])) $template_start	= mbw_htmlspecialchars_decode($data["code"]);			
 			else if(!empty($data["text"])) $template_start	= mbw_htmlspecialchars_decode($data["text"]);
 			if(!empty($template_start)){				
-				$template_start	= str_replace("“",'"',$template_start);
-				$template_start	= str_replace("”",'"',$template_start);
-				$template_start	= str_replace("″",'"',$template_start);				
-				$template_start	= str_replace("‘","'",$template_start);
-				$template_start	= str_replace("’","'",$template_start);
-				$template_start	= str_replace("′","'",$template_start);				
+				$template_start	= str_replace(array("“","”","″"),'"',$template_start);
+				$template_start	= str_replace(array("‘","’","′"),"'",$template_start);
 				$template_start	= str_replace('script','',$template_start);
 			}
 		}else if($data["tpl"]=="include_file"){
@@ -340,7 +336,7 @@ if(!function_exists('mbw_create_search_template')){
 			echo '<input type="text" id="end_date" class="show-datepicker" name="end_date" placeholder="'.__MW("W_END_DATE").'" value="'.mbw_get_param("end_date").'" />';
 			echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchData()","class"=>"btn btn-default btn-search margin-left-5"));
 			echo "</p>";
-		}		
+		}
 	}
 }
 
@@ -510,16 +506,26 @@ if(!function_exists('mbw_get_list_setup_data')){
 }
 
 if(!function_exists('mbw_get_template_path')){
-	function mbw_get_template_path($name,$type="plugin"){
+	function mbw_get_template_path($name,$type="plugin",$ext="php"){
 		if($type=='theme'){
-			$path					= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/templates/".$name.".php";
+			$path					= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/templates/".$name.".".$ext;
 			if(is_file($path)) return $path;			
 		}
-		$path					= MBW_PLUGIN_PATH."templates/".$name.".php";
+		$path					= MBW_PLUGIN_PATH."templates/".$name.".".$ext;
 		if(is_file($path)) return $path;
 		return false;
 	}
 }
-
+if(!function_exists('mbw_get_template_url')){
+	function mbw_get_template_url($name,$type="plugin",$ext="php"){
+		if($type=='theme'){
+			$path					= "/".MBW_PLUGIN_DIR."/templates/".$name.".".$ext;
+			if(is_file(get_stylesheet_directory().$path)) return get_stylesheet_directory_uri().$path;			
+		}
+		$path					= "templates/".$name.".".$ext;
+		if(is_file(MBW_PLUGIN_PATH.$path)) return MBW_PLUGIN_URL.$path;
+		return false;
+	}
+}
 
 ?>

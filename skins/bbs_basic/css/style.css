@@ -161,8 +161,8 @@
 
 
 /* tab button style start */
-.mb-board .tab-menu-off{display:inline-block;min-width:80px;min-height:28px;padding-top:2px;border:solid 1px #dbdbdb;text-align:center !important;}
-.mb-board .tab-menu-on{display:inline-block;min-width:80px;min-height:28px;padding-top:2px;border:solid 1px #dbdbdb;text-align:center !important;background-color:#888 !important;color:#FFF !important;}
+.mb-board .tab-menu-off{display:inline-block;min-width:80px;min-height:28px;padding-top:3px;border:solid 1px #dbdbdb;text-align:center !important;}
+.mb-board .tab-menu-on{display:inline-block;min-width:80px;min-height:28px;padding-top:3px;border:solid 1px #dbdbdb;text-align:center !important;background-color:#888 !important;color:#FFF !important;}
 .mb-board button.tab-menu-on:hover{background-color:#888 !important;}
 .mb-board .tab-menu-on span{color:#FFF !important;}
 /* tab button style end */

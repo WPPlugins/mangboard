@@ -9,7 +9,8 @@ $desktop_model['list']		= '
 {"type":"list_check","width":"20px","level":"10","class":"list_check"},
 {"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile"},
 {"field":"fn_title","name":"제목","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","onclick":"openContents(this)"},
-{"field":"fn_content","name":"내용","type":"search"}
+{"field":"fn_content","name":"내용","type":"search"},
+{"field":"fn_tag","name":"태그","type":"search"}
 ';
 
 $desktop_model['list_gallery']		= '

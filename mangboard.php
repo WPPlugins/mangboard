@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.2.5
+ * Version: 1.2.6
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -16,10 +16,6 @@ if ((! function_exists( 'add_filter' )) || (!is_admin() && (defined( 'DOING_AJAX
 define("_MB_", true);
 
 $site_url		= site_url();
-if($_SERVER["SERVER_PORT"]!="80" && $_SERVER["SERVER_PORT"]!="8080" && $_SERVER["SERVER_PORT"]!="443")
-	$site_url		= $site_url.":".$_SERVER["SERVER_PORT"];
-if(is_ssl())
-	$site_url		= str_replace("http://", "https://", $site_url);
 define("MBW_SITE_URL", $site_url);
 define("MBW_CONTENT_URL", str_replace(site_url(), $site_url, content_url()));
 define("MBW_PLUGIN_URL", str_replace(site_url(), $site_url, plugins_url('', __FILE__))."/");
@@ -42,18 +38,15 @@ function mbw_init(){
 	mbw_add_trace("mbw_init");
 	global $mb_options;
 	global $mstore,$mb_vars;			
+	if(function_exists ('load_plugin_textdomain')){
+		if($mb_options["wp_multi_language"])
+			load_plugin_textdomain ('mangboard', false, MBW_PLUGIN_PATH . '/includes/languages/');
+	}		
 	mbw_set_params();
-	
 	if(empty($_COOKIE["mb_access_token"])){		
 		mbw_generate_access_token();
 		if($mstore->is_login_cookie()) mbw_refresh_auth_cookie();
 	}
-	
-	if(function_exists ('load_plugin_textdomain')){
-		if($mb_options["wp_multi_language"])
-			load_plugin_textdomain ('mangboard', false, MBW_PLUGIN_PATH . '/includes/languages/');
-	}
-
 	global $current_user;
 	if(get_current_user_id()!=0){
 		if(!$mstore->is_login_cookie()){
@@ -73,6 +66,7 @@ function mbw_init(){
 			mbw_clear_auth_cookie();
 		}
 	}
+	mbw_is_permission_level();		
 	if(is_admin()){
 		if(!empty($_GET["page"]) && strpos($_GET["page"], 'mbw_')===0 && $_GET["page"]!="mbw_dashboard"){
 			$mstore->set_board_options(mbw_get_admin_board_name());

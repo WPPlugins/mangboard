@@ -473,7 +473,7 @@ if(!function_exists('mbw_check_api_file')){
 				if(!empty($file_data["name"])){
 					$file_name		= $file_data["name"];
 					$file_size		= intval($file_data["size"]);			
-					$limit_size		= intval(mbw_get_option("upload_file_size"))*1024*1000;
+					$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
 
 					$name_array	= explode('.',$file_name);
 					if(count($name_array)==1) return false;
@@ -552,7 +552,7 @@ if(!function_exists('mbw_file_upload')){
 					$file_size						= intval($file_data["size"]);			
 					$upload_data["name"]		= $file_data["name"];					
 					
-					$limit_size			= intval(mbw_get_option("upload_file_size"))*1024*1000;				
+					$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
 
 					$name_array	= explode('.',$upload_data["name"]);
 					if(count($name_array)==1) return $upload_data;
@@ -598,7 +598,7 @@ if(!function_exists('mbw_file_upload')){
 			$file_data						= file_get_contents("php://input");
 			$upload_data["name"]		= str_replace("\0", "", rawurldecode($html5_file['file_name']));
 			$file_size						= $html5_file["file_size"];			
-			$limit_size						= intval(mbw_get_option("upload_file_size"))*1024*1000;		
+			$limit_size						= floatval(mbw_get_option("upload_file_size"))*1024*1000;		
 			
 			$name_array		= explode('.',$upload_data["name"]);
 			if(count($name_array)==1) return false;

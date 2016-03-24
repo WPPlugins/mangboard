@@ -156,19 +156,37 @@ $comment_data						= array();
 $comment_item						= array();
 $comment_count						= 0;
 $conntnet_items						= mbw_get_comment_items();
+$comment_model					= mbw_json_decode(mbw_get_model("comment_list"));
 if(!empty($conntnet_items)){
 	foreach($conntnet_items as $item){
-		mbw_set_comment_item($item);
-
+		mbw_set_comment_item($item);				
+		
 		foreach($api_fields as $key=>$value){
 			$comment_item[$value]			= mbw_get_comment_item($key);
 		}
 
+		foreach($comment_model as $data){
+			$data["value"]			= $comment_item[$mb_fields["select_comment"][$data["field"]]];
+			if($data["value"]!="" && ($data["type"]=="" || $data["type"]=="static" || $data["type"]=="view" || $data["type"]=="select" || $data["type"]=="radio" || $data["type"]=="checkbox") && (!empty($data["label"]) || !empty($data["data"]))){
+				if(empty($data["label"]) && !empty($data["data"])) $data["label"]		= $data["data"];
+				if(empty($data["data"]) && !empty($data["label"])) $data["data"]		= $data["label"];
+				if($data["type"]=="checkbox") $data["data"]		= "1";
+				$t_data				= explode(",",$data["data"]);
+				$t_label				= explode(",",$data["label"]);
+				$count				= count($t_data);
+				for($i=0;$i<$count;$i++){
+					if($data["value"]==$t_data[$i]){
+						if(isset($t_label[$i])) $comment_item[$mb_fields["select_comment"][$data["field"]]]		= $t_label[$i];
+					}
+				}
+			}
+		}
+		$comment_item["passwd"]			= "";
 		$comment_item["delete_type"]		= "";
 		$comment_item["secret_type"]		= "";
 		$comment_item["modify_type"]		= "";
 		$comment_item["reply_type"]		= "";
-		$is_secret								= false;	
+		$is_secret									= false;	
 
 		if(intval(mbw_get_comment_item("fn_is_secret"))==1 && mbw_is_secret(array(mbw_get_comment_item("fn_user_pid"),mbw_get_comment_item("fn_parent_user_pid")),mbw_get_comment_item("fn_passwd"))){
 			$comment_item["content"]			= __MM("MSG_SECRET");
