@@ -466,6 +466,25 @@ if(!function_exists('mbw_search_text_highlight')){
 		return $text;
 	}
 }
+if(!function_exists('mbw_get_nocache_header')){
+	function mbw_get_nocache_header(){
+		if ( ! headers_sent() ) {
+			//nocache_headers();
+			header("Cache-Control: private, must-revalidate,max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0");
+			
+		}		
+	}
+}
+if(!function_exists('mbw_get_nocache_meta')){
+	function mbw_get_nocache_meta(){
+		echo '<meta http-equiv="cache-control" content="max-age=0" />';
+		echo '<meta http-equiv="cache-control" content="no-cache" />';
+		echo '<meta http-equiv="expires" content="0" />';
+		echo '<meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />';
+		echo '<meta http-equiv="pragma" content="no-cache" />';
+	}
+}
+
 
 if(!function_exists('__STYLE')){
 	function __STYLE($style){

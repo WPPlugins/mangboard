@@ -175,6 +175,7 @@ if(!function_exists('mbw_set_board_params')){
 			
 			if(!empty($board_name)){
 				mbw_init_options($board_name);
+				mbw_is_permission_level();	
 			}			
 			$mstore->set_result_data(array("mode"=>mbw_get_param("mode"),"board_action"=>mbw_get_param("board_action")));		
 		}
@@ -411,7 +412,6 @@ if(!function_exists('mbw_is_permission_level')){
 		$permission_level						= 0;
 		$permission_name					= __MW("W_ACCESS");
 		$mb_user_level						= mbw_get_user("fn_user_level");
-		log_trace($mb_user_level);
 
 		if(mbw_get_param("mode")=="view"){
 			$permission_level					= mbw_get_board_option("fn_view_level");
@@ -453,7 +453,7 @@ if(!function_exists('mbw_is_permission_level')){
 			}else if(mbw_get_param("board_action")=="modify"){
 				$permission_level				= $comment_level;
 				$permission_name			= __MW("W_COMMENT_WRITE");
-			}else if(mbw_get_param("board_action")=="list"){
+			}else{
 				$permission_level				= $view_level;
 				$permission_name			= __MW("W_VIEW");
 			}
@@ -475,7 +475,6 @@ if(!function_exists('mbw_is_permission_level')){
 			$permission_level					= mbw_get_board_option("fn_list_level");
 			$permission_name				= __MW("W_VIEW");
 		}
-
 		if(intval($permission_level) > $mb_user_level){
 			mbw_set_result_data(array("state"=>"error","script"=>mbw_get_move_script("permission_login")));
 			mbw_error_message(array("MSG_PERMISSION_ERROR","- ".$permission_name." ".__MW("W_LEVEL").": ".$permission_level,"- ".__MW("W_USER_LEVEL").": ".$mb_user_level.""), $permission_name,"1102"); 			

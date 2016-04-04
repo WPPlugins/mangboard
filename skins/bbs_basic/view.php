@@ -67,6 +67,7 @@ function sendBoardViewDataHandler(response, state)
 <div class="mb-style1 board-view">
 <?php do_action('mbw_board_skin_header'); ?>
 	<form name="<?php echo $mb_board_name;?>_form_board_view" id="<?php echo $mb_board_name;?>_form_board_view" method="post">	
+	<?php echo mbw_create_nonce("form"); ?>
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">
 	<?php
 		foreach($view_model as $data){				
@@ -106,7 +107,7 @@ function sendBoardViewDataHandler(response, state)
 					}else{
 						echo mbw_get_btn_template(array("name"=>"List","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"list","page_size"=>"")),"class"=>"btn btn-default btn-list"));
 					}					
-				}				
+				}
 
 				if(mbw_is_user_pid() || intval(mbw_get_board_option("fn_modify_level")) <= $mb_user_level){
 					//모바일에서 CK이외의 에디터로 작성된 글 수정 못하도록 설정

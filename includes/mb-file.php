@@ -6,6 +6,13 @@ if(!empty($_REQUEST['type']))
 else
 	$type		= "";
 
+if(!empty($_REQUEST['encoding']))
+	$encoding		= $_REQUEST['encoding'];
+else
+	$encoding		= "UTF-8";
+
+
+if(function_exists('mb_internal_encoding')) mb_internal_encoding($encoding);
 
 function checkImagePath($path){
 	$size		= "";
@@ -13,7 +20,8 @@ function checkImagePath($path){
 		$size		= $_REQUEST['size'];
 
 	if($size=="small"){
-		$small_path		= substr($path,0,strrpos($path, "."))."_small".substr($path,strrpos($path, "."),strlen($path));
+		if(function_exists('mb_substr')) $small_path		= mb_substr($path,0,mb_strrpos($path, ".",0))."_small".mb_substr($path,mb_strrpos($path, ".",0),mb_strlen($path));
+		else $small_path		= substr($path,0,strrpos($path, "."))."_small".substr($path,strrpos($path, "."),strlen($path));		
 		if(is_file($small_path)) $path		= $small_path;
 	}
 	return $path;
@@ -39,7 +47,9 @@ if(!empty($_REQUEST['path'])){
 		}
 
 		if(in_array($file_ext, $check_ext)){
-			$file_name		= mb_substr($file_name,strpos($file_name, '_')+1, strlen($file_name));				
+			if(function_exists('mb_substr')) $file_name		= mb_substr($file_name,mb_strpos($file_name, '_',0)+1, mb_strlen($file_name));
+			else $file_name		= substr($file_name,strpos($file_name, '_')+1, strlen($file_name));
+
 			if($type=="download"){			
 				header("Content-type: application/unknown");
 				header("Content-Disposition: attachment; filename=".urlencode($file_name));	

@@ -8,6 +8,7 @@ $mb_options				= array("locale"=>get_locale(),		//ko_KR, en_US   (DB에서 설�
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
 										"mb_version"=>"1.0.0",	
 										"db_version"=>"1.0.0",	
+										"encoding"=>"UTF-8",
 
 										//모델 파일에서 수정하는 옵션 : start
 										"use_list_pagination"=>1,

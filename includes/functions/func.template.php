@@ -39,9 +39,9 @@ if(!function_exists('mbw_init_item_data')){
 			if(!empty($data["tooltip_field"])) $data["tooltip"]				= mbw_get_board_item($data["tooltip_field"]);
 			if(!empty($data["description_field"])) $data["description"]	= mbw_get_board_item($data["description_field"]);
 		}
-		$data						= mbw_init_item_property($mode,$data);
+		$data								= mbw_init_item_property($mode,$data);
 
-		$data["mode"]			= mbw_get_param("mode");
+		$data["mode"]					= mbw_get_param("mode");
 		$data["board_action"]		= mbw_get_param("board_action");
 
 		if($mode=="write" || $mode=="comment"){
@@ -67,7 +67,7 @@ if(!function_exists('mbw_init_item_data')){
 					$data["value"]			= mbw_get_comment_item($data["field"],$item_filter);
 					$type						= "comment";
 				}else{
-					$data["value"]			= mbw_get_board_item($data["field"],$item_filter);								
+					$data["value"]			= mbw_get_board_item($data["field"],$item_filter);
 					$type						= "board";
 				}
 			}
@@ -87,18 +87,20 @@ if(!function_exists('mbw_init_item_data')){
 						if(isset($t_label[$i])) $data["value"]		= $t_label[$i];
 					}
 				}
-			}
-
+			}			
 			//글자 길이 제한 설정
 			if(isset($data["maxlength"])){				
-				$value		= mbw_htmlspecialchars_decode($data["value"]);
-				if($mode!="write" && intval($data["maxlength"])<mb_strlen($value)){
+				$value				= mbw_htmlspecialchars_decode($data["value"]);
+				if(function_exists('mb_strlen')) $value_length		= mb_strlen($value,mbw_get_option("encoding"));
+				else $value_length		= strlen($value);
+				if($mode!="write" && intval($data["maxlength"])<$value_length){
 					if(!isset($data["maxtext"])){
 						$data["maxtext"]		= "...";
 					}
-					$data["value"]		= mbw_htmlspecialchars(mb_substr($value, 0, $data["maxlength"]).$data["maxtext"]);
+					if(function_exists('mb_substr')) $data["value"]				= mbw_htmlspecialchars(mb_substr($value, 0, $data["maxlength"], mbw_get_option("encoding")).$data["maxtext"]);
+					else $data["value"]				= mbw_htmlspecialchars(substr($value, 0, $data["maxlength"]).$data["maxtext"]);
 				}else{
-					$data["attribute"]		= $data["attribute"]." maxlength='".$data["maxlength"]."'";
+					$data["attribute"]			= $data["attribute"]." maxlength='".$data["maxlength"]."'";
 				}
 			}
 			$data					= apply_filters("mf_template_item",$data);
@@ -135,7 +137,7 @@ if(!function_exists('mbw_init_item_property')){
 		
 		//"device_속성"이 지정되어 있을 경우 해당 device에서 실행시 해당하는 속성으로 설정
 		if(mbw_get_vars("device_type")!="desktop"){			
-			$device_data		= array("type","width","height","img_width","img_height","maxlength","name","label","data","class","th_class","td_class","style","th_style","td_style","parent","display","event","title","description");
+			$device_data		= array("type","width","height","img_width","img_height","maxlength","name","label","data","class","colspan","th_class","td_class","style","th_style","td_style","parent","display","event","title","description");
 			foreach($device_data as $key){
 				if(!empty($data[mbw_get_vars("device_type")."_".$key])){
 					$data[$key]			= $data[mbw_get_vars("device_type")."_".$key];
@@ -252,6 +254,8 @@ if(!function_exists('mbw_create_template')){
 if(!function_exists('mbw_get_extension_template')){
 	function mbw_get_extension_template($data){
 		$template_start		= "";
+		$data						= mbw_init_item_property(mbw_get_param("mode"),$data);
+
 		if($data["tpl"]=="tag"){
 			$template_start	= mbw_get_tag_template($data);
 		}else if($data["tpl"]=="html"){			
@@ -358,7 +362,7 @@ if(!function_exists('mbw_add_template')){
 if(!function_exists('mbw_is_display_item')){
 	function mbw_is_display_item($data){
 		if(empty($data[mbw_get_param("board_action")])){
-			$check_data		= explode(":",$data["display_check"]);;
+			$check_data		= explode(":",$data["display_check"]);
 			$check_result		= false;
 			if($check_data[0]=="all"){
 				$check_result			= true;
@@ -368,6 +372,14 @@ if(!function_exists('mbw_is_display_item')){
 				$check_result			= true;
 			}else if($check_data[0]=="login" && mbw_is_login()){
 				$check_result			= true;
+			}else if($check_data[0]=="equal"){
+				$field		= $data["field"];
+				if(!empty($check_data[3])) $field		= $check_data[3];
+				if(mbw_get_board_item($field,false)==$check_data[2]) $check_result			= true;
+			}else if($check_data[0]=="not_equal"){
+				$field		= $data["field"];
+				if(!empty($check_data[3])) $field		= $check_data[3];
+				if(mbw_get_board_item($field,false)!=$check_data[2]) $check_result			= true;
 			}else if($check_data[0]=="not_login" && !mbw_is_login()){
 				$check_result			= true;
 			}

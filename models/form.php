@@ -88,7 +88,7 @@ mbw_set_pattern("email","/^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[
 
 //폼 글 등록시 관리자에게 이메일 보내기
 //폼 답변시 작성자에게 이메일 보내기
-function mbw_board_send_mail_api_body(){	
+function mbw_board_send_mail_api_footer(){	
 	global $mdb,$mb_fields,$mb_board_table_name,$mstore;
 	$where_query			= "";
 	$query_command	= "";
@@ -102,7 +102,7 @@ function mbw_board_send_mail_api_body(){
 
 		if(mbw_get_param("board_action")=="write"){		
 			$to				= mbw_get_option("admin_email");		//망보드 관리자 이메일
-			if(!empty($to)) $to		= get_option("admin_email");  //워드프레스 관리자 이메일
+			if(empty($to)) $to		= get_option("admin_email");  //워드프레스 관리자 이메일
 		}else if(mbw_get_param("board_action")=="reply"){
 			$to				= $mdb->get_var($mdb->prepare("select ".$field["fn_email"]." from `".$mb_board_table_name."` where ".$field["fn_pid"]."=%d limit 1", mbw_get_param("board_gid")));		//작성자 이메일
 		}
@@ -115,14 +115,22 @@ function mbw_board_send_mail_api_body(){
 					$from			= mbw_get_param("email");			//작성자 이메일
 				}else if(mbw_get_param("board_action")=="reply"){
 					$from			= mbw_get_param("email");			//답변자 이메일
-					if(!empty($from)) $from	= mbw_get_option("admin_email");		//망보드 관리자 이메일	
-					if(!empty($from)) $from	= get_option("admin_email");				//워드프레스 관리자 이메일
+					if(empty($from)){
+						if(mbw_get_option("admin_email")!=""){
+							$from	= mbw_get_option("admin_email");		//망보드 관리자 이메일
+							if(strpos($from, ',')!==false){
+								$email_array	= explode(",",$from);
+								$from			= $email_array[0];
+							}							
+						}
+						else $from	= get_option("admin_email");				//워드프레스 관리자 이메일
+					}
 				}
-				return $from;				
+				return $from;
 			}
 			//메일 발송 이름 설정
 			add_filter( 'wp_mail_from_name', 'mbw_custom_wp_mail_from_name' );
-			function mbw_custom_wp_mail_from_name( $email ) {
+			function mbw_custom_wp_mail_from_name( $name ) {
 				if(mbw_get_param("board_action")=="write"){
 					if(mbw_is_login())	
 						return mbw_get_user("fn_user_name");
@@ -134,12 +142,21 @@ function mbw_board_send_mail_api_body(){
 					else return "";
 				}
 			}
-			$headers = array('Content-Type: text/html; charset=UTF-8');
-			wp_mail( $to, wp_specialchars_decode($title), $content, $headers);
+			$headers			= array('Content-Type: text/html; charset=UTF-8');
+			$attachments		= array();
+			if(!empty($_FILES)){
+				$file_data			= $mstore->get_board_files(mbw_get_param("board_pid"));
+				if(!empty($file_data)){
+					foreach($file_data as $file){
+						$attachments[]		= MBW_UPLOAD_PATH.$file[$mb_fields["files"]["fn_file_path"]];
+					}
+				}
+			}
+			wp_mail( $to, wp_specialchars_decode($title), $content, $headers, $attachments);
 		}
 	}	
 }
-add_action('mbw_board_api_body', 'mbw_board_send_mail_api_body',5); 
+add_action('mbw_board_api_footer', 'mbw_board_send_mail_api_footer',5); 
 
 
 

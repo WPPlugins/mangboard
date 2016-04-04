@@ -22,6 +22,8 @@ if(!function_exists('mbw_get_list_template')){
 		if(!empty($data["link"])){
 			if($data["link"]=="view"){
 				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'));
+			}else if(mbw_get_option($data["link"])!=""){
+				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'),mbw_check_permalink(mbw_get_option($data["link"])),"");
 			}else{
 				$link_url		= $data["link"];
 			}
@@ -124,24 +126,29 @@ if(!function_exists('mbw_get_list_template')){
 					$reg_date	= substr($reg_date,11,5);
 				}else{
 					$reg_date	= substr($reg_date,0,10);
-				}
-	
+				}				
+
 				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
 				$webzine_content			= mbw_get_board_item("fn_content",false);
 				if(mbw_get_board_item("fn_data_type")=="html") $webzine_content			= mbw_htmlspecialchars_decode($webzine_content);
 				$webzine_content			= strip_tags(mbw_htmlspecialchars_decode($webzine_content));
 				$webzine_content			= trim(str_replace("&nbsp;", " ", $webzine_content));
+
 				if(isset($data["maxlength"])){					
 					$maxlength				= intval($data["maxlength"]);
-					if($maxlength<mb_strlen($webzine_content)){
+					if(function_exists('mb_strlen')) $content_length	= mb_strlen($webzine_content, mbw_get_option("encoding"));
+					else $content_length	= strlen($webzine_content);
+
+					if($maxlength<$content_length){
 						if(!isset($data["maxtext"])){
 							$data["maxtext"]		= "...";
 						}
-						$webzine_content		= mb_substr($webzine_content, 0, $maxlength).$data["maxtext"];
+						if(function_exists('mb_substr')) $webzine_content		= mb_substr($webzine_content, 0, $maxlength, mbw_get_option("encoding")).$data["maxtext"];
+						else $webzine_content		= substr($webzine_content, 0, $maxlength).$data["maxtext"];
 					}
 				}
-				$template_start	.= mbw_htmlspecialchars($webzine_content);
 
+				$template_start	.= mbw_htmlspecialchars($webzine_content);
 				$template_start	.= '</div></a><div class="webzine-item-info"><span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
 				$template_start	.= '</div>';			
 
@@ -264,8 +271,6 @@ if(!function_exists('mbw_get_list_template')){
 				}else{
 					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></a>';				
 				}
-
-
 			}else{
 				$template_start	.= mbw_get_item_template("list",$data);
 			}

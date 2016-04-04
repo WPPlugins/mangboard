@@ -113,7 +113,6 @@ if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUES
 	// Api mode
 	$mb_request_mode			= "API";
 	mbw_set_params();
-	mbw_is_permission_level();	
 }else{
 	require_once(MBW_PLUGIN_PATH."includes/class.board.php");			// Board Class
 }

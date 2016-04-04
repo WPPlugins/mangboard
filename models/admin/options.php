@@ -53,6 +53,11 @@ $tablet_model									= $desktop_model;
 $mobile_model								= $desktop_model;
 mbw_set_fields("select_board",$mb_fields["options"]);
 
+if(mbw_get_param("show")=="all"){
+	mbw_set_param("page_size",100);	
+}else{
+	mbw_set_board_where(array("field"=>"fn_is_show", "value"=>"1"));
+}
 
 
 mbw_set_category_fields(array("fn_option_category"));		//카테고리 필드 수정

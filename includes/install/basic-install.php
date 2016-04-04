@@ -19,6 +19,10 @@ function mbw_install_add_options($options,$name="mb_options"){
 	$insert_prefix		= "INSERT INTO `".$name."` (`option_load`, `option_category`, `option_title`, `option_name`, `option_value`, `option_data`, `option_label`, `option_class`, `option_style`, `option_event`, `option_attribute`, `option_type`, `description`) VALUES ";
 	mbw_install_insert_query($insert_prefix,$options,$name,"option_name");
 }
+function mbw_install_add_options2($options,$name="mb_options"){
+	$insert_prefix		= "INSERT INTO `".$name."` (`option_load`, `option_category`, `option_title`, `option_name`, `option_value`, `option_data`, `option_label`, `option_class`, `option_style`, `option_event`, `option_attribute`, `option_type`, `description`, `is_show`) VALUES ";
+	mbw_install_insert_query($insert_prefix,$options,$name,"option_name");
+}
 function mbw_install_insert_query($insert_prefix,$options,$name="",$filed=""){
 	global $wpdb;
 	if(!empty($name)){
@@ -73,7 +77,7 @@ function mbw_basic_install(){
 	$options_rows['ssl_domain']					= "('setup', 'user', 'SSL 도메인주소', 'ssl_domain', '', '', '', '', '', '', '', 'text', '<br>SSL 도메인 주소를 입력합니다 (www.mangboard.com 접속 주소와 동일하면 생략 가능)')";
 	$options_rows['ssl_mode']						= "('setup', 'user', 'SSL 인증서', 'ssl_mode', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>SSL 인증서가 설치되어 있을 경우 회원 관련 주소에 인증서를 적용합니다')";
 
-	$options_rows['upload_file_size']				= "('setup', 'file', '업로드 파일 용량', 'upload_file_size', '2', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>파일 업로드 용량 (MB)')";
+	$options_rows['upload_file_size']				= "('setup', 'file', '업로드 파일 용량', 'upload_file_size', '2', '', '', '', 'width:100px;', '', 'maxlength=\"5\"', 'text', '<br>파일 업로드 용량 (MB)')";
 	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '140', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"small\") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['make_img_middle_size']	= "('setup', 'file', '이미지 크기(Middle)', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"middle\") 사이즈 지정 가능, middle 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['login_log']						= "('setup', 'log', '로그인 로그', 'login_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>로그인 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";

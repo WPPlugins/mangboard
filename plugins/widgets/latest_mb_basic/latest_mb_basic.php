@@ -115,12 +115,10 @@ if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 	add_action( 'widgets_init', 'register_latest_mb_basic' );
 
 	class mbw_latest_mb_basic extends WP_Widget {
-
-		//4.3.0 버젼부터 __construct() 함수로 사용해야 함
-		function mbw_latest_mb_basic() {
+		function __construct() {
 			mbw_latest_mb_basic_css();
 			$widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 
-			$this->WP_Widget('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
+			parent::__construct('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
 		}
 
 		function widget($args, $instance) {

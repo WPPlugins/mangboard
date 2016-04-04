@@ -591,6 +591,7 @@ Class MStore
 
 			if(!empty($model_name)) $model_path		= MBW_PLUGIN_PATH."models/".$model_name.".php";
 			else $model_path		= MBW_SKIN_PATH."includes/skin-model.php";
+			if(has_filter('mf_model_path')) $model_path	= apply_filters("mf_model_path",$model_path);
 
 			if(is_file($model_path)){  //모델 파일이 존재하는지 체크
 				require($model_path);
@@ -616,8 +617,10 @@ Class MStore
 			$this->set_comment_fields($mb_fields["select_comment"]);
 
 			if(mbw_get_request_mode()=="Frontend"){
-				if(is_dir(MBW_SKIN_PATH)){  //스킨 존재하는지 체크				
-					if(is_file(MBW_SKIN_PATH."includes/skin-settings.php")) require_once(MBW_SKIN_PATH."includes/skin-settings.php");	//스킨 설정 파일
+				if(is_dir(MBW_SKIN_PATH)){  //스킨 존재하는지 체크		
+					$skin_settings_path		= MBW_SKIN_PATH."includes/skin-settings.php";
+					if(has_filter('mf_skin_settings_path')) $skin_settings_path	= apply_filters("mf_skin_settings_path",$skin_settings_path);
+					if(is_file($skin_settings_path)) require_once($skin_settings_path);	//스킨 설정 파일
 					$api_type		= $this->get_board_option("fn_api_type");
 					foreach($mb_api_urls as $key => $value){
 						$file_name					= str_replace("_api", ".php", $key);

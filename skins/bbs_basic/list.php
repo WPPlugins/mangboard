@@ -187,6 +187,7 @@ function sendBoardListDataHandler(response, state)
 					echo mbw_get_btn_template(array("name"=>"Write","type"=>"button","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"write","board_action"=>"write")),"class"=>"btn btn-default btn-write"));
 
 				echo mbw_get_right_button("list");
+				echo '<div class="clear"></div>';
 			?>
 		</div>
 	</div>

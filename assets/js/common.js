@@ -327,9 +327,12 @@ function checkEnterKey(callback,param){
 	}
 }
 var openTarget;
-var openPid			= 0;
-var openColspan		= 0;
-function openContents(obj, name){		
+var openPid				= 0;
+var openColspan			= 0;
+var openColspanIndex	= 0;
+function openContents(obj, name, index){		
+	if(typeof(index)!=='undefined') openColspanIndex	= index;
+
 	openTarget		= jQuery(obj).parents("tr");	
 	if(openTarget.next().attr("class")=="open_box"){
 		if(openTarget.next().css("display")=="none"){
@@ -355,7 +358,17 @@ function isJsonType(data){
 }
 function sendContentDataHandler(response, state){		
 	if(response.state == "success"){
-		openTarget.after('<tr class="open_box"><td colspan="'+openTarget.find("td").length+'">'+response.data+'</td></tr>');		
+		var content_html		= '<tr class="open_box">';
+		var colspan				= openTarget.find("td").length;
+		console.log(openColspanIndex);
+		if(openColspanIndex>0){
+			colspan		= colspan - openColspanIndex;
+			for(i=0;i<openColspanIndex;i++){
+				content_html		= content_html+'<td></td>';
+			}
+		}
+		content_html		= content_html+'<td colspan="'+colspan+'">'+response.data+'</td></tr>';
+		openTarget.after(content_html);		
 	}else{
 		showAlertPopup(response);
 	}

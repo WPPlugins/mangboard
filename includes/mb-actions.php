@@ -59,7 +59,8 @@ if(!function_exists('mbw_head_meta')){
 			$description	= str_replace(array("\r\n","\n","&nbsp;"), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
 			$description	= trim(str_replace("\"", "'", $description));
 
-			$description	= mb_substr($description, 0,100);
+			if(function_exists('mb_substr')) $description	= mb_substr($description, 0, 100, mbw_get_option("encoding"));
+			else $description	= substr($description, 0, 100);
 
 			$page_url	= mbw_check_url($page_url);
 			$script		= '<script type="text/javascript">';
