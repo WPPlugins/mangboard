@@ -217,7 +217,8 @@ if(!function_exists('mbw_htmlspecialchars_decode')){
 if(!function_exists('mbw_variable_type')){
 	function mbw_variable_type($value){
 		if(is_numeric($value)){			
-			return floatval($value);
+			if(strlen($value)<14) return floatval($value);
+			else return intval($value);			
 		}else return $value;
 	}
 }
