@@ -120,6 +120,11 @@
 .mb-tablet .gallery-list .col-532{width: 33.3333%;}
 .mb-mobile .gallery-list .col-532{width: 50%;}
 
+.mb-desktop-large .gallery-list .col-442,
+.mb-desktop .gallery-list .col-442{width: 25%;}
+.mb-tablet .gallery-list .col-442{width: 25%;}
+.mb-mobile .gallery-list .col-442{width: 50%;}
+
 .mb-desktop-large .gallery-list .col-432,
 .mb-desktop .gallery-list .col-432{width: 25%;}
 .mb-tablet .gallery-list .col-432{width: 33.3333%;}

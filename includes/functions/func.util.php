@@ -77,7 +77,7 @@ if(!function_exists('mbw_get_url')){
 		}
 		
 		foreach ( (array) $param_data as $key => $value ) {
-			if(!empty($value)) $get_params[] = $key."=".urlencode($value);
+			if(!empty($value)) $get_params[] = $key."=".rawurlencode($value);
 		}			
 		$result_param		= (implode( '&', $get_params ));
 

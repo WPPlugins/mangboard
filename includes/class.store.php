@@ -335,6 +335,7 @@ Class MStore
 				if(empty($sData["command"])) $sData["command"]		= "SELECT";
 				if(empty($sData["column"])) $sData["column"]				= "*";	
 				if(empty($sData["join"])) $sData["join"]						= "";
+				if(empty($sData["user_pid"])) $sData["user_pid"]			= "user_pid";
 				if(empty($sData["table"])){
 					$sData["table"]						= $mb_board_table_name;	
 					//기본 테이블에 user_pid가 없으면 join 쿼리를 사용하지 않도록 설정
@@ -354,7 +355,7 @@ Class MStore
 					$sData["column"]		= str_replace( " ", "", $sData["column"]);
 					$sData["column"]		= $join_query.str_replace( ",", ",".$join_query, $sData["column"]);
 
-					$add_query1		= "SELECT ".$sData["column"].$user_query." from ".$sData["table"]." b LEFT OUTER JOIN ".$mb_admin_tables["users"]." u ON b.user_pid=u.pid";
+					$add_query1		= "SELECT ".$sData["column"].$user_query." from ".$sData["table"]." b LEFT OUTER JOIN ".$mb_admin_tables["users"]." u ON b.".$sData["user_pid"]."=u.pid";
 				}else{
 					$add_query1		= "SELECT ".$sData["column"]." from ".$sData["table"];
 				}

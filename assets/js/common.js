@@ -327,7 +327,7 @@ function checkEnterKey(callback,param){
 	}
 }
 var openTarget;
-var openPid				= 0;
+var openPid				= "";
 var openColspan			= 0;
 var openColspanIndex	= 0;
 function openContents(obj, name, index){		
@@ -344,9 +344,9 @@ function openContents(obj, name, index){
 		//콘텐츠 데이타 불러오기		
 		if(typeof(name)==='undefined') name	= mb_options["board_name"];
 		var board_pid = jQuery(obj).attr("class").split("_").pop(); 
-		if(openPid!=board_pid){
+		if(openPid!=(name+board_pid)){
 			var data		= "board_name="+name+"&mode=list&board_action=content&board_pid="+board_pid;
-			openPid		= board_pid;
+			openPid		= name+board_pid;
 			sendDataRequest(mb_urls["template_api"], data, sendContentDataHandler);			
 		}	
 	}
@@ -360,7 +360,6 @@ function sendContentDataHandler(response, state){
 	if(response.state == "success"){
 		var content_html		= '<tr class="open_box">';
 		var colspan				= openTarget.find("td").length;
-		console.log(openColspanIndex);
 		if(openColspanIndex>0){
 			colspan		= colspan - openColspanIndex;
 			for(i=0;i<openColspanIndex;i++){

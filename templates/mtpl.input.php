@@ -25,8 +25,12 @@ if(!function_exists('mbw_get_input_template')){
 					$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));					
 					if($item_type=='file_image' && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
 						$mstore->add_board_file($file);
-						$file			= null;
-					}
+						$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));					
+						if($item_type=='file_image' && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
+							$mstore->add_board_file($file);
+							$file			= null;
+						}
+					}				
 
 					if(!empty($file)){
 						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="file_delete_pid[]" id="'.$data["item_id"].'" value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';

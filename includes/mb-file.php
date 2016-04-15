@@ -52,11 +52,11 @@ if(!empty($_REQUEST['path'])){
 
 			if($type=="download"){			
 				header("Content-type: application/unknown");
-				header("Content-Disposition: attachment; filename=".urlencode($file_name));	
+				header("Content-Disposition: attachment; filename=".rawurlencode($file_name));	
 				readfile(checkImagePath($file_path));
 			}else{
 				header("Content-type: image/".$file_ext);
-				header("Content-Disposition: inline; filename=".urlencode($file_name));			
+				header("Content-Disposition: inline; filename=".rawurlencode($file_name));			
 				header('Location: '. checkImagePath($file_path));
 			}
 		}

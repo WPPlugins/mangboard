@@ -63,7 +63,7 @@ if($mode=="html5"){
 		if(!empty($upload_data["path"])){
 			$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
 			$url .= "&bNewLine=true";
-			$url .= "&sFileName=".urlencode(urlencode($file_name));
+			$url .= "&sFileName=".rawurlencode(rawurlencode($file_name));
 			$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
 			header('Location: '. $url);
 		}				

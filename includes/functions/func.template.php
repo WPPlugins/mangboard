@@ -207,7 +207,9 @@ if(!function_exists('mbw_get_item_template')){
 				}else{
 					if($combo_data["match_type"]=="show") $style		.= "display:none;";
 				}				
-				$template_start	.= '<'.$parent_tag.' id="combo_'.$combo_data["item_name"].'" style="'.$style.'">'.mbw_create_template($mode, $data).'</'.$parent_tag.'>';
+				$template_start	.= '<'.$parent_tag.' id="combo_'.$combo_data["item_name"].'" style="'.$style.'">'.mbw_create_template($mode, $data);
+				if(!empty($combo_data["description"])) $template_start	.= '<span class="description">'.$combo_data["description"].'</span>';
+				$template_start	.= '</'.$parent_tag.'>';
 
 				return $template_start;
 			}else{

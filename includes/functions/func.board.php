@@ -99,7 +99,7 @@ if(!function_exists('mbw_get_image_url')){
 		if($type=="download"){
 			$param			= "?type=download&pid=".$data;
 		}else if($type!=""){
-			$param			= "?".$type."=".urlencode($data);
+			$param			= "?".$type."=".rawurlencode($data);
 		}
 		$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
 		if(has_filter('mf_board_image_url')) $image_url			= apply_filters("mf_board_image_url",$image_url, $type, $data);
@@ -137,7 +137,7 @@ if(!function_exists('mbw_set_params')){
 				}
 				
 				if(mbw_get_param("board_name")!="")
-					mbw_set_board_params();
+					mbw_set_board_params();					
 				else{
 					//쿠키 정보가 있으면 회원정보 세팅
 					if(mbw_validate_auth_cookie()){	
@@ -174,8 +174,7 @@ if(!function_exists('mbw_set_board_params')){
 			$mstore->set_board_name($board_name);
 			
 			if(!empty($board_name)){
-				mbw_init_options($board_name);
-				mbw_is_permission_level();	
+				mbw_init_options($board_name);				
 			}			
 			$mstore->set_result_data(array("mode"=>mbw_get_param("mode"),"board_action"=>mbw_get_param("board_action")));		
 		}
@@ -651,7 +650,7 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
 		$script		.= 'mb_urls["ajax_url"]				= "'.mbw_check_url(admin_url( 'admin-ajax.php' )).'";';
 		$script		.= 'mb_urls["home"]					= "'.mbw_check_url(MBW_SITE_URL).'";';
-		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
+		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
 		foreach($mb_api_urls as $key => $value){
 			$script		.= 'mb_urls["'.$key.'"]			= "'.$mb_api_urls[$key].'";';
@@ -728,10 +727,10 @@ if(!function_exists('mbw_get_move_script')){
 
 		$mstore->set_result_data(array("state"=>"error"));
 		if($type=="login"){			
-			$login_url		= mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
+			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			$move_script	= 'alert("'.__MM('MSG_REQUIRE_LOGIN')." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
 		}else if($type=="permission_login"){			
-			$login_url		= mbw_get_url(array('redirect_to'=>urlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
+			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			if(mbw_is_login()){
 				$move_script	= 'alert("'.__MM(MSG_PERMISSION_ERROR,__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back")';
 			}else{

@@ -100,8 +100,14 @@ function sendBoardWriteDataErrorHandler(e){
 <input type="hidden" name="editor_type" id="editor_type" value="<?php echo mbw_get_board_option("fn_editor_type");?>" />
 
 <?php
-$parent_pid				= mbw_get_param("parent_pid");
-$parent_user_pid		= mbw_get_param("parent_user_pid");
+if(mbw_get_param("board_action") == "modify"){
+	$parent_pid				= mbw_get_board_item("fn_parent_pid");
+	$parent_user_pid		= mbw_get_board_item("fn_parent_user_pid");
+}else{
+	$parent_pid				= mbw_get_param("parent_pid");
+	$parent_user_pid		= mbw_get_param("parent_user_pid");
+}
+
 if($parent_pid=="") $parent_pid		= 0;
 if($parent_user_pid=="") $parent_user_pid		= 0;
 ?>
@@ -161,7 +167,7 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 				echo '<span class="btn-box-left" style="float:left;">';
 				echo mbw_get_left_button("write");
 				if(mbw_get_param("board_action")!="write"){
-					echo mbw_get_btn_template(array("name"=>"Back","onclick"=>"window.history.back()","class"=>"btn btn-default btn-back"));
+					echo mbw_get_btn_template(array("name"=>"Back","onclick"=>"moveURL('back')","class"=>"btn btn-default btn-back"));				
 				}
 				if(intval(mbw_get_board_option("fn_list_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"List","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"list")),"class"=>"btn btn-default btn-list"));

@@ -103,9 +103,17 @@ if(!function_exists('mbw_get_model')){
 	}	
 }
 if(!function_exists('mbw_set_model')){
-	function mbw_set_model($key,$value,$device="desktop"){
+	function mbw_set_model($key,$value,$device=""){
 		global $mstore;
-		$mstore->set_model($key,$value,$device);
+
+		if(empty($device)){
+			$mstore->set_model($key,$value,"desktop");
+			$mstore->set_model($key,$value,"tablet");
+			$mstore->set_model($key,$value,"mobile");
+		}else{
+			$mstore->set_model($key,$value,$device);
+		}
+		
 	}	
 }
 if(!function_exists('mbw_set_models')){

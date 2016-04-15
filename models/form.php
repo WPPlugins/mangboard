@@ -43,7 +43,7 @@ $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
 {"field":"fn_user_name","name":"이름","width":"150px","mobile_width":"100px","login":"static","maxlength":"20","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"사용할 수 없는 이름입니다"},
 {"field":"fn_email","name":"이메일","width":"200px","mobile_width":"100px","required":"(*)","maxlength":"50","pattern":"email","pattern_error":"정상적인 이메일 주소가 아닙니다"},
-{"field":"fn_title","name":"제목","width":"100%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"사용할 수 없는 단어입니다"},
+{"field":"fn_title","name":"제목","width":"99%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"사용할 수 없는 단어입니다"},
 {"field":"fn_content","name":"내용","width":"100%","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"사용할 수 없는 단어입니다"},
 {"field":"fn_file1","name":"첨부파일","width":"160px","type":"file","class":"file"},
 {"tpl":"tag","tag_name":"table","type":"end"}

@@ -29,7 +29,7 @@ if(!function_exists('mbw_get_admin_template')){
 			}
 
 			if(!empty($board_use)) $board_use		='<span class="admin_board_use"> ('.$board_use.')</span>';
-			$template_start		= '<div><strong style="font-size:15px;">'.mbw_get_btn_template(array("name"=>mbw_get_board_item("fn_board_name2"),"type"=>"a","title"=>mbw_get_board_item("fn_board_name2")." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","href"=>"?page=mbw_board_options&board_name=".$data["value"],"class"=>"")).'</strong>'.$board_use.$board_rss;
+			$template_start		= '<div><strong style="font-size:15px;">'.mbw_get_btn_template(array("name"=>mbw_get_board_item("fn_board_name2"),"type"=>"a","title"=>mbw_get_board_item("fn_board_name2")." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","href"=>admin_url('admin.php')."?page=mbw_board_options&board_name=".$data["value"],"class"=>"")).'</strong>'.$board_use.$board_rss;
 
 			if(mbw_get_board_item("fn_description")!="") $template_start	.= '<div>'.mbw_get_board_item("fn_description").'</div>';
 			$template_start		.= '</div>';
@@ -117,11 +117,11 @@ if(!function_exists('mbw_get_admin_template')){
 			$template_start	.= mbw_get_btn_template(array("name"=>$data["name_btn"],"onclick"=>"sendBoardListData({'mode':'list','board_action':'multi_modify','category1':'".mbw_get_param("category1")."','board_pid':'".mbw_get_board_item("fn_pid")."'})","class"=>"btn btn-default"));
 			$template_start	.= '<input type="hidden" name="pid_array[]" value="'.mbw_get_board_item("fn_pid").'" />';
 		}else if($item_type=='admin_board_modify'){
-			if(mbw_get_board_item("fn_use_comment")=="1") $template_start	.= mbw_get_btn_template(array("name"=>__MW("W_COMMENT"),"href"=>"?page=mbw_board_options&board_name=".mbw_get_board_item("fn_board_name2")."&mode=comment","class"=>"btn btn-default margin-bottom-5"));
-			$template_start	.= mbw_get_btn_template(array("name"=>"Copy","href"=>"?page=mbw_board_options&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=write&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default margin-bottom-5"));
-			$template_start	.= mbw_get_btn_template(array("name"=>$data["name_btn"],"href"=>"?page=mbw_board_options&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=modify&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default"));
+			if(mbw_get_board_item("fn_use_comment")=="1") $template_start	.= mbw_get_btn_template(array("name"=>__MW("W_COMMENT"),"href"=>admin_url('admin.php')."?page=mbw_board_options&board_name=".mbw_get_board_item("fn_board_name2")."&mode=comment","class"=>"btn btn-default margin-bottom-5"));
+			$template_start	.= mbw_get_btn_template(array("name"=>"Copy","href"=>admin_url('admin.php')."?page=mbw_board_options&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=write&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default margin-bottom-5"));
+			$template_start	.= mbw_get_btn_template(array("name"=>$data["name_btn"],"href"=>admin_url('admin.php')."?page=mbw_board_options&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=modify&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default"));
 		}else if($item_type=='admin_user_modify'){
-			$template_start	.= mbw_get_btn_template(array("name"=>$data["name_btn"],"href"=>"?page=mbw_users&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=modify&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default"));
+			$template_start	.= mbw_get_btn_template(array("name"=>$data["name_btn"],"href"=>admin_url('admin.php')."?page=mbw_users&board_name=".mbw_get_param("board_name")."&category1=".mbw_get_param("category1")."&mode=write&board_action=modify&board_pid=".mbw_get_board_item("fn_pid"),"class"=>"btn btn-default"));
 		}else if($item_type=='admin_board_analytics'){
 			$template_start					= '<span style="font-size:11px;">';
 			$board_name					= mbw_get_board_item("fn_board_name2");
@@ -187,7 +187,7 @@ if(!function_exists('mbw_get_admin_template')){
 
 			if(!empty($board_name) && $board_name!="N"){
 				global $mb_table_prefix;
-				$link_url			= "admin.php?page=mbw_board_options&board_name=".str_replace($mb_table_prefix,"", mbw_get_board_item("fn_table_name"));
+				$link_url			= admin_url('admin.php')."?page=mbw_board_options&board_name=".str_replace($mb_table_prefix,"", mbw_get_board_item("fn_table_name"));
 				if(!empty($pid)) $link_url	.= "&mode=view&board_pid=".$pid;
 
 				$template_start	.= '<a href="'.$link_url.'">';
