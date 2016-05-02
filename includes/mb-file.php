@@ -28,19 +28,21 @@ function checkImagePath($path){
 }
 
 if(!empty($_REQUEST['path'])){
-	$path				= trim(strip_tags($_REQUEST['path']));	
+	$path				= $_REQUEST['path'];
+	if($type=="download") $path				= base64_decode($path);
+	$path				= trim(strip_tags($path));	
 	$path				= str_replace("..","",$path);
 	$path				= str_replace("\\","",$path);
 	$file_path		= "../../../uploads/mangboard/".$path;
 
 	if(is_file($file_path))
 	{
-		$file_name		= basename($path); 
+		$file_name		= basename($path);
 		$file_name		= str_replace("#","＃",$file_name);
 		$file_name		= str_replace("%","％",$file_name);
 		$file_ext			= strtolower(array_pop(explode('.',$file_name)));
 
-		if($type=="download"){			
+		if($type=="download"){
 			$check_ext		= $mb_board_upload_files;
 		}else{
 			$check_ext		= $mb_image_upload_files;
@@ -52,7 +54,11 @@ if(!empty($_REQUEST['path'])){
 
 			if($type=="download"){			
 				header("Content-type: application/unknown");
-				header("Content-Disposition: attachment; filename=".rawurlencode($file_name));	
+				if(strpos($_SERVER['HTTP_USER_AGENT'], "MSIE")>0){
+					header("Content-Disposition: attachment; filename=".rawurlencode($file_name));	
+				}else{
+					header("Content-Disposition: attachment; filename=".($file_name));
+				}
 				readfile(checkImagePath($file_path));
 			}else{
 				header("Content-type: image/".$file_ext);

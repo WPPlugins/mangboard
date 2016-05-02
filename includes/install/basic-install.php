@@ -5,9 +5,9 @@ register_activation_hook(MBW_PLUGIN_FILE, 'mbw_basic_install_plugin');
 function mbw_basic_install_plugin(){	
 	mbw_basic_install();	
 	if(!is_dir(MBW_UPLOAD_PATH)){
-		mkdir(MBW_UPLOAD_PATH, 0707, true);		
-	}
-	chmod(MBW_UPLOAD_PATH, 0707);
+		@mkdir(MBW_UPLOAD_PATH, 0707, true);		
+		@chmod(MBW_UPLOAD_PATH, 0707);
+	}	
 }
 
 

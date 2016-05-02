@@ -78,15 +78,17 @@ if(!function_exists('mbw_get_url')){
 		
 		foreach ( (array) $param_data as $key => $value ) {
 			if(!empty($value)) $get_params[] = $key."=".rawurlencode($value);
-		}			
+		}
 		$result_param		= (implode( '&', $get_params ));
-
 		if($url==""){
-			$result_url			= get_permalink();			
+			if(mbw_is_admin_page()){
+				$result_url			= admin_url('admin.php?page='.$_GET["page"]);
+			}else{
+				$result_url			= get_permalink();
+			}
 		}else{
 			$result_url			= $url;			
 		}
-
 		if(strpos($result_url, '?') === false)	$result_url		= $result_url."?";
 		else $result_url		= $result_url."&";
 		$result_url		= $result_url.$result_param;		
@@ -225,12 +227,15 @@ if(!function_exists('mbw_variable_type')){
 
 
 if(!function_exists('log_trace')){
-	function log_trace($message)
-	{
-		if(!is_dir(MBW_PLUGIN_PATH."log") || mbw_is_search_engine()) return;
-
+	function log_trace($message){		
+		if(mbw_is_search_engine()) return;
+		$log_path			= MBW_LOG_PATH;
+		if(!is_dir($log_path)){
+			@mkdir($log_path, 0707, true);
+			@chmod($log_path, 0707);
+		}
 		$filename	=  date('ymd',mbw_get_timestamp());
-		$file			=	@fopen(MBW_PLUGIN_PATH."log/log_".$filename.".txt","a+");
+		$file			=	@fopen($log_path."log_".$filename.".txt","a+");
 		//@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : "."URL: ".$_SERVER["PHP_SELF"].":".$_SERVER["REMOTE_ADDR"].":".$_SERVER['HTTP_USER_AGENT']."\n");		
 
 		if(is_array($message)){
@@ -266,7 +271,7 @@ if(!function_exists('log_trace')){
 			}
 		}	
 
-		@chmod(MBW_PLUGIN_PATH."log/log_".$filename.".txt",0707);
+		@chmod($log_path."log_".$filename.".txt",0707);
 		@fclose($file);
 	}
 }

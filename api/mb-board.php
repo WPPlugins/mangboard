@@ -274,6 +274,7 @@ if(mbw_get_param("board_action")=="modify"){
 		$file_data			= $mdb->get_row("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_pid"]."='".$file_pid."' limit 1",ARRAY_A);
 		if(!empty($file_data)){
 			$mdb->query($mdb->prepare("update ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_download_count"]."=".$mb_fields["files"]["fn_download_count"]."+1 where ".$mb_fields["files"]["fn_pid"]."=%d", $file_pid));
+			$file_data["file_path"]		= urlencode(base64_encode($file_data["file_path"]));
 			$mstore->set_result_data(array("data"=>$file_data));
 		}	
 	}

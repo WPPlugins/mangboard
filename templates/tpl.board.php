@@ -57,7 +57,7 @@ if(!function_exists('mbw_get_list_template')){
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span> | <span>'.mbw_get_board_item("fn_hit").'</span>';
 				}
 			}else if($data["type"]=='pid'){
-				if(intval(mbw_get_board_item("fn_is_notice"))==1) $data["value"]		= "<span class='notice notice-pid'>".__MW("W_NOTICE")."</span>";
+				if(intval(mbw_get_board_item("fn_is_notice"))==1) $data["value"]		= "<span class='mb-notice mb-notice-pid'>".__MW("W_NOTICE")."</span>";
 				$template_start	.= '<span>'.$data["value"].'</span>';
 			}else if($data["type"]=='list_check'){
 				$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
@@ -175,7 +175,7 @@ if(!function_exists('mbw_get_list_template')){
 					if(mbw_get_vars("device_type")=="mobile" && mbw_get_param("list_type")=="list")
 						$data["value"]		= "<span class='icon_notice'>[".__MW("W_NOTICE")."] </span>".$data["value"];
 
-					$data["value"]		= "<span class='notice notice-title'>".$data["value"]."</span>";
+					$data["value"]		= "<span class='mb-notice mb-notice-title'>".$data["value"]."</span>";
 				}
 
 				//댓글 개수 표시하기
@@ -358,7 +358,7 @@ if(!function_exists('mbw_get_view_template')){
 					$template_start	.= '<span>'.$data["value"].'</span>';
 				}else{
 					$item_template	= mbw_get_item_template("view",$data);
-					if(empty($item_template)) return;
+					if($item_template=="") return;
 					$template_start	.= $item_template;
 				}
 			}else{
@@ -460,7 +460,7 @@ if(!function_exists('mbw_get_write_template')){
 					}
 				}else{
 					$item_template	= mbw_get_item_template("write",$data);
-					if(empty($item_template)) return;
+					if($item_template=="") return;
 					$template_start	.= $item_template;
 				}
 			}

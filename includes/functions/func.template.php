@@ -377,15 +377,18 @@ if(!function_exists('mbw_is_display_item')){
 			}else if($check_data[0]=="equal"){
 				$field		= $data["field"];
 				if(!empty($check_data[3])) $field		= $check_data[3];
-				if(mbw_get_board_item($field,false)==$check_data[2]) $check_result			= true;
+				if(strpos(",".$check_data[2].",", ",".mbw_get_board_item($field,false).",")!==false) $check_result			= true;
 			}else if($check_data[0]=="not_equal"){
 				$field		= $data["field"];
 				if(!empty($check_data[3])) $field		= $check_data[3];
-				if(mbw_get_board_item($field,false)!=$check_data[2]) $check_result			= true;
+				if(strpos(",".$check_data[2].",", ",".mbw_get_board_item($field,false).",")===false) $check_result			= true;
 			}else if($check_data[0]=="not_login" && !mbw_is_login()){
 				$check_result			= true;
 			}
-			if($check_result)	$data["display"]		= $check_data[1];
+			if($check_result){
+				if($check_data[1]=="show" || $check_data[1]=="none" || $check_data[1]=="hide") $data["display"]		= $check_data[1];
+				else $data["type"]		= $check_data[1];
+			}
 		}
 		return $data;
 	}

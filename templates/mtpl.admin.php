@@ -39,10 +39,10 @@ if(!function_exists('mbw_get_admin_template')){
 			if($board_type=="admin"){			
 				$template_start	.= '<div>[mb_board name="'.$data["value"].'" style=""]</div>';
 			}else if($board_type=="board"){
-				$template_start	.= '<div>자료실: [mb_board name="'.$data["value"].'" style=""]</div>';
-				$template_start	.= '<div>갤러리: [mb_board name="'.$data["value"].'" list_type="gallery" style=""]</div>';
-				$template_start	.= '<div>캘린더: [mb_board name="'.$data["value"].'" list_type="calendar" style=""]</div>';
-				$template_start	.= '<div>최근 게시물: [mb_latest name="'.$data["value"].'" title="'.$data["value"].'" list_size="5" style=""] </div>';
+				$template_start	.= '<div>'.__MW("W_BOARD_DATA").': [mb_board name="'.$data["value"].'" style=""]</div>';
+				$template_start	.= '<div>'.__MW("W_BOARD_GALLERY").': [mb_board name="'.$data["value"].'" list_type="gallery" style=""]</div>';
+				$template_start	.= '<div>'.__MW("W_BOARD_CALENDAR").': [mb_board name="'.$data["value"].'" list_type="calendar" style=""]</div>';
+				$template_start	.= '<div>'.__MW("W_BOARD_LATESET").': [mb_latest name="'.$data["value"].'" title="'.$data["value"].'" list_size="5" style=""] </div>';
 			}else{
 				if($board_type=="link" || $board_type=="custom") $board_type		= "board";
 				$template_start	.= '<div>[mb_'.$board_type.' name="'.$data["value"].'" style=""]</div>';
@@ -101,14 +101,14 @@ if(!function_exists('mbw_get_admin_template')){
 			}else if($item_type=='admin_select_board_link'){
 				$table_list		= mbw_get_table_list("board");
 				if(empty($table_list)){
-					$data["data"]		= ",custom";
-					$data["label"]		= "연결안함,직접입력";
+					$data["data"]		= ',custom';
+					$data["label"]		= __MW("W_BOARD_LINK_NONE").','.__MW("W_BOARD_LINK_INPUT");
 				}else{
-					$data["data"]		= implode(",",$table_list);
+					$data["data"]		= implode(',',$table_list);
 					$data["label"]		= $data["data"];
 
-					$data["data"]		= ",".$data["data"].",custom";
-					$data["label"]		= "연결안함,".$data["label"].",직접입력";
+					$data["data"]		= ','.$data["data"].',custom';
+					$data["label"]		= __MW("W_BOARD_LINK_NONE").','.$data["label"].','.__MW("W_BOARD_LINK_INPUT");
 				}
 			}
 			$template_start	.= mbw_get_input_template("admin",$data);

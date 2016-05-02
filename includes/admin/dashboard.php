@@ -24,7 +24,7 @@ function mbw_dashboard_plugin_update($version){
 
 if(!empty($_GET["update_version"])){
 	if(!current_user_can('activate_plugins')){
-			echo '<script>alert("플러그인 업데이트 권한이 없습니다");moveURL("admin.php?page=mbw_dashboard");</script>';
+			echo '<script>alert("'.__MM('MSG_UPDATE_PERMISSION_ERROR').'");moveURL("admin.php?page=mbw_dashboard");</script>';
 	}else{
 		$update_version	= $_GET["update_version"];
 		$url					= wp_nonce_url(admin_url("/admin.php?page=mbw_dashboard&update_version=".$update_version), 'mangboard-'.$update_version);
@@ -59,7 +59,7 @@ if(!empty($rss)){
 ?>
 <script type="text/javascript">
 function mbw_update_confirm(){		
-	if(confirm("업데이트 전에 추가 및 수정된 파일에 대한 백업을 확인해 주세요. 업데이트를 진행 하시겠습니까?")){
+	if(confirm("<?php echo __MM('MSG_UPDATE_CONFIRM'); ?>")){
 		moveURL("admin.php?page=mbw_dashboard&update_version=<?php echo $latest_version; ?>");	
 	}	
 }
@@ -80,17 +80,17 @@ function mbw_update_confirm(){
 
 <?php if(!empty($dashboard_title)) echo "<div>".$dashboard_title."</div>"; ?>		
 <div id="wpbody" role="main" class="mb-dash">
-<div id="wpbody-content" aria-label="메인 컨텐트" tabindex="0" style="overflow: hidden;">
+<div id="wpbody-content" aria-label="Main Contents" tabindex="0" style="overflow: hidden;">
 
 	<div id="welcome-panel" class="welcome-panel">
 	<div class="welcome-panel-content">
 		
 		<div>
-			<div class="mb-dash-title">망보드 대시보드</div>
+			<div class="mb-dash-title"><?php echo __MW('W_MANGBOARD').' '.__MW('W_DASHBOARD');?></div>
 			<div style="float:left;width:300px;">
-				<div class="button"><a href="http://www.mangboard.com" target="_blank">홈페이지</a></div>
-				<div class="button"><a href="http://manual.mangboard.com" target="_blank">매뉴얼</a></div>
-				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank">커뮤니티</a></div>
+				<div class="button"><a href="http://www.mangboard.com" target="_blank"><?php echo __MW('W_HOMEPAGE'); ?></a></div>
+				<div class="button"><a href="http://manual.mangboard.com" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
+				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank"><?php echo __MW('W_COMMUNITY'); ?></a></div>
 			</div>
 			<div class="clear"></div>
 		</div>
@@ -99,14 +99,14 @@ function mbw_update_confirm(){
 		<p class="about-description"></p>
 		<div class="welcome-panel-column-container">
 			<div class="welcome-panel-column">
-				<div class="mb-dash-panel-title">미니 통계</div>
+				<div class="mb-dash-panel-title"><?php echo __MW('W_SUMMARY_STATISTICS'); ?></div>			
 				<div style="text-align:center;width:90%;">
 					<?php
 					$items		= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
 					if(count($items)==1) $items[]	= array("today_page_view"=>0,"today_write"=>0,"today_comment"=>0,"today_join"=>0,"today_upload"=>0,"today_visit"=>0,"total_visit"=>0,"today_reply"=>0);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="40%"><col style="width:30%"><col style="width:30%"></colgroup>';
-					echo '<thead><tr><th scope="col">구분</th><th scope="col">어제</th><th scope="col">오늘</th></tr></thead>';
+					echo '<thead><tr><th scope="col">'.__MW('W_TYPE').'</th><th scope="col">'.__MW('W_YESTERDAY').'</th><th scope="col">'.__MW('W_TODAY').'</th></tr></thead>';
 					echo '<tbody>';					
 					echo '<tr><td>페이지 뷰</td><td>'.$items[1]["today_page_view"].'</td><td>'.$items[0]["today_page_view"].'</td></tr>';
 					echo '<tr><td>게시물 수</td><td>'.(intval($items[1]["today_write"])+intval($items[1]["today_reply"])).'</td><td>'.(intval($items[0]["today_write"])+intval($items[0]["today_reply"])).'</td></tr>';
@@ -121,7 +121,7 @@ function mbw_update_confirm(){
 				<div style="padding:6px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column welcome-panel-last">
-				<div class="mb-dash-panel-title">최근 유입 URL<span style="font-size:12px;color:#999;"> (일주일)</span></div>
+				<div class="mb-dash-panel-title"><?php echo __MW('W_REFERER_LATESET'); ?><span style="font-size:12px;color:#999;"> (<?php echo __MW('W_ONE_WEEK'); ?>)</span></div>				
 				<div style="text-align:center;width:90%;">
 					<?php
 					$search_date		= date("Y-m-d H:i:s", (mbw_get_timestamp()-(60*60*24*7)));
@@ -129,7 +129,7 @@ function mbw_update_confirm(){
 					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="15%"><col style="width:65%"><col style="width:20%"></colgroup>';
-					echo '<thead><tr><th scope="col">순위</th><th scope="col">사이트 URL</th><th scope="col">횟수</th></tr></thead>';
+					echo '<thead><tr><th scope="col">'.__MW('W_RANK').'</th><th scope="col">URL</th><th scope="col">'.__MW('W_SESSION').'</th></tr></thead>';
 					echo '<tbody>';				
 					$rank		= 1;
 					foreach($url_items as $item){
@@ -142,17 +142,17 @@ function mbw_update_confirm(){
 				<div style="padding:6px 0px;"></div>
 			</div>
 			<div class="welcome-panel-column">
-				<div class="mb-dash-panel-title">망보드 현황</div>
+				<div class="mb-dash-panel-title"><?php echo __MW('W_MANGBOARD').' '.__MW('W_CURRENT_STATE');?></div>
 				<div style="text-align:center;width:90%;">
 					<?php					
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="38%"><col style="width:62%"></colgroup>';
-					echo '<thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>';
+					echo '<thead><tr><th scope="col">'.__MW('W_TYPE').'</th><th scope="col">'.__MW('W_VALUE').'</th></tr></thead>';
 					echo '<tbody>';				
 					
 					$update_button		= '';
 					if(version_compare($mb_version, $latest_version, '<'))
-						$update_button		= '=&gt;<div class="button"><a href="javascript:;" onclick="mbw_update_confirm();return false;">'.$latest_version.' 업데이트</a></div>';
+						$update_button		= '=&gt;<div class="button"><a href="javascript:;" onclick="mbw_update_confirm();return false;">'.$latest_version.' '.__MW('W_UPDATE').'</a></div>';
 					else $update_button		= '(DB:'.mbw_get_option("db_version").') ';
 					echo '<tr><td>망보드 버젼</td><td>'.$mb_version.' '.$update_button.'</td></tr>';
 					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (Max Upload:".ini_get("upload_max_filesize").')</td></tr>';
@@ -179,8 +179,8 @@ function mbw_update_confirm(){
 		<!-- 최근 글 리스트 -->
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
-			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
-			<div class="mb-dash-box-title  ui-sortable-handle"><span><?php echo "최근 글" ?></span></div>
+			<div class="handlediv" title=""><br></div>
+			<div class="mb-dash-box-title  ui-sortable-handle"><span><?php echo __MW('W_BOARD_LATESET'); ?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">
 					<ul>
@@ -225,8 +225,8 @@ function mbw_update_confirm(){
 		<!-- 최근 댓글 리스트 -->
 		<div id="postbox-container-<?php echo $index;?>" class="postbox-container">
 		<div id="box<?php echo $index;?>-sortables" class="meta-box-sortables ui-sortable"><div id="dashboard_primary" class="postbox ">
-			<div class="handlediv" title="토글하려면 클릭하세요"><br></div>
-			<div class="mb-dash-box-title ui-sortable-handle"><span><?php echo "최근 댓글" ?></span></div>
+			<div class="handlediv" title=""><br></div>
+			<div class="mb-dash-box-title ui-sortable-handle"><span><?php echo __MW('W_COMMENT_LATESET'); ?></span></div>
 			<div class="inside">				
 				<div class="rss-widget">
 					<ul>

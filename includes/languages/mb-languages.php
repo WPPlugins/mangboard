@@ -34,9 +34,9 @@ $mb_languages["MSG_DELETE_SELECT_EMPTY"]				= "삭제할 항목을 선택해 주
 $mb_languages["MSG_DELETE_CONFIRM"]						= "삭제하시겠습니까?";
 $mb_languages["MSG_PASSWD_INPUT"]							= "비밀번호를 입력해 주세요";
 
-$mb_languages["MSG_MULTI_DELETE_CONFIRM"]				= "개의 항목을 삭제하시겠습니까?";  //3개의 게시물을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
-$mb_languages["MSG_MULTI_MOVE_CONFIRM"]				= "개의 항목을 이동하시겠습니까?";  //3개의 게시물을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
-$mb_languages["MSG_MULTI_COPY_CONFIRM"]				= "개의 항목을 복사하시겠습니까?";  //3개의 게시물을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
+$mb_languages["MSG_MULTI_DELETE_CONFIRM"]				= "개의 항목을 삭제하시겠습니까?";  //3개의 항목을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
+$mb_languages["MSG_MULTI_MOVE_CONFIRM"]				= "개의 항목을 이동하시겠습니까?";  //3개의 항목을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
+$mb_languages["MSG_MULTI_COPY_CONFIRM"]				= "개의 항목을 복사하시겠습니까?";  //3개의 항목을... 앞에 숫자가 들어감 (숫자는 자바스크립트에서 정해짐)
 
 $mb_languages["MSG_LIST_ITEM_EMPTY"]						= "등록된 게시물이 없습니다";
 $mb_languages["MSG_ITEM_NOT_EXIST"]							= "삭제되었거나 존재하지 않는 내용입니다";
@@ -50,12 +50,22 @@ $mb_languages["MSG_REQUIRE_LOGIN"]							= "로그인이 필요한 기능입니�
 $mb_languages["MSG_MOVE_LOGIN"]								= "로그인 페이지로 이동합니다";
 $mb_languages["MSG_MOVE_PREV"]								= "이전 페이지로 이동합니다";
 $mb_languages["MSG_SEND_WRITE_SUCCESS"]				= "정상적으로 등록되었습니다";
-
+$mb_languages["MSG_SEND_MAIL_SUCCESS"]					= "메일이 발송되었습니다";
 
 $mb_languages["MSG_SECRET"]										= "비밀글입니다";
 $mb_languages["MSG_SECRET_PASSWD_INPUT"]				= "비밀글입니다<br>비밀번호를 입력해 주세요";
 
+$mb_languages["MSG_EMAIL_FILTER_ERROR"]					= "정상적인 이메일 주소가 아닙니다";
+$mb_languages["MSG_NAME_FILTER_ERROR"]					= "사용할 수 없는 이름입니다";
+$mb_languages["MSG_WORD_FILTER_ERROR"]					= "사용할 수 없는 단어입니다";
+$mb_languages["MSG_CAPTCHA_INPUT"]						= "<br>(자동등록방지 숫자를 입력해 주세요)";
+$mb_languages["MSG_TAG_INPUT"]								= "<br>(태그는 쉼표로 구분해서 입력해 주세요)";
+
+$mb_languages["MSG_UPDATE_PERMISSION_ERROR"]		= "업데이트 권한이 없습니다";
+$mb_languages["MSG_UPDATE_CONFIRM"]						= "업데이트 전에 추가 및 수정된 파일에 대한 백업을 확인해 주세요. 업데이트를 진행 하시겠습니까?";
+
 $mb_languages["MSG_SELECTBOX"]								= "전체";
+
 
 
 //WORD
@@ -72,6 +82,12 @@ $mb_languages["W_YEAR"]					= "년";
 $mb_languages["W_MONTH"]				= "월";
 
 
+$mb_languages["W_MANGBOARD"]		= "망보드";
+$mb_languages["W_HOMEPAGE"]			= "홈페이지";
+$mb_languages["W_MANUAL"]				= "매뉴얼";
+$mb_languages["W_COMMUNITY"]			= "커뮤니티";
+
+
 $mb_languages["W_PID"]						= "번호";
 $mb_languages["W_HIT"]						= "조회";
 $mb_languages["W_DATE"]					= "날짜";
@@ -80,11 +96,24 @@ $mb_languages["W_IMAGE"]					= "이미지";
 $mb_languages["W_TITLE"]					= "제목";
 $mb_languages["W_USER_NAME"]			= "작성자";
 $mb_languages["W_CONTENT"]				= "내용";
-$mb_languages["W_FILE"]						= "파일";
 $mb_languages["W_TAG"]						= "태그";
 $mb_languages["W_LEVEL"]					= "레벨";
 $mb_languages["W_POINT"]					= "포인트";
 $mb_languages["W_GROUP"]					= "그룹";
+$mb_languages["W_MEMO"]					= "메모";
+$mb_languages["W_FILE"]						= "파일";
+$mb_languages["W_BOARD_FILE"]			= "첨부파일";
+$mb_languages["W_DOWNLOAD"]			= "다운로드";
+$mb_languages["W_UPDATE"]				= "업데이트";
+$mb_languages["W_RANK"]					= "순위";
+$mb_languages["W_COUNT"]					= "개수";
+$mb_languages["W_TYPE"]					= "구분";
+$mb_languages["W_VALUE"]					= "내용";
+$mb_languages["W_SITE"]						= "사이트";
+$mb_languages["W_VERSION"]				= "버젼";
+$mb_languages["W_SESSION"]				= "세션";
+$mb_languages["W_ICON"]					= "아이콘";
+$mb_languages["W_TEST"]						= "테스트";
 
 $mb_languages["W_PREV"]					= "이전";
 $mb_languages["W_NEXT"]					= "다음";
@@ -101,12 +130,21 @@ $mb_languages["W_MOVE"]						= "이동";
 $mb_languages["W_COPY"]						= "복사";
 $mb_languages["W_ACCESS"]					= "접근";
 
-
-
+$mb_languages["W_DASHBOARD"]						= "대시보드";
 $mb_languages["W_BOARD"]								= "게시판";
 $mb_languages["W_BOARD_INSERT"]					= "게시판 추가";
-$mb_languages["W_BOARD_LATESET"]				= "최근 게시물";
 $mb_languages["W_BOARD_ITEM"]						= "게시물";
+
+$mb_languages["W_BOARD_DATA"]					= "자료실";
+$mb_languages["W_BOARD_GALLERY"]				= "갤러리";
+$mb_languages["W_BOARD_CALENDAR"]			= "캘린더";
+$mb_languages["W_BOARD_WEBZINE"]				= "웹진";
+$mb_languages["W_BOARD_LATESET"]				= "최근 게시물";
+$mb_languages["W_COMMENT_LATESET"]			= "최근 댓글";
+$mb_languages["W_REFERER_LATESET"]				= "최근 유입 URL";
+$mb_languages["W_SUMMARY_STATISTICS"]		= "미니 통계";
+$mb_languages["W_CURRENT_STATE"]					= "현황";
+
 $mb_languages["W_COMMENT"]						= "댓글";
 $mb_languages["W_CATEGORY"]						= "카테고리";
 $mb_languages["W_BOARD_FILE"]						= "첨부파일";
@@ -118,22 +156,26 @@ $mb_languages["W_COMMENT_VOTE_BAD"]		= "댓글 비추천";
 $mb_languages["W_START_DATE"]						= "시작일";
 $mb_languages["W_END_DATE"]						= "종료일";
 
+$mb_languages["W_BOARD_LINK_NONE"]			= "연결안함";
+$mb_languages["W_BOARD_LINK_INPUT"]			= "직접입력";
 
 
-$mb_languages["W_LOGIN"]					= "로그인";
-$mb_languages["W_LOGOUT"]				= "로그아웃";
-$mb_languages["W_AUTO_LOGIN"]			= "자동로그인";
-$mb_languages["W_USER"]					= "회원";
-$mb_languages["W_USER_INFO"]			= "회원 정보";
-$mb_languages["W_USER_JOIN"]			= "회원 가입";
-$mb_languages["W_USER_INSERT"]			= "회원 등록";
-$mb_languages["W_USER_LEVEL"]			= "회원 레벨";
-$mb_languages["W_USER_MODIFY"]		= "수정하기";
-$mb_languages["W_PASSWORD_LOST"]	= "비밀번호 찾기";
-$mb_languages["W_KCAPTCHA"]			= "자동등록방지";
 
-$mb_languages["W_CURRENCY"]			= "원";
-$mb_languages["W_NUMBER_SUFFIX"]	= "개";
+$mb_languages["W_LOGIN"]						= "로그인";
+$mb_languages["W_LOGOUT"]					= "로그아웃";
+$mb_languages["W_AUTO_LOGIN"]				= "자동로그인";
+$mb_languages["W_USER"]						= "회원";
+$mb_languages["W_USER_INFO"]				= "회원 정보";
+$mb_languages["W_USER_JOIN"]				= "회원 가입";
+$mb_languages["W_USER_INSERT"]				= "회원 등록";
+$mb_languages["W_USER_LEVEL"]				= "회원 레벨";
+$mb_languages["W_USER_MODIFY"]			= "수정하기";
+$mb_languages["W_PASSWORD_LOST"]		= "비밀번호 찾기";
+$mb_languages["W_KCAPTCHA"]				= "자동등록방지";
+$mb_languages["W_CAPTCHA"]					= "자동등록방지";
+
+$mb_languages["W_CURRENCY"]				= "원";
+$mb_languages["W_NUMBER_SUFFIX"]		= "개";
 
 $mb_languages["W_TODAY"]						= "오늘";
 $mb_languages["W_YESTERDAY"]				= "어제";
@@ -141,6 +183,9 @@ $mb_languages["W_ONE_WEEK"]				= "1주일";
 $mb_languages["W_ONE_MONTH"]				= "1개월";
 $mb_languages["W_THIS_MONTH"]			= "이번달";
 $mb_languages["W_LAST_MONTH"]			= "지난달";
+
+
+
 
 
 //ADMIN MENU

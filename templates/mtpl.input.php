@@ -116,8 +116,9 @@ if(!function_exists('mbw_get_input_template')){
 				$template_start	= '<span>'.$data["value"].'</span><input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="hidden" />';
 			}else{
 				$add_attribute		= "";
-				if($item_type=='text_readonly')
-					$add_attribute		= $add_attribute." readonly";				
+				if($item_type=='text_readonly') $add_attribute		= $add_attribute." readonly";				
+				else if($item_type=='text_calendar') wp_enqueue_style('jquery-ui-css');
+
 				if(!empty($data["maxlength"])) 
 					$add_attribute	= $add_attribute.' maxlength="'.intval($data["maxlength"]).'"';
 

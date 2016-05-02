@@ -50,7 +50,8 @@ if(!function_exists('mbw_head_meta')){
 
 				if(empty($title)) $title				= get_the_title();
 				if(empty($description)) $description	= $site_name;
-				$image_path	= get_the_post_thumbnail($post->ID,'thumbnail');
+				$large_image_url = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'large' );
+				if(!empty($large_image_url[0])) $image_path		= $large_image_url[0];
 				$author			= get_the_author_meta('display_name', $post->post_author);
 			}
 
@@ -58,6 +59,7 @@ if(!function_exists('mbw_head_meta')){
 			$title				= trim(str_replace("&nbsp;", " ", $title));
 			$description	= str_replace(array("\r\n","\n","&nbsp;"), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
 			$description	= trim(str_replace("\"", "'", $description));
+			$image_path	= trim(str_replace("\"", "'", $image_path));
 
 			if(function_exists('mb_substr')) $description	= mb_substr($description, 0, 100, mbw_get_option("encoding"));
 			else $description	= substr($description, 0, 100);

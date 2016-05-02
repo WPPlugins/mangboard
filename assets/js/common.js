@@ -195,7 +195,7 @@ function sendBoardFileDataHandler(response, state)
 {
 	if(response.state == "success"){
 		if(typeof(response.data)!=='undefined' && typeof(response.data.file_path)!=='undefined')
-			moveURL(mb_urls["file"],"path="+response.data.file_path+"&type=download",false);
+			moveURL(mb_urls["file"],"path="+encodeURIComponent(response.data.file_path)+"&type=download",false);
 	}else{
 		showAlertPopup(response);
 	}

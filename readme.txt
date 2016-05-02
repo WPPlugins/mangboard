@@ -3,8 +3,8 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
-Tested up to: 4.5
-Stable tag: 1.2.9
+Tested up to: 4.5.1
+Stable tag: 1.3.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.3.0 =
+* 파일이름에 특수기호 사용된 파일 다운로드 버그 수정(base64 인코딩 방식으로 수정)
+* 일부 환경에서 "게시판 추가" 버튼 클릭시 다른 페이지로 이동되는 버그 수정
+* 템플릿 확장 기능 수정
 
 = 1.2.9 =
 * 글작성시 필수 입력 체크 안하는 버그 수정
