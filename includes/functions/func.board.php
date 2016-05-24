@@ -174,7 +174,7 @@ if(!function_exists('mbw_set_board_params')){
 			$mstore->set_board_name($board_name);
 			
 			if(!empty($board_name)){
-				mbw_init_options($board_name);				
+				mbw_init_options($board_name);
 			}			
 			$mstore->set_result_data(array("mode"=>mbw_get_param("mode"),"board_action"=>mbw_get_param("board_action")));		
 		}
@@ -598,7 +598,14 @@ if(!function_exists('mbw_object_vars')){
 		return $data;
 	}
 }
-
+if(!function_exists('mbw_load_editor_plugin')){
+	function mbw_load_editor_plugin($type=""){
+		$editor_type		= mbw_get_board_option("fn_editor_type");
+		if(!empty($type)) $editor_type		= $type;
+		$editor_type			= strtoupper($editor_type);
+		if(has_action('mbw_load_editor_'.$editor_type)) do_action('mbw_load_editor_'.$editor_type);
+	}
+}
 if(!function_exists('mbw_init_javascript')){
 	function mbw_init_javascript(){
 		global $wp_scripts;

@@ -47,7 +47,8 @@
 .board-list table.table-list td.text-left {padding-left:5px !important;}
 .board-list table.table-list td.text-right {padding-right:5px !important;}
 .board-list table.table-list td .cmt-count {font-size:10px;color:#AAA;}
-.board-list table.table-list .open_box td{text-align:left;padding:10px 10px 10px 50px !important;}
+.board-list table.table-list .mb-open-box td{padding:0px !important;}
+.board-list table.table-list .mb-open-box .mb-open-content{text-align:left;padding:10px 10px 10px 30px !important;}
 .board-list table.table-list .category1-text{color:#999;}
 .board-list table.table-list td .notice,
 .board-list table.table-list td .mb-notice {font-weight:bold;color:#777;}
@@ -105,7 +106,10 @@
 .board-list table.table-list td.webzine-item-box .webzine-item-title {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding-top:1px;font-weight:bold !important;}
 .board-list table.table-list td.webzine-item-box .webzine-item-content {line-height:20px;min-height:30px;}
 
-    
+/* faq list style*/
+.board-list .faq-q {font-weight:bold;font-size:15px;color:#3A859B;}
+
+   
 
 /* list style end */
 
@@ -162,8 +166,8 @@
 
 
 /* tab button style start */
-.mb-board .tab-menu-off{display:inline-block;min-width:80px;min-height:28px;padding-top:3px;border:solid 1px #dbdbdb;text-align:center !important;}
-.mb-board .tab-menu-on{display:inline-block;min-width:80px;min-height:28px;padding-top:3px;border:solid 1px #dbdbdb;text-align:center !important;background-color:#888 !important;color:#FFF !important;}
+.mb-board .tab-menu-off{display:inline-block;min-width:50px;min-height:28px;padding:1px 11px 0;border:solid 1px #dbdbdb;text-align:center !important;}
+.mb-board .tab-menu-on{display:inline-block;min-width:50px;min-height:28px;padding:1px 11px 0;border:solid 1px #dbdbdb;text-align:center !important;background-color:#888 !important;color:#FFF !important;}
 .mb-board button.tab-menu-on:hover{background-color:#888 !important;}
 .mb-board .tab-menu-on span{color:#FFF !important;}
 /* tab button style end */
@@ -242,8 +246,8 @@ btn-write,btn-modify,btn-reply,btn-delete,btn-list,btn-ok,btn-cancel,btn-cmt,btn
 /* desktop style start */
 .mb-desktop-large .mb-style1 .calendar-list td .cmt,
 .mb-desktop .mb-style1 .calendar-list td .cmt {padding-left:2px;font-size:10px;}
-.mb-desktop-large .info_group>span,
-.mb-desktop .info_group>span{display:inline-block;margin-right:12px !important;font-size:12px !important;color:#999}
+.mb-desktop-large .info-group>span,
+.mb-desktop .info-group>span{display:inline-block;margin-right:12px !important;font-size:12px !important;color:#999}
 .mb-desktop-large .list-head,
 .mb-desktop .list-head{min-height:38px;}
 .mb-desktop-large .category,
@@ -257,19 +261,19 @@ btn-write,btn-modify,btn-reply,btn-delete,btn-list,btn-ok,btn-cancel,btn-cmt,btn
 
 /* mobile style start*/
 .mb-mobile .list-title{padding:8px 5px 6px 10px !important;position:relative;font-size:16px !important;}
-.mb-mobile .info_group>span{display:inline-block;margin-right:12px !important;font-size:13px !important;color:#999}
+.mb-mobile .info-group>span{display:inline-block;margin-right:12px !important;font-size:13px !important;color:#999}
 .mb-mobile .cmt-count{font-size:14px !important;color:#999 !important;}
 .mb-mobile .category{text-align:center;padding-bottom:10px;}
 .mb-mobile .category select{width:100% !important;margin-bottom:8px !important}
 .mb-mobile .list-search{text-align:right;padding-bottom:8px !important}
-.mb-mobile table.table-list tr.open_box td{text-align:left;padding-left:10px !important;}
+.mb-mobile table.table-list tr.mb-open-box td{text-align:left;padding-left:10px !important;}
 /* mobile style end */
 
 
 /* tablet style start */
 .mb-tablet .mb-style1 .calendar-list td .cmt {padding-left:2px;font-size:10px;}
 .mb-tablet .list-head{height:38px;}
-.mb-tablet .info_group>span{display:inline-block;margin-right:12px !important;font-size:12px !important;color:#999}
+.mb-tablet .info-group>span{display:inline-block;margin-right:12px !important;font-size:12px !important;color:#999}
 .mb-tablet .category{float:left;overflow:hidden;padding-bottom:8px;}
 .mb-tablet .category select{margin-right:5px;}
 .mb-tablet .list-search{float:right;overflow:hidden;padding-bottom:8px !important}

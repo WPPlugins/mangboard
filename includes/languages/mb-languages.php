@@ -105,6 +105,7 @@ $mb_languages["W_FILE"]						= "파일";
 $mb_languages["W_BOARD_FILE"]			= "첨부파일";
 $mb_languages["W_DOWNLOAD"]			= "다운로드";
 $mb_languages["W_UPDATE"]				= "업데이트";
+$mb_languages["W_ADDRESS"]				= "주소";
 $mb_languages["W_RANK"]					= "순위";
 $mb_languages["W_COUNT"]					= "개수";
 $mb_languages["W_TYPE"]					= "구분";

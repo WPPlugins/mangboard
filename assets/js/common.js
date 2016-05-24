@@ -333,12 +333,14 @@ var openColspanIndex	= 0;
 function openContents(obj, name, index){		
 	if(typeof(index)!=='undefined') openColspanIndex	= index;
 
-	openTarget		= jQuery(obj).parents("tr");	
-	if(openTarget.next().attr("class")=="open_box"){
+	openTarget		= jQuery(obj).closest("tr");	
+	if(openTarget.next().attr("class")=="mb-open-box"){
 		if(openTarget.next().css("display")=="none"){
-			openTarget.next().show();
-		}else{
-			openTarget.next().hide();
+			openTarget.next().fadeIn('slow');
+			openTarget.next().find(".mb-open-slide").slideDown("300");
+		}else{			
+			openTarget.next().fadeOut('slow');
+			openTarget.next().find(".mb-open-slide").slideUp("300",function(){openTarget.next().hide();});
 		}
 	}else{
 		//콘텐츠 데이타 불러오기		
@@ -358,7 +360,7 @@ function isJsonType(data){
 }
 function sendContentDataHandler(response, state){		
 	if(response.state == "success"){
-		var content_html		= '<tr class="open_box">';
+		var content_html		= '<tr class="mb-open-box">';
 		var colspan				= openTarget.find("td").length;
 		if(openColspanIndex>0){
 			colspan		= colspan - openColspanIndex;
@@ -366,8 +368,11 @@ function sendContentDataHandler(response, state){
 				content_html		= content_html+'<td></td>';
 			}
 		}
-		content_html		= content_html+'<td colspan="'+colspan+'">'+response.data+'</td></tr>';
+		content_html		= content_html+'<td colspan="'+colspan+'"><div class="mb-open-slide" style="display:none"><div class="mb-open-content">'+response.data+'</div></div></td></tr>';
 		openTarget.after(content_html);		
+		openTarget.next().hide();
+		openTarget.next().fadeIn('slow');
+		openTarget.next().find(".mb-open-slide").slideDown("300");
 	}else{
 		showAlertPopup(response);
 	}

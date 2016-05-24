@@ -131,22 +131,24 @@ if(!function_exists('mbw_get_admin_template')){
 
 			$board_type		= mbw_get_board_item("fn_board_type");
 
-			if($mstore->table_exists($board_table_name)){
-				$board_count					= $mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$board_table_name)));	
-				$template_start					= $template_start.__MW("W_BOARD_ITEM").': '.$board_count;
-				if($board_type!="admin" && $board_type!="custom"){
-					
-					$today_board_count			= intval($mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$board_table_name),array(array("field"=>"fn_reg_date", "value"=>mbw_get_current_date(), "sign"=>">=")))));	
-					$template_start					= $template_start.'('.$today_board_count.")";
+			if(mbw_get_board_item("fn_table_link")==""){
+				if($mstore->table_exists($board_table_name)){
+					$board_count					= $mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$board_table_name)));	
+					$template_start					= $template_start.__MW("W_BOARD_ITEM").': '.$board_count;
+					if($board_type!="admin" && $board_type!="custom"){
+						
+						$today_board_count			= intval($mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$board_table_name),array(array("field"=>"fn_reg_date", "value"=>mbw_get_current_date(), "sign"=>">=")))));	
+						$template_start					= $template_start.'('.$today_board_count.")";
+					}
 				}
-			}
-			if(mbw_get_board_item("fn_use_comment")=="1" && $mstore->table_exists($comment_table_name) ){
-				$comment_count			= $mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$comment_table_name)));	
-				$template_start				= $template_start.'<br>'.__MW("W_COMMENT").': '.$comment_count;
+				if(mbw_get_board_item("fn_use_comment")=="1" && $mstore->table_exists($comment_table_name) ){
+					$comment_count			= $mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$comment_table_name)));	
+					$template_start				= $template_start.'<br>'.__MW("W_COMMENT").': '.$comment_count;
 
-				if($board_type!="admin" && $board_type!="custom"){
-					$today_comment_count	= intval($mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$comment_table_name),array(array("field"=>"fn_reg_date", "value"=>mbw_get_current_date(), "sign"=>">=")))));	
-					$template_start					= $template_start.'('.$today_comment_count.")";
+					if($board_type!="admin" && $board_type!="custom"){
+						$today_comment_count	= intval($mdb->get_var($mstore->get_add_query(array("column"=>"count(*)","table"=>$comment_table_name),array(array("field"=>"fn_reg_date", "value"=>mbw_get_current_date(), "sign"=>">=")))));	
+						$template_start					= $template_start.'('.$today_comment_count.")";
+					}
 				}
 			}
 			$template_start	.= '</span>';

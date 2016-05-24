@@ -63,8 +63,9 @@ if(!function_exists('mbw_get_list_template')){
 				$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
 
 			}else if($data["type"]=='hidden_pid'){
-				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.$data["item_name"].'_array[]" value="'.$data["value"].'" />';
-
+				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.$data["item_name"].'_array[]" value="'.$data["value"].'" />';				
+			}else if($data["type"]=='title_q_icon'){
+				$template_start	.= '<span class="faq-q">&nbsp;Q</span>';
 			}else if($data["type"]=='title_faq'){
 				$add_comment		= "";
 				$add_icon				= "";
@@ -149,7 +150,7 @@ if(!function_exists('mbw_get_list_template')){
 				}
 
 				$template_start	.= mbw_htmlspecialchars($webzine_content);
-				$template_start	.= '</div></a><div class="webzine-item-info"><span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
+				$template_start	.= '</div></a><div class="webzine-item-info"><span class="info-group"><span class="info-name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info-name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
 				$template_start	.= '</div>';			
 
 			}else if(strpos($data["type"],'title')===0){
@@ -259,7 +260,7 @@ if(!function_exists('mbw_get_list_template')){
 						}
 			
 						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span><br>';
-						$template_start	.= '<span class="info_group"><span class="info_name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info_name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
+						$template_start	.= '<span class="info-group"><span class="info-name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info-name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
 						$template_start	.= '</div></a>';
 
 						//$template_start	.= '<div class="cmt-box"><a href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'" title="comment">'.$add_comment.'</a></div>';

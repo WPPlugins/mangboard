@@ -92,7 +92,7 @@ if(!function_exists('mbw_get_input_template')){
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";
-						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";margin:0 auto;background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
 					}
 				}
 			}else{

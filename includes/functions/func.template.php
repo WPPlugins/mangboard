@@ -420,6 +420,8 @@ if(!function_exists('mbw_get_list_setup_data')){
 				if(!isset($data["field"])) $data["field"] = "";
 				if(!isset($data["name"])) $data["name"] = "";
 
+				if(!empty($data["name"]))	$data["name"]		= __MW($data["name"]);
+
 				if(!empty($data[mbw_get_vars("device_type")."_width"])) $data["width"]		= $data[mbw_get_vars("device_type")."_width"];
 				else if(!isset($data["width"])) $data["width"] = "50px";
 						

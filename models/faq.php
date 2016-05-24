@@ -7,8 +7,16 @@ $desktop_model['version']		= "1.0.0";
 // Board Model
 $desktop_model['list']		= '
 {"type":"list_check","width":"20px","level":"10","class":"list_check"},
-{"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile"},
+{"name":"Q","width":"24px","type":"title_q_icon"},
 {"field":"fn_title","name":"제목","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","onclick":"openContents(this)"},
+{"field":"fn_content","name":"내용","type":"search"},
+{"field":"fn_tag","name":"태그","type":"search"}
+';
+
+$desktop_model['list_admin']		= '
+{"type":"list_check","width":"20px","level":"10","class":"list_check"},
+{"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile"},
+{"field":"fn_title","name":"제목","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_tag","name":"태그","type":"search"}
 ';
@@ -47,8 +55,8 @@ $desktop_model['write']		= '
 {"field":"fn_title","name":"제목","width":"99%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"사용할 수 없는 단어입니다"},
 {"field":"fn_content","name":"내용","width":"100%","height":"360px","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"사용할 수 없는 단어입니다"},
 {"field":"fn_tag","name":"태그","width":"99%","class":"tag","description":"<br>(태그는 쉼표로 구분해서 입력해 주세요)"},
-{"field":"fn_file1","name":"파일1","width":"160px","type":"file","class":"file"},
-{"field":"fn_file2","name":"파일2","width":"160px","type":"file","class":"file"},
+{"field":"fn_file1","name":"파일1","width":"300px","type":"file","class":"file"},
+{"field":"fn_file2","name":"파일2","width":"300px","type":"file","class":"file"},
 {"type":"kcaptcha_img","name":"자동등록방지","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(자동등록방지 숫자를 입력해 주세요)"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';

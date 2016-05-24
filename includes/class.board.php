@@ -17,8 +17,10 @@ class MangBoard
 		$mb_user_level		= mbw_get_user("fn_user_level");
 
 		if(mbw_get_param("mode")==""){
-			if(!empty($args['mode'])) mbw_set_param("mode", $args['mode']);
-			else mbw_set_param("mode", "list");
+			if(!empty($args['mode'])){
+				mbw_set_param("mode", $args['mode']);
+				if($args['mode']=="write") mbw_load_editor_plugin();
+			}else mbw_set_param("mode", "list");
 			if(!empty($args['board_action'])) mbw_set_param("board_action", $args['board_action']);
 			else if(!empty($args['action'])) mbw_set_param("board_action", $args['action']);
 			if(!empty($args['board_pid'])) mbw_set_param("board_pid", $args['board_pid']);			

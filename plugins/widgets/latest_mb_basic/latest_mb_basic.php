@@ -15,15 +15,18 @@ Author URI: http://www.hometory.com
 	예) add_shortcode("mb_latest_blue", 'mbw_create_latest_mb_basic');
 2. 현재 파일에 있는 "latest_mb_basic" 키워드를 전부 수정합니다 (폴더이름 포함)
     예) latest_mb_blue (latest_아이디_스킨특징)
-3. "mb-latest" CSS 클래스를 찾아 수정합니다 (css/style.css 파일에 있는 CSS 클래스도 동일하게 수정합니다)
+3. "latest-basic" CSS 클래스를 찾아 수정합니다 (css/style.css 파일에 있는 CSS 클래스도 동일하게 수정합니다)
 
 == 새로 추가된 최근 게시물 위젯 숏코드 사용예 ==
-[mb_latest_blue name="board2" title="board2" list_size="5" style="width:300px"]
+   수정전 : 
+   [mb_latest name="board1" title="최근 게시물" list_size="5" style="width:300px"]
+   [mb_latest name="board1" title="최근 게시물" list_size="5" style="width:300px" maxlength="20" search_field="user_name" search_text="시그망" category1="여행" list_head="true"]
+   수정후 : 
+   [mb_latest_blue name="board1" title="최근 게시물" list_size="5" style="width:300px"]
 */
 
 //최근 게시물 Shortcode 등록
 add_shortcode("mb_latest", 'mbw_create_latest_mb_basic');
-
 if(!function_exists('mbw_create_latest_mb_basic')){
 	function mbw_create_latest_mb_basic($args){
 		if(!empty($args['echo'])){
@@ -42,7 +45,9 @@ if(!function_exists('mbw_latest_mb_basic_css')){
 if(!function_exists('mbw_get_latest_mb_basic')){
 	function mbw_get_latest_mb_basic($mode,$data){		
 		global $mdb,$mstore,$mb_admin_tables,$mb_fields;
-		$title_max_length		= 50;
+		$title_max_length		= 20;
+		if(!empty($data['maxlength'])) $title_max_length		= $data['maxlength'];
+		else if($mode=="shortcode") $title_max_length		= 40;
 		
 		if(empty($data['name'])) return;
 		else $name			= str_replace('"','',$data['name']);
@@ -54,12 +59,25 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 		if(empty($data['title'])) $title			= "";
         else $title			= $data['title'];
 
+		if(empty($data['search_field'])) $search_field			= "";
+        else $search_field			= $data['search_field'];
+		if(!isset($data['search_text'])) $search_text			= "";
+        else $search_text			= $data['search_text'];
 		if(empty($data['category1'])) $category1			= "";
         else $category1			= $data['category1'];
+		if(empty($data['category2'])) $category2			= "";
+        else $category2			= $data['category2'];
+		if(empty($data['category3'])) $category3			= "";
+        else $category3			= $data['category3'];
+		if(empty($data['class'])) $div_class			= "";
+        else $div_class			= ' '.$data['class'];
 		if(empty($data['style'])) $div_style			= "";
         else $div_style			= " style='".str_replace("'",'"',$data['style'])."'";
 
-		$board_field			= $mstore->get_board_select_fields(array("fn_pid","fn_title","fn_category1"),$name);
+		//필요한 게시판 필드 이름 가져오기
+		$select_field			= array("fn_pid","fn_title","fn_category1","fn_category2","fn_category3","fn_image_path","fn_reg_date");
+		if(!empty($search_field) && $search_text!="") $select_field[]			= $search_field;
+		$board_field			= $mstore->get_board_select_fields($select_field,$name);
 
 		$latest_permalink		= get_permalink($post_id);
 		if(strpos($latest_permalink, '?') === false)	$latest_permalink		= $latest_permalink."?";
@@ -68,16 +86,20 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 		$latest_permalink		= $latest_permalink."mode=view&board_pid=";
 		
 		$table_name				= mbw_get_table_name($name);
-		$where_query				= "";
 
-		if(!empty($category1)){
-			$where_query		= " where ".$board_field["fn_category1"]."='".$category1."'";
-		}
+		$where_query				= "";
+		$where_data				= array();
+		if(!empty($category1)) $where_data[]		= $mdb->prepare($board_field["fn_category1"]."=%s",$category1); 
+		if(!empty($category2)) $where_data[]		= $mdb->prepare($board_field["fn_category2"]."=%s",$category2); 
+		if(!empty($category3)) $where_data[]		= $mdb->prepare($board_field["fn_category3"]."=%s",$category3); 
+		if(!empty($search_field) && $search_text!="") $where_data[] = $mdb->prepare($search_field."=%s",$search_text);
+		if(!empty($where_data)) $where_query				= " WHERE ".implode(" and ",$where_data);
 		$latest_list		= $mdb->get_results("SELECT * FROM " . $table_name . $where_query." order by ".$board_field["fn_pid"]." DESC limit 0,".$list_size, ARRAY_A);
 
-		$latest_html	= '<div>';
-		$latest_html	= $latest_html.'<div'.$div_style.' class="mb-latest mb-'.$mode.'">';
-		if($mode!="widget" && !empty($title)) 
+
+		$latest_html	= '<div class="mb-widget">';
+		$latest_html	= $latest_html.'<div'.$div_style.' class="mb-latest-basic mb-widget-'.$mode.$div_class.'">';
+		if($mode!="sidebar" && !empty($title)) 
 			$latest_html	= $latest_html.'<div class="mb-latest-title"><a href="'.get_permalink($post_id).'" title="'.esc_attr($title).'">'.$title.'</a></div>';
 
 		$latest_html	= $latest_html.'<div class="mb-latest-box"><table  cellspacing="0" cellpadding="0" border="0" class="table table-latest">';
@@ -90,7 +112,7 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 				if(mb_strlen($post_title)>$title_max_length){
 					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
 				}
-				$latest_html	= $latest_html.'<tr><td>';
+				$latest_html	= $latest_html.'<tr><td class="mb-latest-item-title">';
 				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.esc_attr($latest_item[$board_field["fn_title"]]).'"><span>'.mbw_htmlspecialchars($post_title).'</span></a>';
 				$latest_html	= $latest_html.'</td></tr>';
 			}
@@ -118,7 +140,7 @@ if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 		function __construct() {
 			mbw_latest_mb_basic_css();
 			$widget_ops = array('classname' => 'mbw_latest_mb_basic', 'description' => __('A Sidebar widget to display latest post entries in your sidebar.','mangboard') ); 
-			parent::__construct('mbw_latest_mb_basic', __('MangBoard Latest','mangboard'), $widget_ops);
+			parent::__construct('mbw_latest_mb_basic', __('MangBoard Latest Basic','mangboard'), $widget_ops);
 		}
 
 		function widget($args, $instance) {
@@ -126,21 +148,24 @@ if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 			echo $before_widget;
 			$title				= apply_filters('widget_title', $instance['title'] ); 
 			if ( !empty( $title ) ) { echo $before_title . $title . $after_title; };
-			echo mbw_get_latest_mb_basic("widget",$instance);
+			echo mbw_get_latest_mb_basic("sidebar",$instance);
 			echo $after_widget;
 		}
 
 		 
 		function form($instance) {
 			global $wpdb;
-			$defaults			= array( 'title' => '','list_size' => '5', 'post_id' => '', 'name' => '', 'category1' => '' ); 
+			$defaults			= array( 'title' => '','list_size' => '5', 'maxlength' => '20', 'post_id' => '', 'name' => '', 'category1' => '' ); 
 			$size_options		= array(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15); 
-			$instance = wp_parse_args( (array) $instance, $defaults );
-			$title = strip_tags($instance['title']);
-			$name = strip_tags($instance['name']);
-			$category1 = strip_tags($instance['category1']);
-			$list_size = strip_tags($instance['list_size']);
-			$post_id = strip_tags($instance['post_id']);
+			$instance			= wp_parse_args( (array) $instance, $defaults );
+			$title					= strip_tags($instance['title']);
+			$name				= strip_tags($instance['name']);
+			$category1			= strip_tags($instance['category1']);
+			$list_size				= strip_tags($instance['list_size']);
+			$maxlength		= strip_tags($instance['maxlength']);
+			$post_id				= strip_tags($instance['post_id']);
+
+			if(empty($maxlength)) $maxlength	= "20";
 
 			$mbw_list = $wpdb->get_results("SELECT * FROM " . $wpdb->prefix . "posts where post_status='publish' and post_content like '%".MBW_SHORTCODE_BOARD." name=%' order by ID DESC");
 			?>
@@ -159,6 +184,8 @@ if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 				echo $option_html;
 				?>
 			</select></label></p>
+
+			<p><label><?php _e('Max Length','mangboard') ?>: <input class="widefat" name="<?php echo $this->get_field_name('maxlength'); ?>"  type="text" value="<?php echo esc_attr($maxlength); ?>" /></label></p>
 
 			<p><label><?php _e('Target','mangboard') ?>: 
 			<select class="widefat" name="<?php echo $this->get_field_name('post_id'); ?>" onchange='mb_latest_target_change(this);'>
@@ -210,6 +237,7 @@ if ( ! class_exists( 'mbw_latest_mb_basic', false ) ){
 			$instance['name']			= strip_tags($new_instance['name']);
 			$instance['category1']		= strip_tags($new_instance['category1']);
 			$instance['list_size']		= strip_tags($new_instance['list_size']);
+			$instance['maxlength']		= strip_tags($new_instance['maxlength']);
 			$instance['post_id']		= strip_tags($new_instance['post_id']); 
 			return $instance;
 		}    
