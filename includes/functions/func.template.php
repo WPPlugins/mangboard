@@ -328,6 +328,7 @@ if(!function_exists('mbw_create_search_template')){
 			echo mbw_get_item_template("search",array("item_name"=>"search_add_text1","type"=>$input_type,"width"=>"100px","data"=>$input_keys,"label"=>$input_values,"value"=>mbw_get_param("search_add_text1")));
 			echo '</p>';
 		}else if($type=="date_range"){		
+			wp_enqueue_style('jquery-ui-css');
 			echo '<p>';
 			if(mbw_get_vars("device_type")!="mobile"){
 				echo '<label for="search_range_today"><input type="radio" name="search_range" id="search_range_today" onclick="setSearchDate(\'today\')">'.__MW("W_TODAY").'</label>';
@@ -338,8 +339,8 @@ if(!function_exists('mbw_create_search_template')){
 				echo '<label for="search_range_last_month"><input type="radio" name="search_range" id="search_range_last_month" onclick="setSearchDate(\'last_month\')">'.__MW("W_LAST_MONTH").'</label>';
 				echo '<label for="search_range_total"><input type="radio" name="search_range" id="search_range_total" onclick="setSearchDate(\'total\')">'.__MW("W_TOTAL").'</label>';
 			}
-			echo '<input type="text" id="start_date" class="show-datepicker" name="start_date" placeholder="'.__MW("W_START_DATE").'" value="'.mbw_get_param("start_date").'" /> ~ ';
-			echo '<input type="text" id="end_date" class="show-datepicker" name="end_date" placeholder="'.__MW("W_END_DATE").'" value="'.mbw_get_param("end_date").'" />';
+			echo '<input type="text" id="start_date" class="show-datepicker" name="start_date" style="width:100px !important;" placeholder="'.__MW("W_START_DATE").'" value="'.mbw_get_param("start_date").'" /> ~ ';
+			echo '<input type="text" id="end_date" class="show-datepicker" name="end_date" style="width:100px !important;" placeholder="'.__MW("W_END_DATE").'" value="'.mbw_get_param("end_date").'" />';
 			echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchData()","class"=>"btn btn-default btn-search margin-left-5"));
 			echo "</p>";
 		}

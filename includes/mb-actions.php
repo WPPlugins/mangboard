@@ -1,6 +1,6 @@
 <?php
 
-add_action('wp_head', 'mbw_head',6);
+add_action('wp_head', 'mbw_head',19);
 if(!function_exists('mbw_head')){
 	function mbw_head(){
 		mbw_add_trace("mbw_head");
@@ -17,6 +17,7 @@ if(!function_exists('mbw_head_meta')){
 			global $post;
 
 			if(!is_singular()) return;
+			if(empty($mb_board_table_name)) $mb_board_table_name		= mbw_get_table_name(mbw_get_board_name());;
 
 			$title					= "";
 			$image_path		= "";
@@ -74,27 +75,30 @@ if(!function_exists('mbw_head_meta')){
 			$script		.= 'shareData["content"]	= "'.$description.'";';
 
 			if(mbw_get_option("use_seo")){
-				echo '<link rel="canonical" href="'.esc_attr($page_url).'" />';
-				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />';
-				echo '<meta property="og:type" content="article" />';
-				echo '<meta property="og:url" content="'.esc_attr($page_url).'" />';
-				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />';
+				echo '<link rel="canonical" href="'.esc_attr($page_url).'" />'.PHP_EOL;
+				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
+				echo '<meta property="og:type" content="article" />'.PHP_EOL;
+				echo '<meta property="og:url" content="'.esc_attr($page_url).'" />'.PHP_EOL;
+				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />'.PHP_EOL;
 
 				if(!empty($title)){
-					echo '<meta property="og:title" content="'.esc_attr($title).'" />';
-					echo '<meta property="title" content="'.esc_attr($title).'" />';
-				}
-				if(!empty($description)){
-					echo '<meta property="og:description" content="'.esc_attr($description).'" />';
-					echo '<meta property="description" content="'.esc_attr($description).'" />';
-				}
+					echo '<meta property="og:title" content="'.esc_attr($title).'" />'.PHP_EOL;
+					echo '<meta property="title" content="'.esc_attr($title).'" />'.PHP_EOL;
+				}				
 				if(!empty($keywords)){
-					echo '<meta property="keywords" content="'.esc_attr($keywords).'" />';
+					echo '<meta property="keywords" content="'.esc_attr($keywords).'" />'.PHP_EOL;
 				}
 				if(!empty($author)){
-					echo '<meta name="author" content="'.esc_attr($author).'" />';
+					echo '<meta name="author" content="'.esc_attr($author).'" />'.PHP_EOL;
 				}
-				if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />';
+				if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
+
+				if(!empty($description)){
+					echo '<meta property="og:description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta property="description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta name="twitter:card" content="summary" />'.PHP_EOL;
+					echo '<meta name="twitter:description" content="'.esc_attr($description).'" />'.PHP_EOL;
+				}
 			}
 
 			$mb_user_level	= mbw_get_user("fn_user_level");

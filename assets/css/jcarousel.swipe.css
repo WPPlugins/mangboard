@@ -28,6 +28,8 @@
 
 .mb-board .jcarousel li {
     float: left;    	
+	margin:0 !important;
+	padding:0 !important;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;

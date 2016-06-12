@@ -60,6 +60,12 @@ if(mbw_get_param("show")=="all"){
 }
 
 
+function mbw_board_options_skin_footer(){	
+	echo '<script type="text/javascript">jQuery(document).ready(function(){ jQuery(".mb-tr-hide").closest("tr").hide();});</script>';		
+}
+add_action('mbw_board_skin_footer', 'mbw_board_options_skin_footer',5); 
+
+
 mbw_set_category_fields(array("fn_option_category"));		//카테고리 필드 수정
 if(mbw_is_admin_page()){		//어드민 페이지에서만 실행	
 	if(mbw_get_request_mode()=="Frontend"){		// 게시판 모드일 경우에만

@@ -23,14 +23,14 @@ if(!function_exists('mbw_get_input_template')){
 				//수정 모드에서 업로드 파일이 있을 경우 삭제버튼 표시
 				if(mbw_get_param("board_action")=="modify"){
 					$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));					
-					if($item_type=='file_image' && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
+					if($item_type=='file_image' && !empty($file[$mb_fields["files"]["fn_file_type"]]) && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
 						$mstore->add_board_file($file);
 						$file			= $mstore->get_board_file(mbw_get_board_item("fn_pid"));					
-						if($item_type=='file_image' && strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
+						if($item_type=='file_image' && !empty($file[$mb_fields["files"]["fn_file_type"]]) &&  strpos($file[$mb_fields["files"]["fn_file_type"]],"image/")!==0){
 							$mstore->add_board_file($file);
 							$file			= null;
 						}
-					}				
+					}	
 
 					if(!empty($file)){
 						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="file_delete_pid[]" id="'.$data["item_id"].'" value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';

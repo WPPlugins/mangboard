@@ -146,7 +146,7 @@ function sendBoardListDataHandler(response, state)
 						mbw_set_board_item($item);
 						
 						if(intval(mbw_get_board_item("fn_is_notice"))==1){
-							$item_class		= ' class="notice"';
+							$item_class		= ' class="mb-notice"';
 						}else{
 							$item_class		= '';
 						}
