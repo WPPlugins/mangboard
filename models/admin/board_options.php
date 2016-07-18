@@ -82,7 +82,7 @@ $desktop_model['write']		= '
 {"field":"fn_model_name","name":"모델 이름","width":"250px","type":"admin_select_model_list","description":"<br>(\'models\' 폴더에 있는 게시판 모델을 설정할 수 있으며,  \'skin-model\'은 skins/스킨/includes/skin-model.php 파일을 선택합니다)"},
 {"field":"fn_editor_type","name":"에디터 설정","width":"250px","type":"admin_select_editor_list","default":"S","description":"<br>(글쓰기 화면에서 내용 입력시 사용할 에디터를 선택합니다)"},
 
-{"field":"fn_page_size","name":"목록 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30","default":"20","description":"<br>(한페이지에서 보여줄 게시물 개수를 설정합니다)"},
+{"field":"fn_page_size","name":"목록 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30,50,100","default":"20","description":"<br>(한페이지에서 보여줄 게시물 개수를 설정합니다)"},
 {"field":"fn_comment_size","name":"댓글 개수","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30,35,40,45,50","default":"50","description":"<br>(한페이지에서 보여줄 댓글 개수를 설정합니다)"},
 {"field":"fn_block_size","name":"페이지 블럭 개수","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10,100","default":"10","description":"<br>(페이지 블럭 개수를 설정합니다, 100으로 설정시 \"더보기\" 버튼 방식으로 변경됩니다)"},
 {"field":"fn_use_list_title","name":"목록 제목바 표시","width":"100px","type":"select","data":"1,0","label":"사용,사용안함","default":"1","description":"<br>(게시물 목록에서 제목바 표시여부를 설정합니다)"},

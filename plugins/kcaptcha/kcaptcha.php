@@ -6,8 +6,7 @@ function mbw_api_header_kcaptcha(){
 		$mode		= $_REQUEST["mode"];
 		if(!empty($_REQUEST["board_action"]))
 			$mode		= $mode."_".$_REQUEST["board_action"];
-	} else
-	$mode		= "mb";
+	} else $mode		= "mb";
 
 	if(isset($_REQUEST['kcaptcha_img']) && $_REQUEST['kcaptcha_img']==""){
 		mbw_error_message("MSG_FIELD_EMPTY_ERROR1", "W_KCAPTCHA","1201","kcaptcha_img");

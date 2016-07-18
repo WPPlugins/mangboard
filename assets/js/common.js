@@ -1,7 +1,3 @@
-jQuery(function(){
-    jQuery(".tooltip").tipTip();
-});
-
 
 function sendFormDataRequest(form, action, successCallback, errorCallback, type, dataType){
 	if(typeof(type)==='undefined') type = "POST";
@@ -487,4 +483,8 @@ function imgResize(objImage,nWidth,nHeight)
 	objImage.height		= imgHeight;
 }
 
-
+jQuery(document).ready(function() {
+	if(jQuery.isFunction(jQuery(".tooltip").tipTip)){
+		jQuery(".tooltip").tipTip();
+	}
+});

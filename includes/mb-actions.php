@@ -1,6 +1,6 @@
 <?php
 
-add_action('wp_head', 'mbw_head',19);
+add_action('wp_head', 'mbw_head',1);
 if(!function_exists('mbw_head')){
 	function mbw_head(){
 		mbw_add_trace("mbw_head");
@@ -125,7 +125,7 @@ if(!function_exists('mbw_head_meta')){
 		}	
 	}
 }
-add_action('wp_footer', 'mbw_footer',5);
+add_action('wp_footer', 'mbw_footer',15);
 if(!function_exists('mbw_footer')){	
 	function mbw_footer(){
 		mbw_add_trace("mbw_footer");	
@@ -137,7 +137,7 @@ if(!function_exists('mbw_footer')){
 		}
 	}
 }
-add_action('wp_logout', 'mbw_wp_logout',5);
+add_action('wp_logout', 'mbw_wp_logout',16);
 if(!function_exists('mbw_wp_logout')){
 	function mbw_wp_logout(){	
 		mbw_add_trace("mbw_wp_logout");
@@ -288,6 +288,7 @@ if(!function_exists('mbw_latest_api_body')){
 	}
 }
 
+add_action('mbw_board_skin_footer', 'mbw_set_form_session',5);
 add_action('mbw_board_api_body', 'mbw_latest_api_body',5);
 add_action('mbw_comment_api_body', 'mbw_latest_api_body',5); 
 //Shortcode Action 등록

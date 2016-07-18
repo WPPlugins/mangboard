@@ -1,8 +1,6 @@
 <?php
-
-
 if(!function_exists('loadScript')){
-	function loadScript($src, $handle=""){
+	function loadScript($src, $handle="",$deps=array('jquery')){
 		// JS 파일 등록
 		if(mbw_is_ssl())
 			$src		= str_replace("http://", "https://", $src);
@@ -14,7 +12,7 @@ if(!function_exists('loadScript')){
 			}
 			$handle	= str_replace( array(".","_"), "-", $handle);
 		}
-		wp_enqueue_script($handle, $src);
+		wp_enqueue_script($handle, $src, $deps);
 	}
 }
 if(!function_exists('loadStyle')){
@@ -37,9 +35,9 @@ if(!function_exists('mbw_load_postcode_script')){
 	function mbw_load_postcode_script($type){
 		if($type=="daum"){
 			if(mbw_is_ssl())
-				loadScript("https://spi.maps.daum.net/imap/map_js_init/postcode.v2.js");
+				loadScript("https://spi.maps.daum.net/imap/map_js_init/postcode.v2.js","daum-maps");
 			else
-				loadScript("http://dmaps.daum.net/map_js_init/postcode.v2.js");
+				loadScript("http://dmaps.daum.net/map_js_init/postcode.v2.js","daum-maps");
 		}
 	}
 }

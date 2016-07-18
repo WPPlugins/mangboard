@@ -1,4 +1,6 @@
 <?php
+error_reporting(0);
+@ini_set('display_errors',0);
 require("mb-config.php");
 
 if(!empty($_REQUEST['type']))
@@ -30,17 +32,20 @@ function checkImagePath($path){
 if(!empty($_REQUEST['path'])){
 	$path				= $_REQUEST['path'];
 	if($type=="download") $path				= base64_decode($path);
-	$path				= trim(strip_tags($path));	
-	$path				= str_replace("..","",$path);
-	$path				= str_replace("\\","",$path);
+	$path				= trim($path);	
+	$path				= strip_tags($path);
+	$path				= str_replace(array("..","\\"),"",$path);	
+	$path				= str_replace("#","＃",$path);
+	$path				= str_replace("%","％",$path);
+
 	$file_path		= "../../../uploads/mangboard/".$path;
 
 	if(is_file($file_path))
 	{
-		$file_name		= basename($path);
-		$file_name		= str_replace("#","＃",$file_name);
-		$file_name		= str_replace("%","％",$file_name);
-		$file_ext			= strtolower(array_pop(explode('.',$file_name)));
+		$file_name		= basename($path);		
+		$file_array		= explode('.',$file_name);
+		$file_ext			= array_pop($file_array);
+		$file_ext			= strtolower($file_ext);
 
 		if($type=="download"){
 			$check_ext		= $mb_board_upload_files;

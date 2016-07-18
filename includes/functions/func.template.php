@@ -157,6 +157,7 @@ if(!function_exists('mbw_init_item_property')){
 		if(empty($data["type"])){
 			if($mode=="write") $data["type"]		= "text";
 		}
+		if(empty($data["class"])) $data["class"]		= "";		
 
 		$data["ext"]			= $data["class"].$data["attribute"].$data["title"].$data["placeholder"].$data["id"].$data["event"];	
 

@@ -135,6 +135,11 @@
 .mb-tablet .gallery-list .col-422{width: 50%;}
 .mb-mobile .gallery-list .col-422{width: 50%;}
 
+.mb-desktop-large .gallery-list .col-421,
+.mb-desktop .gallery-list .col-421{width: 25%;}
+.mb-tablet .gallery-list .col-421{width: 50%;}
+.mb-mobile .gallery-list .col-421{width: 100%;}
+
 .mb-desktop-large .gallery-list .col-321,
 .mb-desktop .gallery-list .col-321{width: 33.3333%;}
 .mb-tablet .gallery-list .col-321{width: 50%;}

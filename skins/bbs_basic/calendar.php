@@ -13,8 +13,10 @@ function setCalendar(date,category1){
 	if(typeof(category1)=='undefined') category1		= mb_categorys["value1"];
 
 	var data		= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
-	if(data.indexOf('category1')==-1) {
-		data		= data+"&category1="+category1;
+
+	if(typeof(category1)!=='undefined' && category1!=""){
+		mb_categorys["value1"]		= category1;
+		data		= data+"&category1="+encodeURIComponent(category1);
 	}
 	data			= data+"&board_action=load&calendar_date="+select_date+"&list_type="+mb_options["list_type"];
 	

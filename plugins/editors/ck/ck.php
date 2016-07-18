@@ -39,7 +39,7 @@ if(!function_exists('mbw_editor_ck_template')){
 		if(empty($data["height"])) $data["height"]		= '360px';
 
 		$item_html		= "";
-		$item_html		.= '<input type="hidden" name="data_type" id="data_type" value="html" />';
+		$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
 		$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'">'.$data["value"].'</textarea>';
 		$config_name		= "standard_config";
 		if(mbw_get_vars("device_type")=="mobile") $config_name		= "basic_config";		

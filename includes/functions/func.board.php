@@ -315,15 +315,7 @@ if(!function_exists('mbw_init_options')){
 				mbw_set_board_where(array("field"=>"fn_is_notice", "value"=>"0", "sign"=>"="));	
 			}
 
-			//카테고리 검색 설정
-			$category_fields		= mbw_get_category_fields();
-			$category_index		= 1;
-			foreach($category_fields as $field){
-				if(!empty($select_fields[$field]) && mbw_get_param("category".$category_index)!=""){
-					mbw_set_board_where(array("field"=>$field, "value"=>mbw_htmlspecialchars(mbw_get_param("category".$category_index)), "sign"=>"="));
-				}
-				$category_index++;
-			}
+			mbw_set_category_params();
 			
 			if(!empty($select_fields["fn_user_name"]) && mbw_get_param("search_name")!=""){
 				mbw_set_board_where(array("field"=>"fn_user_name", "value"=>mbw_get_param("search_name"), "sign"=>"="));
@@ -391,12 +383,27 @@ if(!function_exists('mbw_init_options')){
 					mbw_set_board_order(array(mbw_get_param("order_by")=>mbw_get_param("order_type")));
 				}			
 			}else{
-				mbw_set_board_order(array(mbw_get_param("order_by")=>mbw_get_param("order_type"), "fn_pid"=>"asc"));
+				mbw_set_board_order(array(mbw_get_param("order_by")=>mbw_get_param("order_type"), "fn_pid"=>"desc"));
 			}
 		}
 	}
 }
 
+if(!function_exists('mbw_set_category_params')){
+	function mbw_set_category_params(){		
+		global $mb_fields;
+		//카테고리 검색 설정
+		$category_fields		= mbw_get_category_fields();
+		$category_index		= 1;
+		$select_fields			= $mb_fields["select_board"];
+		foreach($category_fields as $field){
+			if(!empty($select_fields[$field]) && mbw_get_param("category".$category_index)!=""){
+				mbw_set_board_where(array("field"=>$field, "value"=>mbw_htmlspecialchars(mbw_get_param("category".$category_index)), "sign"=>"="));
+			}
+			$category_index++;
+		}
+	}
+}
 
 //레벨 권한 체크하기
 if(!function_exists('mbw_is_permission_level')){
@@ -405,7 +412,7 @@ if(!function_exists('mbw_is_permission_level')){
 		mbw_add_trace("mbw_is_permission_level");
 		global $mstore,$mb_languages;
 		
-		if(mbw_is_admin() || mbw_get_param("board_name")=="") return true;
+		if(mbw_is_admin() || mbw_get_board_name()=="") return true;
 			
 		//레벨 권한 체크
 		$permission_level						= 0;
@@ -669,6 +676,29 @@ if(!function_exists('mbw_init_javascript')){
 	}
 }
 
+
+if(!function_exists('mbw_set_form_name')){
+	function mbw_set_form_name($name){
+		global $mb_send_names;
+		$mb_send_names[]		= $name;
+		return $name;
+	}
+}
+
+if(!function_exists('mbw_set_form_session')){
+	function mbw_set_form_session(){
+		global $mb_form_names,$mb_send_names;
+		$session = @session_id();
+		if(empty($session)) @session_start();
+		if(!empty($mb_send_names)){
+			$form_names		= implode( ",", $mb_form_names).",".implode( ",", $mb_send_names).",";
+			$_SESSION['mb_form_names']	= mbw_get_board_name().",".$form_names;
+		}else{
+			$_SESSION['mb_form_names']	= '';
+		}		
+	}
+}
+
 if(!function_exists('mbw_check_item')){
 	function mbw_check_item($data){
 		global $mstore;
@@ -739,9 +769,9 @@ if(!function_exists('mbw_get_move_script')){
 		}else if($type=="permission_login"){			
 			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			if(mbw_is_login()){
-				$move_script	= 'alert("'.__MM(MSG_PERMISSION_ERROR,__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back")';
+				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back")';
 			}else{
-				$move_script	= 'alert("'.__MM(MSG_PERMISSION_ERROR,__MW("W_ACCESS"))." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
+				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
 			}
 
 		}else if($type=="logout"){

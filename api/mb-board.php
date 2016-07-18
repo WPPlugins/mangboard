@@ -57,11 +57,11 @@ if(mbw_get_param("board_action")=="modify"){
 	}
 	if(intval(mbw_get_board_option("fn_use_secret")) == 1 && isset($api_fields["fn_is_secret"])){	
 		if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
-		else $send_data[$api_fields["fn_is_secret"]]	= 1;		
+		else $send_data[$api_fields["fn_is_secret"]]	= 1;
 	}
 
 	$where_data[$api_fields["fn_pid"]]			= $board_pid;
-}else if(mbw_get_param("board_action")=="multi_modify"){
+}else if(mbw_get_param("board_action")=="multi_modify" && mbw_is_admin()){	
 	//체크박스가 선택된 항목만 수정
 	if(mbw_get_param("check_array")!=""){
 		$checked_pid			= ",".implode(",",mbw_get_param("check_array")).",";

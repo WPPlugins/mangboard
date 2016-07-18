@@ -111,7 +111,7 @@ function sendBoardViewDataHandler(response, state)
 
 				if(mbw_is_user_pid() || intval(mbw_get_board_option("fn_modify_level")) <= $mb_user_level){
 					//모바일에서 CK이외의 에디터로 작성된 글 수정 못하도록 설정
-					if(((mbw_get_vars("device_type")!="mobile" && mbw_get_board_item("data_type")!="html")) || (mbw_get_board_item("fn_editor_type")=="C"))
+					//if(mbw_get_vars("device_type")!="mobile" || mbw_get_board_item("fn_editor_type")=="C")
 						echo mbw_get_btn_template(array("name"=>"Modify","href"=>mbw_get_url(array("mode"=>"write","board_gid"=>"","board_action"=>"modify")),"class"=>"btn btn-default btn-modify"));
 				}
 				

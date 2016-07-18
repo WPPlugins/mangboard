@@ -50,12 +50,11 @@ $mb_trace								= array("start");
 $mb_vars["device_type"]			= "desktop";
 $mb_vars["user_agent"]				= "";
 $mb_vars["pagination_type"]		= "large";
+$mb_form_names					= array("board_name","category1","category2","category3","editor_type","parent_pid","parent_user_pid","board_pid","board_gid","board_reply","reply_depth","calendar_date","is_notice","is_secret","content","data_type","image_path");
+$mb_send_names						= array();
 $mb_user_level						= 0;
 $mb_request_mode					= "Frontend";
 
 $mb_basic_params			= array("board_name"=>"","skin_name"=>"","mode"=>"","board_action"=>"","page"=>"","board_pid"=>"","parent_pid"=>"","parent_user_pid"=>"","comment_pid"=>"","search_field"=>"fn_title","search_text"=>"","search_add_field1"=>"","search_add_text1"=>"","search_add_field2"=>"","search_add_text2"=>"","search_add_field3"=>"","search_add_text3"=>"","order_by"=>"fn_pid","order_type"=>"desc","category1"=>"","category2"=>"","category3"=>"","board_gid"=>"","board_page"=>1,"page_size"=>"","access"=>"","page_id"=>"","search_name"=>"","search_date"=>"","start_date"=>"","end_date"=>"","search_year"=>"","search_month"=>"","search_day"=>"","date_field"=>"","list_type"=>"","view_type"=>"","write_type"=>"","comment_type"=>"","calendar_date"=>"","template"=>"");
-
-
-
 
 ?>

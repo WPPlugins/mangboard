@@ -48,7 +48,6 @@ if(!function_exists('mbw_get_list_template')){
 				}else{
 					$template_start	.= '<span>'.substr($data["value"],0,10).'</span>';
 				}
-				
 			}else if($data["type"]=='gallery_date'){
 				//오늘 작성한 글일 경우 시간으로 출력
 				if( strpos($data["value"], date("Y-m-d", mbw_get_timestamp())) !== false){
@@ -60,10 +59,10 @@ if(!function_exists('mbw_get_list_template')){
 				if(intval(mbw_get_board_item("fn_is_notice"))==1) $data["value"]		= "<span class='mb-notice mb-notice-pid'>".__MW("W_NOTICE")."</span>";
 				$template_start	.= '<span>'.$data["value"].'</span>';
 			}else if($data["type"]=='list_check'){
-				$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
+				$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="'.mbw_set_form_name("check_array[]").'" value="'.mbw_get_board_item('fn_pid').'"/>';
 
 			}else if($data["type"]=='hidden_pid'){
-				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.$data["item_name"].'_array[]" value="'.$data["value"].'" />';				
+				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.mbw_set_form_name($data["item_name"]).'_array[]" value="'.$data["value"].'" />';				
 			}else if($data["type"]=='title_q_icon'){
 				$template_start	.= '<span class="faq-q">&nbsp;Q</span>';
 			}else if($data["type"]=='title_faq'){
@@ -127,7 +126,7 @@ if(!function_exists('mbw_get_list_template')){
 					$reg_date	= substr($reg_date,11,5);
 				}else{
 					$reg_date	= substr($reg_date,0,10);
-				}				
+				}
 
 				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
 				$webzine_content			= mbw_get_board_item("fn_content",false);
@@ -167,7 +166,7 @@ if(!function_exists('mbw_get_list_template')){
 				}
 
 				if($data["type"]=="title_checkbox" && intval(mbw_get_board_option("fn_delete_level")) <= mbw_get_user("fn_user_level"))
-					$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="check_array[]" value="'.mbw_get_board_item('fn_pid').'"/>';
+					$template_start	.= '<input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="'.mbw_set_form_name("check_array[]").'" value="'.mbw_get_board_item('fn_pid').'"/>';
 
 				$reply_space		= mbw_get_icon("reply",intval(mbw_get_board_item("fn_reply_depth")));
 				
@@ -576,9 +575,9 @@ if(!function_exists('mbw_get_comment_template')){
 					if($data["type"]=='cw_name'){
 						$secret_checked		= "";
 						if(mbw_get_comment_item("fn_is_secret")=="1") $secret_checked		= " checked ";
-						$template_start	.= '<span  style="float:left";>'.mbw_get_user("fn_user_name").'</span><span style="float:right;"><label><input title="'.__MW("W_SECRET").'" type="checkbox" name="is_secret" value="1" '.$secret_checked.'/>'.__MW("W_SECRET").'</label></span>';
+						$template_start	.= '<span  style="float:left";>'.mbw_get_user("fn_user_name").'</span><span style="float:right;"><label><input title="'.__MW("W_SECRET").'" type="checkbox" name="'.mbw_set_form_name("is_secret").'" value="1" '.$secret_checked.'/>'.__MW("W_SECRET").'</label></span>';
 					}else if($data["type"]=='cw_content'){
-						$template_start	.= '<textarea'.$data["ext"].__STYLE($data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
+						$template_start	.= '<textarea'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
 						$send_action				= "'".$action."'";
 						if($action=="reply") $send_action		= "\'".$action."\'";
 					}else{

@@ -65,17 +65,37 @@ if(!function_exists('mbw_set_api_params')){
 		if(mbw_is_admin_table($mb_board_table_name)){
 			$is_admin_table					= true;
 			if(mbw_is_admin() && mbw_get_param("board_name")=="options")
-				$check_htmlspecialchars		= false;
+				$check_htmlspecialchars		= false;			
+
+			if(!mbw_is_admin()){
+				//관리자가 아닌 상태에서 관리자 테이블 목록을 요구할 경우 종료
+				if(mbw_get_param("mode")=="list") exit;			
+
+				if(mbw_get_param("board_action")=="modify"){
+					if(!mbw_is_login()) exit;			//비회원이 관리자 테이블에 수정 요청을 할 경우 종료
+					else if($mb_board_table_name!=$mb_admin_tables["users"])  exit;    //회원이 회원 테이블 이외의 관리자 테이블에  수정 요청을 할 경우 종료
+				}			
+			}
 		}
 		if($check_htmlspecialchars && mbw_get_param("mode")=="write" && mbw_get_param("data_type")=="html"){
 			if(mbw_get_param("content")!="" && strpos(mbw_get_param("content"), '<script')!==false){
 				mbw_set_param("content",mbw_htmlspecialchars(mbw_get_param("content"),ENT_NOQUOTES));
 			}
-		}		
+		}
+		$form_names			= "";
+		if(mbw_get_param("mode")=="write"){
+			$session = @session_id();
+			if(empty($session)) @session_start();
+			if(!empty($_SESSION['mb_form_names']) && strpos($_SESSION['mb_form_names'], mbw_get_param("board_name"))===0)
+				$form_names			= $_SESSION['mb_form_names'];
+		}
+
 		foreach($api_fields as $key => $value){
 			$param_key		= str_replace("fn_", "",$key);	
 
 			if(strpos($key, 'fn_')===0 && isset($_POST[$param_key]) && $key!="fn_pid"){
+				//if(!empty($form_names) && strpos($form_names, $param_key)===false) continue;
+
 				$param_data									= mbw_get_param($param_key);
 				if($check_htmlspecialchars)
 					$send_data[$api_fields[$key]]			= mbw_htmlspecialchars($param_data);
@@ -84,7 +104,17 @@ if(!function_exists('mbw_set_api_params')){
 			}
 		}
 
-		
+		if(!mbw_is_admin() && mbw_get_param("mode")=="write"){
+
+			if($mb_board_table_name==$mb_admin_tables["users"]){
+				if(isset($send_data["user_level"])) unset($send_data["user_level"]);	
+				if(isset($send_data["user_point"])) unset($send_data["user_point"]);	
+				if(isset($send_data["user_money"])) unset($send_data["user_money"]);	
+				if(isset($send_data["payment_count"])) unset($send_data["payment_count"]);	
+				if(isset($send_data["payment_total"])) unset($send_data["payment_total"]);	
+			}
+			if(isset($send_data["is_notice"])) unset($send_data["is_notice"]);	
+		}
 
 		//회원 로그인 상태이면 회원 정보 설정
 		if(mbw_is_login()){
@@ -429,11 +459,10 @@ if(!function_exists('mbw_check_api_permission')){
 						}
 					//회원이 작성한 글일 경우 본인 글이 아닐 경우 에러 출력
 					}else{
-						if($mb_user_pid!=$board_item[$api_fields["fn_user_pid"]]){
+						if($mb_user_pid!=$board_item[$api_fields["fn_user_pid"]]){							
 							mbw_error_message("MSG_PERMISSION_ERROR", $mb_languages["W_MODIFY"],"1102");
 						}
-					}	
-
+					}
 				}else if($mb_board_table_name==$mb_admin_tables["users"]){
 					if($mb_user_pid!=$board_item[$api_fields["fn_pid"]]){
 						mbw_error_message("MSG_PERMISSION_ERROR", $mb_languages["W_MODIFY"],"1102");
@@ -495,6 +524,14 @@ if(!function_exists('mbw_check_api_file')){
 	}
 }
 
+if(!function_exists('mbw_check_upload_filename')){
+	function mbw_check_upload_filename($file_name){
+		$file_name		= preg_replace('/[\x00\x80-\xff]/', '',$file_name);
+		$file_name		= str_replace('#','＃',$file_name);
+		$file_name		= str_replace('%','％',$file_name);
+		return $file_name;
+	}
+}
 
 if(!function_exists('mbw_file_upload')){
 	function mbw_file_upload($args,$html5_file=array()){
@@ -550,7 +587,7 @@ if(!function_exists('mbw_file_upload')){
 				if(!empty($file_data["name"])){
 					$file_tmp						= $file_data["tmp_name"]; 		
 					$file_size						= intval($file_data["size"]);			
-					$upload_data["name"]		= $file_data["name"];					
+					$upload_data["name"]		= mbw_check_upload_filename($file_data["name"]);
 					
 					$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
 
@@ -596,13 +633,15 @@ if(!function_exists('mbw_file_upload')){
 				$file_sequence		= intval($mdb->get_var("select ".$api_fields["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."='".$send_data[$api_fields["fn_board_pid"]]."' and ".$mb_fields["files"]["fn_table_name"]."='".$send_data[$api_fields["fn_table_name"]]."' ORDER BY ".$api_fields["fn_file_sequence"]." DESC limit 1"))+1;
 			}
 			$file_data						= file_get_contents("php://input");
-			$upload_data["name"]		= str_replace("\0", "", rawurldecode($html5_file['file_name']));
+			$upload_data["name"]		= preg_replace('/[\x00\x80-\xff]/', '', rawurldecode($html5_file['file_name']));
+			$upload_data["name"]		= mbw_check_upload_filename($upload_data["name"]);
 			$file_size						= $html5_file["file_size"];			
 			$limit_size						= floatval(mbw_get_option("upload_file_size"))*1024*1000;		
 			
 			$name_array		= explode('.',$upload_data["name"]);
 			if(count($name_array)==1) return false;
-			$file_ext				= strtolower(array_pop($name_array));
+			$file_ext				= array_pop($name_array);
+			$file_ext				= strtolower($file_ext);
 
 			if(!in_array($file_ext, $check_ext)){
 				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");

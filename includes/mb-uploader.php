@@ -25,7 +25,8 @@ if($mode=="html5"){
 		} 
 	}
 	if(!empty($headers)){
-		$file_name		= str_replace("\0", "", rawurldecode($headers['file_name']));
+		$file_name		= preg_replace('/[\x00\x80-\xff]/', '', rawurldecode($headers['file_name']));
+		$file_name		= mbw_check_upload_filename($file_name);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
 
 		if(!empty($upload_data["path"])){
@@ -39,7 +40,7 @@ if($mode=="html5"){
 	}
 }else if($mode=="flash"){
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {
-		$file_name		= $_FILES["Filedata"]["name"];
+		$file_name		= mbw_check_upload_filename($_FILES["Filedata"]["name"]);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
 
 		if($mstore->get_result_data("state")=="error"){
@@ -57,7 +58,7 @@ if($mode=="html5"){
 	}
 }else{
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) { 		
-		$file_name		= $_FILES["Filedata"]["name"];
+		$file_name		= mbw_check_upload_filename($_FILES["Filedata"]["name"]);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
 
 		if(!empty($upload_data["path"])){

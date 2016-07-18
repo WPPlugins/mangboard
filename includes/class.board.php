@@ -27,10 +27,11 @@ class MangBoard
 		}
 		if(mbw_get_param("list_type")=="")
 			if(!empty($args['list_type'])) mbw_set_param("list_type", $args['list_type']);
-		if(mbw_get_param("category1")==""){
+		if(!isset($_GET["category1"]) && mbw_get_param("category1")==""){
 			if(!empty($args['category1'])) mbw_set_param("category1", $args['category1']);
 			if(!empty($args['category2'])) mbw_set_param("category2", $args['category2']);
 			if(!empty($args['category3'])) mbw_set_param("category3", $args['category3']);
+			mbw_set_category_params();
 		}
 
 		$board_mode			= mbw_get_param("mode");
