@@ -197,6 +197,7 @@ if(!function_exists('mbw_get_input_template')){
 
 		}else if($item_type=='url_link'){
 			$template_start	= make_clickable($data["value"]);
+			if(!empty($data["link_target"])) $template_start	= str_replace('<a','<a target="'.$data["link_target"].'"',$template_start);			
 		}else if($item_type=='empty'){
 			$template_start	= "";
 		}else if($item_type=='static' || $item_type=='view'){

@@ -85,6 +85,7 @@ $mb_languages["W_MONTH"]				= "월";
 $mb_languages["W_MANGBOARD"]		= "망보드";
 $mb_languages["W_HOMEPAGE"]			= "홈페이지";
 $mb_languages["W_MANUAL"]				= "매뉴얼";
+$mb_languages["W_TECH_SUPPORT"]		= "기술지원";
 $mb_languages["W_COMMUNITY"]			= "커뮤니티";
 
 

@@ -20,14 +20,22 @@ if(!function_exists('mbw_get_list_template')){
 		$link_url			= "";
 
 		if(!empty($data["link"])){
-			if($data["link"]=="view"){
-				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'));
+			if(strpos($data["link"],'fn_')===0){
+				if(mbw_get_board_item($data["link"])!="") $link_url		= mbw_get_board_item($data["link"]);
+				else $link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'));			
+			}else if($data["link"]=="view"){
+				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'));			
 			}else if(mbw_get_option($data["link"])!=""){
 				$link_url		= mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'),mbw_check_permalink(mbw_get_option($data["link"])),"");
 			}else{
 				$link_url		= $data["link"];
 			}
-			$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+			if(!empty($data["link_target"])){
+				$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
+			}else{
+				$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+			}
+			
 			$template_end	= '</a>'.$template_end;
 		}
 

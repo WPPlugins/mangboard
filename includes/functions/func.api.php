@@ -526,7 +526,7 @@ if(!function_exists('mbw_check_api_file')){
 
 if(!function_exists('mbw_check_upload_filename')){
 	function mbw_check_upload_filename($file_name){
-		$file_name		= preg_replace('/[\x00\x80-\xff]/', '',$file_name);
+		$file_name		= str_replace("\0", "", $file_name);
 		$file_name		= str_replace('#','＃',$file_name);
 		$file_name		= str_replace('%','％',$file_name);
 		return $file_name;
@@ -633,7 +633,7 @@ if(!function_exists('mbw_file_upload')){
 				$file_sequence		= intval($mdb->get_var("select ".$api_fields["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."='".$send_data[$api_fields["fn_board_pid"]]."' and ".$mb_fields["files"]["fn_table_name"]."='".$send_data[$api_fields["fn_table_name"]]."' ORDER BY ".$api_fields["fn_file_sequence"]." DESC limit 1"))+1;
 			}
 			$file_data						= file_get_contents("php://input");
-			$upload_data["name"]		= preg_replace('/[\x00\x80-\xff]/', '', rawurldecode($html5_file['file_name']));
+			$upload_data["name"]		= rawurldecode($html5_file['file_name']);
 			$upload_data["name"]		= mbw_check_upload_filename($upload_data["name"]);
 			$file_size						= $html5_file["file_size"];			
 			$limit_size						= floatval(mbw_get_option("upload_file_size"))*1024*1000;		

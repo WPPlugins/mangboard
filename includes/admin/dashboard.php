@@ -89,7 +89,8 @@ function mbw_update_confirm(){
 			<div class="mb-dash-title"><?php echo __MW('W_MANGBOARD').' '.__MW('W_DASHBOARD');?></div>
 			<div style="float:left;width:300px;">
 				<div class="button"><a href="http://www.mangboard.com" target="_blank"><?php echo __MW('W_HOMEPAGE'); ?></a></div>
-				<div class="button"><a href="http://manual.mangboard.com" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
+				<div class="button"><a href="http://www.mangboard.com/manual/" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
+				<div class="button"><a href="http://www.mangboard.com/tech_support/" target="_blank"><?php echo __MW('W_TECH_SUPPORT'); ?></a></div>				
 				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank"><?php echo __MW('W_COMMUNITY'); ?></a></div>
 			</div>
 			<div class="clear"></div>

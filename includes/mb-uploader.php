@@ -25,7 +25,7 @@ if($mode=="html5"){
 		} 
 	}
 	if(!empty($headers)){
-		$file_name		= preg_replace('/[\x00\x80-\xff]/', '', rawurldecode($headers['file_name']));
+		$file_name		= rawurldecode($headers['file_name']);
 		$file_name		= mbw_check_upload_filename($file_name);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
 
