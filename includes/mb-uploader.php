@@ -25,9 +25,8 @@ if($mode=="html5"){
 		} 
 	}
 	if(!empty($headers)){
-		$file_name		= rawurldecode($headers['file_name']);
-		$file_name		= mbw_check_upload_filename($file_name);
-		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
+		$upload_data				= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
+		$file_name					= $upload_data["name"];
 
 		if(!empty($upload_data["path"])){
 			$sFileInfo .= "&bNewLine=true";
@@ -40,8 +39,8 @@ if($mode=="html5"){
 	}
 }else if($mode=="flash"){
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {
-		$file_name		= mbw_check_upload_filename($_FILES["Filedata"]["name"]);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+		$file_name		= $upload_data["name"];
 
 		if($mstore->get_result_data("state")=="error"){
 			echo mbw_data_encode($mstore->result_data);
@@ -52,14 +51,14 @@ if($mode=="html5"){
 
 			$mstore->set_result_data(array("data"=>$file_data));
 			echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	
-		}
+		}else echo mbw_data_encode($mstore->result_data);
 	}else if($mstore->get_result_data("state")=="error"){
 		echo mbw_data_encode($mstore->result_data);
 	}
 }else{
 	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) { 		
-		$file_name		= mbw_check_upload_filename($_FILES["Filedata"]["name"]);
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
+		$file_name		= $upload_data["name"];
 
 		if(!empty($upload_data["path"])){
 			$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
@@ -67,7 +66,7 @@ if($mode=="html5"){
 			$url .= "&sFileName=".rawurlencode(rawurlencode($file_name));
 			$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
 			header('Location: '. $url);
-		}				
+		}else echo $mstore->get_result_data("message");
 	}else if($mstore->get_result_data("state")=="error"){
 		echo $mstore->get_result_data("message");
 	}

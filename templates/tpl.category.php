@@ -28,7 +28,7 @@ if(!function_exists('mbw_get_category_template')){
 				$category1				= mbw_get_param("category1");
 				if(mbw_get_board_item("fn_category1")!="") $category1				= mbw_get_board_item("fn_category1");
 
-				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category1","item_id"=>$board_name."_category1","event"=>"onchange='".$add_event."'","type"=>"select","data"=>$data,"value"=>$category1));
+				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category1","item_id"=>$board_name."_category1","event"=>"onchange='".$add_event."'","type"=>"select","data"=>",".$data,"label"=>__MW("W_ALL").",".$data,"value"=>$category1));
 				$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . mbw_get_param("category2") . '" />';
 				$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . mbw_get_param("category3") . '" />';
 			}else{
@@ -62,22 +62,22 @@ if(!function_exists('mbw_get_category_template')){
 				if($value==mbw_get_param("category1")) $tab_menu_class			= "tab-menu-on";
 				else $tab_menu_class			= "tab-menu-off";						
 				if($type=="TAB_RELOAD"){
-					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendTabReload('".$value."')","class"=>$tab_menu_class));
+					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendTabReload('".rawurlencode($value)."')","class"=>$tab_menu_class));
 				}else if($type=="TAB_AJAX"){
-					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".$value."')","class"=>$tab_menu_class));
+					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".($value)."')","class"=>$tab_menu_class));
 				}
 			}
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category1").'" value="' . htmlspecialchars(mbw_get_param("category1")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category1").'" value="' . (htmlspecialchars(mbw_get_param("category1"))) . '" />';
 			if(mbw_get_param("category1")=="" && mbw_get_param("category2")!="") mbw_set_param("category2","");
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . (htmlspecialchars(mbw_get_param("category2"))) . '" />';
 			if(mbw_get_param("category2")=="" && mbw_get_param("category3")!="") mbw_set_param("category3","");
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . htmlspecialchars(mbw_get_param("category3")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . (htmlspecialchars(mbw_get_param("category3"))) . '" />';
 		}else{
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category1").'" value="' . htmlspecialchars(mbw_get_param("category1")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category1").'" value="' . (htmlspecialchars(mbw_get_param("category1"))) . '" />';
 			if(mbw_get_param("category1")=="" && mbw_get_param("category2")!="") mbw_set_param("category2","");
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . htmlspecialchars(mbw_get_param("category2")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . (htmlspecialchars(mbw_get_param("category2"))) . '" />';
 			if(mbw_get_param("category2")=="" && mbw_get_param("category3")!="") mbw_set_param("category3","");
-			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . htmlspecialchars(mbw_get_param("category3")) . '" />';
+			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . (htmlspecialchars(mbw_get_param("category3"))) . '" />';
 		}			
 		$template_category	.= $add_script;				
 		return $template_category;

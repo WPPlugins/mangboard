@@ -84,19 +84,18 @@ Class MStore
 	}
 
 	private function set_auth_secure() {
-		if(isset($_SERVER['HTTPS'])){
-			if('on' == strtolower($_SERVER['HTTPS'])){
-				$this->auth_secure		= true;
-			}else if ( '1' == $_SERVER['HTTPS'] ){
-				$this->auth_secure		= true;
-			}else{
-				$this->auth_secure		= false;
+		if ( isset($_SERVER['HTTPS']) ) {
+			if ( 'on' == strtolower($_SERVER['HTTPS'])) {
+				$this->auth_secure		= true;return;
 			}
-		}else if( isset($_SERVER['SERVER_PORT']) && ( '443' == $_SERVER['SERVER_PORT'] ) ) {
+			if ( '1' == $_SERVER['HTTPS'] ){
+				$this->auth_secure		= true;return;
+			}
+		} else if ( isset($_SERVER['SERVER_PORT']) && ( '443' == $_SERVER['SERVER_PORT'] ) ) {
 			$this->auth_secure		= true;
-		}else{
-			$this->auth_secure		= false;
-		}		
+			return;
+		}
+		$this->auth_secure		= false;
 	}
 	public function get_auth_secure(){
 		return $this->auth_secure;
@@ -508,19 +507,31 @@ Class MStore
 		global $mb_admin_tables,$mb_fields;
 		global $mb_vars,$mstore,$mdb;
 
-		$options					= array();		
-		$where_query			= "";
+		if(mbw_get_trace("mbw_db_options_meta")==""){
+			$options					= array();		
+			$where_query			= "";
 
-		if(!empty($key)) 
-			$where_query		= " where ".$mb_fields["options"]["fn_option_load"]."='".$key."'";
+			if(!empty($key)) 
+				$where_query		= " where ".$mb_fields["options"]["fn_option_load"]."='".$key."'";
 
-		if(!empty($category)) 
-			$where_query		= $where_query." and ".$mb_fields["options"]["fn_option_category"]."='".$category."'";
+			if(!empty($category)) 
+				$where_query		= $where_query." and ".$mb_fields["options"]["fn_option_category"]."='".$category."'";
 
-		$option_data	= $mdb->get_results("select ".$mb_fields["options"]["fn_option_name"].",".$mb_fields["options"]["fn_option_value"]." from ".$mb_admin_tables["options"].$where_query, ARRAY_A);
-		foreach($option_data  as $value){
-			$this->set_option($value[$mb_fields["options"]["fn_option_name"]], $value[$mb_fields["options"]["fn_option_value"]]);
-		}		
+			$select_query		= $this->get_add_query(array("column"=>$mb_fields["meta"]["fn_meta_value"],"table"=>$mb_admin_tables["meta"]), array(array("field"=>$mb_fields["meta"]["fn_meta_table"],"value"=>'options'),array("field"=>$mb_fields["meta"]["fn_meta_key"],"value"=>'db_options')));
+			$options_meta		= $mdb->get_var($select_query." ORDER BY ".$mb_fields["meta"]["fn_pid"]." DESC limit 1");
+
+			if(!empty($options_meta)){	
+				mbw_add_trace("mbw_db_options_meta");
+				$option_data	= maybe_unserialize($options_meta);
+				if(!is_array($option_data)) $option_data	= $mdb->get_results("select ".$mb_fields["options"]["fn_option_name"].",".$mb_fields["options"]["fn_option_value"]." from ".$mb_admin_tables["options"], ARRAY_A);
+			}else{
+				$option_data	= $mdb->get_results("select ".$mb_fields["options"]["fn_option_name"].",".$mb_fields["options"]["fn_option_value"]." from ".$mb_admin_tables["options"].$where_query, ARRAY_A);
+			}
+			
+			foreach($option_data  as $value){
+				$this->set_option($value[$mb_fields["options"]["fn_option_name"]], $value[$mb_fields["options"]["fn_option_value"]]);
+			}
+		}
 	}
 
 	public function set_board_options($board_name){		

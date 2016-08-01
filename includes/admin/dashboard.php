@@ -156,7 +156,7 @@ function mbw_update_confirm(){
 						$update_button		= '=&gt;<div class="button"><a href="javascript:;" onclick="mbw_update_confirm();return false;">'.$latest_version.' '.__MW('W_UPDATE').'</a></div>';
 					else $update_button		= '(DB:'.mbw_get_option("db_version").') ';
 					echo '<tr><td>망보드 버젼</td><td>'.$mb_version.' '.$update_button.'</td></tr>';
-					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (Max Upload:".ini_get("upload_max_filesize").')</td></tr>';
+					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (Upload Max: ".ini_get("upload_max_filesize").", Post: ".ini_get("post_max_size").')</td></tr>';
 					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';					
 					echo '<tr><td>전체 회원</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
 					echo '<tr><td>전체 파일</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';

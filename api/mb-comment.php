@@ -27,62 +27,64 @@ if($mstore->get_result_data("state")=="error"){
 	exit;
 }
 
-if(mbw_get_param("board_action")=="reply"){
-	$query_command												= "INSERT";	
-	$comment_reply			= 0;
+if(mbw_get_param("mode")=="comment"){
+	if(mbw_get_param("board_action")=="reply"){
+		$query_command												= "INSERT";	
+		$comment_reply			= 0;
 
-	$item_data							= $mdb->get_row("select ".$api_fields["fn_pid"].",".$api_fields["fn_user_pid"].",".$api_fields["fn_parent_pid"]." from `".$mb_comment_table_name."` where ".$api_fields["fn_pid"]."='".$comment_pid."'",ARRAY_A);
-	$comment_parent_user_pid	= intval($item_data[$api_fields["fn_user_pid"]]);
-	$comment_parent_pid			= intval($item_data[$api_fields["fn_parent_pid"]]);
+		$item_data							= $mdb->get_row("select ".$api_fields["fn_pid"].",".$api_fields["fn_user_pid"].",".$api_fields["fn_parent_pid"]." from `".$mb_comment_table_name."` where ".$api_fields["fn_pid"]."='".$comment_pid."'",ARRAY_A);
+		$comment_parent_user_pid	= intval($item_data[$api_fields["fn_user_pid"]]);
+		$comment_parent_pid			= intval($item_data[$api_fields["fn_parent_pid"]]);
+			
+		if(isset($api_fields["fn_gid"]))		$send_data[$api_fields["fn_gid"]]										= $comment_pid;
+		if(isset($api_fields["fn_reply"]))		$send_data[$api_fields["fn_reply"]]								= $comment_reply+1;
+		if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $comment_parent_user_pid;
+		if(isset($api_fields["fn_parent_pid"]))		$send_data[$api_fields["fn_parent_pid"]]				= $comment_parent_pid;
 		
-	if(isset($api_fields["fn_gid"]))		$send_data[$api_fields["fn_gid"]]										= $comment_pid;
-	if(isset($api_fields["fn_reply"]))		$send_data[$api_fields["fn_reply"]]								= $comment_reply+1;
-	if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $comment_parent_user_pid;
-	if(isset($api_fields["fn_parent_pid"]))		$send_data[$api_fields["fn_parent_pid"]]				= $comment_parent_pid;
-	
-	$mdb->query("update ".$mb_comment_table_name." set ".$api_fields["fn_reply"]."=".$api_fields["fn_reply"]."+1 where ".$api_fields["fn_gid"]."='".$comment_pid."' and ".$api_fields["fn_reply"].">".$comment_reply);
+		$mdb->query("update ".$mb_comment_table_name." set ".$api_fields["fn_reply"]."=".$api_fields["fn_reply"]."+1 where ".$api_fields["fn_gid"]."='".$comment_pid."' and ".$api_fields["fn_reply"].">".$comment_reply);
 
-}else if(mbw_get_param("board_action")=="write"){
-	$query_command												= "INSERT";
-	$comment_pid		= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_comment_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
-	$board_user_pid		= intval($mdb->get_var("select ".$api_fields["fn_user_pid"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$parent_pid."' limit 1"));
-	mbw_set_param("comment_pid",$comment_pid);
+	}else if(mbw_get_param("board_action")=="write"){
+		$query_command												= "INSERT";
+		$comment_pid		= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_comment_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
+		$board_user_pid		= intval($mdb->get_var("select ".$api_fields["fn_user_pid"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$parent_pid."' limit 1"));
+		mbw_set_param("comment_pid",$comment_pid);
 
-	if(isset($api_fields["fn_pid"]))		$send_data[$api_fields["fn_pid"]]							= $comment_pid;
-	if(isset($api_fields["fn_gid"]))		$send_data[$api_fields["fn_gid"]]							= $comment_pid;
-	if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $board_user_pid;
+		if(isset($api_fields["fn_pid"]))		$send_data[$api_fields["fn_pid"]]							= $comment_pid;
+		if(isset($api_fields["fn_gid"]))		$send_data[$api_fields["fn_gid"]]							= $comment_pid;
+		if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $board_user_pid;
 
-}else if(mbw_get_param("board_action")=="modify"){
-	if(isset($api_fields["fn_is_secret"])){	
-		if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
-		else $send_data[$api_fields["fn_is_secret"]]	= 1;		
-	}
-	$query_command												= "UPDATE";
-	if(isset($api_fields["fn_parent_pid"]) && empty($send_data[$api_fields["fn_parent_pid"]]))		unset($send_data[$api_fields["fn_parent_pid"]]);
-	$where_data[$api_fields["fn_pid"]]			= $comment_pid;
-}else if(mbw_get_param("board_action")=="delete"){
-	$query_command												= "DELETE";
-	$where_data[$api_fields["fn_pid"]]					= $comment_pid;
-}else if(mbw_get_param("board_action")=="vote_good"){
-	if(isset($api_fields["fn_vote_good_count"])){		
-		$cookie_check		= mbw_check_cookie(array("type"=>"mb_comment_vote","save"=>"db","name"=>"comment_pid","value"=>$comment_pid));
-		if($cookie_check=="success"){
-			$query_data[]		= $mdb->prepare( "update ".$mb_comment_table_name." set ".$api_fields["fn_vote_good_count"]."=".$api_fields["fn_vote_good_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$comment_pid);
-		}else if($cookie_check=="exist"){
-			mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR");
-		}else if($cookie_check=="login"){
-			mbw_error_message("MSG_REQUIRE_LOGIN");
+	}else if(mbw_get_param("board_action")=="modify"){
+		if(isset($api_fields["fn_is_secret"])){	
+			if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
+			else $send_data[$api_fields["fn_is_secret"]]	= 1;		
 		}
-	}
-}else if(mbw_get_param("board_action")=="vote_bad"){
-	if(isset($api_fields["fn_vote_bad_count"])){
-		$cookie_check		= mbw_check_cookie(array("type"=>"mb_comment_vote","save"=>"db","name"=>"comment_pid","value"=>$comment_pid));
-		if($cookie_check=="success"){
-			$query_data[]		= $mdb->prepare( "update ".$mb_comment_table_name." set ".$api_fields["fn_vote_bad_count"]."=".$api_fields["fn_vote_bad_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$comment_pid);
-		}else if($cookie_check=="exist"){
-			mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR");
-		}else if($cookie_check=="login"){
-			mbw_error_message("MSG_REQUIRE_LOGIN");
+		$query_command												= "UPDATE";
+		if(isset($api_fields["fn_parent_pid"]) && empty($send_data[$api_fields["fn_parent_pid"]]))		unset($send_data[$api_fields["fn_parent_pid"]]);
+		$where_data[$api_fields["fn_pid"]]			= $comment_pid;
+	}else if(mbw_get_param("board_action")=="delete"){
+		$query_command												= "DELETE";
+		$where_data[$api_fields["fn_pid"]]					= $comment_pid;
+	}else if(mbw_get_param("board_action")=="vote_good"){
+		if(isset($api_fields["fn_vote_good_count"])){		
+			$cookie_check		= mbw_check_cookie(array("type"=>"mb_comment_vote","save"=>"db","name"=>"comment_pid","value"=>$comment_pid));
+			if($cookie_check=="success"){
+				$query_data[]		= $mdb->prepare( "update ".$mb_comment_table_name." set ".$api_fields["fn_vote_good_count"]."=".$api_fields["fn_vote_good_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$comment_pid);
+			}else if($cookie_check=="exist"){
+				mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR");
+			}else if($cookie_check=="login"){
+				mbw_error_message("MSG_REQUIRE_LOGIN");
+			}
+		}
+	}else if(mbw_get_param("board_action")=="vote_bad"){
+		if(isset($api_fields["fn_vote_bad_count"])){
+			$cookie_check		= mbw_check_cookie(array("type"=>"mb_comment_vote","save"=>"db","name"=>"comment_pid","value"=>$comment_pid));
+			if($cookie_check=="success"){
+				$query_data[]		= $mdb->prepare( "update ".$mb_comment_table_name." set ".$api_fields["fn_vote_bad_count"]."=".$api_fields["fn_vote_bad_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$comment_pid);
+			}else if($cookie_check=="exist"){
+				mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR");
+			}else if($cookie_check=="login"){
+				mbw_error_message("MSG_REQUIRE_LOGIN");
+			}
 		}
 	}
 }

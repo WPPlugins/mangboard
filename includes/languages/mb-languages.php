@@ -116,6 +116,7 @@ $mb_languages["W_VERSION"]				= "버젼";
 $mb_languages["W_SESSION"]				= "세션";
 $mb_languages["W_ICON"]					= "아이콘";
 $mb_languages["W_TEST"]						= "테스트";
+$mb_languages["W_FREE"]						= "무료";
 
 $mb_languages["W_PREV"]					= "이전";
 $mb_languages["W_NEXT"]					= "다음";

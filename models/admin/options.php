@@ -60,6 +60,29 @@ if(mbw_get_param("show")=="all"){
 }
 
 
+
+function mbw_options_api_footer(){	
+	global $mdb,$mb_fields,$mb_admin_tables,$mstore;
+	$where_query			= "";
+	$query_command	= "";
+	$field						= $mb_fields["board_options"];
+	if(mbw_is_admin()){
+		$option_data		= $mdb->get_results("select ".$mb_fields["options"]["fn_option_name"].",".$mb_fields["options"]["fn_option_value"]." from ".$mb_admin_tables["options"], ARRAY_A);
+		$encode_data		= (serialize($option_data));
+
+		$meta_check		= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["meta"]), array(array("field"=>$mb_fields["meta"]["fn_meta_table"],"value"=>'options'),array("field"=>$mb_fields["meta"]["fn_meta_key"],"value"=>'db_options')))));
+		if($meta_check==0){
+			$mdb->query($mdb->prepare("INSERT INTO ".$mb_admin_tables["meta"]." (".$mb_fields["meta"]["fn_meta_table"].",".$mb_fields["meta"]["fn_meta_key"].",".$mb_fields["meta"]["fn_meta_value"].") VALUES ('options','db_options',%s)",$encode_data));	
+		}else{
+			$mdb->query($mdb->prepare("UPDATE ".$mb_admin_tables["meta"]." set ".$mb_fields["meta"]["fn_meta_value"]."=%s where ".$mb_fields["meta"]["fn_meta_table"]."= 'options' and ".$mb_fields["meta"]["fn_meta_key"]."= 'db_options'",$encode_data));		
+		}
+	}
+}
+add_action('mbw_board_api_footer', 'mbw_options_api_footer',5); 
+
+
+
+
 function mbw_board_options_skin_footer(){	
 	echo '<script type="text/javascript">jQuery(document).ready(function(){ jQuery(".mb-tr-hide").closest("tr").hide();});</script>';		
 }

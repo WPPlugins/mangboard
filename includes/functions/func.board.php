@@ -23,11 +23,11 @@ if(!function_exists('mbw_get_hash_key')){
 		$hash				= "";
 		if(!empty($token))  $access_toekn		= $token;
 		else $access_toekn		= mbw_generate_access_token();
-
-		$auth_key			= md5(MBW_SITE_URL).$access_toekn;
+		
+		$auth_key			= md5(MBW_AUTH_SITE_URL).$access_toekn;
 		if(($expiration+intval(mbw_get_option("cookie_expire")))<mbw_get_timestamp()){			
-			return;
-		}  
+			return "";
+		}	
 
 		global $current_user;
 		$user_id		= "";
@@ -47,22 +47,35 @@ if(!function_exists('mbw_get_hash_key')){
 		}else{
 			$user_id				= "guest";
 			$user_auth_key	= "guest";
+		}	
+		$tmp_tag		= $tag;
+		if($tag=="nonce" && mbw_get_board_name()!=""){
+			global $mb_table_prefix;
+			$table_name		= mbw_get_board_table_name(mbw_get_board_name());			
+			$table_name		= str_replace($mb_table_prefix, "", $table_name);
+			$name_array		= explode('_', $table_name);
+			if(count($name_array)>2) $table_name		= $name_array[0]."_".$name_array[1];
+			$tmp_tag			= $tag.'_'.$table_name;
 		}
-		
-		$key			= md5($user_id . $user_auth_key . '|' . $expiration.$auth_key.'|'.$tag);
-		$hash		= hash_hmac('md5', $user_id . '|' . $expiration, $key);		
+		$key			= md5($user_id . $user_auth_key . '|' . $expiration.$auth_key.'|'.$tmp_tag);
+		$hash		= hash_hmac('md5', $user_id . '|' . $expiration, $key);
+		if($tag=="nonce"){
+			mbw_set_vars("nonce_hash",$hash);
+			mbw_set_vars("nonce_expiration",$expiration);		
+		}
 		return $hash;
 	}
 }
 
 if(!function_exists('mbw_verify_nonce')){
 	function mbw_verify_nonce(){
-		global $mstore;
+		global $mstore;		
 		if(mbw_get_param("mb_nonce_value")!="" && mbw_get_param("mb_nonce_time")!=""){
 			$hash				= mbw_get_hash_key("nonce",mbw_get_param("mb_nonce_time"));
 			if(mbw_get_param("mb_nonce_value")==$hash) return true;		
+			else if(mbw_is_admin_page()) return true;
 		}
-		return false;		
+		return false;	
 	}
 }
 if(!function_exists('mbw_create_nonce')){
@@ -180,10 +193,17 @@ if(!function_exists('mbw_set_board_params')){
 		}
 	}
 }
+if(!function_exists('mbw_get_board_table_name')){
+	function mbw_get_board_table_name($board_name,$mode="board",$type=""){
+		$name			= $board_name;
+		if(mbw_get_board_option("fn_table_link")!="") $name	= mbw_get_board_option("fn_table_link");
+		return mbw_get_table_name($name,$mode,$type);
+	}
+}
 if(!function_exists('mbw_get_table_name')){
 	function mbw_get_table_name($board_name,$mode="board",$type=""){
 		global $mstore,$mb_admin_tables;
-		global $mb_table_prefix,$mb_table_board_suffix,$mb_table_comment_suffix;	
+		global $mb_table_prefix,$mb_table_board_suffix,$mb_table_comment_suffix;			
 
 		if(!empty($type)) $board_type		= $type;
 		else $board_type		= $mstore->get_board_type($board_name);
@@ -290,12 +310,11 @@ if(!function_exists('mbw_init_options')){
 		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;		
 		global $mb_vars,$mb_words,$mb_request_mode;
 	
-		if(empty($board_name)) return;
-		$mb_board_table_name				= mbw_get_table_name($board_name);
+		if(empty($board_name)) return;	
 		 
 		//게시판 옵션 설정
 		$mstore->set_board_options($board_name);
-		if(mbw_get_board_option("fn_table_link")!="") $mb_board_table_name		= mbw_get_table_name(mbw_get_board_option("fn_table_link"));
+		$mb_board_table_name				= mbw_get_board_table_name($board_name);
 
 		//게시판 테이블이 존재 하는지 확인
 		if($mb_board_table_name!="none" && !$mstore->table_exists($mb_board_table_name)){
@@ -303,8 +322,7 @@ if(!function_exists('mbw_init_options')){
 		}else{		
 			//댓글 테이블이 존재 하는지 확인
 			if(mbw_get_board_option("fn_use_comment") == 1){			
-				$mb_comment_table_name		= mbw_get_table_name($board_name,"comment");
-				if(mbw_get_board_option("fn_table_link")!="") $mb_comment_table_name		= mbw_get_table_name(mbw_get_board_option("fn_table_link"),"comment");
+				$mb_comment_table_name		= mbw_get_board_table_name($board_name,"comment");
 				if(!$mstore->table_exists($mb_comment_table_name)) mbw_error_message("MSG_EXIST_ERROR2", array($mb_comment_table_name,"Table"),"1301");
 			}
 
@@ -408,7 +426,6 @@ if(!function_exists('mbw_set_category_params')){
 //레벨 권한 체크하기
 if(!function_exists('mbw_is_permission_level')){
 	function mbw_is_permission_level(){
-		
 		mbw_add_trace("mbw_is_permission_level");
 		global $mstore,$mb_languages;
 		
@@ -417,7 +434,7 @@ if(!function_exists('mbw_is_permission_level')){
 		//레벨 권한 체크
 		$permission_level						= 0;
 		$permission_name					= __MW("W_ACCESS");
-		$mb_user_level						= mbw_get_user("fn_user_level");
+		$mb_user_level						= mbw_get_user("fn_user_level");		
 
 		if(mbw_get_param("mode")=="view"){
 			$permission_level					= mbw_get_board_option("fn_view_level");
@@ -445,6 +462,18 @@ if(!function_exists('mbw_is_permission_level')){
 				$permission_level				= mbw_get_board_option("fn_write_level");
 				$permission_name			= __MW("W_WRITE");
 			}
+		}else if(mbw_get_param("board_action")=="multi_modify"){
+			$permission_level					= mbw_get_board_option("fn_modify_level");
+			$permission_name				= __MW("W_MODIFY");
+		}else if(mbw_get_param("board_action")=="multi_move" || mbw_get_param("board_action")=="multi_copy"){
+			$permission_level					= mbw_get_board_option("fn_manage_level");
+			$permission_name				= __MW("W_COPY");
+		}else if(mbw_get_param("board_action")=="multi_delete"){
+			$permission_level					= mbw_get_board_option("fn_delete_level");
+			$permission_name				= __MW("W_DELETE");
+		}else if(mbw_get_param("board_action")=="delete"){
+			//자기글일 경우 삭제 허용
+			if(mbw_is_user_pid("permission")) $permission_level		= 1;
 		}else if(mbw_get_param("mode")=="comment"){
 			$comment_level			= intval(mbw_get_board_option("fn_comment_level"));
 			$view_level					= intval(mbw_get_board_option("fn_view_level"));
@@ -470,13 +499,7 @@ if(!function_exists('mbw_is_permission_level')){
 				$permission_level						= 0;
 			}else if(mbw_get_param("board_action")=="modify_password"){
 				$permission_level						= 1;
-			}
-		}else if(mbw_get_param("board_action")=="multi_delete"){
-			$permission_level					= mbw_get_board_option("fn_delete_level");
-			$permission_name				= __MW("W_DELETE");
-		}else if(mbw_get_param("board_action")=="delete"){
-			//자기글일 경우 삭제 허용
-			if(mbw_is_user_pid("permission")) $permission_level		= 1;
+			}		
 		}else{			
 			$permission_level					= mbw_get_board_option("fn_list_level");
 			$permission_name				= __MW("W_VIEW");
@@ -643,9 +666,10 @@ if(!function_exists('mbw_init_javascript')){
 				if(strpos($entry,".css")!==false)
 					loadStyle(MBW_PLUGIN_URL.'assets/css/'.$entry);
 			}	
-		}		
-
-		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => mbw_check_url(admin_url( 'admin-ajax.php' )),'admin_page' => (is_admin()? "true":"false")));
+		}
+		$admin_ajax_url		= mbw_check_url(admin_url( 'admin-ajax.php' ));
+		if(!mbw_is_ssl() && strpos($admin_ajax_url, 'https://') !== false) $admin_ajax_url		= mbw_get_http_url($admin_ajax_url);
+		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
 
 		global $mb_vars,$mb_api_urls,$mb_words;
 		$script		= "";
@@ -662,7 +686,7 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'mb_options["page"]				="'.mbw_get_param("page").'";';
 		$script		.= 'mb_languages["btn_ok"]		= "'.$mb_words["OK"].'";';
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
-		$script		.= 'mb_urls["ajax_url"]				= "'.mbw_check_url(admin_url( 'admin-ajax.php' )).'";';
+		$script		.= 'mb_urls["ajax_url"]				= "'.$admin_ajax_url.'";';
 		$script		.= 'mb_urls["home"]					= "'.mbw_check_url(MBW_SITE_URL).'";';
 		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
@@ -687,14 +711,15 @@ if(!function_exists('mbw_set_form_name')){
 
 if(!function_exists('mbw_set_form_session')){
 	function mbw_set_form_session(){
-		global $mb_form_names,$mb_send_names;
-		$session = @session_id();
-		if(empty($session)) @session_start();
-		if(!empty($mb_send_names)){
-			$form_names		= implode( ",", $mb_form_names).",".implode( ",", $mb_send_names).",";
-			$_SESSION['mb_form_names']	= mbw_get_board_name().",".$form_names;
-		}else{
-			$_SESSION['mb_form_names']	= '';
+		if(mbw_get_option("use_form_session")){
+			global $mb_form_names,$mb_send_names;
+			$session = @session_id();
+			if(empty($session)) @session_start();
+			if(!empty($mb_send_names)){
+				$form_names		= ",".implode( ",", $mb_form_names).",".implode( ",", $mb_send_names).",";
+				$_SESSION['mb_form_'.mbw_get_board_name()]			= $form_names;
+				$_SESSION['mb_form_'.mbw_get_vars("nonce_hash")]		= $form_names;
+			}
 		}		
 	}
 }

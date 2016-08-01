@@ -19,6 +19,7 @@ function selectTabMenu(obj,category,name,idx){
 function sendSearchData(data){
 	var search_url					= mb_urls["search"];	
 	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
+	params							= params.replace(/%/g,'%25');
 	if(typeof(data)!=='undefined') params					= params+"&"+data;		
 	if(params.indexOf('category')!=-1 && search_url.indexOf('category')!=-1) {
 		search_url		= search_url.replace(/category/g,"category_old");

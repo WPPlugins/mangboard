@@ -6,11 +6,12 @@ $mb_options				= array("locale"=>get_locale(),		//ko_KR, en_US   (DB에서 설�
 										"cookie_expire"=>(60*60*24),
 										"date_format"=>"Y-m-d",	// 날짜 년-월-일 포맷 (수정 금지)
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
-										"mb_version"=>"1.0.0",	
-										"db_version"=>"1.0.0",	
+										"mb_version"=>"1.3.5",	
+										"db_version"=>"1.0.1",	
 										"encoding"=>"UTF-8",
 
 										//모델 파일에서 수정하는 옵션 : start
+										"use_form_session"=>0,
 										"use_list_pagination"=>1,
 										"use_list_button"=>1,
 										"use_write_button"=>1,

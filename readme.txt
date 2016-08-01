@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.5.3
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.3.5 =
+* SSL(https) 설정시 로그인 세션 연결 끊기는 버그 수정
+* HTML5 파일 업로드 보안 기능 수정(영문 파일명이 아닐경우 파일이름 유지 안함)
+* 관리자 옵션설정 로딩 최적화(옵션 저장 방식 수정)
+* 모델링 보안 기능 추가
 
 = 1.3.4 =
 * 한글파일 업로드시 파일이름 깨지는 버그 수정

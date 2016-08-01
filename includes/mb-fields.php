@@ -313,4 +313,50 @@ $mb_fields["access_ip"]				= array("fn_pid"=>"pid",
 											"fn_reg_date"=>"reg_date");
 
 
+
+$mb_fields["users_not_allow"]		= array("fn_pid"=>"pid",
+											"fn_wp_user_pid"=>"wp_user_pid",
+											"fn_user_state"=>"user_state",
+											"fn_user_level"=>"user_level",
+											"fn_user_group"=>"user_group",
+											"fn_user_platform"=>"user_platform",
+											"fn_user_point"=>"user_point",
+											"fn_user_money"=>"user_money",
+											"fn_payment_count"=>"payment_count",
+											"fn_payment_total"=>"payment_total",
+											"fn_new_memo"=>"new_memo",
+											"fn_login_count"=>"login_count",
+											"fn_write_count"=>"write_count",
+											"fn_reply_count"=>"reply_count",
+											"fn_comment_count"=>"comment_count",
+											"fn_reg_mail"=>"reg_mail",
+											"fn_reg_date"=>"reg_date",
+											"fn_last_login"=>"last_login",											
+											"fn_admin_memo"=>"admin_memo",
+											"fn_user_auth_key"=>"user_auth_key",
+											"fn_user_access_token"=>"user_access_token");
+
+//게시판 필드 설정
+$mb_fields["board_not_allow"]	= array("fn_pid"=>"pid",
+											"fn_hit"=>"hit",
+											"fn_file_count"=>"file_count",											
+											"fn_comment_count"=>"comment_count",											
+											"fn_vote_good_count"=>"vote_good_count",
+											"fn_vote_bad_count"=>"vote_bad_count",
+											"fn_vote_type"=>"vote_type",	
+											"fn_status"=>"status",		
+											"fn_agent"=>"agent",
+											"fn_ip"=>"ip",
+											"fn_modify_date"=>"modify_date",
+											"fn_reg_date"=>"reg_date");
+
+//댓글 필드 설정
+$mb_fields["comment_not_allow"]			= array("fn_pid"=>"pid",
+											"fn_vote_good_count"=>"vote_good_count",
+											"fn_vote_bad_count"=>"vote_bad_count",
+											"fn_vote_type"=>"vote_type",
+											"fn_agent"=>"agent",
+											"fn_ip"=>"ip",												
+											"fn_reg_date"=>"reg_date");
+
 ?>

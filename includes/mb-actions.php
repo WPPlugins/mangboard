@@ -17,7 +17,7 @@ if(!function_exists('mbw_head_meta')){
 			global $post;
 
 			if(!is_singular()) return;
-			if(empty($mb_board_table_name)) $mb_board_table_name		= mbw_get_table_name(mbw_get_board_name());;
+			if(empty($mb_board_table_name)) $mb_board_table_name		= mbw_get_board_table_name(mbw_get_board_name());
 
 			$title					= "";
 			$image_path		= "";
@@ -111,10 +111,12 @@ if(!function_exists('mbw_head_meta')){
 			
 			// 디비 버젼 체크
 			global $mb_version,$mb_db_version;		
+			/*
 			if(mbw_get_option("db_version")!=$mb_db_version){
 				if(is_file(MBW_PLUGIN_PATH."includes/install/update.php"))
 					require(MBW_PLUGIN_PATH."includes/install/update.php");			
 			}
+			*/
 			if(mbw_get_option("mb_version")!=$mb_version) mbw_update_option('mb_version',$mb_version);
 
 			if($mstore->get_board_name()!="" && mbw_get_trace("mbw_check_shortcode")!="" && !empty($mb_fields["board_options"]["fn_post_id"])){
@@ -133,7 +135,7 @@ if(!function_exists('mbw_footer')){
 			echo '<script type="text/javascript">(function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)		})(window,document,"script","//www.google-analytics.com/analytics.js","ga");ga("create", "'.mbw_get_option("google_analytics_id").'", "auto");ga("send", "pageview");</script>';
 		}	
 		if(mbw_get_option("naver_analytics_id")!=""){	
-			echo '<script type="text/javascript" src="http://wcs.naver.net/wcslog.js"></script> <script type="text/javascript"> if(!wcs_add) var wcs_add = {}; wcs_add["wa"] = "'.mbw_get_option("naver_analytics_id").'"; wcs_do(); </script>';
+			echo '<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script> <script type="text/javascript"> if(!wcs_add) var wcs_add = {}; wcs_add["wa"] = "'.mbw_get_option("naver_analytics_id").'"; wcs_do(); </script>';
 		}
 	}
 }

@@ -19,12 +19,17 @@ $board_pid			= intval(mbw_get_param("board_pid"));
 
 
 $api_fields			= $mb_fields["select_board"];
-$send_data			= mbw_set_api_params($api_fields);
-mbw_check_api_permission($api_fields,$send_data);
-mbw_check_api_required($api_fields,$send_data);
+
+if(mbw_get_param("mode")!="view"){
+	$send_data			= mbw_set_api_params($api_fields);
+	mbw_check_api_permission($api_fields,$send_data);
+	mbw_check_api_required($api_fields,$send_data);
+}
 do_action('mbw_board_api_header');
+
 $file_check				= false;
-$upload_check		= mbw_check_api_file("board");
+if(mbw_get_param("mode")=="write")
+	$upload_check		= mbw_check_api_file("board");
 
 
 if($mstore->get_result_data("state")=="error"){
@@ -32,7 +37,7 @@ if($mstore->get_result_data("state")=="error"){
 	exit;
 }
 
-if(mbw_get_param("board_action")=="modify"){
+if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 	$query_command												= "UPDATE";
 
 	if(intval(mbw_get_board_option("fn_use_notice")) == 1 && intval(mbw_get_user("fn_user_level"))>=mbw_get_option("admin_level") && isset($api_fields["fn_is_notice"])){
@@ -61,7 +66,7 @@ if(mbw_get_param("board_action")=="modify"){
 	}
 
 	$where_data[$api_fields["fn_pid"]]			= $board_pid;
-}else if(mbw_get_param("board_action")=="multi_modify" && mbw_is_admin()){	
+}else if((intval(mbw_get_board_option("fn_modify_level")) <= intval(mbw_get_user("fn_user_level"))) && mbw_get_param("board_action")=="multi_modify"){	
 	//체크박스가 선택된 항목만 수정
 	if(mbw_get_param("check_array")!=""){
 		$checked_pid			= ",".implode(",",mbw_get_param("check_array")).",";
@@ -89,7 +94,7 @@ if(mbw_get_param("board_action")=="modify"){
 		}
 		$query_command		= "";
 	}
-}else if(mbw_get_param("board_action")=="reply"){
+}else if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="reply"){
 	$query_command												= "INSERT";	
 	$board_gid				= intval(mbw_get_param("board_gid"));
 	$board_reply			= intval(mbw_get_param("board_reply"));
@@ -124,7 +129,7 @@ if(mbw_get_param("board_action")=="modify"){
 	//게시물 삭제시 파일 연결 해제
 	$query_data[]		= $mdb->prepare( "UPDATE ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_board_pid"]."=0 where ".$mb_fields["files"]["fn_table_name"]."=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d", $mb_board_table_name, mbw_get_param("board_pid") );
 
-}else if(mbw_get_param("board_action")=="multi_delete"){
+}else if((intval(mbw_get_board_option("fn_delete_level")) <= intval(mbw_get_user("fn_user_level"))) && mbw_get_param("board_action")=="multi_delete"){
 	if(mbw_get_param("check_array")!=""){
 		$query_command					= "";
 
@@ -143,7 +148,10 @@ if(mbw_get_param("board_action")=="modify"){
 		$query_data[]		= $mdb->prepare("UPDATE ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_board_pid"]."=0 where ".$mb_fields["files"]["fn_table_name"]."='".$mb_board_table_name."' and ".$mb_fields["files"]["fn_board_pid"]." in (".implode(",",$pid_format).")", $pid_array );
 
 	}
-}else if(mbw_get_param("board_action")=="multi_move" || mbw_get_param("board_action")=="multi_copy"){
+
+	
+
+}else if((intval(mbw_get_board_option("fn_manage_level")) <= intval(mbw_get_user("fn_user_level"))) && (mbw_get_param("board_action")=="multi_move" || mbw_get_param("board_action")=="multi_copy")){
 		
 	if(mbw_get_param("check_array")!=""){
 		$query_command					= "";
@@ -253,7 +261,7 @@ if(mbw_get_param("board_action")=="modify"){
 			$query_data[]		= $mdb->prepare("UPDATE ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_board_pid"]."=0 where ".$mb_fields["files"]["fn_table_name"]."='".$mb_board_table_name."' and ".$mb_fields["files"]["fn_board_pid"]." in (".implode(",",$pid_format).")", $pid_array );
 		}
 	}
-}else if(mbw_get_param("board_action")=="write"){
+}else if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="write"){
 	$query_command												= "INSERT";
 	$board_pid		= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_board_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
 	mbw_set_param("board_pid",$board_pid);

@@ -113,20 +113,23 @@ if(!function_exists('mbw_get_current_url')){
 
 if(!function_exists('mbw_get_ssl_url')){
 	function mbw_get_ssl_url($url){
-		$ssl_url		= "";
+		$ssl_url			= "";
+		$query			= "";
 		
 		if(mbw_get_option("ssl_mode")){
 			if(strpos($url, 'http') === false)	$url	= "http://".$url;
 			$parse_url					= parse_url($url);
+			
 			if(empty($parse_url["path"])) $parse_url["path"]		= "";
 			if(empty($parse_url["host"])) $parse_url["host"]		= "";
+			if(!empty($parse_url["query"])) $query		= "?".$parse_url["query"];
 			if(mbw_get_option("ssl_domain")!=""){					
 				$parse_url["host"]		= mbw_get_option("ssl_domain");
 				if(strpos($parse_url["host"], 'http://') !== false)	$parse_url["host"]	= str_replace("http://", "", $parse_url["host"]);
 			}
-			if(mbw_get_option("ssl_port")!="")
+			if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443")
 				$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
-			$ssl_url		= "https://".$parse_url["host"].$parse_url["path"];
+			$ssl_url		= "https://".$parse_url["host"].$parse_url["path"].$query;
 		}else{
 			$ssl_url				= $url;
 		}
@@ -136,12 +139,16 @@ if(!function_exists('mbw_get_ssl_url')){
 if(!function_exists('mbw_get_http_url')){
 	function mbw_get_http_url($url){
 		$parse_url		= parse_url($url);		
+		$port				= "";
+		$query			= "";
 		if(empty($parse_url["host"])) $parse_url["host"]		= "";
 		if(empty($parse_url["path"])) $parse_url["path"]		= "";
-		return "http://".$parse_url["host"].$parse_url["path"];
+		if(!empty($parse_url["port"]) && mbw_get_option("ssl_port")!=$parse_url["port"]) $port		= ":".$parse_url["port"];
+		if(!empty($parse_url["query"])) $query		= "?".$parse_url["query"];
+
+		return "http://".$parse_url["host"].$port.$parse_url["path"].$query;
 	}
 }
-
 
 if(!function_exists('mbw_check_permalink')){
 	function mbw_check_permalink($post_name,$site_url=""){		

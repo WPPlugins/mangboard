@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.3.4
+ * Version: 1.3.5
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -17,6 +17,9 @@ define("_MB_", true);
 
 $site_url		= site_url();
 define("MBW_SITE_URL", $site_url);
+$auth_site_url		= str_replace(array("http://","https://"), "", $site_url);
+if(strpos($auth_site_url, ':') !== false)	$auth_site_url	= substr($auth_site_url,0,strpos($auth_site_url, ':'));
+define("MBW_AUTH_SITE_URL", $auth_site_url);
 define("MBW_CONTENT_URL", content_url());
 define("MBW_PLUGIN_URL", plugins_url('', __FILE__)."/");
 
@@ -26,11 +29,13 @@ define("MBW_LOG_PATH", WP_CONTENT_DIR."/uploads/mangboard/log/");
 define("MBW_PLUGIN_PATH", plugin_dir_path(__FILE__));
 define("MBW_PLUGIN_FILE", __FILE__);
 
-define("MBW_SECURE_AUTH_COOKIE", "mb_sec_".md5($site_url));
-define("MBW_AUTH_COOKIE", "mb_".md5($site_url));
+
+define("MBW_SECURE_AUTH_COOKIE", "mb_sec_".md5(MBW_AUTH_SITE_URL));
+define("MBW_AUTH_COOKIE", "mb_".md5(MBW_AUTH_SITE_URL));
 define("MBW_SHORTCODE_BOARD", "mb_board");
 define("MBW_QUERY_LOG", false);
 define("MBW_PARAM_LOG", false);
+
 
 require_once(MBW_PLUGIN_PATH."includes/mb-settings.php");
 if(empty($mstore)) return;
