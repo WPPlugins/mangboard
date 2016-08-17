@@ -467,6 +467,14 @@ if(!function_exists('mbw_get_icon')){
 }
 
 
+
+if(!function_exists('mbw_value_filter')){
+	function mbw_value_filter($value,$type="basic"){
+		$value		= preg_replace("/[^0-9a-zA-Z_,-]/u", '', $value);
+		return $value;
+	}
+}
+
 if(!function_exists('mbw_search_text_highlight')){
 	function mbw_search_text_highlight($search,$text,$highlight){
 		$pattern				= '#(?!<.*?)(%s)(?![^<>]*?>)#i';
@@ -480,9 +488,9 @@ if(!function_exists('mbw_search_text_highlight')){
 if(!function_exists('mbw_get_nocache_header')){
 	function mbw_get_nocache_header(){
 		if ( ! headers_sent() ) {
-			//nocache_headers();
+			header("Expires: Wed, 11 Jan 1984 05:00:00 GMT");
 			header("Cache-Control: private, must-revalidate,max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0");
-			
+			header("Pragma: no-cache");
 		}		
 	}
 }

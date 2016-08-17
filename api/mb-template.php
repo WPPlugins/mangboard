@@ -79,12 +79,18 @@ if(mbw_get_param("mode")=="user"){
 		}
 	}	
 
-}else{
+}else{	
 	$board_pid			= intval(mbw_get_param("board_pid"));
-	
-	if(mbw_get_param("board_action")=="content" && intval(mbw_get_board_option("fn_view_level")) <= $mb_user_level){		
 
-		$select_query					= mbw_get_add_query(array("column"=>"*"), array(array("field"=>$mb_fields["select_board"]["fn_pid"],"value"=>mbw_get_param("board_pid"))));
+	global $mb_board_table_name;
+	if(mbw_is_admin_table($mb_board_table_name) && !mbw_is_admin_page()){
+		mbw_error_message("MSG_NONCE_MATCH_ERROR", "","1401");
+		echo mbw_data_encode($mstore->result_data);	
+		exit;
+	}
+	
+	if(mbw_get_param("board_action")=="content" && intval(mbw_get_board_option("fn_view_level")) <= $mb_user_level){
+		$select_query					= mbw_get_add_query(array("column"=>$mb_fields["select_board"]["fn_content"].','.$mb_fields["select_board"]["fn_data_type"].','.$mb_fields["select_board"]["fn_is_secret"].','.$mb_fields["select_board"]["fn_user_pid"].','.$mb_fields["select_board"]["fn_parent_user_pid"].','.$mb_fields["select_board"]["fn_passwd"],"join"=>"none"), array(array("field"=>$mb_fields["select_board"]["fn_pid"],"value"=>mbw_get_param("board_pid"))));
 		mbw_get_board_item_query($select_query);
 		
 		if(intval(mbw_get_board_item("fn_is_secret"))==1 && mbw_is_secret(array(mbw_get_board_item("fn_user_pid"),mbw_get_board_item("fn_parent_user_pid")),mbw_get_board_item("fn_passwd"))){
@@ -97,8 +103,8 @@ if(mbw_get_param("mode")=="user"){
 		$mstore->set_result_data(array("data"=>$content));
 
 	}else if(mbw_get_param("board_action")=="load" && intval(mbw_get_board_option("fn_list_level")) <= $mb_user_level){
-		$list_html			= "";
-		$board_data		= array();
+		$list_html				= "";
+		$board_data			= array();		
 
 		if(mbw_get_param("list_type")=="calendar"){
 			$list_html		= mbw_get_calendar_template("api",mbw_get_param("calendar_date"));
@@ -124,7 +130,7 @@ if(mbw_get_param("mode")=="user"){
 							if(mbw_check_item($data)) $list_html			= $list_html.mbw_get_list_template($data,array("t_td"=>"div"),false);
 						}
 					}
-					$list_html			= $list_html.'</div>';					
+					$list_html			= $list_html.'</div>';
 				}
 			}else{
 				$list_html			= $list_html.'<div style="text-align:center;padding:20px !important;">'.__MM("MSG_LIST_ITEM_EMPTY")."</div>";

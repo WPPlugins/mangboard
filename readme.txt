@@ -3,8 +3,8 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
-Tested up to: 4.5.3
-Stable tag: 1.3.5
+Tested up to: 4.6
+Stable tag: 1.3.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,10 +76,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 회원 : Level 1~10
 * 관리자 : Level 10
 
-= Mang Board는 보안 인증서(SSL) 사용 포트는 어떻게 되나요? =
-
-* Mang Board는 SSL 기본포트(443)와 국내 호스팅업체에서 제공되는 포트를 모두 지원합니다.
-
 = Mang Board 관련 문의는 어디로 하면 되나요? =
 
 * Mang Board 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
@@ -95,6 +91,15 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.3.6 =
+* 한글 카테고리(새로고침) 설정시 로딩 안되는 버그 수정
+* 모델링 - 멀티 체크박스 기능 추가({"field":"fn_ext1","name":"과일","type":"checkbox","label":"사과,바나나,포도"})
+* 모델링 - 웹진모델 콘텐츠 최대 글자(content_maxlength) 속성 추가
+* 자주묻는질문(faq) - 제목 클릭시 로딩 없이 슬라이드 되도록 수정
+* HTMLPurifier 플러그인 기능 추가 (XSS 필터)
+* 회원 로그인 상태에서 안보이게(display:none) 하는 "mb-hide-login" CSS Class 추가
+* 회원 비로그인 상태에서 안보이게(display:none) 하는 "mb-hide-logout" CSS Class 추가
 
 = 1.3.5 =
 * SSL(https) 설정시 로그인 세션 연결 끊기는 버그 수정

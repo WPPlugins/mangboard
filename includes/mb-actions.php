@@ -56,9 +56,9 @@ if(!function_exists('mbw_head_meta')){
 				$author			= get_the_author_meta('display_name', $post->post_author);
 			}
 
-			$title				= str_replace("\"", "'", strip_tags(mbw_htmlspecialchars_decode($title)));
+			$title				= str_replace("\"", "'", strip_tags(html_entity_decode($title)));
 			$title				= trim(str_replace("&nbsp;", " ", $title));
-			$description	= str_replace(array("\r\n","\n","&nbsp;"), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
+			$description	= str_replace(array("\r\n","\n","&nbsp;"," ","  "), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
 			$description	= trim(str_replace("\"", "'", $description));
 			$image_path	= trim(str_replace("\"", "'", $image_path));
 

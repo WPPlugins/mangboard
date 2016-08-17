@@ -348,6 +348,7 @@ function openContents(obj, name, index){
 			sendDataRequest(mb_urls["template_api"], data, sendContentDataHandler);			
 		}	
 	}
+	openTarget.find(".mb-icon-box").toggleClass('mb-icon-close');
 }
 
 function isJsonType(data){

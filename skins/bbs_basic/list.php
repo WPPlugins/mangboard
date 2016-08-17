@@ -1,5 +1,6 @@
 <?php
-	$list_model			= mbw_json_decode(mbw_get_model("list"));
+	$model_data		= mbw_get_model("list");			
+	$list_model			= mbw_json_decode($model_data);
 	$list_data			= mbw_get_list_setup_data($list_model);
 
 	$select_query		= mbw_get_add_query(array("column"=>"*"), "where", "order")." limit ".$list_data["page_start"].", ".$list_data["page_size"];
@@ -19,7 +20,6 @@ function selectTabMenu(obj,category,name,idx){
 function sendSearchData(data){
 	var search_url					= mb_urls["search"];	
 	var params						= jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
-	params							= params.replace(/%/g,'%25');
 	if(typeof(data)!=='undefined') params					= params+"&"+data;		
 	if(params.indexOf('category')!=-1 && search_url.indexOf('category')!=-1) {
 		search_url		= search_url.replace(/category/g,"category_old");
@@ -141,7 +141,10 @@ function sendBoardListDataHandler(response, state)
 			<?php			
 			if($list_data["total_count"] > 0){
 				$list_index		= (intval(mbw_get_board_option("fn_page_size"))*(intval(mbw_get_param("board_page")-1)))+1;
-
+				$contentbox	= false;
+				if(strpos($model_data,'"onclick":"openContents(this)"')!==false){
+					$contentbox			= true;
+				}
 				if(!empty($board_items)){
 					foreach($board_items as $item){
 						mbw_set_board_item($item);
@@ -152,10 +155,16 @@ function sendBoardListDataHandler(response, state)
 							$item_class		= '';
 						}
 						echo '<tr id="'.mbw_get_id_prefix()."tr_".$list_index.'"'.$item_class.'>';
-						foreach($list_model as $data){
+						foreach($list_model as $data){							
 							if(mbw_check_item($data)) mbw_get_list_template($data);
 						}
 						echo '</tr>';
+
+						if($contentbox){
+							echo '<tr class="mb-open-box" style="display: none;"><td colspan="'.$list_data["cols"].'"><div class="mb-open-slide" style="display: none;"><div class="mb-open-content">';
+							echo mbw_get_board_item("fn_content");
+							echo '</div></div></td></tr>';
+						}
 						//아래 주석 제거하면 목록에서 콘텐츠 내용도 보이도록 표시함
 						//echo '<tr><td colspan="'.$list_data["cols"].'">'.mbw_get_board_item("fn_content").'</td></tr>';
 						$list_index++;

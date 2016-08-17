@@ -90,9 +90,9 @@ function sendBoardViewDataHandler(response, state)
 	<div class="view-btn">
 		<div class="btn-box-right" id="<?php echo $mb_board_name;?>_btn_box">
 			<?php
-				echo '<span class="btn-box-left" style="float:left;">';
+				echo '<div class="btn-box-left" style="float:left;">';
 				echo mbw_get_left_button("view");
-				echo '</span>';
+				echo '</div>';
 
 				if(mbw_get_board_option("fn_use_board_vote_good") == 1 && isset($mb_fields["select_board"]["fn_vote_good_count"]) ) 
 					echo mbw_get_btn_template(array("name"=>"Vote_Good","add_name"=>"<span id='".$mb_board_name."_vote_good'>(".mbw_get_board_item("fn_vote_good_count").")</span>","onclick"=>"sendBoardViewData('vote_good')","class"=>"btn btn-default btn-vote-good"));

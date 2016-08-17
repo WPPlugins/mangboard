@@ -166,14 +166,14 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 	<div class="write-btn">
 		<div class="btn-box-right" id="<?php echo $mb_board_name;?>_btn_box">
 			<?php
-				echo '<span class="btn-box-left" style="float:left;">';
+				echo '<div class="btn-box-left" style="float:left;">';
 				echo mbw_get_left_button("write");
 				if(mbw_get_param("board_action")!="write"){
 					echo mbw_get_btn_template(array("name"=>"Back","onclick"=>"moveURL('back')","class"=>"btn btn-default btn-back"));				
 				}
 				if(intval(mbw_get_board_option("fn_list_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"List","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"list")),"class"=>"btn btn-default btn-list"));
-				echo '</span>';
+				echo '</div>';
 
 				if(intval(mbw_get_board_option("fn_".mbw_get_param("board_action")."_level")) <= $mb_user_level || (mbw_get_param("board_action")=="modify" && mbw_is_user_pid())){
 					echo mbw_get_btn_template(array("name"=>"Send_".ucfirst(mbw_get_param("board_action")),"onclick"=>"checkWriteData()","class"=>"btn btn-default btn-send-write"));

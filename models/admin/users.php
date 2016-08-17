@@ -16,7 +16,7 @@ $desktop_model['list']		= '
 {"field":"fn_reply_count","name":"답변","width":"40px","responsive":"mb-hide-mobile"},
 {"field":"fn_comment_count","name":"댓글","width":"40px","responsive":"mb-hide-mobile"},
 {"field":"fn_user_point","name":"포인트","width":"70px","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_reg_date","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet","search":"false"},
+{"field":"fn_last_login","name":"가입/최종 접속일","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet","search":"false"},
 {"field":"admin_btn","name":"","name_btn":"수정","width":"60px","type":"admin_option_modify"}
 ';
 

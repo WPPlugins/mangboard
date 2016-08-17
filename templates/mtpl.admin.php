@@ -205,7 +205,7 @@ if(!function_exists('mbw_get_admin_template')){
 			$file_size			= mbw_set_format(mbw_get_board_item("fn_file_size"),"file_size");
 			if(!empty($file_size)) $template_start	.= '<p style="font-size:11px;">('.$file_size.')</p>';
 		}else if($item_type=='admin_reg_date_last_login'){
-			$template_start	.= '<p>'.$data["value"].'</p>';
+			$template_start	.= '<p>'.mbw_get_board_item("fn_reg_date").'</p>';				
 			$last_login					= mbw_get_board_item("fn_last_login");
 			if(!empty($last_login)) $template_start	.= '<p style="font-size:11px;">('.$last_login.')</p>';
 		

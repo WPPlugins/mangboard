@@ -351,7 +351,7 @@ if(!function_exists('mbw_init_options')){
 				}else if(mbw_get_param("start_date")!=""){
 					mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("start_date")."", "sign"=>">="));
 					if(mbw_get_param("end_date")!="" && mbw_get_param("end_date")!=date("Y-m-d",mbw_get_timestamp()))
-						mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("end_date")." 99", "sign"=>"<="));
+						mbw_set_board_where(array("field"=>$date_field, "value"=>mbw_get_param("end_date")." 23:59:59", "sign"=>"<="));
 				}else if(mbw_get_param("search_year")!=""){
 					$write_date			= mbw_get_param("search_year");
 
@@ -695,11 +695,21 @@ if(!function_exists('mbw_init_javascript')){
 		}
 		
 		$script		.= '</script>';
-		if(has_filter('mf_board_init_javascript')) $script			= apply_filters("mf_board_init_javascript",$script);
+		if(has_filter('mf_board_init_javascript')) $script			= apply_filters("mf_board_init_javascript",$script);		
 		return $script;
 	}
 }
-
+if(!function_exists('mbw_init_style')){
+	function mbw_init_style(){
+		$style		= "";
+		$style		.= '<style type="text/css">';		
+		if(mbw_is_login()) $style		.= '.mb-hide-login{display:none !important;}';
+		else $style		.= '.mb-hide-logout{display:none !important;}';
+		$style		.= '</style>';
+		if(has_filter('mf_board_init_style')) $style			= apply_filters("mf_board_init_style",$style);
+		return $style;
+	}
+}
 
 if(!function_exists('mbw_set_form_name')){
 	function mbw_set_form_name($name){

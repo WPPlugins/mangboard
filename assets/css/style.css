@@ -8,11 +8,10 @@
 .mb-board .pull-left {float:left;overflow:hidden;}
 .mb-board .pull-right {float:right;overflow:hidden;}
 .mb-board .clear {clear:both  !important;}
-
-.mb-board .hide {display:hidden;}
+ 
+.mb-board .mb-hide {display:none !important;}
 .mb-board .border-none {border:none !important;}
 .mb-board .bg-none {background:none !important;}
-.mb-board .display-none {display:none !important;}
 .mb-board .margin-0 {margin:0px !important;}
 .mb-board .margin-5 {margin:5px !important;}
 .mb-board .margin-left-5 {margin-left:5px !important;}
@@ -139,6 +138,11 @@
 .mb-desktop .gallery-list .col-421{width: 25%;}
 .mb-tablet .gallery-list .col-421{width: 50%;}
 .mb-mobile .gallery-list .col-421{width: 100%;}
+
+.mb-desktop-large .gallery-list .col-322,
+.mb-desktop .gallery-list .col-322{width: 33.3333%;}
+.mb-tablet .gallery-list .col-322{width: 50%;}
+.mb-mobile .gallery-list .col-322{width: 50%;}
 
 .mb-desktop-large .gallery-list .col-321,
 .mb-desktop .gallery-list .col-321{width: 33.3333%;}

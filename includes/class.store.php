@@ -37,8 +37,8 @@ Class MStore
 	public $current_time;
 	public $templates;
 
-	public $where_datas				= array();
-	public $order_datas				= array();
+	public $where_data				= array();
+	public $order_data				= array();
 	public $file_index					= 0;
 	public $item_index				= 0;
 	
@@ -106,7 +106,7 @@ Class MStore
 			$preg_exception		= array("search_text","redirect_to","category1","category2","category3");
 			foreach($this->params  as $key => $value){
 				if(in_array($key, $preg_exception)===false)
-					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-,]/u", '', $value);				
+					$this->params[$key]			= mbw_value_filter($value);
 			}
 		}
 	}
@@ -117,7 +117,7 @@ Class MStore
 
 			foreach($check_param  as $key){
 				if(!empty($this->params[$key])){
-					$this->params[$key]			= preg_replace("/[^_0-9a-zA-Z-,]/u", '', $this->params[$key]);
+					$this->params[$key]			= mbw_value_filter($this->params[$key]);
 				}
 			}
 		}
@@ -365,10 +365,10 @@ Class MStore
 			if (is_array($wData) ){
 				$where_data		= $wData;
 			}else if($wData=="where"){
-				$where_data	= $this->where_datas;
+				$where_data	= $this->where_data;
 			}else if($wData=="where_join"){
 				if(mbw_is_user_join()) $join_query		= "b.";
-				$where_data	= $this->where_datas;
+				$where_data	= $this->where_data;
 			}else if($wData=="order"){
 				$oData		= $wData;
 			}else if($wData=="order_join"){
@@ -406,10 +406,10 @@ Class MStore
 			if(is_array($oData)){
 				$order_data		= $oData;
 			}else if($oData=="order"){
-				$order_data	= $this->order_datas;
+				$order_data	= $this->order_data;
 			}else if($oData=="order_join"){
 				if(mbw_is_user_join()) $join_query		= "b.";
-				$order_data	= $this->order_datas;
+				$order_data	= $this->order_data;
 			}
 			$add_data		= array();
 			if(!empty($order_data)){			
@@ -417,7 +417,8 @@ Class MStore
 					if(strpos($key, 'fn_')===0){
 						$field		= $this->get_board_field($key);
 					}else $field		= $key;
-
+					$field				= mbw_value_filter($field);
+					$key				= mbw_value_filter($key);
 					$add_data[] = $join_query.$field." ".$value;
 				}
 				$add_query3		= " ORDER BY ".implode( ",", $add_data );
@@ -427,10 +428,10 @@ Class MStore
 	}
 
 	public function set_board_where($data){
-		$this->where_datas[]			= $data;
+		$this->where_data[]			= $data;
 	}
 	public function set_board_order($data){
-		$this->order_datas			= array_merge($this->order_datas,$data);
+		$this->order_data			= array_merge($this->order_data,$data);
 	}
 
 	public function set_result_data($data){

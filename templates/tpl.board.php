@@ -72,7 +72,14 @@ if(!function_exists('mbw_get_list_template')){
 			}else if($data["type"]=='hidden_pid'){
 				$template_start	.= '<span>'.$data["value"].'</span><input type="hidden" name="'.mbw_set_form_name($data["item_name"]).'_array[]" value="'.$data["value"].'" />';				
 			}else if($data["type"]=='title_q_icon'){
-				$template_start	.= '<span class="faq-q">&nbsp;Q</span>';
+				$template_start	.= '<span class="faq-q">&nbsp;Q</span>';				
+			}else if($data["type"]=='title_faq_icon'){
+				if(!empty($data["onclick"])){
+					$title_url		= ' href="javascript:;" onclick="'.$data["onclick"].';return false;" class="list_'.mbw_get_board_item('fn_pid').'"';
+				}else{
+					$title_url		= ' href="'.mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view')).'"';
+				}
+				$template_start	.= '<a'.$title_url.'><div class="mb-icon-box"></div></a>';
 			}else if($data["type"]=='title_faq'){
 				$add_comment		= "";
 				$add_icon				= "";
@@ -139,11 +146,12 @@ if(!function_exists('mbw_get_list_template')){
 				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
 				$webzine_content			= mbw_get_board_item("fn_content",false);
 				if(mbw_get_board_item("fn_data_type")=="html") $webzine_content			= mbw_htmlspecialchars_decode($webzine_content);
-				$webzine_content			= strip_tags(mbw_htmlspecialchars_decode($webzine_content));
-				$webzine_content			= trim(str_replace("&nbsp;", " ", $webzine_content));
+				$webzine_content			= strip_tags(html_entity_decode($webzine_content));
+				$webzine_content			= trim(str_replace(array("&nbsp;","　"," ","  "), " ", $webzine_content));
 
-				if(isset($data["maxlength"])){					
-					$maxlength				= intval($data["maxlength"]);
+				if(empty($data["content_maxlength"])) $data["content_maxlength"]		= 200;
+				if(isset($data["content_maxlength"])){					
+					$maxlength				= intval($data["content_maxlength"]);
 					if(function_exists('mb_strlen')) $content_length	= mb_strlen($webzine_content, mbw_get_option("encoding"));
 					else $content_length	= strlen($webzine_content);
 
@@ -287,7 +295,8 @@ if(!function_exists('mbw_get_list_template')){
 		}
 
 		if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
-		if(!empty($data["description"])) $template_start	.= '<span class="description">'.$data["description"].'</span>';
+		if(!empty($data['add_middle_html'])) $template_start	.= $data['add_middle_html'];		
+		if(!empty($data["description"])) $template_start	.= '<span class="mb-description">'.$data["description"].'</span>';
 		if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 		
 
@@ -374,7 +383,8 @@ if(!function_exists('mbw_get_view_template')){
 			}
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
-			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			if(!empty($data['add_middle_html'])) $template_start	.= $data['add_middle_html'];
+			if(!empty($data['description'])) $template_start	.= '<span class="mb-description">'.$data['description'].'</span>';
 			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 			
 			if(!empty($mb_tags)){
@@ -492,12 +502,16 @@ if(!function_exists('mbw_get_write_template')){
 			}
 
 			if(!empty($data["tooltip"])){
-				if($echo) echo " ".mbw_get_tooltip_template($data["tooltip"]);
+				if($echo) echo mbw_get_tooltip_template($data["tooltip"]);
 				else $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
 			}
+			if(!empty($data["add_middle_html"])){
+				if($echo) echo $data['add_middle_html'];
+				else $template_start	.= $data['add_middle_html'];
+			}
 			if(!empty($data['description'])){
-				if($echo) echo '<span class="description">'.$data['description'].'</span>';
-				else $template_start	.= '<span class="description">'.$data['description'].'</span>';
+				if($echo) echo '<span class="mb-description">'.$data['description'].'</span>';
+				else $template_start	.= '<span class="mb-description">'.$data['description'].'</span>';
 			}
 			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 
@@ -597,7 +611,8 @@ if(!function_exists('mbw_get_comment_template')){
 			}
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);
-			if(!empty($data['description'])) $template_start	.= '<span class="description">'.$data['description'].'</span>';
+			if(!empty($data['add_middle_html'])) $template_start	.= $data['add_middle_html'];
+			if(!empty($data['description'])) $template_start	.= '<span class="mb-description">'.$data['description'].'</span>';
 			if(!empty($data['add_end_html'])) $template_end		= $data['add_end_html'].$template_end;
 			
 

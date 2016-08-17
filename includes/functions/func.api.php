@@ -75,13 +75,24 @@ if(!function_exists('mbw_set_api_params')){
 				if($mb_board_table_name!=$mb_admin_tables["users"]) exit;
 			}
 		}
-		if($check_htmlspecialchars && mbw_get_param("mode")=="write" && mbw_get_param("data_type")=="html"){
-			if(mbw_get_param("content")!="" && strpos(mbw_get_param("content"), '<script')!==false){
-				mbw_set_param("content",mbw_htmlspecialchars(mbw_get_param("content"),ENT_NOQUOTES));
+		//XSS 필터 적용하기
+		if($check_htmlspecialchars && (mbw_get_param("data_type")=="html")){
+			if(mbw_get_param("content")!=""){
+				$tmp_content		= mbw_get_param("content");
+				if(strpos($tmp_content, '<')!==false){
+					if(function_exists('mbw_get_htmlpurify')){
+						mbw_set_param("content",mbw_get_htmlpurify($tmp_content));
+					}else{
+						$tmp_content		= strtolower($tmp_content);
+						if(strpos($tmp_content, '<script')!==false || strpos($tmp_content, '<object')!==false || strpos($tmp_content, '<embed')!==false || strpos($tmp_content, '<applet')!==false || strpos($tmp_content, '<vbscript')!==false){
+							mbw_set_param("content",mbw_htmlspecialchars(mbw_get_param("content"),ENT_NOQUOTES));
+						}
+					}
+				}
 			}
 		}
-		$allow_fields			= "";
 
+		$allow_fields			= "";
 		if(!mbw_is_admin_page()){
 			if(mbw_get_option("use_form_session")){
 				if(mbw_get_param("mode")=="write" || mbw_get_param("board_action")=="modify"){
@@ -116,7 +127,11 @@ if(!function_exists('mbw_set_api_params')){
 			if(strpos($key, 'fn_')===0 && isset($_POST[$param_key]) && $key!="fn_pid"){
 				if(!empty($allow_fields) && strpos($allow_fields, ','.$param_key.',')===false) continue;
 
-				$param_data									= mbw_get_param($param_key);
+				$param_data										= mbw_get_param($param_key);
+				if(mbw_get_param("mode")=="write" && is_array($param_data)){
+					$param_data		= implode(",",$param_data);
+					$param_data		= strip_tags($param_data);
+				}
 				if($check_htmlspecialchars)
 					$send_data[$check_fields[$key]]			= mbw_htmlspecialchars($param_data);
 				else
@@ -549,7 +564,9 @@ if(!function_exists('mbw_check_api_file')){
 
 if(!function_exists('mbw_check_upload_filename')){
 	function mbw_check_upload_filename($file_name){
-		$file_name		= str_replace("\0", "", $file_name);
+		$file_name		= trim($file_name);
+		$file_name		= strip_tags($file_name);
+		$file_name		= str_replace(array('"',"'",";","\0"), "", $file_name);
 		$file_name		= str_replace('#','＃',$file_name);
 		$file_name		= str_replace('%','％',$file_name);
 		return $file_name;

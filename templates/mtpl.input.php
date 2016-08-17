@@ -152,14 +152,31 @@ if(!function_exists('mbw_get_input_template')){
 			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'"  min="'.$data["min"].'" max="'.$data["max"].'" step="'.$data["step"].'" />';
 
 		}else if(strpos($item_type,'checkbox')===0){
-			$template_start	= '<label for="'.$data["item_id"].'"><input'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="1" type="checkbox" ';
-			if($data["value"]=="1") $template_start	.= ' checked ';
-			$template_start	.= '/>'.$data["label"]."</label>";
+			$t_value				= explode(",",$data["value"]);
+			$t_label				= explode(",",$data["label"]);
+			$count				= count($t_label);
+			$i						= 0;
+			$i_name				= mbw_set_form_name($data["item_name"]);
+			$t_name				= $i_name;
+			if($count>1) $t_name	= $t_name."[]";
+			$template_start	.= '<input name="'.$i_name.'" value="0" type="hidden" />';
+			for($i;$i<$count;$i++){
+				if(!isset($t_label[$i])) $t_label[$i]		= "";
+
+				if(isset($t_value[0]) && intval($t_value[0])==($i+1)){
+					array_shift($t_value);
+					$checked		= ' checked ';
+				}else $checked		= '';
+
+				$template_start	.= '<label for="'.$data["item_id"].($i+1).'"><input'.$data["ext"].__STYLE($data["style"]).' type="checkbox" name="'.$t_name.'" id="'.$data["item_id"].($i+1).'" value="'.($i+1).'" '.$checked.' />'.$t_label[$i].'</label>';
+			}
+			
 		}else if(strpos($item_type,'radio')===0){
 			$t_data				= explode(",",$data["data"]);
 			$t_label				= explode(",",$data["label"]);
 			$count				= count($t_data);
-			for($i=0;$i<$count;$i++){
+			$i						= 0;
+			for($i;$i<$count;$i++){
 				if(!isset($t_data[$i])) $t_data[$i]		= "";
 				if(!isset($t_label[$i])) $t_label[$i]		= "";
 

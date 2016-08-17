@@ -160,23 +160,23 @@ add_action('mbw_board_api_footer', 'mbw_board_send_mail_api_footer',5);
 
 
 
-
-
-if(mbw_get_request_mode()=="Frontend"){
-	if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
+if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
+	if(mbw_get_request_mode()=="Frontend"){
 		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가
 		add_action('mbw_board_skin_header', 'mbw_get_copy_move_template');			// 이동, 복사 템플릿 추가
-	}else{			
+	}
+}else{			
+	if(mbw_get_request_mode()=="Frontend"){
 		//게시판 처음 화면을 글쓰기 화면으로 이동
 		mbw_set_param("mode","write");
 		mbw_set_param("board_action","write");
 
 		//글작성이 완료되면 다시 글작성 페이지로 이동
 		mbw_set_option("write_next_page","write");
-
-		//글보기 화면에서 목록 이동버튼 감추기
-		mbw_set_board_option("fn_list_level",99);
 	}
+
+	mbw_set_board_option("fn_list_level",99);
+	mbw_set_board_option("fn_view_level",99);
 }
 
 ?>
