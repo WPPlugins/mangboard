@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.6
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,14 +92,17 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 == Changelog ==
 
+= 1.3.7 =
+* 글작성시 HTMLPurifier 기능을 가진 다른 플러그인(kboard 등)과 충돌하는 버그 수정
+
 = 1.3.6 =
 * 한글 카테고리(새로고침) 설정시 로딩 안되는 버그 수정
 * 모델링 - 멀티 체크박스 기능 추가({"field":"fn_ext1","name":"과일","type":"checkbox","label":"사과,바나나,포도"})
 * 모델링 - 웹진모델 콘텐츠 최대 글자(content_maxlength) 속성 추가
 * 자주묻는질문(faq) - 제목 클릭시 로딩 없이 슬라이드 되도록 수정
-* HTMLPurifier 플러그인 기능 추가 (XSS 필터)
+* HTMLPurifier 플러그인 기능 추가
 * 회원 로그인 상태에서 안보이게(display:none) 하는 "mb-hide-login" CSS Class 추가
-* 회원 비로그인 상태에서 안보이게(display:none) 하는 "mb-hide-logout" CSS Class 추가
+* 비로그인 상태에서 안보이게(display:none) 하는 "mb-hide-logout" CSS Class 추가
 
 = 1.3.5 =
 * SSL(https) 설정시 로그인 세션 연결 끊기는 버그 수정

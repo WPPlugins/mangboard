@@ -30,21 +30,23 @@ require(MBW_PLUGIN_PATH."includes/mb-config.php");
 require(MBW_PLUGIN_PATH."includes/mb-fields.php");			
 require(MBW_PLUGIN_PATH."includes/mb-options.php");
 
-
-if(preg_match('/(iPad|Android 3.0|Xoom|SCH-I800|Playbook|Tablet|Kindle)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+$http_user_agent		= "";
+if(!empty($_SERVER['HTTP_USER_AGENT'])) $http_user_agent		= $_SERVER['HTTP_USER_AGENT'];
+if(preg_match('/(iPad|Android 3.0|Xoom|SCH-I800|Playbook|Tablet|Kindle)/i', $http_user_agent,$matches)){
 	$mb_vars["user_agent"]				= "t_".$matches[0];
 	$mb_vars["device_type"]			= "tablet";
 	$mb_vars["pagination_type"]		= "large";
-}else if(preg_match('/(iPhone|iPad|iPod|Android|Opera Mini|Opera Mobi|SymbianOS|Windows CE|BlackBerry|UP.Browser|Silk|Nokia|SonyEricsson|webOS|PalmOS|Windows Phone|IEMobile|POLARIS|Mobile)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+}else if(preg_match('/(iPhone|iPad|iPod|Android|Opera Mini|Opera Mobi|SymbianOS|Windows CE|BlackBerry|UP.Browser|Silk|Nokia|SonyEricsson|webOS|PalmOS|Windows Phone|IEMobile|POLARIS|Mobile)/i', $http_user_agent,$matches)){
 	$mb_vars["user_agent"]				= "m_".$matches[0];
 	$mb_vars["device_type"]			= "mobile";
 	$mb_vars["pagination_type"]		= "small";
-}else if(preg_match('/(MSIE|Firefox|Safari|Chrome|Trident)/i', $_SERVER['HTTP_USER_AGENT'],$matches)){
+}else if(preg_match('/(MSIE|Firefox|Safari|Chrome|Trident)/i', $http_user_agent,$matches)){
 	$mb_vars["user_agent"]				= "d_".$matches[0];
 	$mb_vars["device_type"]			= "desktop";	
 	$mb_vars["pagination_type"]		= "large";
 }else{
-	$mb_vars["user_agent"]				= "d_".substr($_SERVER['HTTP_USER_AGENT'],0,25);
+	if(!empty($http_user_agent)) $mb_vars["user_agent"]				= "d_".substr($http_user_agent,0,25);
+	else $mb_vars["user_agent"]		= "d_n";
 	$mb_vars["device_type"]			= "desktop";
 	$mb_vars["pagination_type"]		= "large";
 }

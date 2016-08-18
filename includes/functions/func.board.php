@@ -524,21 +524,21 @@ if(!function_exists('mbw_set_log')){
 		$where_data			= array();		
 
 		if(!empty($args["mode"])) $send_data[$mb_fields["logs"]["fn_mode"]]		= $args["mode"];
-		else $send_data[$mb_fields["logs"]["fn_mode"]]							= mbw_get_param("mode");
+		else $send_data[$mb_fields["logs"]["fn_mode"]]							= mbw_htmlspecialchars(mbw_get_param("mode"));
 
 		if(!empty($args["board_action"])) $send_data[$mb_fields["logs"]["fn_action"]]		= $args["board_action"];
-		else $send_data[$mb_fields["logs"]["fn_action"]]						= mbw_get_param("board_action");
+		else $send_data[$mb_fields["logs"]["fn_action"]]						= mbw_htmlspecialchars(mbw_get_param("board_action"));
 
 		if($send_data[$mb_fields["logs"]["fn_action"]]=="") return;
 
 		if(!empty($args["board_name"])) $send_data[$mb_fields["logs"]["fn_board_name"]]		= $args["board_name"];
-		else $send_data[$mb_fields["logs"]["fn_board_name"]]					= mbw_get_param("board_name");
+		else $send_data[$mb_fields["logs"]["fn_board_name"]]					= mbw_htmlspecialchars(mbw_get_param("board_name"));
 
 		if(!empty($args["user_pid"])) $send_data[$mb_fields["logs"]["fn_user_pid"]]		= $args["user_pid"];
-		else $send_data[$mb_fields["logs"]["fn_user_pid"]]					= mbw_get_param("user_pid");
+		else $send_data[$mb_fields["logs"]["fn_user_pid"]]					= mbw_htmlspecialchars(mbw_get_param("user_pid"));
 
 		if(!empty($args["user_name"])) $send_data[$mb_fields["logs"]["fn_user_name"]]		= $args["user_name"];
-		else $send_data[$mb_fields["logs"]["fn_user_name"]]					= mbw_get_param("user_name");
+		else $send_data[$mb_fields["logs"]["fn_user_name"]]					= mbw_htmlspecialchars(mbw_get_param("user_name"));
 
 		if(strpos($send_data[$mb_fields["logs"]["fn_board_name"]], $mb_table_prefix)===0) $send_data[$mb_fields["logs"]["fn_board_name"]]		= str_replace($mb_table_prefix, "", $send_data[$mb_fields["logs"]["fn_board_name"]]);
 
@@ -549,13 +549,14 @@ if(!function_exists('mbw_set_log')){
 				foreach($_REQUEST  as $key => $value)
 					if(is_string($value) && !in_array($key, $except)) $param[]	= $key.":".$value;
 			}
-			if(!empty($param))
+			if(!empty($param)){
 				$content		.= " (".implode( ",", $param).")";
+			}
 		}
 
 		$send_data[$mb_fields["logs"]["fn_type"]]								= $type;
 		if(empty($content)) $content		= $type;
-		$send_data[$mb_fields["logs"]["fn_content"]]						= $content;
+		$send_data[$mb_fields["logs"]["fn_content"]]						= mbw_htmlspecialchars($content);
 
 		$send_data[$mb_fields["logs"]["fn_ip"]]								= $_SERVER["REMOTE_ADDR"];
 		$send_data[$mb_fields["logs"]["fn_agent"]]							= $mb_vars["user_agent"];

@@ -4,7 +4,9 @@ if(!function_exists('mbw_init_htmlpurifier')){
 	function mbw_init_htmlpurifier(){
 		if(mbw_get_trace("mbw_init_htmlpurifier")==""){
 			mbw_add_trace("mbw_init_htmlpurifier");
-			require_once(MBW_PLUGIN_PATH."plugins/htmlpurifier/HTMLPurifier.standalone.php");
+			if(!class_exists('HTMLPurifier')){
+				require_once(MBW_PLUGIN_PATH."plugins/htmlpurifier/HTMLPurifier.standalone.php");
+			}
 
 			class HTMLPurifier_Filter_EscapeTextContent extends HTMLPurifier_Filter{
 				/**
