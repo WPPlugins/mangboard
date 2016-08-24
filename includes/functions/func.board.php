@@ -426,11 +426,11 @@ if(!function_exists('mbw_set_category_params')){
 //레벨 권한 체크하기
 if(!function_exists('mbw_is_permission_level')){
 	function mbw_is_permission_level(){
-		mbw_add_trace("mbw_is_permission_level");
-		global $mstore,$mb_languages;
-		
 		if(mbw_is_admin() || mbw_get_board_name()=="") return true;
-			
+
+		global $mstore,$mb_languages;
+		mbw_add_trace("mbw_is_permission_level");
+
 		//레벨 권한 체크
 		$permission_level						= 0;
 		$permission_name					= __MW("W_ACCESS");
@@ -448,7 +448,7 @@ if(!function_exists('mbw_is_permission_level')){
 			if(mbw_get_param("board_action")=="write"){
 				$permission_level				= mbw_get_board_option("fn_write_level");
 				$permission_name			= __MW("W_WRITE");
-			}else if(mbw_get_param("board_action")=="modify"){
+			}else if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="copy"){
 				$permission_level				= intval(mbw_get_board_option("fn_write_level"));
 				$permission_name			= __MW("W_MODIFY");
 				$view_level						= intval(mbw_get_board_option("fn_view_level"));
@@ -506,7 +506,7 @@ if(!function_exists('mbw_is_permission_level')){
 		}
 		if(intval($permission_level) > $mb_user_level){
 			mbw_set_result_data(array("state"=>"error","script"=>mbw_get_move_script("permission_login")));
-			mbw_error_message(array("MSG_PERMISSION_ERROR","- ".$permission_name." ".__MW("W_LEVEL").": ".$permission_level,"- ".__MW("W_USER_LEVEL").": ".$mb_user_level.""), $permission_name,"1102"); 			
+			mbw_error_message(array("MSG_PERMISSION_ERROR","<span>( <span>".$permission_name." ".__MW("W_LEVEL").": ".$permission_level."</span> / <span>".__MW("W_USER_LEVEL").": ".$mb_user_level."</span> )</span>"), __MW("W_ACCESS"),"1102"); 			
 		}
 		return true;
 	}
@@ -607,8 +607,8 @@ if(!function_exists('mbw_echo_error_message')){
 		$message		= $mstore->get_result_data("message");
 		$script			= $mstore->get_result_data("script");
 		$html			= $mstore->get_result_data("html");
-		if(!empty($message)) echo $message;
-		if(!empty($html)) echo $html;
+		if(!empty($message)) echo '<div class="mb-error-message-box">'.$message.'</div>';
+		if(!empty($html)) echo '<div class="mb-error-message-box">'.$html.'</div>';
 		if(!empty($script)){
 			if(strpos($script,'<script type="text/javascript">')!==0)
 				$script	= '<script type="text/javascript">'.$script.'</script>';

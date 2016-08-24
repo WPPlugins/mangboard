@@ -8,34 +8,36 @@ if(!function_exists('mbw_init_htmlpurifier')){
 				require_once(MBW_PLUGIN_PATH."plugins/htmlpurifier/HTMLPurifier.standalone.php");
 			}
 
-			class HTMLPurifier_Filter_EscapeTextContent extends HTMLPurifier_Filter{
-				/**
-				 * Name of the filter for identification purposes.
-				 * @type string
-				 */
-				public $name = 'EscapeTextContent';
+			if(!class_exists('HTMLPurifier_Filter_EscapeTextContent')){
+				class HTMLPurifier_Filter_EscapeTextContent extends HTMLPurifier_Filter{
+					/**
+					 * Name of the filter for identification purposes.
+					 * @type string
+					 */
+					public $name = 'EscapeTextContent';
 
-				/**
-				 * Post-processor function, handles HTML after HTML Purifier
-				 * @param string $html
-				 * @param HTMLPurifier_Config $config
-				 * @param HTMLPurifier_Context $context
-				 * @return string
-				 */
-				public function postFilter($html, HTMLPurifier_Config $config, HTMLPurifier_Context $context)
-				{
-					return preg_replace_callback('#(?<=^|>)[^><]+?(?=<|$)#', array($this, 'postFilterCallback'), $html);
-				}
+					/**
+					 * Post-processor function, handles HTML after HTML Purifier
+					 * @param string $html
+					 * @param HTMLPurifier_Config $config
+					 * @param HTMLPurifier_Context $context
+					 * @return string
+					 */
+					public function postFilter($html, HTMLPurifier_Config $config, HTMLPurifier_Context $context)
+					{
+						return preg_replace_callback('#(?<=^|>)[^><]+?(?=<|$)#', array($this, 'postFilterCallback'), $html);
+					}
 
-				protected function postFilterCallback($matches)
-				{
-					// @see https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content
-					$content = html_entity_decode($matches[0]);
-					return str_replace(
-							array('&', '"', "'", '<', '>', '(', ')', '/'), 
-							array('&amp;', '&quot;', '&#39;', '&lt;', '&gt;', '&#40;', '&#41;', '&#47;'), 
-							$content
-					);
+					protected function postFilterCallback($matches)
+					{
+						// @see https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet#RULE_.231_-_HTML_Escape_Before_Inserting_Untrusted_Data_into_HTML_Element_Content
+						$content = html_entity_decode($matches[0]);
+						return str_replace(
+								array('&', '"', "'", '<', '>', '(', ')', '/'), 
+								array('&amp;', '&quot;', '&#39;', '&lt;', '&gt;', '&#40;', '&#41;', '&#47;'), 
+								$content
+						);
+					}
 				}
 			}
 		}
@@ -45,13 +47,15 @@ if(!function_exists('mbw_init_htmlpurifier')){
 if(!function_exists('mbw_get_htmlpurify')){
 	function mbw_get_htmlpurify($value){		
 		mbw_init_htmlpurifier();
-		if(is_array($value)) return array_map('mbw_html_purify', $value);
+		if(is_array($value)) return array_map('mbw_get_htmlpurify', $value);
 		$config			= HTMLPurifier_Config::createDefault();
-		$config->set('Filter.Custom', array(new HTMLPurifier_Filter_EscapeTextContent) );
-		$config->set('HTML.SafeObject', false);
-		$config->set('HTML.SafeEmbed', false);
-		$config->set('Output.FlashCompat', false);
-		$config->set('HTML.SafeIframe', true);		
+		if(class_exists('HTMLPurifier_Filter_EscapeTextContent')) $config->set('Filter.Custom', array(new HTMLPurifier_Filter_EscapeTextContent) );
+		$config->set('HTML.SafeObject', true);
+		$config->set('HTML.SafeEmbed', true);
+		$config->set('HTML.TidyLevel', 'light');
+		$config->set('HTML.FlashAllowFullScreen', true);
+		$config->set('Output.FlashCompat', true);
+		$config->set('HTML.SafeIframe', true);
 		$config->set('URI.SafeIframeRegexp', '#^(?:https?:)?//(?:'.implode('|', array(
 			'www\\.youtube(?:-nocookie)?\\.com/',
 			'maps\\.google\\.com/',
@@ -67,12 +71,12 @@ if(!function_exists('mbw_get_htmlpurify')){
 			'sbsplayer\\.sbs\\.co\\.kr/',
 			'img\\.lifestyler\\.co\\.kr/',
 			'www\\.slideshare\\.net/',
-		)).')#');		
+		)).')#');
+
 		$config->set('Attr.AllowedFrameTargets', array('_blank'));
 		$config->set('HTML.MaxImgLength', null);
 		$config->set('CSS.MaxImgLength', null);
 		$config->set('Core.Encoding', mbw_get_option("encoding"));
-
 		$config->set('Cache.SerializerPath', MBW_UPLOAD_PATH);
 		$purifier			= new HTMLPurifier($config);
 		$html			= $purifier->purify($value);

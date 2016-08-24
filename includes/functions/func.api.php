@@ -80,7 +80,7 @@ if(!function_exists('mbw_set_api_params')){
 			if(mbw_get_param("content")!=""){
 				$tmp_content		= mbw_get_param("content");
 				if(strpos($tmp_content, '<')!==false){
-					if(function_exists('mbw_get_htmlpurify')){
+					if(!mbw_is_admin() && function_exists('mbw_get_htmlpurify')){
 						mbw_set_param("content",mbw_get_htmlpurify($tmp_content));
 					}else{
 						$tmp_content		= strtolower($tmp_content);

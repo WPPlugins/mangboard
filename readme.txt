@@ -1,10 +1,10 @@
 ﻿=== Mang Board WP===
 Contributors: kitae-park
 Donate link: http://www.mangboard.com
-Tags: mangboard,board,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
+Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.6
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 자료실 게시판, 갤러리(Gallery) 게시판, 캘린더(Calendar) 게시판, 회원관리, 통계관리, 쇼핑몰, 
 소셜로그인, 소셜공유, 검색엔진최적화(SEO) 등의 다양한 기능을 제공합니다.
 
-**Mang Board 의 장점**
+**Mang Board 특징**
 
 * 빠르게 변화하는 기술, 플랫폼에 보다 쉽게 대응할 수 있다
 * 커스터마이징을 위한 게시판으로 구조를 쉽게 변현할 수 있다
@@ -26,6 +26,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 플러그인 기능을 통해 다양한 기능을 추가할 수 있다
 * 다국어 기능 및 보안 인증서(SSL) 기능을 지원한다
 * 다른 한국형 게시판(kboard,kingkong board)과 혼합해서 사용이 가능하다
+
+**Mang Board 기능**
+
+* MB-BASIC : 자료실, 갤러리, 캘린더, 문의하기, 웹진, 자주묻는질문 게시판 기능 제공
+* MB-BUSINESS : 회원가입, 소셜 로그인, 회원정보, 회원관리, 소셜 공유, 검색 최적화 기능 제공
+* MB-COMMERCE : 반응형 쇼핑몰, 오픈마켓, 포인트, 쿠폰, 상품관리, 카트, 주문, 결제 기능 제공
 
 **Mang Board Support**
 
@@ -58,7 +64,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 = Mang Board 설치에 필요한 서버 환경은 어떻게 되나요? =
 
 * WordPress 3.8 or greater
-* PHP version 5.2.4 or greater
+* PHP version 5.3.0 or greater
 * MySQL version 5.0 or greater
 
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
@@ -80,6 +86,10 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 * Mang Board 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
 
+= Mang Board 제휴 및 기술지원 문의는 어디로 하면 되나요?
+
+* ktpark527@gmail.com 메일로 문의 주시면 됩니다
+
 
 == Screenshots == 
 
@@ -91,6 +101,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.3.8 =
+* 관리자 글작성시에만 HTMLPurifier 기능 작동 안하도록 수정
+* HTMLPurifier 기능 Config 설정 수정
+* 글보기 권한 설정 버그 수정
 
 = 1.3.7 =
 * 글작성시 HTMLPurifier 기능을 가진 다른 플러그인(kboard 등)과 충돌하는 버그 수정

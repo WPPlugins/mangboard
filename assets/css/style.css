@@ -102,12 +102,10 @@
 
 
 /* gallery responsive style start */
-.col-543{float:left;position:relative;min-height: 1px;}
-.col-432{float:left;position:relative;min-height: 1px;}
-.col-321{float:left;position:relative;min-height: 1px;}
-.col-555{float:left;position:relative;min-height: 1px;}
-.col-444{float:left;position:relative;min-height: 1px;}
-.col-333{float:left;position:relative;min-height: 1px;}
+.col-555,.col-543,.col-532,
+.col-444,.col-442,.col-432,.col-422,.col-421,
+.col-333,.col-322,.col-321,
+.col-222{float:left;position:relative;min-height: 1px;}
 
 .mb-desktop-large .gallery-list .col-543,
 .mb-desktop .gallery-list .col-543{width: 20%;}

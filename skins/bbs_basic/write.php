@@ -2,10 +2,12 @@
 
 	$write_model				= mbw_json_decode(mbw_get_model("write"));
 
-	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply"){
+	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply" || mbw_get_param("board_action")=="copy"){
 		$column		= "*";
 		if(mbw_get_param("board_action") == "reply"){
 			$column		= $mb_fields["select_board"]["fn_gid"].",".$mb_fields["select_board"]["fn_reply"].",".$mb_fields["select_board"]["fn_reply_depth"].",".$mb_fields["select_board"]["fn_title"].",".$mb_fields["select_board"]["fn_category1"].",".$mb_fields["select_board"]["fn_category2"].",".$mb_fields["select_board"]["fn_category3"];
+		}else if(mbw_get_param("board_action") == "copy"){
+			mbw_set_param("board_action","write");
 		}
 		$select_query				= mbw_get_add_query(array("column"=>$column), array(array("field"=>"fn_pid","value"=>mbw_get_param("board_pid"))));
 		$board_item				= mbw_get_board_item_query($select_query);
