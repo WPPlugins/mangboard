@@ -56,20 +56,26 @@ if($mode=="html5"){
 		echo mbw_data_encode($mstore->result_data);
 	}
 }else{
-	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) { 		
+	if((!empty($_FILES["Filedata"]) || !empty($_FILES["upload"]))&& mbw_check_api_file("editor")) { 		
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
-		$file_name		= $upload_data["name"];
-
+		$file_name		= $upload_data["name"];		
 		if(!empty($upload_data["path"])){
-			$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
-			$url .= "&bNewLine=true";
-			$url .= "&sFileName=".rawurlencode(rawurlencode($file_name));
-			$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
-			header('Location: '. $url);
+			if(!empty($_FILES["upload"]) && !empty($_GET['CKEditorFuncNum'])){
+				$funcNum		= $_GET['CKEditorFuncNum'];
+				$url				= mbw_get_image_url("path",$upload_data["path"]);
+				$message		= '';
+				echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction($funcNum, '$url', '$message');</script>";
+			}else{
+				$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
+				$url .= "&bNewLine=true";
+				$url .= "&sFileName=".rawurlencode(rawurlencode($file_name));
+				$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
+				header('Location: '. $url);
+			}
 		}else echo $mstore->get_result_data("message");
 	}else if($mstore->get_result_data("state")=="error"){
 		echo $mstore->get_result_data("message");
-	}
+	}	
 }
 exit;
 ?>

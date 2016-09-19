@@ -87,12 +87,14 @@ if(!function_exists('mbw_get_input_template')){
 						$template_start	= '<a href="'.$img_link.'" target="_blank"><img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.' /></a>';
 					}else if($item_type=='img_ratio'){
 						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
+					}else if($item_type=='img_masonry'){
+						$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";min-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
 					}else if($item_type=='img_ratio_link'){
 						$template_start	= '<a href="'.$img_link.'" target="_blank"><img'.$data["ext"].__STYLE("max-width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/></a>';
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";
-						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";margin:0 auto;background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';
+						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";margin:0 auto;background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';					
 					}
 				}
 			}else{
@@ -218,9 +220,9 @@ if(!function_exists('mbw_get_input_template')){
 		}else if($item_type=='empty'){
 			$template_start	= "";
 		}else if($item_type=='static' || $item_type=='view'){
-			$template_start	= $data["value"];
+			$template_start	= nl2br($data["value"]);
 		}else{
-			$template_start	= $data["value"];
+			$template_start	= nl2br($data["value"]);
 		}		
 
 		return $template_start;

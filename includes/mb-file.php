@@ -32,21 +32,22 @@ function checkImagePath($path){
 if(!empty($_REQUEST['path'])){
 	$path				= $_REQUEST['path'];
 	if($type=="download") $path				= base64_decode($path);
-	$path				= trim($path);	
+	$path				= trim($path);
 	$path				= strip_tags($path);
-	$path				= str_replace(array("..","\\"),"",$path);	
+	$path				= str_replace("\\","",$path);	
 	$path				= str_replace("#","＃",$path);
 	$path				= str_replace("%","％",$path);
 
+	$file_name		= basename($path);
+	$file_array		= explode('.',$file_name);
+	$file_ext			= array_pop($file_array);
+	$file_ext			= strtolower($file_ext);
+
+	$path				= str_replace($file_name,"",$path);	
+	$path				= str_replace(".","",$path).$file_name;
 	$file_path		= "../../../uploads/mangboard/".$path;
 
-	if(is_file($file_path))
-	{
-		$file_name		= basename($path);		
-		$file_array		= explode('.',$file_name);
-		$file_ext			= array_pop($file_array);
-		$file_ext			= strtolower($file_ext);
-
+	if(is_file($file_path)){
 		if($type=="download"){
 			$check_ext		= $mb_board_upload_files;
 		}else{
@@ -54,6 +55,7 @@ if(!empty($_REQUEST['path'])){
 		}
 
 		if(in_array($file_ext, $check_ext)){
+			if($file_ext=="php") exit;
 			if(strpos($file_name, '_')!==false){
 				if(function_exists('mb_substr')) $file_name		= mb_substr($file_name,mb_strpos($file_name, '_',0)+1, mb_strlen($file_name));
 				else $file_name		= substr($file_name,strpos($file_name, '_')+1, strlen($file_name));

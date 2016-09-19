@@ -271,11 +271,15 @@ if(!function_exists('mbw_get_extension_template')){
 				$template_start	= str_replace('script','',$template_start);
 			}
 		}else if($data["tpl"]=="include_file"){
-			$path		= MBW_PLUGIN_PATH;
-			if(!empty($data["path"])) $path		= MBW_PLUGIN_PATH.$data["path"];
+			$path						= MBW_PLUGIN_PATH;
+			if(!empty($data["path"])){
+				$data["path"]		= str_replace(".","",$data["path"]);
+				$path					= MBW_PLUGIN_PATH.$data["path"];
+			}
 			if(!empty($data["file_name"])){
 				if(strpos($data["file_name"], 'http') === false){
-					include($path.$data["file_name"]);
+					$file_path		= $path.basename($data["file_name"]);
+					if(is_file($file_path)) include($file_path);
 				}else if(function_exists('file_get_contents')){
 					$template_start	= @file_get_contents($data["file_name"]);
 				}

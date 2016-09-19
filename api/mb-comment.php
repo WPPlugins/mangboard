@@ -40,6 +40,10 @@ if(mbw_get_param("mode")=="comment"){
 		if(isset($api_fields["fn_reply"]))		$send_data[$api_fields["fn_reply"]]								= $comment_reply+1;
 		if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $comment_parent_user_pid;
 		if(isset($api_fields["fn_parent_pid"]))		$send_data[$api_fields["fn_parent_pid"]]				= $comment_parent_pid;
+
+		$comment_pid					= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_comment_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;		
+		mbw_set_param("comment_pid",$comment_pid);
+		if(isset($api_fields["fn_pid"]))		$send_data[$api_fields["fn_pid"]]							= $comment_pid;
 		
 		$mdb->query("update ".$mb_comment_table_name." set ".$api_fields["fn_reply"]."=".$api_fields["fn_reply"]."+1 where ".$api_fields["fn_gid"]."='".$comment_pid."' and ".$api_fields["fn_reply"].">".$comment_reply);
 

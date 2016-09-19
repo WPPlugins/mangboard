@@ -27,7 +27,7 @@ if(!function_exists('mbw_get_hash_key')){
 		$auth_key			= md5(MBW_AUTH_SITE_URL).$access_toekn;
 		if(($expiration+intval(mbw_get_option("cookie_expire")))<mbw_get_timestamp()){			
 			return "";
-		}	
+		}
 
 		global $current_user;
 		$user_id		= "";
@@ -709,6 +709,54 @@ if(!function_exists('mbw_init_style')){
 		$style		.= '</style>';
 		if(has_filter('mf_board_init_style')) $style			= apply_filters("mf_board_init_style",$style);
 		return $style;
+	}
+}
+
+
+if(!function_exists('mbw_get_category_item_index')){
+	function mbw_get_category_item_index($name){		
+		$category1_text		= mbw_get_vars("category1_text");	
+		$category1				= array();
+
+		if(!empty($category1_text)){
+			$category1				= explode(",",$category1_text);
+		}else{
+			$category_data		= mbw_get_board_option("fn_category_data");
+			if(!empty($category_data)){
+				if(strpos($category_data, '{')===false){
+					$category1				= explode(",",$category_data);
+					mbw_set_vars("category1_text",$category_data);
+				}else{
+					$data		= mbw_json_decode($category_data);
+					foreach($data[0] as $key => $value){
+						$category1[]				= $key;
+					}
+					mbw_set_vars("category1_text",implode(",",$category1));
+				}				
+			}
+		}
+		$i						= 0;
+		$item_index		= 0;
+		if(!empty($category1)){
+			foreach($category1 as $value){
+				$i++;
+				if($value==$name){
+					$item_index		= $i;
+					break;				
+				}
+			}
+		}
+		return $item_index;		
+	}
+}
+if(!function_exists('mbw_get_category_item_class')){
+	function mbw_get_category_item_class($name,$prefix="category1-item"){		
+		$class		= "";
+		if(!empty($name)){
+			$index		= mbw_get_category_item_index($name);
+			if(!empty($index)) $class	= $prefix.$index;
+		}
+		return $class;		
 	}
 }
 

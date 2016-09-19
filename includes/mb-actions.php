@@ -30,12 +30,13 @@ if(!function_exists('mbw_head_meta')){
 
 			if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
 				$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
-				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name"))));
+				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name","fn_tag"))));
 				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".$mb_board_table_name.$where_query." limit 1");
 				
 				if(!empty($board_item)){
 					$title			= mbw_get_board_item("fn_title");
 					$author		= mbw_get_board_item("fn_user_name",false);
+					$keywords	= mbw_get_board_item("fn_tag",false);
 					if(mbw_get_board_item("fn_content")!=""){
 						$description	= mbw_get_board_item("fn_content");				
 						if(mbw_get_board_item("fn_data_type")=="html") $description			= mbw_htmlspecialchars_decode($description);
@@ -50,7 +51,6 @@ if(!function_exists('mbw_head_meta')){
 				$keywords		= $seo["mb_seo_keyword"];
 
 				if(empty($title)) $title				= get_the_title();
-				if(empty($description)) $description	= $site_name;
 				$large_image_url = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'large' );
 				if(!empty($large_image_url[0])) $image_path		= $large_image_url[0];
 				$author			= get_the_author_meta('display_name', $post->post_author);
@@ -58,12 +58,18 @@ if(!function_exists('mbw_head_meta')){
 
 			$title				= str_replace("\"", "'", strip_tags(html_entity_decode($title)));
 			$title				= trim(str_replace("&nbsp;", " ", $title));
-			$description	= str_replace(array("\r\n","\n","&nbsp;"," ","  "), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
-			$description	= trim(str_replace("\"", "'", $description));
 			$image_path	= trim(str_replace("\"", "'", $image_path));
-
-			if(function_exists('mb_substr')) $description	= mb_substr($description, 0, 100, mbw_get_option("encoding"));
-			else $description	= substr($description, 0, 100);
+			if(!empty($keywords)){ 
+				$keywords		= str_replace("\"", "'", strip_tags(html_entity_decode($keywords)));
+				$keywords		= trim(str_replace("&nbsp;", " ", $keywords));
+			}
+			
+			if(!empty($description)){ 
+				$description	= str_replace(array("\r\n","\n","&nbsp;"," ","  "), " ", strip_tags(mbw_htmlspecialchars_decode($description)));
+				$description	= trim(str_replace("\"", "'", $description));
+				if(function_exists('mb_substr')) $description	= mb_substr($description, 0, 100, mbw_get_option("encoding"));
+				else $description	= substr($description, 0, 100);
+			}		
 
 			$page_url	= mbw_check_url($page_url);
 			$script		= '<script type="text/javascript">';
@@ -84,6 +90,7 @@ if(!function_exists('mbw_head_meta')){
 				if(!empty($title)){
 					echo '<meta property="og:title" content="'.esc_attr($title).'" />'.PHP_EOL;
 					echo '<meta property="title" content="'.esc_attr($title).'" />'.PHP_EOL;
+					echo '<meta name="twitter:title" content="'.esc_attr($title).'" />'.PHP_EOL;
 				}				
 				if(!empty($keywords)){
 					echo '<meta property="keywords" content="'.esc_attr($keywords).'" />'.PHP_EOL;
@@ -96,6 +103,7 @@ if(!function_exists('mbw_head_meta')){
 				if(!empty($description)){
 					echo '<meta property="og:description" content="'.esc_attr($description).'" />'.PHP_EOL;
 					echo '<meta property="description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta name="description" content="'.esc_attr($description).'" />'.PHP_EOL;
 					echo '<meta name="twitter:card" content="summary" />'.PHP_EOL;
 					echo '<meta name="twitter:description" content="'.esc_attr($description).'" />'.PHP_EOL;
 				}
@@ -248,7 +256,7 @@ if(!function_exists('mbw_latest_api_body')){
 		$where_query			= "";
 		$query_command	= "";
 
-		if(mbw_get_param("board_action")=="write"){
+		if(mbw_get_param("board_action")=="write" || mbw_get_param("board_action")=="reply"){
 			$option_name		= "";
 			$board_pid			= 0;
 			$data					= array();

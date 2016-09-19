@@ -42,7 +42,7 @@ $mb_api_urls			= array(
 );
 
 $mb_editors							= array();
-$mb_editors["N"]						= array("type"=>"N","name"=>"사용안함","script"=>"sendBoardWriteData();");
+$mb_editors["N"]						= array("type"=>"N","name"=>"TextArea","script"=>"sendBoardWriteData();");
 $mb_vars								= array();
 $mb_tags								= array();
 $mb_post_url							= array();

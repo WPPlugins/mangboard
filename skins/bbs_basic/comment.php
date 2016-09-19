@@ -158,17 +158,17 @@
 			jQuery.each(response.data, function(key,value){
 								
 				if(parseInt(value[fn_reply])>0){
-					reply_class		= " cmt-reply-item";
-					reply_sign		= "[re] ";
+					reply_class		= ' cmt-reply-item';
+					reply_sign		= '<img class="list-i-secret" alt="secret" src="<?php echo MBW_SKIN_URL;?>images/icon_reply_head.gif" /> ';
 				} else {
-					reply_class		= "";
-					reply_sign		= "";
+					reply_class		= '';
+					reply_sign		= '';
 				}
 				if(value[fn_is_secret]=="1"){
 					reply_sign		= reply_sign+'<img class="list-i-secret" alt="secret" src="<?php echo MBW_SKIN_URL;?>images/icon_secret.gif" /> ';
 				}
 
-				comment_item	= "";
+				comment_item	= '';
 				comment_item	= comment_item+'<li class="cmt-list-item'+reply_class+'">';
 
 				<?php
@@ -221,11 +221,18 @@
 			if(comment_page==0)
 				jQuery("#comment_list_box").html(comment_items);
 			else
-				jQuery("#comment_list_box").append(comment_items);
+				jQuery("#comment_list_box").append(comment_items);			
 			
 			comment_page				= select_index-1;
-			comment_page_total		= response.total_count;
-			jQuery("#mb_comment_totalcount").html(comment_page_total);
+			comment_page_total		= parseInt(response.total_count);
+
+			if(comment_page_total==0){
+				jQuery("#comment_list_box").hide();				
+			}else{
+				jQuery("#comment_list_box").show();
+			}
+			jQuery(".cmt-count-box").show();
+			jQuery("#mb_comment_totalcount").html(comment_page_total);			
 
 			if(comment_page>=comment_page_total) jQuery("#comment_add_list").hide();
 			else jQuery("#comment_add_list").show();
@@ -238,9 +245,12 @@
 
 <div class="cmt-style1">
 	<fieldset>
-		<p class='cmt-count-box bold'><?php echo __MW("W_COMMENT")?><span class="cmt-count"> [<span class="cmt-count-num" id='mb_comment_totalcount'><?php echo $comment_total_count;?></span>]</span></p>
-		
-		<?php if(intval(mbw_get_board_option("fn_comment_level")) <= $mb_user_level && mbw_get_param("board_pid")!=""){ ?>
+		<div style="width:100%;min-height:32px;">
+			<p class='cmt-count-box bold' style="display:none;">
+				<?php echo __MW("W_COMMENT")?><span class="cmt-count"> [<span class="cmt-count-num" id='mb_comment_totalcount'><?php echo $comment_total_count;?></span>]</span>
+			</p>	
+		</div>
+		<?php if((intval(mbw_get_board_option("fn_comment_level"))==1 || intval(mbw_get_board_option("fn_comment_level")) <= $mb_user_level) && mbw_get_param("board_pid")!=""){ ?>
 		<div id="mb_comment_write_box" class="cmt-input-box">
 			<div class="cmt-input-head">
 				<form name="<?php echo $mb_board_name;?>_form_comment_write" id="<?php echo $mb_board_name;?>_form_comment_write" method="post" action="">
@@ -262,7 +272,7 @@
 		</div>
 		
 		<?php } ?>		
-		<ul id='comment_list_box' class='cmt-list-box list-unstyled'></ul>		
+		<ul id='comment_list_box' class='cmt-list-box list-unstyled' style="display:none;"></ul>		
 	</fieldset>	
 </div>
 <?php

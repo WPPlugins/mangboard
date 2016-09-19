@@ -124,7 +124,8 @@ if(mbw_get_param("mode")=="user"){
 				$load_count		= count($board_items);
 				foreach($board_items as $item){	
 					mbw_set_board_item($item);
-					$list_html			= $list_html.'<div class="gallery-item-box '.mbw_get_param("responsive_class").'" style="">';
+					$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
+					$list_html						= $list_html.'<div class="gallery-item-box '.$category_item_class.' '.mbw_get_param("responsive_class").'" style="">';
 					foreach($list_model as $data){
 						if(mbw_check_item($data)){
 							if(mbw_check_item($data)) $list_html			= $list_html.mbw_get_list_template($data,array("t_td"=>"div"),false);

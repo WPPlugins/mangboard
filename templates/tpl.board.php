@@ -89,7 +89,8 @@ if(!function_exists('mbw_get_list_template')){
 				//카테고리 표시
 				if(mbw_get_param("list_type")=="list"){
 					if(mbw_get_board_item("fn_category1")!=""){
-						$data["value"]		= '<span class="category1-text">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
+						$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
+						$data["value"]		= '<span class="category1-text '.$category_item_class.'">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
 					}
 				}
 				//댓글 개수 표시하기
@@ -113,7 +114,8 @@ if(!function_exists('mbw_get_list_template')){
 				//카테고리 표시
 				if(mbw_get_param("list_type")=="list"){
 					if(mbw_get_board_item("fn_category1")!=""){
-						$data["value"]		= '<span class="category1-text">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
+						$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
+						$data["value"]		= '<span class="category1-text '.$category_item_class.'">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
 					}
 				}
 				//댓글 개수 표시하기
@@ -177,7 +179,8 @@ if(!function_exists('mbw_get_list_template')){
 				//카테고리 표시
 				if(mbw_get_param("list_type")=="list"){
 					if(mbw_get_board_item("fn_category1")!=""){
-						$data["value"]		= '<span class="category1-text">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
+						$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
+						$data["value"]		= '<span class="category1-text '.$category_item_class.'">['.mbw_get_board_item("fn_category1").']</span> '.$data["value"];
 					}
 				}
 
@@ -366,10 +369,10 @@ if(!function_exists('mbw_get_view_template')){
 						$template_start	.= '<span>'.mbw_get_board_item("fn_category1").'</span>';
 					}
 					if(mbw_get_board_item("fn_category2")!=""){
-						$template_start	.= '<span> > '.mbw_get_board_item("fn_category2").'</span>';
+						$template_start	.= '<span> &gt; '.mbw_get_board_item("fn_category2").'</span>';
 					}
 					if(mbw_get_board_item("fn_category3")!=""){
-						$template_start	.= '<span> > '.mbw_get_board_item("fn_category3").'</span>';
+						$template_start	.= '<span> &gt; '.mbw_get_board_item("fn_category3").'</span>';
 					}
 				}else if($data["type"]=='date'){
 					$template_start	.= '<span>'.$data["value"].'</span>';
@@ -587,11 +590,11 @@ if(!function_exists('mbw_get_comment_template')){
 
 				if($action=="list"){
 					if($data["type"]=='cl_name_date'){
-						$template_start	.= "<div><span".__STYLE($data["style"]).">'+reply_sign+value['".$mb_fields["select_comment"][$data["field"]]."']+'</span><span class=\"cmt-date\">'+value['".$mb_fields["select_comment"]["fn_reg_date"]."']+'</span></div>";
+						$template_start	.= "<div><span".$data["ext"].__STYLE($data["style"]).">'+reply_sign+value['".$mb_fields["select_comment"][$data["field"]]."']+'</span><span class=\"cmt-date\">'+value['".$mb_fields["select_comment"]["fn_reg_date"]."']+'</span></div>";
 					}else if($data["type"]=='cl_content'){
-						$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+						$template_start	.= "<div".$data["ext"].__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
 					}else{
-						$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+						$template_start	.= "<div".$data["ext"].__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
 					}
 				}else{
 					if($data["type"]=='cw_name'){
@@ -607,7 +610,7 @@ if(!function_exists('mbw_get_comment_template')){
 					}
 				}				
 			}else{
-				$template_start	.= "<div".__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
+				$template_start	.= "<div".$data["ext"].__STYLE($data["style"]).">'+value['".$mb_fields["select_comment"][$data["field"]]."']+'</div>";
 			}
 
 			if(!empty($data["tooltip"])) $template_start	.= mbw_get_tooltip_template($data["tooltip"]);

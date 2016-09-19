@@ -1,6 +1,6 @@
 @charset "utf-8"; 
 
-.mb-board div form {font-size:12px; line-height:1.5em;}
+.mb-board div form {font-size:12px; line-height:1.5em;margin:0px !important;}
 .mb-board div table {width:100%;table-layout:fixed; word-break:break-all;font-size:12px; line-height:1.5em;border-collapse: collapse;border:none;background:none;margin:0; padding:0;}
 .mb-board div .table>thead>tr>th,
 .mb-board div .table>tbody>tr>th {font-weight:bold;vertical-align:middle !important;text-align:left;border:0 none;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
@@ -14,7 +14,7 @@
 .mb-board select{width:auto !important;padding:0px 3px !important;*padding:2px 0px !important;display:inline-block;font-size:13px;line-height:18px;vertical-align: middle;height:28px !important;*height:28px !important;border: 1px solid #ccc;-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;background-color:#FFF;background-image:none !important;appearance:menulist !important;-moz-appearance:menulist !important;-webkit-appearance:menulist !important;color:#6A6A6A !important;}
 .mb-board textarea{padding: 4px 6px;*padding:2px 0px !important;display:inline-block;font-size: 13px;line-height: 18px;vertical-align:middle;border: 1px solid #ccc;overflow:auto;background-color:#FFF;color:#6A6A6A !important;}
 
-.mb-board img {box-shadow:none !important;display:inline-block !important;vertical-align:middle !important;max-width:100%;height:auto;}
+.mb-board img {box-shadow:none !important;display:inline-block !important;vertical-align:middle !important;max-width:100%;height:auto;-ms-interpolation-mode: bicubic;image-rendering: optimizeQuality;}
 .mb-board label,.mb-board input,.mb-board keygen{display:inline-block !important;color:#6A6A6A !important;}
 .mb-board table input.kcaptcha{text-align:center;font-weight:bold !important;font-size:13px !important;margin-left:7px !important;padding:0 5px !important;}
 .mb-board label{padding-right:10px !important;vertical-align:middle !important;font-size:12px !important;line-height: 1.6em !important;border:none;} 
@@ -86,9 +86,9 @@
 .calendar-list .calendar-lnb .calendar-date-text .lnb-month-text{font-size:13px !important;padding:0 0 0 3px !important;color:#888}
 
 
-.calendar-list table.table-list th{padding:3px !important;border: 1px solid #ccc !important;text-align:center !important;background-color:#FBFBFB;font-weight:bold;}
+.calendar-list table.table-list th{padding:3px !important;border: 1px solid #dbdbdb !important;text-align:center !important;background-color:#FBFBFB;font-weight:bold;}
 .calendar-list table.table-list td{background-color:#FFF;}
-.calendar-list table.table-list>tbody>tr>td {padding:7px !important;border: 1px solid #ccc !important;vertical-align:top !important;}
+.calendar-list table.table-list>tbody>tr>td {padding:7px !important;border: 1px solid #dbdbdb !important;vertical-align:top !important;}
 .calendar-list table.table-list>tbody>tr>td>div {min-height:65px;}
 
 .calendar-list table.table-list td .i-date{width:20px;border-bottom: 1px solid #EEE !important;text-align:center;line-height:1.5em;margin-bottom:3px;font-weight:bold;}
@@ -196,9 +196,9 @@
 .mb-board button:hover{background-color:#F3F3F3 !important;}
 
 .mb-board .btn {display:inline-block;*height:28px !important;text-decoration:none !important; font-weight:bold;font-size:14px;line-height:18px !important;vertical-align: middle !important;}
-.mb-board .btn-default{margin:0;padding:4px 8px 4px;border: 1px solid #ccc;-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;background-color:#F0F0F0 !important;} 
-.mb-board .btn-search {margin:0;padding:4px 8px 4px !important; }
-.mb-board .btn-more {margin:5px 0 10px !important;padding:4px 0px !important;width:100%;text-align:center;}
+.mb-board .btn-default{margin:0;padding:4px 8px 4px;border: 1px solid #ccc;-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;background-color:#F0F0F0 !important;height:28px !important;} 
+.mb-board .btn-search {margin:0;padding:4px 8px 4px !important;height:28px !important;}
+.mb-board .btn-more {margin:5px 0 10px !important;padding:4px 0px !important;width:100%;text-align:center;height:28px !important;}
 
 /* button class
 btn-write,btn-modify,btn-reply,btn-delete,btn-list,btn-ok,btn-cancel,btn-cmt,btn-search,btn-vote-good,btn-vote-bad,btn-back,btn-sendwrite,btn-login,btn-resister,btn-lost-password
@@ -222,12 +222,16 @@ btn-write,btn-modify,btn-reply,btn-delete,btn-list,btn-ok,btn-cancel,btn-cmt,btn
 .mb-board .cmt-style1 table td {border:0 none; border-bottom:solid 1px #dbdbdb !important;}
 .mb-board .cmt-style1 ul li,.mb-board .cmt-style1 p{margin:0 2px !important;}
 
-.mb-board .cmt-list-item {border-bottom:solid 1px #ddd !important;padding:10px 0 5px 12px !important;}
-.mb-board .cmt-list-item .cmt-name {font-weight:bold;}
+.mb-board .cmt-list-box{margin-top:15px;padding:10px 13px;border-top:solid 1px #dbdbdb !important;border-bottom:solid 1px #dbdbdb !important;background-color:#FBFBFB;}
+.mb-board .cmt-list-item {border-bottom:dashed 1px #EEE !important;padding:10px 4px 6px 5px !important;}
+.mb-board .cmt-list-item .cmt-name {font-weight:500;}
 .mb-board .cmt-list-item .cmt-date {font-size:10px;color:#777;margin-left:15px !important;font-weight:normal;}
 .mb-board .cmt-list-item .cmt-content {padding:5px 0 0 !important;}
+
+
 .mb-board .cmt-reply-box {margin-top:3px !important;}
-.mb-board .cmt-reply-item {padding-left:26px !important;}
+.mb-board .cmt-reply-item {padding-left:20px !important;}
+.mb-board .cmt-reply-item .cmt-content {padding-left:16px !important;}
 .mb-board .cmt-add-list{text-align:center;margin:0 4px !important;}
 /* comment style end */
 
@@ -267,9 +271,9 @@ btn-write,btn-modify,btn-reply,btn-delete,btn-list,btn-ok,btn-cancel,btn-cmt,btn
 
 
 /* mobile style start*/
-.mb-mobile .list-title{padding:8px 5px 6px 10px !important;position:relative;font-size:16px !important;}
+.mb-mobile .list-title{padding:8px 5px 6px 10px !important;position:relative;font-size:15px !important;}
 .mb-mobile .info-group>span{display:inline-block;margin-right:12px !important;font-size:13px !important;color:#999}
-.mb-mobile .cmt-count{font-size:14px !important;color:#999 !important;}
+.mb-mobile .cmt-count{font-size:13px !important;color:#999 !important;}
 .mb-mobile .category{text-align:center;padding-bottom:10px;}
 .mb-mobile .category select{width:100% !important;margin-bottom:8px !important}
 .mb-mobile .list-search{text-align:right;padding-bottom:8px !important}

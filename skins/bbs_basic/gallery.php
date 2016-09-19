@@ -118,14 +118,15 @@ function sendBoardListDataHandler(response, state)
 
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">		
 		<?php
-			echo '<div class="gallery-list-head clear"></div>';
+			echo '<div class="gallery-list-head"></div>';
 			echo '<div class="gallery-list-body" id="'.$mb_board_name.'_board_body">';
 			if($list_data["total_count"] > 0){
 				$load_count		= count($board_items);
 				if(!empty($board_items)){
 					foreach($board_items as $item){
 						mbw_set_board_item($item);
-						echo '<div class="gallery-item-box '.$responsive_class.'" style="">';
+						$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
+						echo '<div class="gallery-item-box '.$category_item_class.' '.$responsive_class.'" style="">';
 						foreach($list_model as $data){	
 							if(mbw_check_item($data)){
 								mbw_get_list_template($data,array("t_td"=>"div"));
@@ -137,9 +138,9 @@ function sendBoardListDataHandler(response, state)
 			}else{
 				echo '<div style="text-align:center;padding:20px !important;">'.__MM("MSG_LIST_ITEM_EMPTY")."</div>";
 			}			
-			
-			echo '</div>';
-			echo '<div class="gallery-list-foot clear"></div>';
+
+			echo '<div class="clear"></div></div>';
+			echo '<div class="gallery-list-foot"></div>';
 			
 		?>			
 	</div>
@@ -154,7 +155,7 @@ function sendBoardListDataHandler(response, state)
 				if(intval(mbw_get_board_option("fn_delete_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showDeleteConfirm()","class"=>"btn btn-default btn-delete"));
 
-				if(intval(mbw_get_board_option("fn_write_level")) <= $mb_user_level)
+				if(intval(mbw_get_board_option("fn_write_level"))==1 || intval(mbw_get_board_option("fn_write_level")) <= $mb_user_level)
 					echo mbw_get_btn_template(array("name"=>"Write","type"=>"button","href"=>mbw_get_url(array("board_pid"=>"","mode"=>"write","board_action"=>"write")),"class"=>"btn btn-default btn-write"));
 
 				echo mbw_get_right_button("list");

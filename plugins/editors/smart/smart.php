@@ -1,6 +1,6 @@
 <?php
 $editor_type							= "S";
-$editor_name							= "스마트 에디터";
+$editor_name							= "Smart Editor";
 $mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(oEditors)!=='undefined'){ oEditors.getById[mb_options['table_prefix']+'i_content'].exec('UPDATE_CONTENTS_FIELD', []);}; sendBoardWriteData();");
 
 if(!function_exists('mbw_load_editor_s')){
@@ -52,7 +52,7 @@ if(!function_exists('mbw_editor_smart_template')){
 
 			$item_html		= "";
 			$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
-			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'">'.$data["value"].'</textarea>';
+			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"].";visibility:hidden;").' name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'">'.$data["value"].'</textarea>';
 			$item_html		.= '<script type="text/javascript">var oEditors=[];jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "'.$data["item_id"].'",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator: "createSEditor2"});});</script>';		
 			echo $item_html;
 		}	

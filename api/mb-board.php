@@ -17,14 +17,11 @@ $query2						= "";
 $query_command		= "";
 $board_pid			= intval(mbw_get_param("board_pid"));
 
-
 $api_fields			= $mb_fields["select_board"];
+$send_data			= mbw_set_api_params($api_fields);
+mbw_check_api_permission($api_fields,$send_data);
+mbw_check_api_required($api_fields,$send_data);
 
-if(mbw_get_param("mode")!="view"){
-	$send_data			= mbw_set_api_params($api_fields);
-	mbw_check_api_permission($api_fields,$send_data);
-	mbw_check_api_required($api_fields,$send_data);
-}
 do_action('mbw_board_api_header');
 
 $file_check				= false;
@@ -60,7 +57,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 			$send_data[$api_fields["fn_is_notice"]]						= 1;
 		}
 	}
-	if(intval(mbw_get_board_option("fn_use_secret")) == 1 && isset($api_fields["fn_is_secret"])){	
+	if(intval(mbw_get_board_option("fn_use_secret")) != 0 && isset($api_fields["fn_is_secret"])){	
 		if(empty($send_data[$api_fields["fn_is_secret"]])) $send_data[$api_fields["fn_is_secret"]]	= 0;
 		else $send_data[$api_fields["fn_is_secret"]]	= 1;
 	}
@@ -99,6 +96,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 	$board_gid				= intval(mbw_get_param("board_gid"));
 	$board_reply			= intval(mbw_get_param("board_reply"));
 	$board_pid				= intval($mdb->get_var("select ".$api_fields["fn_pid"]." from `".$mb_board_table_name."` ORDER BY ".$api_fields["fn_pid"]." DESC limit 1"))+1;
+	mbw_set_param("board_pid",$board_pid);
 
 	$item_data				= $mdb->get_row("select * from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."='".$board_gid."'",ARRAY_A);
 	if(isset($api_fields["fn_parent_user_pid"]))		$send_data[$api_fields["fn_parent_user_pid"]]	= $item_data[$api_fields["fn_user_pid"]];
@@ -118,6 +116,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 	".$api_fields["fn_reply"].">".$board_reply);
 
 }else if(mbw_get_param("board_action")=="delete"){
+	log_trace(mbw_get_user("fn_user_level"));
 	$query_command														= "DELETE";
 	$where_data[$api_fields["fn_pid"]]					= mbw_get_param("board_pid");
 

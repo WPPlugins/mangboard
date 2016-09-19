@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.6
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,9 +29,9 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 **Mang Board 기능**
 
-* MB-BASIC : 자료실, 갤러리, 캘린더, 문의하기, 웹진, 자주묻는질문 게시판 기능 제공
-* MB-BUSINESS : 회원가입, 소셜 로그인, 회원정보, 회원관리, 소셜 공유, 검색 최적화 기능 제공
-* MB-COMMERCE : 반응형 쇼핑몰, 오픈마켓, 포인트, 쿠폰, 상품관리, 카트, 주문, 결제 기능 제공
+* MB-BASIC: 자료실, 갤러리, 캘린더, 문의하기, 웹진, 자주묻는질문 게시판
+* MB-BUSINESS: 회원가입, 소셜 로그인, 회원정보, 회원관리, 소셜 공유, 검색 최적화 
+* MB-COMMERCE: 반응형 쇼핑몰, 오픈마켓, 포인트, 쿠폰, 상품관리, 카트, 주문, 결제
 
 **Mang Board Support**
 
@@ -65,7 +65,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 * WordPress 3.8 or greater
 * PHP version 5.3.0 or greater
-* MySQL version 5.0 or greater
+* MySQL version 5.0.7 or greater
 
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
 
@@ -82,13 +82,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 회원 : Level 1~10
 * 관리자 : Level 10
 
-= Mang Board 관련 문의는 어디로 하면 되나요? =
-
-* Mang Board 공식카페를 통해 문의를 주시면 됩니다 (http://cafe.naver.com/wpschool)
-
-= Mang Board 제휴 및 기술지원 문의는 어디로 하면 되나요?
-
-* ktpark527@gmail.com 메일로 문의 주시면 됩니다
 
 
 == Screenshots == 
@@ -101,6 +94,13 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.3.9 =
+* 스마트 에디터 - 모바일에서 에디터 로딩 안되는 버그 수정
+* 비밀글(필수) - 글수정시 비밀글 해제 안되는 버그 수정
+* 글목록 - 카테고리 아이템 인덱스 CSS Class 추가 (category1-item1,category1-item2, ~)
+* bbs_basic 스킨 아이콘 및 CSS 수정
+* 보안 기능 수정
 
 = 1.3.8 =
 * 관리자 글작성시에만 HTMLPurifier 기능 작동 안하도록 수정

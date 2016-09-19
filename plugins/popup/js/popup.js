@@ -13,12 +13,12 @@ jQuery( document ).ready(function() {
 			popup_html		= popup_html+'<div id="mb_pop_info_body"></div>';
 		popup_html		= popup_html+'</div>';
 		popup_html		= popup_html+'<div class="pop pop-confirm radius-4" id="mb_pop_confirm">';
-			popup_html		= popup_html+'<div id="mb_pop_confirm_head"></div>';
-			popup_html		= popup_html+'<div id="mb_pop_confirm_body"></div>';
+			popup_html		= popup_html+'<div class="pop-confirm-head" id="mb_pop_confirm_head"></div>';
+			popup_html		= popup_html+'<div class="pop-confirm-body" id="mb_pop_confirm_body"></div>';
 		popup_html		= popup_html+'</div>';
 		popup_html		= popup_html+'<div class="pop pop-alert radius-4" id="mb_pop_alert">';
-			popup_html		= popup_html+'<div id="mb_pop_alert_head"></div>';
-			popup_html		= popup_html+'<div id="mb_pop_alert_body"></div>';			
+			popup_html		= popup_html+'<div class="pop-alert-head" id="mb_pop_alert_head"></div>';
+			popup_html		= popup_html+'<div class="pop-alert-body" id="mb_pop_alert_body"></div>';			
 		popup_html		= popup_html+'</div>';
 		
 	popup_html		= popup_html+'</div>';
@@ -76,7 +76,7 @@ function showConfirmPopup(message,data,send,cancel) {
 	var pop_body		= '';
 
 	if(typeof(data)!=='undefined' && typeof(data.type)!=='undefined' && data.type=="passwd"){
-		pop_head		= '<div class="pop-title" id="mb_pop_confirm_text">'+message+'</div>';
+		pop_head		= '<div class="pop-title pop-title-confirm" id="mb_pop_confirm_text">'+message+'</div>';
 		pop_body			= pop_body+'<div id="mb_pop_form">';
 			pop_body			= pop_body+'<form class="pop-form" action="javascript:sendConfirmCallbackData()" id="mb_confirm_form" method="post" name="mb_confirm_form"><div><input id="mb_confirm_passwd" name="passwd" class="pop-input-passwd" type="password" /></div></form>';
 

@@ -23,10 +23,17 @@ function mbw_filter_board_item($item,$data=null){
 		if(mbw_get_param("mode")=="write"){
 			return $item;
 		}
-		if(!empty($data["user_pid"])){
-			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["user_pid"]."','".$data[$mb_fields["board"]["fn_pid"]]."')","title"=>$item["value"]." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","class"=>"btn-user-info","type"=>"a"));
+
+		if(mbw_get_param("mode")=="comment"){
+			$ip_address		= mbw_get_comment_item("fn_ip");
 		}else{
-			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"title"=>$item["value"]." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","class"=>"btn-user-info","type"=>"span"));
+			$ip_address		= mbw_get_board_item("fn_ip");
+		}		
+
+		if(!empty($data["user_pid"])){
+			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["user_pid"]."','".$data[$mb_fields["board"]["fn_pid"]]."')","title"=>$item["value"]." ".substr($ip_address,0,-2)."**","class"=>"btn-user-info","type"=>"a"));
+		}else{
+			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"title"=>$item["value"]." ".substr($ip_address,0,-2)."**","class"=>"btn-user-info","type"=>"span"));
 		}
 
 		if(mbw_get_option("show_user_picture") && !empty($mb_fields["users"]["fn_user_picture"]) && !empty($data[$mb_fields["users"]["fn_user_picture"]])){

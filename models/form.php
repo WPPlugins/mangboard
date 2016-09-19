@@ -6,9 +6,9 @@ $desktop_model['version']		= "1.0.0";
 
 // Board Model
 $desktop_model['list']		= '
-{"type":"list_check","width":"50px","level":"10","class":"list_check"},
+{"type":"list_check","width":"30px","level":"10","class":"list_check"},
 {"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"40","maxtext":"..","td_class":"text-left"},
+{"field":"fn_title","name":"제목","width":"","type":"title","maxlength":"60","maxtext":"..","td_class":"text-left"},
 {"field":"fn_user_name","name":"이름","width":"115px","class":"user_name"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"85px","type":"date","class":"date","responsive":"mb-hide-mobile"},
@@ -74,7 +74,7 @@ $tablet_model					= $desktop_model;
 $mobile_model				= $desktop_model;
 
 $mobile_model['list']		= '
-{"type":"list_check","width":"50px","level":"10","class":"list_check"},
+{"type":"list_check","width":"30px","level":"10","class":"list_check"},
 {"field":"fn_title","name":"제목","width":"","type":"title_img","maxlength":"36","maxtext":"..","td_class":"list-title text-left"},
 {"field":"fn_user_name","name":"작성자","type":"search"},
 {"field":"fn_content","name":"내용","type":"search"}

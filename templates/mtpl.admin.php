@@ -12,7 +12,7 @@ if(!function_exists('mbw_get_admin_template')){
 			$use_data			= array();
 			if(mbw_get_board_item("fn_use_comment")=="1") $use_data[]			= __MW("W_COMMENT");
 			if(mbw_get_board_item("fn_use_notice")=="1") $use_data[]				= __MW("W_NOTICE");
-			if(mbw_get_board_item("fn_use_secret")=="1") $use_data[]				= __MW("W_SECRET");
+			if(mbw_get_board_item("fn_use_secret")!="0") $use_data[]				= __MW("W_SECRET");
 			if(mbw_get_board_item("fn_use_category")=="1") $use_data[]			= __MW("W_CATEGORY");
 
 			if(mbw_get_board_item("fn_use_board_vote_good")=="1") $use_data[]		= __MW("W_BOARD_VOTE_GOOD");
@@ -25,15 +25,16 @@ if(!function_exists('mbw_get_admin_template')){
 			$board_rss			= "";
 
 			if($board_type=="board" && intval(mbw_get_board_item("fn_list_level"))==0){
-				$board_rss		= '<a href="'.MBW_SITE_URL.'/?mb_trigger=rss&board_name='.mbw_get_board_item("fn_board_name2").'" target="_blank"> [RSS]</a>';
+				$board_rss		.= '<a href="'.MBW_SITE_URL.'/?mb_trigger=rss&board_name='.mbw_get_board_item("fn_board_name2").'" target="_blank"> [RSS]</a>';
 			}
+			if(intval(mbw_get_board_item("fn_post_id"))!=0){
+				$board_rss		.= ' <a href="'.get_permalink(mbw_get_board_item("fn_post_id")).'" target="_blank"> [PAGE]</a>';				
+			}			
 
 			if(!empty($board_use)) $board_use		='<span class="admin_board_use"> ('.$board_use.')</span>';
 			$template_start		= '<div><strong style="font-size:15px;">'.mbw_get_btn_template(array("name"=>mbw_get_board_item("fn_board_name2"),"type"=>"a","title"=>mbw_get_board_item("fn_board_name2")." ".substr(mbw_get_board_item("fn_ip"),0,-2)."**","href"=>admin_url('admin.php')."?page=mbw_board_options&board_name=".$data["value"],"class"=>"")).'</strong>'.$board_use.$board_rss;
-
-			if(mbw_get_board_item("fn_description")!="") $template_start	.= '<div>'.mbw_get_board_item("fn_description").'</div>';
-			$template_start		.= '</div>';
-			
+			if(mbw_get_board_item("fn_description")!="") $template_start	.= '<div>'.mbw_get_board_item("fn_description").'</div>';			
+			$template_start		.= '</div>';			
 	
 			//게시판 타입에 맞게 ShortCode 표시
 			if($board_type=="admin"){			
