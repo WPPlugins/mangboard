@@ -50,16 +50,16 @@ function mbw_basic_install(){
 	}
 
 	$board_options_rows							= array();
-	$board_options_rows['board_options']		= "('board_options', '', 'bbs_basic', 'admin/board_options', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'TAB_AJAX', 'admin,board', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 0, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['users']					= "('users', '', 'bbs_basic', 'admin/users', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['files']					= "('files', '', 'bbs_basic', 'admin/files', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['options']				= "('options', '', 'bbs_basic', 'admin/options', '', '', '', '', '', 'N', 'mb', 50, 50, 10, 'TAB_RELOAD', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['h_editors']				= "('h_editors', '', 'bbs_basic', 'admin/heditors', '', '', '', '', '', 'N', 'mb', 10, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['cookies']				= "('cookies', '', 'bbs_basic', 'admin/cookies', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['logs']					= "('logs', '', 'bbs_basic', 'admin/logs', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['analytics']				= "('analytics', '', 'bbs_basic', 'admin/analytics', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['referers']				= "('referers', '', 'bbs_basic', 'admin/referers', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
-	$board_options_rows['access_ip']			= "('access_ip', '', 'bbs_basic', 'admin/access_ip', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['board_options']		= "('board_options', '', 'bbs_admin', 'admin/board_options', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'TAB_AJAX', 'admin,board', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 0, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['users']					= "('users', '', 'bbs_admin', 'admin/users', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['files']					= "('files', '', 'bbs_admin', 'admin/files', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['options']				= "('options', '', 'bbs_admin', 'admin/options', '', '', '', '', '', 'N', 'mb', 50, 50, 10, 'TAB_RELOAD', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['h_editors']				= "('h_editors', '', 'bbs_admin', 'admin/heditors', '', '', '', '', '', 'N', 'mb', 10, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['cookies']				= "('cookies', '', 'bbs_admin', 'admin/cookies', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['logs']					= "('logs', '', 'bbs_admin', 'admin/logs', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['analytics']				= "('analytics', '', 'bbs_admin', 'admin/analytics', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['referers']				= "('referers', '', 'bbs_admin', 'admin/referers', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 99, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
+	$board_options_rows['access_ip']			= "('access_ip', '', 'bbs_admin', 'admin/access_ip', '', '', '', '', '', 'N', 'mb', 15, 50, 10, 'NONE', '', 0, 0, 0, 0, 0, 0, 0, 1, 1, 8, 8, 10, 99, 10, 10, 10, 8, 8, 0, 0, 0, 0, 'admin', '2015-02-24 18:49:59', 0)";
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
@@ -80,7 +80,7 @@ function mbw_basic_install(){
 	$options_rows['ssl_mode']						= "('setup', 'board', 'SSL 인증서', 'ssl_mode', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>SSL 인증서가 설치되어 있을 경우 회원 관련 주소에 인증서를 적용합니다')";
 
 	$options_rows['upload_file_size']				= "('setup', 'file', '업로드 파일 용량', 'upload_file_size', '2', '', '', '', 'width:100px;', '', 'maxlength=\"5\"', 'text', '<br>파일 업로드 용량 (MB)')";
-	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '140', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"small\") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴')";
+	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '330', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"small\") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['make_img_middle_size']	= "('setup', 'file', '이미지 크기(Middle)', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"middle\") 사이즈 지정 가능, middle 이미지가 없으면 원본 이미지를 불러옴')";
 	$options_rows['login_log']						= "('setup', 'log', '로그인 로그', 'login_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>로그인 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";
 	$options_rows['point_log']						= "('setup', 'log', '포인트 로그', 'point_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>포인트 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";

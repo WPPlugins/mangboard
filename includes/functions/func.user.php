@@ -304,6 +304,23 @@ if(!function_exists('mbw_get_user_url')){
 	}
 }
 
+if(!function_exists('mbw_join_user_phone')){
+	function mbw_join_user_phone(){
+		if(mbw_get_param("phone1")!="" && mbw_get_param("phone2")!=""){
+			mbw_set_param("phone",mbw_get_param("phone1")."-".mbw_get_param("phone2")."-".mbw_get_param("phone3"));
+		}
+		if(mbw_get_param("user_phone1")!="" && mbw_get_param("user_phone2")!=""){
+			mbw_set_param("user_phone",mbw_get_param("user_phone1")."-".mbw_get_param("user_phone2")."-".mbw_get_param("user_phone3"));
+		}
+		if(mbw_get_param("home_tel1")!="" && mbw_get_param("home_tel2")!=""){
+			mbw_set_param("home_tel",mbw_get_param("home_tel1")."-".mbw_get_param("home_tel2")."-".mbw_get_param("home_tel3"));
+		}
+		if(mbw_get_param("office_tel1")!="" && mbw_get_param("office_tel2")!=""){
+			mbw_set_param("office_tel",mbw_get_param("office_tel1")."-".mbw_get_param("office_tel2")."-".mbw_get_param("office_tel3"));
+		}
+	}
+}
+
 if(!function_exists('mbw_get_level_item')){
 	function mbw_get_level_item($level){
 		$level_icon		= 'images/icon_level'.$level.'.gif';
@@ -312,12 +329,9 @@ if(!function_exists('mbw_get_level_item')){
 	}
 }
 
-
-
-	
 if(!function_exists('mbw_logout')){
-	function mbw_logout($mode="WP"){
-		if(mbw_is_login()) mbw_set_log("logout","",array("mode"=>"user","board_action"=>"logout","board_name"=>"users"));
+	function mbw_logout($mode="WP",$log=true){
+		if($log && mbw_is_login()) mbw_set_log("logout","",array("mode"=>"user","board_action"=>"logout","board_name"=>"users"));
 		if(has_action('mbw_user_logout')) do_action('mbw_user_logout');
 		mbw_clear_auth_cookie();
 		if($mode!="MB") wp_logout();

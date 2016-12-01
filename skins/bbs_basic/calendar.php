@@ -127,6 +127,7 @@ function sendBoardListDataHandler(response, state)
 			<div class="list-search">
 				<select id="search_field" name="search_field" class="search-field margin-right-5"><?php echo $list_data["search"];?></select><input id="search_text" class="search-text" type="text" name="search_text" accesskey="s" value="<?php echo mbw_htmlspecialchars(mbw_get_param("search_text"));?>" onkeypress="checkEnterKey(sendSearchCalendarData);"/><input style="display:none !important;" type="text"/><?php echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchCalendarData()","class"=>"btn btn-default btn-search margin-left-5")); ?>
 			</div>
+			<div class="clear"></div>
 		</div>
 		</form>
 

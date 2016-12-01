@@ -57,6 +57,22 @@ if(!function_exists('mbw_do_action')){
 			do_action($type);
 	}
 }
+if(!function_exists('mbw_mail')){
+	function mbw_mail($to, $title, $content, $headers, $attachments = array()){
+		if(function_exists('mbw_send_mail')){
+			mbw_send_mail( $to, $title, $content, $headers, $attachments);
+		}else{
+			wp_mail( $to, $title, $content, $headers, $attachments);
+		}		
+	}
+}
+if(!function_exists('mbw_sms')){
+	function mbw_sms($phone,$message,$title="",$files = array(),$type="sms",$use_multi=true){
+		if(function_exists('mbw_send_sms')){
+			mbw_send_sms($phone,$message,$title,$files,$type,$use_multi);
+		}
+	}
+}
 
 
 if(!function_exists('mbw_get_url')){
@@ -104,9 +120,13 @@ if(!function_exists('mbw_check_url')){
 
 if(!function_exists('mbw_get_current_url')){
 	function mbw_get_current_url(){
-		$url	= $_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"]; 
-		if(mbw_is_ssl()) $url			= "https://".$url;
-		else $url			= "http://".$url;
+		if(!empty($_SERVER["HTTP_HOST"])){
+			$url	= $_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"]; 
+			if(mbw_is_ssl()) $url			= "https://".$url;
+			else $url			= "http://".$url;
+		}else{
+			$url	= mbw_check_url(MBW_SITE_URL).$_SERVER["REQUEST_URI"]; 
+		}
 		return $url;
 	}
 }

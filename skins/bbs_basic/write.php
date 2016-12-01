@@ -5,7 +5,7 @@
 	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply" || mbw_get_param("board_action")=="copy"){
 		$column		= "*";
 		if(mbw_get_param("board_action") == "reply"){
-			$column		= $mb_fields["select_board"]["fn_gid"].",".$mb_fields["select_board"]["fn_reply"].",".$mb_fields["select_board"]["fn_reply_depth"].",".$mb_fields["select_board"]["fn_title"].",".$mb_fields["select_board"]["fn_category1"].",".$mb_fields["select_board"]["fn_category2"].",".$mb_fields["select_board"]["fn_category3"];
+			$column		= $mb_fields["select_board"]["fn_gid"].",".$mb_fields["select_board"]["fn_reply"].",".$mb_fields["select_board"]["fn_reply_depth"].",".$mb_fields["select_board"]["fn_title"].",".$mb_fields["select_board"]["fn_calendar_date"].",".$mb_fields["select_board"]["fn_category1"].",".$mb_fields["select_board"]["fn_category2"].",".$mb_fields["select_board"]["fn_category3"];
 		}else if(mbw_get_param("board_action") == "copy"){
 			mbw_set_param("board_action","write");
 		}
@@ -17,7 +17,7 @@
 			if(!empty($editor_type) && $editor_type!=mbw_get_board_option("fn_editor_type")){
 				mbw_set_board_option("fn_editor_type",$editor_type);
 			}
-		}
+		}		
 
 		//게시물이 존재하는지 확인
 		if(empty($board_item)){
@@ -118,29 +118,26 @@ if($parent_user_pid=="") $parent_user_pid		= 0;
 <input type="hidden" name="parent_pid" id="parent_pid" value="<?php echo $parent_pid;?>" />
 <input type="hidden" name="parent_user_pid" id="parent_user_pid" value="<?php echo $parent_user_pid;?>" />
 
-<?php 
-if(mbw_get_param("board_action") == "reply"){?>
-<input type="hidden" name="board_gid" id="board_gid" value="<?php echo mbw_get_board_item("fn_gid");?>" />
-<input type="hidden" name="board_reply" id="board_reply" value="<?php echo mbw_get_board_item("fn_reply");?>" />
-<input type="hidden" name="reply_depth" id="reply_depth" value="<?php echo mbw_get_board_item("fn_reply_depth");?>" />
-<input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
-<?php
-}
+<?php if(mbw_get_param("board_action") == "reply"){?>
+	<input type="hidden" name="board_gid" id="board_gid" value="<?php echo mbw_get_board_item("fn_gid");?>" />
+	<input type="hidden" name="board_reply" id="board_reply" value="<?php echo mbw_get_board_item("fn_reply");?>" />
+	<input type="hidden" name="reply_depth" id="reply_depth" value="<?php echo mbw_get_board_item("fn_reply_depth");?>" />
+	<input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
+<?php }
+
 if(mbw_get_param("board_action") == "modify"){ ?>
-<input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
-<?php 
-}else{ 
+	<input type="hidden" name="board_pid" id="board_pid" value="<?php echo mbw_get_param("board_pid");?>" />
+<?php }else{
+	if(mbw_get_param("board_action") == "reply") $calendar_date		= mbw_get_board_item("fn_calendar_date");
+	else $calendar_date		= mbw_get_param("calendar_date");
 ?>
-<input type="hidden" name="calendar_date" id="calendar_date" value="<?php echo mbw_get_param("calendar_date");?>" />
-<?php 
-}
+	<input type="hidden" name="calendar_date" id="calendar_date" value="<?php echo $calendar_date;?>" />
+<?php }
+
 if(mbw_is_login()) echo '<input type="password" style="display:none !important;">'; //로그인 상태에서 자동완성 기능 방지를 위해 추가 
 ?>
 
-
-
-<div class="mb-style1">
-	
+<div class="mb-style1">	
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">
 		<div class="pull-right">
 			<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>			

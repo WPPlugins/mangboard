@@ -799,7 +799,8 @@ Class MStore
 						else return "";
 					}
 				}
-			}else return "";
+			}else if(isset($this->user[$field])) return $this->user[$field];
+			else return "";
 		}else{
 			return $this->user;
 		}
@@ -926,6 +927,13 @@ Class MStore
 						return  $this->board_item[$key];
 					}
 				}else return "";
+			}else if(isset($this->board_item[$field])){
+				if($filter){
+					$filter_item		= apply_filters("mf_board_item", array("value"=>$this->board_item[$field],"field"=>$field,"type"=>"board"), $this->board_item);
+					return  $filter_item["value"];
+				}else{
+					return  $this->board_item[$field];
+				}
 			}else return "";
 		}else if(!empty($this->board_item)){
 			return $this->board_item;

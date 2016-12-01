@@ -38,6 +38,7 @@ $mb_api_urls			= array(
 	'user_api'			=> "mb_user",
 	'heditor_api'		=> "mb_heditor",
 	'template_api'		=> "mb_template",
+	'custom_api'		=> "mb_custom",
 	'commerce_api'	=> "mb_commerce"
 );
 
@@ -45,6 +46,8 @@ $mb_editors							= array();
 $mb_editors["N"]						= array("type"=>"N","name"=>"TextArea","script"=>"sendBoardWriteData();");
 $mb_vars								= array();
 $mb_tags								= array();
+$mb_scripts							= array();
+$mb_styles								= array();
 $mb_post_url							= array();
 $mb_trace								= array("start");
 $mb_vars["device_type"]			= "desktop";

@@ -673,13 +673,16 @@ if(!function_exists('mbw_init_javascript')){
 		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
 
 		global $mb_vars,$mb_api_urls,$mb_words;
+		
+		if(mbw_get_option("commerce_version")!="" && mbw_get_option("commerce_version")<"1.0.5") echo '<script type="text/javascript">var mb_urls = new Array();</script>';
 		$script		= "";
 		$script		.= '<script type="text/javascript">';
-		$script		.= 'var mb_urls				= new Array();';
+		$script		.= 'if(typeof(mb_urls)==="undefined") var mb_urls				= new Array();';
 		$script		.= 'var mb_languages		= new Array();';
 		$script		.= 'var mb_options			= new Array();';
 		$script		.= 'var mb_categorys		= new Array("","","");';
 		$script		.= 'var mb_is_login			= false;';
+		$script		.= 'var mb_hybrid_app			= "";';
 		if(mbw_is_login()) $script		.= 'mb_is_login			= true;';
 
 		$script		.= 'mb_options["device_type"]	= "'.$mb_vars["device_type"].'";';
@@ -689,6 +692,7 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
 		$script		.= 'mb_urls["ajax_url"]				= "'.$admin_ajax_url.'";';
 		$script		.= 'mb_urls["home"]					= "'.mbw_check_url(MBW_SITE_URL).'";';
+		if(function_exists('get_post_field') && function_exists('get_post')) $script		.= 'mb_urls["slug"]					= "'.get_post_field( 'post_name', get_post() ).'";';
 		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
 		foreach($mb_api_urls as $key => $value){
@@ -711,7 +715,23 @@ if(!function_exists('mbw_init_style')){
 		return $style;
 	}
 }
-
+if(!function_exists('mbw_print_scripts')){
+	function mbw_print_scripts(){
+		global $mb_scripts;
+		foreach($mb_scripts as $item){
+			echo $item;
+		}
+		mbw_print_styles();
+	}
+}
+if(!function_exists('mbw_print_styles')){
+	function mbw_print_styles(){
+		global $mb_styles;
+		foreach($mb_styles as $item){
+			echo $item;
+		}
+	}
+}
 
 if(!function_exists('mbw_get_category_item_index')){
 	function mbw_get_category_item_index($name){		

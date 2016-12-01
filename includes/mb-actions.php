@@ -115,7 +115,9 @@ if(!function_exists('mbw_head_meta')){
 				$script	.= mbw_get_prevent_content_copy();		
 			}
 			$script			.= '</script>';
-			echo $script;
+
+			global $mb_scripts; 
+			$mb_scripts[]		= $script;
 			
 			// 디비 버젼 체크
 			global $mb_version,$mb_db_version;		
@@ -203,6 +205,7 @@ add_action( 'wp_ajax_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_template', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_commerce', 'mbw_api_callback' );
 add_action( 'wp_ajax_mb_uploader', 'mbw_api_callback' );
+add_action( 'wp_ajax_mb_custom', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_skin_mb_board', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_comment', 'mbw_api_callback' );
@@ -210,6 +213,7 @@ add_action( 'wp_ajax_skin_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_template', 'mbw_api_callback' );
 add_action( 'wp_ajax_skin_mb_commerce', 'mbw_api_callback' );
+add_action( 'wp_ajax_skin_mb_custom', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_nopriv_mb_board', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_comment', 'mbw_api_callback' );
@@ -218,6 +222,7 @@ add_action( 'wp_ajax_nopriv_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_template', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_commerce', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_mb_uploader', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_mb_custom', 'mbw_api_callback' );
 
 add_action( 'wp_ajax_nopriv_skin_mb_board', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_comment', 'mbw_api_callback' );
@@ -225,6 +230,7 @@ add_action( 'wp_ajax_nopriv_skin_mb_user', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_heditor', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_template', 'mbw_api_callback' );
 add_action( 'wp_ajax_nopriv_skin_mb_commerce', 'mbw_api_callback' );
+add_action( 'wp_ajax_nopriv_skin_mb_custom', 'mbw_api_callback' );
 
 if(!function_exists('mbw_api_callback')){
 	function mbw_api_callback() {

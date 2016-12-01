@@ -8,7 +8,7 @@ jQuery( document ).ready(function() {
 			popup_html		= popup_html+'<div id="mb_pop_html_head"></div>';
 			popup_html		= popup_html+'<div id="mb_pop_html_body"></div>';			
 		popup_html		= popup_html+'</div>';
-		popup_html		= popup_html+'<div class="pop pop-info" id="mb_pop_info">';
+		popup_html		= popup_html+'<div class="pop pop-info radius-4" id="mb_pop_info">';
 			popup_html		= popup_html+'<div id="mb_pop_info_head"></div>';
 			popup_html		= popup_html+'<div id="mb_pop_info_body"></div>';
 		popup_html		= popup_html+'</div>';
@@ -57,6 +57,10 @@ function setPopupPosition(){
 	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
 	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2));
 
+	popupObj		= jQuery("#mb_pop_info");
+	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
+	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2));
+
 	popupObj		= jQuery("#mb_pop_html");
 	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
 	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2));
@@ -88,6 +92,11 @@ function showConfirmPopup(message,data,send,cancel) {
 	pop_body			= pop_body+'<a href="javascript:;" id="mb_pop_confirm_cancel" onclick="cancelConfirmCallbackData()" class="btn btn-default btn-cancel margin-right-10"><span>'+mb_languages["btn_cancel"]+'</span></a>';
 	pop_body			= pop_body+'<a href="javascript:;" id="mb_pop_confirm_ok" onclick="sendConfirmCallbackData()" class="btn btn-default btn-ok"><span>'+mb_languages["btn_ok"]+'</span></a>';
 	pop_body			= pop_body+'</div>';
+
+	if(typeof(data)!=='undefined'){
+		if(typeof(data.head)!=='undefined')  pop_head		= data.head;
+		if(typeof(data.body)!=='undefined')  pop_body		= data.body;
+	}
 
 	showPopupBox("Confirm",pop_head,pop_body);
 }
@@ -175,6 +184,7 @@ function hideLoadingBox(){
 }
 
 function showPopupBG(){
+	hideInfoBox();
 	jQuery('#mb_pop_bg').height(jQuery(document).height());	
 	jQuery("#mb_pop_bg").show();
 }
@@ -203,7 +213,7 @@ function showUserMenu(data){
 			menu_body		= menu_body+'<li>'+value+'</li>';
 		});
 		menu_body		= menu_body+'</ul>';
-		showPopupBox("Info","",(menu_head+menu_body+menu_foot),{"position":"click","bg":false,"eventX":eventX,"eventY":eventY});
+		showPopupBox("Info","",('<div class="pop-user-menu">'+menu_head+menu_body+menu_foot+"</div>"),{"position":"click","bg":false,"eventX":eventX,"eventY":eventY});
 	}
 }
 
@@ -237,6 +247,8 @@ function hideInfoBox() {
 function hidePopupBox() {	
 	confirmCallbackSend		= null;
 	jQuery(".input-focus").removeClass("input-focus");
+	jQuery("#mb_pop_info").hide();
+	jQuery("#mb_pop_html").hide();	
 	jQuery("#mb_pop_confirm").hide();
 	jQuery("#mb_pop_bg").hide();
 }
@@ -272,6 +284,8 @@ function hidePopupAlert(code,target_name) {
 	}
 	
 	jQuery("#mb_pop_alert").hide();
+	jQuery("#mb_pop_html").hide();
+	jQuery("#mb_pop_info").hide();
 	if(jQuery("#mb_pop_confirm").css('display')=='none'){
 		jQuery("#mb_pop_bg").hide();
 		initLoadingBox();

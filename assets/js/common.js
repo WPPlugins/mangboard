@@ -6,7 +6,7 @@ function sendFormDataRequest(form, action, successCallback, errorCallback, type,
 	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
 
 	if(action.indexOf('http')==-1) {
-		action	= ajax_object.ajax_url+"?action="+action+"&admin_page="+ajax_object.admin_page;
+		action	= ajax_object.ajax_url+"?action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
 	}
 	form.attr("action", action);
 	form.ajaxForm({
@@ -18,10 +18,14 @@ function sendFormDataRequest(form, action, successCallback, errorCallback, type,
 		success:function(data, state){			
 			hideLoadingBox();
 			successCallback(data, state);
-		},error:function(e){			
-			//console.log(e);			
-			hideLoadingBox();			
-			errorCallback(e);
+		},error:function(e){
+			//console.log(JSON.stringify(e));
+			hideLoadingBox();
+			if(e.responseJSON && e.responseJSON.state=="success"){
+				successCallback(e.responseJSON, e.responseJSON.state);
+			}else{
+				errorCallback(e);
+			}						
 		}
 	}); 	
 	showLoadingBox();
@@ -38,7 +42,7 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 	else param	= param+"&"+mb_options["nonce"];
 
 	if(action.indexOf('http')==-1){		
-		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page;
+		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
 		action	= ajax_object.ajax_url;
 	}
 	showLoadingBox();
@@ -51,7 +55,40 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 			hideLoadingBox();
 			successCallback(data, state);
 		},error:function(e){			
-			//console.log(e);
+			//console.log(JSON.stringify(e));
+			hideLoadingBox();			
+			if(e.responseJSON && e.responseJSON.state=="success"){
+				successCallback(e.responseJSON, e.responseJSON.state);
+			}else{
+				errorCallback(e);
+			}
+		},timeout: 15000,
+		cache: false,
+		dataType: dataType
+	});
+}
+
+function sendDataRequest2(action, param, successCallback, errorCallback, type, dataType){
+	if(typeof(type)==='undefined') type = "POST";
+	if(typeof(dataType)==='undefined') dataType = "json";
+	if(typeof(successCallback)==='undefined') successCallback	= function s(){};
+	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
+
+	if(param=="") param	= mb_options["nonce"];
+	else param	= param+"&"+mb_options["nonce"];
+
+	if(action.indexOf('http')==-1){		
+		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
+		action	= ajax_object.ajax_url;
+	}
+	jQuery.ajax({
+		url: action,
+		type: type,
+		data: param,
+		success:function(data,state){
+			successCallback(data, state);
+		},error:function(e){			
+			//console.log(JSON.stringify(e));
 			hideLoadingBox();			
 			errorCallback(e);
 		},timeout: 15000,
@@ -149,12 +186,17 @@ function moveURL(url, param, loading){
 	else
 		window.location.href		= decodeURIComponent(url);
 }
-
 function openWindow(url,name,option){
-	if(typeof(option)==='undefined') option	= "width=600,height=450,toolbar=no,location=no,status=no,menubar=no,top=200,left=300,scrollbars=no,resizable=no";
-	var android							= navigator.userAgent.indexOf('Android') != -1;
-	if(android) objSocialPopup	= window.open(url,name);
-	else objSocialPopup				= window.open(url,name,option);
+	var objPopup;
+	if(typeof(mb_hybrid_app)==='undefined' || mb_hybrid_app==""){
+		if(typeof(option)==='undefined') option	= "width=600,height=450,toolbar=no,location=no,status=no,menubar=no,top=200,left=300,scrollbars=no,resizable=no";
+		var android							= navigator.userAgent.indexOf('Android') != -1;
+		if(android) objPopup	= window.open(url,name);
+		else objPopup				= window.open(url,name,option);		
+	}else{
+		 objPopup		= openMobileWindow(url,name,option);
+	}
+	return objPopup;
 }
 
 function category_select(index){
@@ -183,19 +225,38 @@ function category_select(index){
 		}		
 	}
 }
-function sendBoardFileData(file_pid){
+var mb_selectFileName		= "";
+function sendBoardFileData(file_pid,file_name){
 	var data				= "mode=file&board_action=file_download&board_name="+mb_options["board_name"]+"&file_pid="+file_pid;
+	mb_selectFileName		= file_name;
 	sendDataRequest(mb_urls["board_api"], data, sendBoardFileDataHandler);
 }
 function sendBoardFileDataHandler(response, state)
 {
 	if(response.state == "success"){
 		if(typeof(response.data)!=='undefined' && typeof(response.data.file_path)!=='undefined')
-			moveURL(mb_urls["file"],"path="+encodeURIComponent(response.data.file_path)+"&type=download",false);
+			downloadFile(mb_urls["file"],"path="+encodeURIComponent(response.data.file_path)+"&type=download");		
 	}else{
 		showAlertPopup(response);
 	}
 }
+function downloadFile(url, param){
+	if(typeof(param)!=='undefined' && param!=""){
+		if(url.indexOf('?')==-1){
+			url		= url+'?';
+		}else{
+			url		= url+'&';
+		}
+		url		= url+param;
+	}
+	if(typeof(mb_hybrid_app)==='undefined' || mb_hybrid_app==""){
+		window.location.href		= decodeURIComponent(url+"&name="+mb_selectFileName);
+	}else{
+		window.location.href		= decodeURIComponent(url+"&name="+mb_selectFileName);
+		//mb_appController({mode:"FILE_DOWNLOAD",data:decodeURIComponent(url),name:mb_selectFileName});		
+	}
+}
+
 
 var listTemplateMode		= "";
 var listTemplateBoard		= "";
@@ -431,7 +492,7 @@ function setSearchDate(type){
 
 function inputOnlyNumber(event){
 	var code = event.which ? event.which : event.keyCode;
-	if(code == 0 || code == 9 || code == 8 || code == 46 || code == 37 || code == 39 || code == 229){
+	if(code == 0 || code == 9 || code == 8 || code == 46 || code == 110 || code == 188 || code == 37 || code == 39 || (96<=code && code <= 105)){
 		return;
 	}
 	if( (code < 48) || (code > 57) ){

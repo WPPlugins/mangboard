@@ -155,7 +155,10 @@ if(!function_exists('mbw_init_item_property')){
 			else $data["item_id"]	= "";
 		}
 		if(empty($data["type"])){
-			if($mode=="write") $data["type"]		= "text";
+			if($mode=="write"){
+				$data["type"]				= "text";
+				$data["mode_type"]		= "write_text";
+			}
 		}
 		if(empty($data["class"])) $data["class"]		= "";		
 

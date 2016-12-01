@@ -19,7 +19,7 @@ if(!function_exists('mbw_get_calendar_template')){
 			$where_query			= $add_where_query." and".$where_query;
 		}else $where_query		= " WHERE".$where_query;
 
-		$order_query					= " order by ".$date_field." asc";
+		$order_query				= " order by ".$date_field." asc,".$mb_fields["select_board"]["fn_gid"]." asc,".$mb_fields["select_board"]["fn_reply"]." asc";
 		mbw_set_board_items_query("select * from ".$mb_board_table_name.$where_query.$order_query);
 		
 		$calendar_data							= array();

@@ -101,6 +101,7 @@ function sendBoardListDataHandler(response, state)
 		<div class="list-search">
 			<select id="search_field" name="search_field" class="search-field  margin-right-5"><?php echo $list_data["search"];?></select><input id="search_text" class="search-text" type="text" name="search_text" accesskey="s" value="<?php echo mbw_htmlspecialchars(mbw_get_param("search_text"));?>" onkeypress="checkEnterKey(sendSearchData);"/><input style="display:none !important;" type="text"/><?php echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchData()","class"=>"btn btn-default btn-search margin-left-5")); ?>
 		</div>
+		<div class="clear"></div>
 	</div>
 	</form> 	
 	<?php do_action('mbw_board_skin_header'); ?>
@@ -126,20 +127,20 @@ function sendBoardListDataHandler(response, state)
 					foreach($board_items as $item){
 						mbw_set_board_item($item);
 						$category_item_class		= mbw_get_category_item_class(mbw_get_board_item("fn_category1"));
-						echo '<div class="gallery-item-box '.$category_item_class.' '.$responsive_class.'" style="">';
+						echo '<div class="gallery-item-box '.$category_item_class.' '.$responsive_class.'" style=""><div class="gallery-item-wrap">';
 						foreach($list_model as $data){	
 							if(mbw_check_item($data)){
 								mbw_get_list_template($data,array("t_td"=>"div"));
 							}
 						}
-						echo '</div>';					
+						echo '</div></div>';					
 					}
 				}
 			}else{
 				echo '<div style="text-align:center;padding:20px !important;">'.__MM("MSG_LIST_ITEM_EMPTY")."</div>";
 			}			
 
-			echo '<div class="clear"></div></div>';
+			echo '</div><div class="clear"></div>';
 			echo '<div class="gallery-list-foot"></div>';
 			
 		?>			

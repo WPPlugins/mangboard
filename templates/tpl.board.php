@@ -341,8 +341,16 @@ if(!function_exists('mbw_get_view_template')){
 			}
 
 			if(!empty($data["link"])){
-				$link_url			= $data["link"];
-				$template_start	.= '<a href="'.$link_url.'" title="'.strip_tags($data["name"]).'">';
+				if(strpos($data["link"],'fn_')===0 && mbw_get_board_item($data["link"])!=""){
+					$link_url		= mbw_get_board_item($data["link"]);					
+				}else{
+					$link_url		= $data["link"];
+				}
+				if(!empty($data["link_target"])){
+					$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
+				}else{
+					$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+				}				
 				$template_end	= '</a>'.$template_end;
 			}
 
@@ -358,7 +366,7 @@ if(!function_exists('mbw_get_view_template')){
 			if(!empty($data['add_start_html'])) $template_start	.= $data['add_start_html'];
 			if(!empty($data["type"])){
 				if($data["type"]=='title'){
-					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:150px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
+					$template_start	.= '<span style="float:left;">'.$data["value"].'</span><span style="float:right;width:155px;text-align:right;">'.mbw_get_board_item('fn_reg_date').'</span>';
 				}else if($data["type"]=='content'){
 					$template_start	.= $data["value"];
 				}else if($data["type"]=='category1'){				

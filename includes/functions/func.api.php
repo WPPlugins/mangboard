@@ -535,25 +535,51 @@ if(!function_exists('mbw_check_api_file')){
 		if(!empty($_FILES)){
 			foreach($_FILES as $key=>$file_data){				
 				if(!empty($file_data["name"])){
-					$file_name		= $file_data["name"];
-					$file_size		= intval($file_data["size"]);			
-					$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
+					$file_count2		= count($file_data["name"]);
+					if($file_count2>1){
+						for($i=0;$i<$file_count2;$i++){						
+							$file_name		= $file_data["name"][$i];
+							$file_size		= intval($file_data["size"][$i]);			
+							$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
 
-					$name_array	= explode('.',$file_name);
-					if(count($name_array)==1) return false;
-					$file_ext			= strtolower(array_pop($name_array));
+							$name_array	= explode('.',$file_name);
+							if(count($name_array)==1) return false;
+							$file_ext			= strtolower(array_pop($name_array));
 
-					if($file_size==0){
-						mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
-						return false;
-					}else if(!in_array($file_ext, $check_ext)){
-						mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
-						return false;
-					}else if($file_size>$limit_size && $mb_user_level<mbw_get_option("admin_level")){
-						mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
-						return false;
+							if($file_size==0){
+								mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+								return false;
+							}else if(!in_array($file_ext, $check_ext)){
+								mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+								return false;
+							}else if($file_size>$limit_size && $mb_user_level<mbw_get_option("admin_level")){
+								mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+								return false;
+							}else{
+								$upload_check		= true;
+							}
+						}
 					}else{
-						$upload_check		= true;
+						$file_name		= $file_data["name"];
+						$file_size		= intval($file_data["size"]);			
+						$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
+
+						$name_array	= explode('.',$file_name);
+						if(count($name_array)==1) return false;
+						$file_ext			= strtolower(array_pop($name_array));
+
+						if($file_size==0){
+							mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+							return false;
+						}else if(!in_array($file_ext, $check_ext)){
+							mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+							return false;
+						}else if($file_size>$limit_size && $mb_user_level<mbw_get_option("admin_level")){
+							mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+							return false;
+						}else{
+							$upload_check		= true;
+						}
 					}
 				}
 			}		
@@ -625,45 +651,91 @@ if(!function_exists('mbw_file_upload')){
 			}
 			foreach($_FILES as $key=>$file_data){
 				if(!empty($file_data["name"])){
-					$file_tmp						= $file_data["tmp_name"]; 		
-					$file_size						= intval($file_data["size"]);			
-					$upload_data["name"]		= mbw_check_upload_filename($file_data["name"]);
-					
-					$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
+					$file_count2		= count($file_data["name"]);
+					if($file_count2>1){
+						for($i=0;$i<$file_count2;$i++){
+							$file_tmp						= $file_data["tmp_name"][$i]; 		
+							$file_size						= intval($file_data["size"][$i]);			
+							$upload_data["name"]		= mbw_check_upload_filename($file_data["name"][$i]);
+							
+							$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
 
-					$name_array	= explode('.',$upload_data["name"]);
-					if(count($name_array)==1) return $upload_data;
-					$file_ext			= strtolower(array_pop($name_array));					
+							$name_array	= explode('.',$upload_data["name"]);
+							if(count($name_array)==1) return $upload_data;
+							$file_ext			= strtolower(array_pop($name_array));					
 
-					if(!is_uploaded_file($file_tmp)){
-						mbw_error_message("MSG_ERROR", "Upload","1500");
-					}else if(!in_array($file_ext, $check_ext)){
-						mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
-					}else if($file_size>$limit_size){
-						mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+							if(!is_uploaded_file($file_tmp)){
+								mbw_error_message("MSG_ERROR", "Upload","1500");
+							}else if(!in_array($file_ext, $check_ext)){
+								mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+							}else if($file_size>$limit_size){
+								mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+							}else{
+								$upload_data["path"]		= $datePath.mbw_get_file_name($file_pid,$upload_data["name"]);
+
+								if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]								= $file_pid;
+								if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
+								if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
+								if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
+								if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_data["type"][$i];
+								if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $upload_data["path"];
+								
+								$file_name				= mbw_get_file_name($file_pid,$upload_data["name"]);
+								@move_uploaded_file($file_tmp, $uploadPath.$datePath.$file_name);
+								@chmod($uploadPath.$datePath.$file_name, 0707);
+								
+								$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);
+								mbw_analytics("today_upload");						
+
+								$img_small_size		= mbw_get_option("make_img_small_size");
+								$img_middle_size		= mbw_get_option("make_img_middle_size");
+								if(!empty($img_small_size)) mbw_create_image($uploadPath.$datePath.$file_name,"small"); 
+								if(!empty($img_middle_size)) mbw_create_image($uploadPath.$datePath.$file_name,"middle"); 					
+								$file_pid++;
+								$file_sequence++;
+							}
+						}
 					}else{
-						$upload_data["path"]		= $datePath.mbw_get_file_name($file_pid,$upload_data["name"]);
-
-						if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]								= $file_pid;
-						if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
-						if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
-						if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
-						if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_data["type"];
-						if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $upload_data["path"];
+						$file_tmp						= $file_data["tmp_name"]; 		
+						$file_size						= intval($file_data["size"]);			
+						$upload_data["name"]		= mbw_check_upload_filename($file_data["name"]);
 						
-						$file_name				= mbw_get_file_name($file_pid,$upload_data["name"]);
-						@move_uploaded_file($file_tmp, $uploadPath.$datePath.$file_name);
-						@chmod($uploadPath.$datePath.$file_name, 0707);
-						
-						$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);
-						mbw_analytics("today_upload");						
+						$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
 
-						$img_small_size		= mbw_get_option("make_img_small_size");
-						$img_middle_size		= mbw_get_option("make_img_middle_size");
-						if(!empty($img_small_size)) mbw_create_image($uploadPath.$datePath.$file_name,"small"); 
-						if(!empty($img_middle_size)) mbw_create_image($uploadPath.$datePath.$file_name,"middle"); 					
-						$file_pid++;
-						$file_sequence++;
+						$name_array	= explode('.',$upload_data["name"]);
+						if(count($name_array)==1) return $upload_data;
+						$file_ext			= strtolower(array_pop($name_array));					
+
+						if(!is_uploaded_file($file_tmp)){
+							mbw_error_message("MSG_ERROR", "Upload","1500");
+						}else if(!in_array($file_ext, $check_ext)){
+							mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+						}else if($file_size>$limit_size){
+							mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
+						}else{
+							$upload_data["path"]		= $datePath.mbw_get_file_name($file_pid,$upload_data["name"]);
+
+							if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]								= $file_pid;
+							if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
+							if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
+							if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
+							if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_data["type"];
+							if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $upload_data["path"];
+							
+							$file_name				= mbw_get_file_name($file_pid,$upload_data["name"]);
+							@move_uploaded_file($file_tmp, $uploadPath.$datePath.$file_name);
+							@chmod($uploadPath.$datePath.$file_name, 0707);
+							
+							$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);
+							mbw_analytics("today_upload");						
+
+							$img_small_size		= mbw_get_option("make_img_small_size");
+							$img_middle_size		= mbw_get_option("make_img_middle_size");
+							if(!empty($img_small_size)) mbw_create_image($uploadPath.$datePath.$file_name,"small"); 
+							if(!empty($img_middle_size)) mbw_create_image($uploadPath.$datePath.$file_name,"middle"); 					
+							$file_pid++;
+							$file_sequence++;
+						}
 					}
 				}
 			}

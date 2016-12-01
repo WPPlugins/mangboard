@@ -10,14 +10,29 @@ if(!function_exists('mbw_get_input_template')){
 		if(!isset($data["value"])) $data["value"]	= "";
 
 		if(strpos($item_type,'file')===0){
-			if($item_type=='file_download'){			
+			if($item_type=='file_download'){
 				$file_data			= $mstore->get_board_files(mbw_get_board_item("fn_pid"));
 				global $mb_fields;
 				if(!empty($file_data)){
 					foreach($file_data as $file){
 						$file_size		= mbw_set_format($file[$mb_fields["files"]["fn_file_size"]],"file_size");							
-						$template_start	.= '<a href="javascript:;"'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].');return false;"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
+						$template_start	.= '<a href="javascript:;"'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].',\''.$file[$mb_fields["files"]["fn_file_name"]].'\');return false;"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
 					}
+				}
+			}else if(strpos($item_type,'file_singular')===0){
+
+				$img_path			= $data["value"];
+				if($img_path!="" && strpos($img_path,'http')!==0)
+					$img_path		= mbw_get_image_url("path",$img_path);
+
+				if(empty($data["img_width"])) $data["img_width"]			= "50px";
+				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
+				if(!empty($img_path)) $template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["img_width"].";max-height:".$data["img_height"].";margin-right:10px !important;").' src="'.$img_path.'" />';
+
+				if($item_type=='file_singular_upload'){
+					$upload_type		= ' accept="image/*"';
+					$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" '.$upload_type.' type="file"/>';
+					if(!empty($data["value"])) $template_start	.= '<input type="hidden" name="'.$data["item_name"].'" value="'.$data["value"].'" />';
 				}
 			}else{
 				//수정 모드에서 업로드 파일이 있을 경우 삭제버튼 표시
@@ -45,8 +60,8 @@ if(!function_exists('mbw_get_input_template')){
 				}
 				if(empty($template_start)){
 					$file_type		= '';
-					//카메라만 지원하도록 하는 코드
 					if($item_type=='file_image') $file_type		= ' accept="image/*"';
+					else if($item_type=='file_camera') $file_type		= ' capture="camera"';
 					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$file_type.' type="file"/>';
 				}
 			}
@@ -154,8 +169,11 @@ if(!function_exists('mbw_get_input_template')){
 			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'"  min="'.$data["min"].'" max="'.$data["max"].'" step="'.$data["step"].'" />';
 
 		}else if(strpos($item_type,'checkbox')===0){
-			$t_value				= explode(",",$data["value"]);
-			$t_label				= explode(",",$data["label"]);
+			$delimiter			= ",";
+			if(isset($data["delimiter"])) $delimiter		= $data["delimiter"];
+
+			$t_value				= explode($delimiter,$data["value"]);
+			$t_label				= explode($delimiter,$data["label"]);
 			$count				= count($t_label);
 			$i						= 0;
 			$i_name				= mbw_set_form_name($data["item_name"]);
@@ -174,8 +192,10 @@ if(!function_exists('mbw_get_input_template')){
 			}
 			
 		}else if(strpos($item_type,'radio')===0){
-			$t_data				= explode(",",$data["data"]);
-			$t_label				= explode(",",$data["label"]);
+			$delimiter			= ",";
+			if(isset($data["delimiter"])) $delimiter		= $data["delimiter"];
+			$t_data				= explode($delimiter,$data["data"]);
+			$t_label				= explode($delimiter,$data["label"]);
 			$count				= count($t_data);
 			$i						= 0;
 			for($i;$i<$count;$i++){
@@ -192,8 +212,10 @@ if(!function_exists('mbw_get_input_template')){
 			if(!empty($data["width"])) $data["style"]		= "width:".$data["width"]." !important;".$data["style"];
 			if(!isset($data["label"]) && isset($data["data"])) $data["label"]		= $data["data"];
 			if(!isset($data["data"]) && isset($data["label"])) $data["data"]		= $data["label"];			
-			$t_data				= explode(",",$data["data"]);
-			$t_label				= explode(",",$data["label"]);
+			$delimiter			= ",";
+			if(isset($data["delimiter"])) $delimiter		= $data["delimiter"];
+			$t_data				= explode($delimiter,$data["data"]);
+			$t_label				= explode($delimiter,$data["label"]);
 			
 			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'">';			
 			$item_check		= false;

@@ -59,7 +59,7 @@ class MangBoard
 				
 
 				if(mbw_get_param($board_mode."_type")!="" && is_file($file_path["base"].$file_path["prefix"].mbw_get_param($board_mode."_type").".php")){
-					require_once($file_path["base"].$file_path["prefix"].mbw_get_param("list_type").".php");
+					require_once($file_path["base"].$file_path["prefix"].mbw_get_param($board_mode."_type").".php");
 				}else if(is_file($file_path["base"].$file_path["prefix"].$file_path["mode"].".php"))
 					require_once($file_path["base"].$file_path["prefix"].$file_path["mode"].".php");
 								
