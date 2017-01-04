@@ -2,7 +2,7 @@
 if(!function_exists('mbw_init_popup')){	
 	function mbw_init_popup(){
 		global $mb_vars;	
-		loadScript(MBW_PLUGIN_URL."plugins/popup/js/popup.js");
+		loadScript(MBW_PLUGIN_URL."plugins/popup/js/main.js");
 
 		if($mb_vars["device_type"]=="desktop"){
 			loadStyle(MBW_PLUGIN_URL."plugins/popup/css/style.css");

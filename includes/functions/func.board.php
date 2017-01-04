@@ -639,7 +639,7 @@ if(!function_exists('mbw_load_editor_plugin')){
 }
 if(!function_exists('mbw_init_javascript')){
 	function mbw_init_javascript(){
-		global $wp_scripts;
+		global $wp_scripts,$mb_vars,$mb_api_urls,$mb_words;
 
 		mbw_add_trace("mbw_init_javascript");
 		wp_enqueue_script('jquery');
@@ -671,19 +671,19 @@ if(!function_exists('mbw_init_javascript')){
 		$admin_ajax_url		= mbw_check_url(admin_url( 'admin-ajax.php' ));
 		if(!mbw_is_ssl() && strpos($admin_ajax_url, 'https://') !== false) $admin_ajax_url		= mbw_get_http_url($admin_ajax_url);
 		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
-
-		global $mb_vars,$mb_api_urls,$mb_words;
 		
-		if(mbw_get_option("commerce_version")!="" && mbw_get_option("commerce_version")<"1.0.5") echo '<script type="text/javascript">var mb_urls = new Array();</script>';
+		if(mbw_get_option("commerce_version")!="" && mbw_get_option("commerce_version")<"1.0.5") echo '<script type="text/javascript">var mb_urls = []; </script>';
 		$script		= "";
-		$script		.= '<script type="text/javascript">';
-		$script		.= 'if(typeof(mb_urls)==="undefined") var mb_urls				= new Array();';
-		$script		.= 'var mb_languages		= new Array();';
-		$script		.= 'var mb_options			= new Array();';
-		$script		.= 'var mb_categorys		= new Array("","","");';
-		$script		.= 'var mb_is_login			= false;';
-		$script		.= 'var mb_hybrid_app			= "";';
-		if(mbw_is_login()) $script		.= 'mb_is_login			= true;';
+		$script		.= '<script type="text/javascript">';		
+		$script		.= 'var mb_options = []; ';
+		$script		.= 'var mb_languages = []; ';
+		$script		.= 'var mb_categorys = ["","",""]; ';
+		$script		.= 'var mb_is_login = false; ';
+		$script		.= 'var mb_hybrid_app = ""; ';
+		$script		.= 'var oEditors = []; ';
+		$script		.= 'if(typeof(mb_urls)==="undefined"){var mb_urls = [];}; ';
+
+		if(mbw_is_login()) $script		.= 'mb_is_login			= true; ';
 
 		$script		.= 'mb_options["device_type"]	= "'.$mb_vars["device_type"].'";';
 		$script		.= 'mb_options["nonce"]			="'.mbw_create_nonce("param").'";';
@@ -691,7 +691,7 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'mb_languages["btn_ok"]		= "'.$mb_words["OK"].'";';
 		$script		.= 'mb_languages["btn_cancel"]	= "'.$mb_words["Cancel"].'";';
 		$script		.= 'mb_urls["ajax_url"]				= "'.$admin_ajax_url.'";';
-		$script		.= 'mb_urls["home"]					= "'.mbw_check_url(MBW_SITE_URL).'";';
+		$script		.= 'mb_urls["home"]					= "'.MBW_HOME_URL.'";';
 		if(function_exists('get_post_field') && function_exists('get_post')) $script		.= 'mb_urls["slug"]					= "'.get_post_field( 'post_name', get_post() ).'";';
 		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
@@ -717,18 +717,24 @@ if(!function_exists('mbw_init_style')){
 }
 if(!function_exists('mbw_print_scripts')){
 	function mbw_print_scripts(){
-		global $mb_scripts;
-		foreach($mb_scripts as $item){
-			echo $item;
+		if(mbw_get_trace("mbw_print_scripts")==""){
+			mbw_add_trace("mbw_print_scripts");
+			global $mb_scripts;
+			foreach($mb_scripts as $item){
+				echo $item;
+			}
+			mbw_print_styles();
 		}
-		mbw_print_styles();
 	}
 }
 if(!function_exists('mbw_print_styles')){
 	function mbw_print_styles(){
-		global $mb_styles;
-		foreach($mb_styles as $item){
-			echo $item;
+		if(mbw_get_trace("mbw_print_styles")==""){
+			mbw_add_trace("mbw_print_styles");
+			global $mb_styles;
+			foreach($mb_styles as $item){
+				echo $item;
+			}
 		}
 	}
 }
@@ -864,12 +870,17 @@ if(!function_exists('mbw_get_move_script')){
 	function mbw_get_move_script($type){
 		global $mstore,$mb_languages;
 		$move_script		= "";
-		$site_url				= mbw_check_url(MBW_SITE_URL);
+		$site_url				= MBW_HOME_URL;
 
 		$mstore->set_result_data(array("state"=>"error"));
 		if($type=="login"){			
 			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			$move_script	= 'alert("'.__MM('MSG_REQUIRE_LOGIN')." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
+		}else if($type=="login_redirect"){
+			if(mbw_is_login() && has_filter('mf_user_login_redirect_to')){
+				 $site_url		= apply_filters("mf_user_login_redirect_to",$site_url);
+			}
+			$move_script	= 'movePage("'.$site_url.'")';
 		}else if($type=="permission_login"){			
 			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			if(mbw_is_login()){
@@ -883,6 +894,8 @@ if(!function_exists('mbw_get_move_script')){
 			if(has_filter('mf_user_logout_redirect_to')) $logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
 			$move_script	= "sendLogoutData({'board_action':'logout','redirect_to':'".$logout_redirect_to."'})";
 		}else if($type=="home"){
+			$move_script	= 'movePage("'.$site_url.'")';
+		}else{
 			$move_script	= 'movePage("'.$site_url.'")';
 		}
 		return '<script type="text/javascript">'.$move_script.'</script>';
@@ -1081,7 +1094,7 @@ if(!function_exists('mbw_analytics')){
 					$referer_host	= $parse_url['host'];
 					$referer_url		= $_SERVER['HTTP_REFERER'];
 
-					if(strpos(MBW_SITE_URL, $referer_host) === false){
+					if(strpos(MBW_HOME_URL, $referer_host) === false){
 						$referer_field		= $mstore->get_board_select_fields(array("fn_date","fn_reg_date","fn_referer_host","fn_referer_url","fn_ip","fn_agent"),"referers");
 						$mdb->query($mdb->prepare("INSERT INTO ".$mb_admin_tables["referers"]." (".implode( ",", $referer_field).") VALUES (%s,%s,%s,%s,%s,%s)",$today,mbw_get_current_time(),$referer_host,$referer_url,$ip,$mb_vars["user_agent"]));
 					}					

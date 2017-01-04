@@ -6,9 +6,8 @@ $desktop_model['version']		= "1.0.0";
 
 // Board Model
 $desktop_model['list']		= '
-{"type":"list_check","width":"20px","level":"10","class":"list_check"},
-{"name":"icon","width":"26px","type":"title_faq_icon","onclick":"openContents(this)"},
-{"field":"fn_title","name":"제목","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","onclick":"openContents(this)"},
+{"name":"icon","width":"26px","type":"title_faq_icon","onclick":"openContents(this,\'\',1)"},
+{"field":"fn_title","name":"제목","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","onclick":"openContents(this,\'\',1)"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_tag","name":"태그","type":"search"}
 ';

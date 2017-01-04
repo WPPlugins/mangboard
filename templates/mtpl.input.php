@@ -134,7 +134,12 @@ if(!function_exists('mbw_get_input_template')){
 			}else{
 				$add_attribute		= "";
 				if($item_type=='text_readonly') $add_attribute		= $add_attribute." readonly";				
-				else if($item_type=='text_calendar') wp_enqueue_style('jquery-ui-css');
+				else if($item_type=='text_calendar'){
+					if($mode=="write" && mbw_get_param("board_action")=="write"){
+						if(empty($data["value"])) $data["value"]		= mbw_get_current_date();
+					}
+					wp_enqueue_style('jquery-ui-css');
+				}
 
 				if(!empty($data["maxlength"])) 
 					$add_attribute	= $add_attribute.' maxlength="'.intval($data["maxlength"]).'"';

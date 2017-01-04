@@ -23,7 +23,7 @@ if(!function_exists('mbw_head_meta')){
 			$image_path		= "";
 			$description		= "";
 			$keywords			= "";
-			$author				= "";			
+			$author				= "";
 			$site_name			= get_option('blogname');
 			
 			$page_url			= "http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"];
@@ -81,10 +81,10 @@ if(!function_exists('mbw_head_meta')){
 			$script		.= 'shareData["content"]	= "'.$description.'";';
 
 			if(mbw_get_option("use_seo")){
-				echo '<link rel="canonical" href="'.esc_attr($page_url).'" />'.PHP_EOL;
+				echo '<link rel="canonical" href="'.($page_url).'" />'.PHP_EOL;
 				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
 				echo '<meta property="og:type" content="article" />'.PHP_EOL;
-				echo '<meta property="og:url" content="'.esc_attr($page_url).'" />'.PHP_EOL;
+				echo '<meta property="og:url" content="'.($page_url).'" />'.PHP_EOL;
 				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />'.PHP_EOL;
 
 				if(!empty($title)){
@@ -137,6 +137,40 @@ if(!function_exists('mbw_head_meta')){
 		}	
 	}
 }
+
+add_action('wp_loaded', 'mbw_loaded_head', 15);
+if(!function_exists('mbw_loaded_head')){
+	function mbw_loaded_head(){
+		if(current_theme_supports('title-tag')){
+			add_filter('document_title_parts','mbw_filter_header_title',15,1);
+		}else{
+			add_filter('wp_title','mbw_filter_header_title',15,1);
+		}
+	}
+}
+if(!function_exists('mbw_filter_header_title')){	
+	function mbw_filter_header_title($w_title){
+		if(!is_singular()) return $w_title;
+		global $post,$mstore,$mdb,$mb_admin_tables,$mb_fields,$mb_board_table_name;
+		if(empty($mb_board_table_name)) $mb_board_table_name		= mbw_get_board_table_name(mbw_get_board_name());		
+		if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view" && mbw_get_param("board_pid")!=""){
+			$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));		
+
+			if(!empty($mb_fields["select_board"]["fn_title"])){
+				$title			= $mdb->get_var("select ".$mb_fields["select_board"]["fn_title"]." from ".$mb_board_table_name.$where_query." limit 1");
+				$title			= str_replace("\"", "'", strip_tags(html_entity_decode($title)));
+				$title			= trim(str_replace("&nbsp;", " ", $title));
+				if(is_array($w_title)){
+					if(isset($w_title["title"])) $w_title["title"]		= $title." ";
+				}else{
+					$w_title		= $title." ";
+				}
+			}
+		}
+		return $w_title;
+	}
+}
+
 add_action('wp_footer', 'mbw_footer',15);
 if(!function_exists('mbw_footer')){	
 	function mbw_footer(){
@@ -189,7 +223,7 @@ if(!function_exists('mbw_plugin_trigger_check')){
 			echo '</body></html>';
 			exit;
 		}else if((get_query_var('mb_user')) == "logout") {			
-			$logout_redirect_to		= mbw_check_url(MBW_SITE_URL);
+			$logout_redirect_to		= home_url();
 			if(has_filter('mf_user_logout_redirect_to')) 
 				$logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
 			mbw_logout();

@@ -328,29 +328,33 @@ function sendListTemplateDataHandler(response, state){
 
 
 function getPostcode(type) {
-	new daum.Postcode({
-		oncomplete: function(data) {
-			var fullAddr = ""; 
-			var extraAddr = "";
+	if(typeof(mb_hybrid_app)==='undefined' || mb_hybrid_app==""){
+		new daum.Postcode({
+			oncomplete: function(data) {
+				var fullAddr = ""; 
+				var extraAddr = "";
 
-			if(data.userSelectedType === "R"){
-				fullAddr = data.roadAddress;
-			}else{
-				fullAddr = data.jibunAddress;
+				if(data.userSelectedType === "R"){
+					fullAddr = data.roadAddress;
+				}else{
+					fullAddr = data.jibunAddress;
+				}
+
+				if(data.userSelectedType === "R"){
+					if(data.bname !== ""){extraAddr += data.bname;}
+					if(data.buildingName !== ""){extraAddr += (extraAddr !== "" ? ", " + data.buildingName : data.buildingName);}
+					fullAddr += (extraAddr !== "" ? " ("+ extraAddr +")" : "");
+				}
+
+				//document.getElementById(type+"_postcode").value = data.postcode1+"-"+data.postcode2;
+				document.getElementById(type+"_postcode").value = data.zonecode;
+				document.getElementById(type+"_address1").value = fullAddr;
+				jQuery("#"+type+"_address2").focus();
 			}
-
-			if(data.userSelectedType === "R"){
-				if(data.bname !== ""){extraAddr += data.bname;}
-				if(data.buildingName !== ""){extraAddr += (extraAddr !== "" ? ", " + data.buildingName : data.buildingName);}
-				fullAddr += (extraAddr !== "" ? " ("+ extraAddr +")" : "");
-			}
-
-			//document.getElementById(type+"_postcode").value = data.postcode1+"-"+data.postcode2;
-			document.getElementById(type+"_postcode").value = data.zonecode;
-			document.getElementById(type+"_address1").value = fullAddr;
-			jQuery("#"+type+"_address2").focus();
-		}
-	}).open();
+		}).open();
+	}else{
+		openWindow(mb_urls["home"]+"/?mb_app=postcode&type="+type);
+	}
 }
 function template_match_handler(type,obj,name,match_type,match_value){
 	var value		= "";
@@ -387,8 +391,10 @@ var openTarget;
 var openPid				= "";
 var openColspan			= 0;
 var openColspanIndex	= 0;
-function openContents(obj, name, index){		
+function openContents(obj, name, index, action){		
 	if(typeof(index)!=='undefined') openColspanIndex	= index;
+	if(typeof(action)!=='undefined') open_action	= action;
+	else open_action	= "content";
 
 	openTarget		= jQuery(obj).closest("tr");	
 	if(openTarget.next().attr("class")=="mb-open-box"){
@@ -401,10 +407,10 @@ function openContents(obj, name, index){
 		}
 	}else{
 		//콘텐츠 데이타 불러오기		
-		if(typeof(name)==='undefined') name	= mb_options["board_name"];
+		if(typeof(name)==='undefined' || name=="") name	= mb_options["board_name"];
 		var board_pid = jQuery(obj).attr("class").split("_").pop(); 
 		if(openPid!=(name+board_pid)){
-			var data		= "board_name="+name+"&mode=list&board_action=content&board_pid="+board_pid;
+			var data		= "board_name="+name+"&mode=list&board_action="+open_action+"&board_pid="+board_pid;
 			openPid		= name+board_pid;
 			sendDataRequest(mb_urls["template_api"], data, sendContentDataHandler);			
 		}	

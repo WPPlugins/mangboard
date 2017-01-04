@@ -6,11 +6,12 @@ $mb_options				= array("locale"=>get_locale(),		//ko_KR, en_US   (DB에서 설�
 										"cookie_expire"=>(60*60*24),
 										"date_format"=>"Y-m-d",	// 날짜 년-월-일 포맷 (수정 금지)
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
-										"mb_version"=>"1.4.0",	
+										"mb_version"=>"1.4.1",	
 										"db_version"=>"1.0.1",	
 										"encoding"=>"UTF-8",
 
 										//모델 파일에서 수정하는 옵션 : start
+										"wp_post_id"=>0,
 										"use_form_session"=>0,
 										"use_list_pagination"=>1,
 										"use_list_button"=>1,
@@ -55,7 +56,7 @@ $mb_options				= array("locale"=>get_locale(),		//ko_KR, en_US   (DB에서 설�
 										"ssl_port"=>"443",					//ssl 포트
 										
 
-										"make_img_small_size"=>"120",			//지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 ("field":"fn_image_path","size":"small") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴
+										"make_img_small_size"=>"320",			//지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 ("field":"fn_image_path","size":"small") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴
 										"make_img_middle_size"=>0,			// 0 또는 "" 설정될 경우 이미지를 생성하지 않음
 
 										"manager_level"=>7,

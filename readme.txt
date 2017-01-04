@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 3.8.0
 Tested up to: 4.7.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,8 +63,8 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 = Mang Board 설치에 필요한 서버 환경은 어떻게 되나요? =
 
-* WordPress 3.8 or greater
-* PHP version 5.3.0 or greater
+* WordPress 4.0 or greater
+* PHP version 5.4.0 or greater
 * MySQL version 5.0.7 or greater
 
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
@@ -94,6 +94,13 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.1 =
+* IE11 다운로드시 한글파일 이름 깨지는 버그 수정
+* 일부 테마에서 글작성시 확인버튼 안눌러지는 버그 수정(브론즈맨님 감사합니다)
+* 글보기 페이지 제목 필터에 망보드 게시물 제목 추가(SEO수정,아이폰바이어님 감사합니다)
+* 팝업플러그인 모션 추가 및 popup.js  => main.js로 이름 수정
+* 플러그인 확장 기능 수정
 
 = 1.4.0 =
 * 관리자 게시판 스킨을 일반 게시판 스킨과 분리(bbs_admin)
@@ -320,7 +327,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 = 1.0.1 =
 * 스마트 에디터 2.3.10 => 2.8.2 업그레이드
 * 네이버 애널리틱스 기능 추가
-* RSS 기능 추가
+* 관리자>게시판관리>RSS 기능 추가
 * 디비 버젼체크 기능 추가
 * 테스트 코드 삭제
 

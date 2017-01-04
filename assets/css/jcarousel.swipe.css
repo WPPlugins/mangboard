@@ -6,9 +6,9 @@
     position: relative;    
 	overflow: hidden;
 	border: 1px solid #FFF;
-	-webkit-box-shadow: 0 0 1px #4E443C;
-    -moz-box-shadow: 0 0 1px #4E443C;
-    box-shadow: 0 0 1px #4E443C;
+	-webkit-box-shadow: 0 0 1px #aaa;
+    -moz-box-shadow: 0 0 1px #aaa;
+    box-shadow: 0 0 1px #aaa;
 }
 
 /** Carousel **/

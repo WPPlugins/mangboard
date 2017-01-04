@@ -45,7 +45,7 @@ if(!function_exists('mbw_load_postcode_script')){
 if(!function_exists('mbw_validate_redirect')){
 	function mbw_validate_redirect($redirect_to, $url=""){
 		if(!empty($url)) $site_url		= $url;
-		else $site_url		= mbw_check_url(MBW_SITE_URL);
+		else $site_url		= mbw_check_url(MBW_HOME_URL);
 		return wp_validate_redirect($redirect_to, $site_url);
 	}
 }
@@ -98,7 +98,12 @@ if(!function_exists('mbw_get_url')){
 			if(mbw_is_admin_page()){
 				$result_url			= admin_url('admin.php?page='.$_GET["page"]);
 			}else{
-				$result_url			= get_permalink();
+				$wp_post_id		= mbw_get_option("wp_post_id");
+				if(!empty($wp_post_id)){
+					$result_url			= get_permalink($wp_post_id);
+				}else{
+					$result_url			= get_permalink();
+				}				
 			}
 		}else{
 			$result_url			= $url;			
@@ -125,7 +130,7 @@ if(!function_exists('mbw_get_current_url')){
 			if(mbw_is_ssl()) $url			= "https://".$url;
 			else $url			= "http://".$url;
 		}else{
-			$url	= mbw_check_url(MBW_SITE_URL).$_SERVER["REQUEST_URI"]; 
+			$url	= mbw_check_url(MBW_HOME_URL).$_SERVER["REQUEST_URI"]; 
 		}
 		return $url;
 	}
@@ -175,7 +180,7 @@ if(!function_exists('mbw_check_permalink')){
 		global $mb_post_url;
 		if(!empty($mb_post_url[$post_name])) return $mb_post_url[$post_name];
 
-		if(empty($site_url)) $site_url		= mbw_check_url(MBW_SITE_URL);
+		if(empty($site_url)) $site_url		= mbw_check_url(MBW_HOME_URL);
 		$permalink_structure				= get_option("permalink_structure");
 		$url		= "";
 
@@ -373,6 +378,7 @@ if(!function_exists('mbw_get_prevent_content_copy')){
 
 if(!function_exists('mbw_get_resize_responsive')){
 	function mbw_get_resize_responsive($device_type){		
+		if(defined("HT_THEME")) return "";
 		$responsive_script		= 'function resizeResponsive(){';
 		$responsive_script		= $responsive_script.'var nWidth		= jQuery(window).width();';	
 		$responsive_script		= $responsive_script.'if(nWidth>=1200){jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-desktop-large");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-desktop-large");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-desktop-large");';

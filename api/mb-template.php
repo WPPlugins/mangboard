@@ -102,6 +102,41 @@ if(mbw_get_param("mode")=="user"){
 
 		$mstore->set_result_data(array("data"=>$content));
 
+	}else if(mbw_get_param("board_action")=="content_reply" && intval(mbw_get_board_option("fn_view_level")) <= $mb_user_level){
+		$select_query					= mbw_get_add_query(array("column"=>$mb_fields["select_board"]["fn_content"].','.$mb_fields["select_board"]["fn_data_type"].','.$mb_fields["select_board"]["fn_is_secret"].','.$mb_fields["select_board"]["fn_user_pid"].','.$mb_fields["select_board"]["fn_parent_user_pid"].','.$mb_fields["select_board"]["fn_passwd"],"join"=>"none"), array(array("field"=>$mb_fields["select_board"]["fn_pid"],"value"=>mbw_get_param("board_pid"))));
+		mbw_get_board_item_query($select_query);
+		
+		if(intval(mbw_get_board_item("fn_is_secret"))==1 && mbw_is_secret(array(mbw_get_board_item("fn_user_pid"),mbw_get_board_item("fn_parent_user_pid")),mbw_get_board_item("fn_passwd"))){
+			$content		= "<strong>".mbw_error_message("MSG_SECRET")."</strong>";
+		}else{
+			$select_query		= mbw_get_add_query(array("column"=>"count(*)","join"=>"none"), array(array("field"=>$mb_fields["select_board"]["fn_gid"],"value"=>mbw_get_param("board_pid"))));
+			$reply_count		= $mdb->get_var($select_query);			
+
+			if($reply_count>1){
+				$select_query		= mbw_get_add_query(array("column"=>$mb_fields["select_board"]["fn_content"],"join"=>"none"), array(array("field"=>$mb_fields["select_board"]["fn_gid"],"value"=>mbw_get_param("board_pid"))));
+				$select_query		.= ' order by '.$mb_fields["select_board"]["fn_reply"].' asc';
+				$content_items	= $mdb->get_results($select_query,ARRAY_A);
+				$content			= '';
+				foreach($content_items as $item){
+					if(!empty($content)){
+						//답변
+						$content		.= '<div class="mb-open-qa-border" ></div>';
+						$content		.= '<div class="mb-open-qa-reply"><div class="mb-open-qa-text mb-open-qa-text-a">A</div><div class="mb-open-qa-item">'.mbw_htmlspecialchars_decode($item[$mb_fields["select_board"]["fn_content"]]).'</div></div>';
+					}else{
+						//질문
+						$content		.= '<div class="mb-open-qa-question"><div class="mb-open-qa-text mb-open-qa-text-q">Q</div><div class="mb-open-qa-item">'.mbw_htmlspecialchars_decode($item[$mb_fields["select_board"]["fn_content"]]).'</div></div>';
+					}					
+				}
+				$content			= '<div class="mb-open-qa-box">'.$content.'</div>';
+			}else{
+				$content		= mbw_get_board_item("fn_content");
+			}
+			mbw_analytics("today_page_view");
+		}
+
+		$mstore->set_result_data(array("data"=>$content));
+
+
 	}else if(mbw_get_param("board_action")=="load" && intval(mbw_get_board_option("fn_list_level")) <= $mb_user_level){
 		$list_html				= "";
 		$board_data			= array();		
@@ -139,6 +174,7 @@ if(mbw_get_param("mode")=="user"){
 			$board_data["head"]						= "";		
 			$board_data["body"]						= $list_html;		
 			$board_data["foot"]						= "";		
+			$board_data["options"]					= $list_data;
 			$board_data["pagination"]				= mbw_get_pagination_template(array("total_count"=>$list_data["total_count"]));
 
 		}else if(mbw_get_param("list_type")=="list"){
@@ -171,7 +207,8 @@ if(mbw_get_param("mode")=="user"){
 			}			
 			$board_data["head"]						= "";		
 			$board_data["body"]						= $list_html;		
-			$board_data["foot"]						= "";		
+			$board_data["foot"]						= "";
+			$board_data["options"]					= $list_data;
 			$board_data["pagination"]				= mbw_get_pagination_template(array("total_count"=>$list_data["total_count"]));
 		}		
 		$mstore->set_result_data(array("data"=>$board_data));		
@@ -187,4 +224,4 @@ if($mstore->get_result_data("state")=="error"){
 do_action('mbw_template_api_footer');
 echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	
 exit;
-?>
+?>	

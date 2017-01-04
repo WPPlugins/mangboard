@@ -62,7 +62,8 @@ if(!empty($_REQUEST['path'])){
 			}
 			if($type=="download"){			
 				header("Content-type: application/unknown");
-				if(strpos($_SERVER['HTTP_USER_AGENT'], "MSIE")>0){
+
+				if(preg_match('/(MSIE|Trident)/i', $_SERVER['HTTP_USER_AGENT'])){
 					header("Content-Disposition: attachment; filename=".rawurlencode($file_name));	
 				}else{
 					header("Content-Disposition: attachment; filename=".($file_name));

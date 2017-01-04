@@ -1,7 +1,7 @@
 <?php
 $editor_type							= "S";
 $editor_name							= "Smart Editor";
-$mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(oEditors)!=='undefined'){ oEditors.getById[mb_options['table_prefix']+'i_content'].exec('UPDATE_CONTENTS_FIELD', []);}; sendBoardWriteData();");
+$mb_editors[$editor_type]			= array("type"=>$editor_type,"name"=>$editor_name,"script"=>"if(typeof(oEditors)!=='undefined'){ oEditors.getById['se_content'].exec('UPDATE_CONTENTS_FIELD', []);}; sendBoardWriteData();");
 
 if(!function_exists('mbw_load_editor_s')){
 	function mbw_load_editor_s(){		
@@ -20,7 +20,7 @@ if(!function_exists('mbw_editor_smart_init')){
 			wp_register_script('smart-editor-js', MBW_PLUGIN_URL.'plugins/editors/smart/js/HuskyEZCreator_mobile.js');
 		}
 		
-		if(mbw_get_board_option("fn_editor_type")=="S" && mbw_get_param("mode")=="write"){			
+		if(mbw_get_board_option("fn_editor_type")=="S" && mbw_get_param("mode")=="write"){
 			mbw_load_editor_s();			
 		}
 	}
@@ -52,8 +52,8 @@ if(!function_exists('mbw_editor_smart_template')){
 
 			$item_html		= "";
 			$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
-			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"].";visibility:hidden;").' name="'.$data["item_name"].'" id="'.$data["item_id"].'" title="'.$data["name"].'">'.$data["value"].'</textarea>';
-			$item_html		.= '<script type="text/javascript">var oEditors=[];jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "'.$data["item_id"].'",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator: "createSEditor2"});});</script>';		
+			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"].";visibility:hidden;").' name="'.$data["item_name"].'" id="se_content" title="'.$data["name"].'">'.$data["value"].'</textarea>';
+			$item_html		.= '<script type="text/javascript">if(typeof(oEditors)==="undefined"){var oEditors = [];};jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "se_content",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator: "createSEditor2"});});</script>';
 			echo $item_html;
 		}	
 	}

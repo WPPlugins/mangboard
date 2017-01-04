@@ -8,15 +8,15 @@ jQuery( document ).ready(function() {
 			popup_html		= popup_html+'<div id="mb_pop_html_head"></div>';
 			popup_html		= popup_html+'<div id="mb_pop_html_body"></div>';			
 		popup_html		= popup_html+'</div>';
-		popup_html		= popup_html+'<div class="pop pop-info radius-4" id="mb_pop_info">';
+		popup_html		= popup_html+'<div class="pop pop-info radius-3" id="mb_pop_info">';
 			popup_html		= popup_html+'<div id="mb_pop_info_head"></div>';
 			popup_html		= popup_html+'<div id="mb_pop_info_body"></div>';
 		popup_html		= popup_html+'</div>';
-		popup_html		= popup_html+'<div class="pop pop-confirm radius-4" id="mb_pop_confirm">';
+		popup_html		= popup_html+'<div class="pop pop-confirm radius-3" id="mb_pop_confirm">';
 			popup_html		= popup_html+'<div class="pop-confirm-head" id="mb_pop_confirm_head"></div>';
 			popup_html		= popup_html+'<div class="pop-confirm-body" id="mb_pop_confirm_body"></div>';
 		popup_html		= popup_html+'</div>';
-		popup_html		= popup_html+'<div class="pop pop-alert radius-4" id="mb_pop_alert">';
+		popup_html		= popup_html+'<div class="pop pop-alert radius-3" id="mb_pop_alert">';
 			popup_html		= popup_html+'<div class="pop-alert-head" id="mb_pop_alert_head"></div>';
 			popup_html		= popup_html+'<div class="pop-alert-body" id="mb_pop_alert_body"></div>';			
 		popup_html		= popup_html+'</div>';
@@ -26,7 +26,6 @@ jQuery( document ).ready(function() {
 
      jQuery("body").append(popup_html);
 }); 
-
 
 
 var confirmCallbackSend;
@@ -41,21 +40,22 @@ var eventY				= 0;
 function setPopupScrollEvent(){
 	jQuery(window).on({
 		'mousewheel': function(e){
-			setPopupPosition();
+			setPopupPosition("scroll");
 		},'scroll': function(e){
-			setPopupPosition();
+			setPopupPosition("scroll");
 		}
 	})
 }
-function setPopupPosition(){
+function setPopupPosition(mode){
+	if(typeof(mode)!=='undefined' && mode=="scroll" && jQuery("#mb_pop_bg").css('display')=='none') return;
 	
 	var popupObj			= jQuery("#mb_pop_confirm");
 	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
-	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2));
+	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2)-20);
 
 	popupObj		= jQuery("#mb_pop_alert");
 	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
-	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2));
+	popupObj.css('top',(jQuery(document).scrollTop()+(jQuery(window).height()-popupObj.outerHeight())/2)-20);
 
 	popupObj		= jQuery("#mb_pop_info");
 	popupObj.css('left',(jQuery(document).width()-popupObj.outerWidth())/2);
@@ -127,17 +127,19 @@ function showPopupBox(type,head,body,data){
 	if(type=="Alert"){
 		popupID		= "#mb_pop_alert";
 		if(jQuery("#mb_pop_bg").css('display')=='none') jQuery("#mb_pop_confirm").hide();	
-	
+
+		setTimeout(function(){ jQuery(popupID).addClass("mb-ani-pop-open");	 }, 1);		
 	}else if(type=="Info"){
 		popupID		= "#mb_pop_info";
 	}else if(type=="Confirm"){
 		popupID		= "#mb_pop_confirm";
+		setTimeout(function(){ jQuery(popupID).addClass("mb-ani-pop-open");	 }, 1);		
 	}else if(type=="Html"){
 		popupID		= "#mb_pop_html";
 	}else{
 		popupID		= "#mb_pop_alert";
+		setTimeout(function(){ jQuery(popupID).addClass("mb-ani-pop-open");	 }, 1);		
 	}
-
 	if(typeof(data)==='undefined') data		= {};
 	if(typeof(data.position)==='undefined') data.position = "center";
 	if(typeof(data.bg)==='undefined') data.bg = true;
@@ -145,7 +147,7 @@ function showPopupBox(type,head,body,data){
 	if(typeof(data.eventY)==='undefined') data.eventY = 0;
 	
 	jQuery(popupID+"_head").html(head);
-	jQuery(popupID+"_body").html(body);
+	jQuery(popupID+"_body").html(body);	
 	
 	var adminbarHeight		= jQuery("#wpadminbar").height();
 	if(adminbarHeight==null || typeof(adminbarHeight)==='undefined') adminbarHeight		= 0;
@@ -174,7 +176,7 @@ function initLoadingBox(){
 }
 
 function showLoadingBox(){
-	showPopupBox("Html",'<img src="'+mb_urls["plugin"]+'assets/images/loader.gif">',"Loading");
+	showPopupBox("Html",'<img src="'+mb_urls["plugin"]+'assets/images/loader.gif">','<span style="color:#fff;font-size:12px;">Loading</span>');
 }
 function hideLoadingBox(){
 	initLoadingBox();
@@ -250,6 +252,8 @@ function hidePopupBox() {
 	jQuery("#mb_pop_info").hide();
 	jQuery("#mb_pop_html").hide();	
 	jQuery("#mb_pop_confirm").hide();
+	jQuery("#mb_pop_confirm").removeClass("mb-ani-pop-open");
+	jQuery("#mb_pop_alert").removeClass("mb-ani-pop-open");
 	jQuery("#mb_pop_bg").hide();
 }
 
@@ -284,6 +288,7 @@ function hidePopupAlert(code,target_name) {
 	}
 	
 	jQuery("#mb_pop_alert").hide();
+	jQuery("#mb_pop_alert").removeClass("mb-ani-pop-open");
 	jQuery("#mb_pop_html").hide();
 	jQuery("#mb_pop_info").hide();
 	if(jQuery("#mb_pop_confirm").css('display')=='none'){
