@@ -1,4 +1,3 @@
-
 function sendFormDataRequest(form, action, successCallback, errorCallback, type, dataType){
 	if(typeof(type)==='undefined') type = "POST";
 	if(typeof(dataType)==='undefined') dataType = "json";
@@ -235,7 +234,7 @@ function sendBoardFileDataHandler(response, state)
 {
 	if(response.state == "success"){
 		if(typeof(response.data)!=='undefined' && typeof(response.data.file_path)!=='undefined')
-			downloadFile(mb_urls["file"],"path="+encodeURIComponent(response.data.file_path)+"&type=download");		
+			downloadFile(mb_urls["file"],"path="+encodeURIComponent(response.data.file_path));		
 	}else{
 		showAlertPopup(response);
 	}
@@ -250,10 +249,13 @@ function downloadFile(url, param){
 		url		= url+param;
 	}
 	if(typeof(mb_hybrid_app)==='undefined' || mb_hybrid_app==""){
-		window.location.href		= decodeURIComponent(url+"&name="+mb_selectFileName);
+		window.location.href		= decodeURIComponent(url+"&type=download&name="+mb_selectFileName);
 	}else{
-		window.location.href		= decodeURIComponent(url+"&name="+mb_selectFileName);
-		//mb_appController({mode:"FILE_DOWNLOAD",data:decodeURIComponent(url),name:mb_selectFileName});		
+		if(mb_hybrid_app=="ios"){
+			openWindow(decodeURIComponent(url+"&type=download&name="+mb_selectFileName));
+		}else{
+			window.location.href		= decodeURIComponent(url+"&type=download&name="+mb_selectFileName);
+		}		
 	}
 }
 
@@ -360,8 +362,14 @@ function template_match_handler(type,obj,name,match_type,match_value){
 	var value		= "";
 	if(type=="checkbox"){
 		value		= jQuery(obj).prop('checked') ? "1":"0";
-	}else{
+	}else if(type=="radio" || type=="select"){
 		value		= jQuery(obj).val();
+	}else{
+		if(jQuery(obj).val()!=""){
+			value		= jQuery(obj).val();
+		}else{
+			value		= jQuery(obj).find('input').first().val();
+		}		
 	}
 	match_value	= ","+match_value+",";
 	value				= ","+value+",";
@@ -377,7 +385,17 @@ function template_match_handler(type,obj,name,match_type,match_value){
 		}else target.show();
 	}
 }
-
+function template_combo_handler(type,obj,name){
+	var value		= "";
+	if(type=="checkbox"){
+		value		= jQuery(obj).prop('checked') ? "1":"0";
+	}else{
+		value		= jQuery(obj).val();
+	}
+	var combo_wrapper		= jQuery(obj).closest('.mb-combo-wrapper').find('.mb-combo-items');		
+	combo_wrapper.children().hide();
+	combo_wrapper.find('.mb-combo-'+name+'-'+value).show();
+}
 function checkEnterKey(callback,param){
 	if(event.keyCode == 13){
 

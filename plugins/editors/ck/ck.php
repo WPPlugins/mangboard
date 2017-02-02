@@ -12,7 +12,7 @@ if(!function_exists('mbw_load_editor_c')){
 		}
 	}
 }
-add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_c',1); 
+add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_c',5); 
 if(!function_exists('mbw_editor_ck_init')){
 	function mbw_editor_ck_init(){
 		if(mbw_get_vars("device_type")=="mobile"){
@@ -50,6 +50,6 @@ if(!function_exists('mbw_editor_ck_template')){
 		echo $item_html;	
 	}
 }
-add_action('mbw_editor_'.$editor_type, 'mbw_editor_ck_template',1,2); 
+add_action('mbw_editor_'.$editor_type, 'mbw_editor_ck_template',5,2); 
 
 ?>

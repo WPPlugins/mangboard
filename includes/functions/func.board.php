@@ -137,8 +137,9 @@ if(!function_exists('mbw_set_params')){
 				if(!empty($_GET)){
 					$mstore->set_params($_GET);					
 				}
-				$mstore->check_get_param();
-				
+				if(mbw_get_request_mode()!="API"){
+					$mstore->check_get_param();
+				}
 				if(!empty($_POST)){
 					$mstore->set_params($_POST);
 					$mstore->check_post_param();
@@ -501,8 +502,13 @@ if(!function_exists('mbw_is_permission_level')){
 				$permission_level						= 1;
 			}		
 		}else{			
-			$permission_level					= mbw_get_board_option("fn_list_level");
-			$permission_name				= __MW("W_VIEW");
+			if(mbw_get_param("board_action")=="write" || mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply"){
+				$permission_level				= mbw_get_board_option("fn_write_level");
+				$permission_name			= __MW("W_WRITE");
+			}else{
+				$permission_level					= mbw_get_board_option("fn_list_level");
+				$permission_name				= __MW("W_VIEW");
+			}
 		}
 		if(intval($permission_level) > $mb_user_level){
 			mbw_set_result_data(array("state"=>"error","script"=>mbw_get_move_script("permission_login")));
@@ -680,7 +686,6 @@ if(!function_exists('mbw_init_javascript')){
 		$script		.= 'var mb_categorys = ["","",""]; ';
 		$script		.= 'var mb_is_login = false; ';
 		$script		.= 'var mb_hybrid_app = ""; ';
-		$script		.= 'var oEditors = []; ';
 		$script		.= 'if(typeof(mb_urls)==="undefined"){var mb_urls = [];}; ';
 
 		if(mbw_is_login()) $script		.= 'mb_is_login			= true; ';

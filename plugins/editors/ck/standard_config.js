@@ -37,4 +37,8 @@ CKEDITOR.editorConfig = function( config ) {
 
 	// Simplify the dialog windows.
 	config.removeDialogTabs = 'image:advanced;link:advanced';
+
+	config.extraAllowedContent = 'img[src,alt,width,height]';
+	config.allowedContent = true;
+
 };

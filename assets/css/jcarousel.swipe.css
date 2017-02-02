@@ -1,5 +1,5 @@
 
-.mb-board .wrapper {
+.mb-board .wrapper,.mb-board .mb-carousel {
     margin: 0 auto !important;
 }
 .mb-board .jcarousel-wrapper {

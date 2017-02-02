@@ -279,6 +279,19 @@ if(!function_exists('mbw_options_meta_refresh')){
 	}
 }
 
+if(!function_exists('mbw_set_board_meta')){
+	function mbw_set_board_meta($command, $s_data,$w_data){
+		global $mstore;
+		$mstore->set_board_meta($command, $s_data,$w_data);
+	}	
+}
+if(!function_exists('mbw_get_board_meta')){
+	function mbw_get_board_meta($w_data,$column="*",$limit=1){
+		global $mstore;
+		return $mstore->get_board_meta($w_data,$column,$limit);
+	}
+}
+
 if(!function_exists('mbw_set_db_options')){
 	function mbw_set_db_options($key="",$category=""){
 		global $mstore;

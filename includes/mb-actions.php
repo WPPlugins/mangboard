@@ -24,21 +24,27 @@ if(!function_exists('mbw_head_meta')){
 			$description		= "";
 			$keywords			= "";
 			$author				= "";
+			$updated_time	= "";			
+
 			$site_name			= get_option('blogname');
 			
 			$page_url			= "http://".$_SERVER["HTTP_HOST"].$_SERVER["REQUEST_URI"];
 
 			if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
 				$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
-				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name","fn_tag"))));
+				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name","fn_tag","fn_reg_date","fn_modify_date"))));
 				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".$mb_board_table_name.$where_query." limit 1");
 				
 				if(!empty($board_item)){
-					$title			= mbw_get_board_item("fn_title");
-					$author		= mbw_get_board_item("fn_user_name",false);
-					$keywords	= mbw_get_board_item("fn_tag",false);
-					if(mbw_get_board_item("fn_content")!=""){
-						$description	= mbw_get_board_item("fn_content");				
+					$title					= mbw_get_board_item("fn_title");
+					$author				= mbw_get_board_item("fn_user_name",false);
+					$keywords			= mbw_get_board_item("fn_tag",false);
+					$modify_date		= mbw_get_board_item("fn_modify_date",false);
+					$modify_time		= strtotime($modify_date);
+					$updated_time	= gmdate(DATE_ATOM, $modify_time);
+
+					if(mbw_get_board_item("fn_content",false)!=""){
+						$description	= mbw_get_board_item("fn_content",false);
 						if(mbw_get_board_item("fn_data_type")=="html") $description			= mbw_htmlspecialchars_decode($description);
 					}
 					if(mbw_get_board_item("fn_image_path")!="") 
@@ -71,7 +77,7 @@ if(!function_exists('mbw_head_meta')){
 				else $description	= substr($description, 0, 100);
 			}		
 
-			$page_url	= mbw_check_url($page_url);
+			$page_url	= mbw_check_url(strip_tags($page_url));
 			$script		= '<script type="text/javascript">';
 
 			$script		.= 'var shareData				= {"url":"","title":"","image":"","content":""};';
@@ -81,6 +87,7 @@ if(!function_exists('mbw_head_meta')){
 			$script		.= 'shareData["content"]	= "'.$description.'";';
 
 			if(mbw_get_option("use_seo")){
+				echo '<!-- Mangboard SEO Start -->';
 				echo '<link rel="canonical" href="'.($page_url).'" />'.PHP_EOL;
 				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
 				echo '<meta property="og:type" content="article" />'.PHP_EOL;
@@ -98,8 +105,13 @@ if(!function_exists('mbw_head_meta')){
 				if(!empty($author)){
 					echo '<meta name="author" content="'.esc_attr($author).'" />'.PHP_EOL;
 				}
-				if(!empty($image_path)) echo '<meta property="og:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
-
+				if(!empty($updated_time)){
+					echo '<meta name="og:updated_time" content="'.esc_attr($updated_time).'" />'.PHP_EOL;
+				}
+				if(!empty($image_path)){
+					echo '<meta property="og:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
+					echo '<meta property="twitter:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
+				}
 				if(!empty($description)){
 					echo '<meta property="og:description" content="'.esc_attr($description).'" />'.PHP_EOL;
 					echo '<meta property="description" content="'.esc_attr($description).'" />'.PHP_EOL;
@@ -107,6 +119,7 @@ if(!function_exists('mbw_head_meta')){
 					echo '<meta name="twitter:card" content="summary" />'.PHP_EOL;
 					echo '<meta name="twitter:description" content="'.esc_attr($description).'" />'.PHP_EOL;
 				}
+				echo '<!-- Mangboard SEO End -->';
 			}
 
 			$mb_user_level	= mbw_get_user("fn_user_level");

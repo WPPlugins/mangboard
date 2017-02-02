@@ -11,13 +11,13 @@ if(!function_exists('mbw_load_editor_s')){
 		}
 	}
 }
-add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_s',1); 
+add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_s',5); 
 if(!function_exists('mbw_editor_smart_init')){
 	function mbw_editor_smart_init(){
 		if(mbw_get_vars("device_type")=="desktop"){
-			wp_register_script('smart-editor-js', MBW_PLUGIN_URL.'plugins/editors/smart/js/HuskyEZCreator.js');
+			wp_register_script('smart-editor-js', MBW_PLUGIN_URL.'plugins/editors/smart/js/service/HuskyEZCreator.js');
 		}else{
-			wp_register_script('smart-editor-js', MBW_PLUGIN_URL.'plugins/editors/smart/js/HuskyEZCreator_mobile.js');
+			wp_register_script('smart-editor-js', MBW_PLUGIN_URL.'plugins/editors/smart/js/service/HuskyEZCreator_mobile.js');
 		}
 		
 		if(mbw_get_board_option("fn_editor_type")=="S" && mbw_get_param("mode")=="write"){
@@ -46,18 +46,31 @@ if(!function_exists('mbw_editor_smart_template')){
 			mbw_set_board_option("fn_editor_type","S");
 			if(empty($data["width"])) $data["width"]			= '100%';
 			if(empty($data["height"])) $data["height"]		= '360px';
-			$editor_skin		= "SmartEditor2Skin.html";
 
-			if(mbw_get_vars("device_type")!="desktop") $editor_skin		= "SmartEditor2Skin_mobile.html";
+			$editor_skin					= "SmartEditor2Skin.html";
+			$use_photo_upload			= "true";
+			if(mbw_get_vars("device_type")!="desktop" && mbw_get_vars("use_editor_mobile_upload")=="false"){
+				$use_photo_upload			= "false";
+			}
+
+			$locale			= get_locale();
+			$editor_locale	= 'ko_KR';
+			/*
+			if($locale=='en_US') $editor_locale	= 'en_US';
+			else if($locale=='ja_JP') $editor_locale	= 'ja_JP';
+			else if($locale=='zh_CN') $editor_locale	= 'zh_CN';
+			else if($locale=='zh_TW') $editor_locale	= 'zh_TW';
+			else if($locale=='ko_KR') $editor_locale	= 'ko_KR';
+			*/
 
 			$item_html		= "";
 			$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
 			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"].";visibility:hidden;").' name="'.$data["item_name"].'" id="se_content" title="'.$data["name"].'">'.$data["value"].'</textarea>';
-			$item_html		.= '<script type="text/javascript">if(typeof(oEditors)==="undefined"){var oEditors = [];};jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "se_content",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator: "createSEditor2"});});</script>';
+			$item_html		.= '<script type="text/javascript">if(typeof(oEditors)==="undefined"){var oEditors = [];};jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "se_content",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator:"createSEditor2",htParams:{bUseToolbar:true,bSkipXssFilter : true,I18N_LOCALE:"'.$editor_locale.'",bUsePhotoUpload:'.$use_photo_upload.',bUseVerticalResizer:true,bUseModeChanger:true,aAdditionalFontList:[["Noto Sans","Noto Sans KR"]]},fOnAppLoad : function(){/*oEditors.getById["se_content"].setDefaultFont("나눔고딕", 9);*/}});   });</script>';	
 			echo $item_html;
-		}	
+		}
 	}
 }
-add_action('mbw_editor_'.$editor_type, 'mbw_editor_smart_template',1,2); 
+add_action('mbw_editor_'.$editor_type, 'mbw_editor_smart_template',5,2); 
 
 ?>

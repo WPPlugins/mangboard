@@ -328,6 +328,10 @@ if($mstore->get_result_data("state")=="error"){
 //회원 포인트 지급
 mbw_set_user_point("board",mbw_get_param("board_action"));
 
+if($mstore->get_result_data("state")=="error"){
+	echo mbw_data_encode($mstore->result_data);	
+	exit;
+}
 
 if(!empty($query_command)){
 

@@ -80,7 +80,7 @@ if(!function_exists('mbw_set_api_params')){
 			if(mbw_get_param("content")!=""){
 				$tmp_content		= mbw_get_param("content");
 				if(strpos($tmp_content, '<')!==false){
-					if(!mbw_is_admin() && function_exists('mbw_get_htmlpurify')){
+					if(!mbw_is_admin() && function_exists('mbw_get_htmlpurify') && version_compare(PHP_VERSION, '5.4.0', '>=')){
 						mbw_set_param("content",mbw_get_htmlpurify($tmp_content));
 					}else{
 						$tmp_content		= strtolower($tmp_content);
@@ -124,7 +124,7 @@ if(!function_exists('mbw_set_api_params')){
 
 		foreach($check_fields as $key => $value){
 			$param_key		= str_replace("fn_", "",$key);	
-			if(strpos($key, 'fn_')===0 && isset($_POST[$param_key]) && $key!="fn_pid"){
+			if(strpos($key, 'fn_')===0 && isset($_REQUEST[$param_key]) && $key!="fn_pid"){
 				if(!empty($allow_fields) && strpos($allow_fields, ','.$param_key.',')===false) continue;
 
 				$param_data										= mbw_get_param($param_key);
@@ -285,7 +285,7 @@ if(!function_exists('mbw_check_api_required')){
 						//required_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리						
 					}else if(!empty($data["type"]) && strpos($data["type"],'file')===0){		//파일 타입에 required 설정했을 경우
 						$name		= str_replace("fn_", "", $data["field"]);
-						if(isset($_POST[$name]) && empty($_FILES[$name])){
+						if(isset($_REQUEST[$name]) && empty($_FILES[$name])){
 							if(isset($data["required_error"])){
 								$error_message		= mbw_get_message($data["required_error"]);
 							}else{
@@ -345,7 +345,7 @@ if(!function_exists('mbw_check_api_required')){
 						//pattern_action 설정이 있고, board_action과 일치하지 않을 경우 예외처리
 					}else{
 						$pattern_text		= $send_data[$api_fields[$data["field"]]];
-						if(isset($data["field"]) && $data["field"]=="fn_passwd") $pattern_text		= $_POST["passwd"];
+						if(isset($data["field"]) && $data["field"]=="fn_passwd") $pattern_text		= $_REQUEST["passwd"];
 						if(!mbw_check_pattern($data["pattern"],$pattern_text)){
 							if(isset($data["pattern_error"])){
 								$error_message		= mbw_get_message($data["pattern_error"]);
@@ -540,7 +540,7 @@ if(!function_exists('mbw_check_api_file')){
 						for($i=0;$i<$file_count2;$i++){						
 							$file_name		= $file_data["name"][$i];
 							$file_size		= intval($file_data["size"][$i]);			
-							$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
+							$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1024;
 
 							$name_array	= explode('.',$file_name);
 							if(count($name_array)==1) return false;
@@ -552,7 +552,7 @@ if(!function_exists('mbw_check_api_file')){
 							}else if(!in_array($file_ext, $check_ext)){
 								mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
 								return false;
-							}else if($file_size>$limit_size && $mb_user_level<mbw_get_option("admin_level")){
+							}else if($file_size>$limit_size){
 								mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 								return false;
 							}else{
@@ -562,7 +562,7 @@ if(!function_exists('mbw_check_api_file')){
 					}else{
 						$file_name		= $file_data["name"];
 						$file_size		= intval($file_data["size"]);			
-						$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1000;
+						$limit_size		= floatval(mbw_get_option("upload_file_size"))*1024*1024;
 
 						$name_array	= explode('.',$file_name);
 						if(count($name_array)==1) return false;
@@ -574,7 +574,7 @@ if(!function_exists('mbw_check_api_file')){
 						}else if(!in_array($file_ext, $check_ext)){
 							mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
 							return false;
-						}else if($file_size>$limit_size && $mb_user_level<mbw_get_option("admin_level")){
+						}else if($file_size>$limit_size){
 							mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 							return false;
 						}else{
@@ -614,6 +614,7 @@ if(!function_exists('mbw_file_upload')){
 		$file_count				= count($_FILES);
 		$uploadPath			= MBW_UPLOAD_PATH;
 		$datePath				= date("Y/m/d/",mbw_get_timestamp());
+		$limit_size				= floatval(mbw_get_option("upload_file_size"))*1024*1024;				
 
 		if(!is_dir($uploadPath.$datePath)){
 			@mkdir($uploadPath.$datePath, 0707, true);
@@ -627,7 +628,7 @@ if(!function_exists('mbw_file_upload')){
 		}else{
 			if(isset($api_fields["fn_is_download"]))		$send_data[$api_fields["fn_is_download"]]				= "1";
 			$check_ext		= $mb_board_upload_files;
-			$file_sequence		= 1;			
+			$file_sequence		= 1;
 		}
 
 		if(isset($api_fields["fn_board_name"]))		$send_data[$api_fields["fn_board_name"]]					= $args["board_name"];
@@ -658,8 +659,6 @@ if(!function_exists('mbw_file_upload')){
 							$file_size						= intval($file_data["size"][$i]);			
 							$upload_data["name"]		= mbw_check_upload_filename($file_data["name"][$i]);
 							
-							$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
-
 							$name_array	= explode('.',$upload_data["name"]);
 							if(count($name_array)==1) return $upload_data;
 							$file_ext			= strtolower(array_pop($name_array));					
@@ -699,9 +698,8 @@ if(!function_exists('mbw_file_upload')){
 					}else{
 						$file_tmp						= $file_data["tmp_name"]; 		
 						$file_size						= intval($file_data["size"]);			
-						$upload_data["name"]		= mbw_check_upload_filename($file_data["name"]);
-						
-						$limit_size			= floatval(mbw_get_option("upload_file_size"))*1024*1000;				
+						$upload_data["name"]		= mbw_check_upload_filename($file_data["name"]);						
+
 
 						$name_array	= explode('.',$upload_data["name"]);
 						if(count($name_array)==1) return $upload_data;
@@ -751,7 +749,6 @@ if(!function_exists('mbw_file_upload')){
 			$upload_data["name"]		= mbw_check_upload_filename($upload_data["name"]);
 
 			$file_size						= $html5_file["file_size"];			
-			$limit_size						= floatval(mbw_get_option("upload_file_size"))*1024*1000;		
 			
 			$name_array		= explode('.',$upload_data["name"]);
 			if(count($name_array)==1) return false;
@@ -791,37 +788,51 @@ if(!function_exists('mbw_file_upload')){
 		}else if(!empty($_POST["img64"])){			
 			$file_prefix			= "HE";			
 			$file_ext				= "jpg";
-			$file_type			= "image/jpeg";
-			if(!empty($_POST["img_ext"])){
-				$file_ext		= $_POST["img_ext"];
-				if($file_ext!="jpg") $file_type	= "image/".$file_ext;
+			$file_type			= "image/jpeg";			
+
+			if(mbw_get_param("file_name")!=""){
+				$upload_data["name"]			= mbw_get_param("file_name");
+			}else{				
+				$upload_data["name"]			= $file_prefix.$args["board_pid"].".".$file_ext;
 			}
-			$upload_data["name"]			= $file_prefix.$args["board_pid"].".".$file_ext;
+			if(mbw_get_param("file_type")!=""){
+				$file_type	= mbw_get_param("file_type");
+			}
+
+			$name_array	= explode('.',$upload_data["name"]);
+			if(count($name_array)==1) return $upload_data;
+			$file_ext			= strtolower(array_pop($name_array));
+			
 			$file_name			= mbw_get_file_name($file_pid,$upload_data["name"]);
 			$file_path			= "";
-
-			if(mbw_get_param("board_action") == "write"){
-
-				$upload_data["path"]		= $datePath.$file_name;
-				if(isset($api_fields["fn_pid"]))					$send_data[$api_fields["fn_pid"]]							= $file_pid;
-				if(isset($api_fields["fn_file_name"]))			$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
-				if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
-				if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= strlen($_POST["img64"]);
-				if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_type;
-				if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $upload_data["path"];
-				$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);				
+			$file_size			= strlen($_POST["img64"]);
+			if(!in_array($file_ext, $mb_image_upload_files)){
+				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+			}else if($file_size>$limit_size){
+				mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 			}else{
-				$upload_data["path"]		= ($mdb->get_var("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_file_name"]."='".$file_prefix.$args["board_pid"].".jpg"."' limit 1"));				
-			}			
-			$fp				= fopen($uploadPath.$upload_data["path"],"w");
-			fwrite($fp,base64_decode($_POST["img64"]));
-			fclose($fp);
-			@chmod($uploadPath.$upload_data["path"], 0707);
+				if(mbw_get_param("board_action") == "write"){
+					$upload_data["path"]							= $datePath.$file_name;
+					if(isset($api_fields["fn_pid"]))					$send_data[$api_fields["fn_pid"]]								= $file_pid;
+					if(isset($api_fields["fn_file_name"]))			$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
+					if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
+					if(isset($api_fields["fn_file_size"]))				$send_data[$api_fields["fn_file_size"]]					= $file_size;
+					if(isset($api_fields["fn_file_type"]))				$send_data[$api_fields["fn_file_type"]]					= $file_type;
+					if(isset($api_fields["fn_file_path"]))				$send_data[$api_fields["fn_file_path"]]					= $upload_data["path"];
+					$mdb->db_query("INSERT",$mb_admin_tables["files"], $send_data, $where_data);				
+				}else{
+					$upload_data["path"]		= ($mdb->get_var("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_file_name"]."='".$file_prefix.$args["board_pid"].".jpg"."' limit 1"));				
+				}			
+				$fp				= fopen($uploadPath.$upload_data["path"],"w");
+				fwrite($fp,base64_decode($_POST["img64"]));
+				fclose($fp);
+				@chmod($uploadPath.$upload_data["path"], 0707);
 
-			$img_small_size		= mbw_get_option("make_img_small_size");
-			$img_middle_size		= mbw_get_option("make_img_middle_size");
-			if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small"); 
-			if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");			
+				$img_small_size		= mbw_get_option("make_img_small_size");
+				$img_middle_size		= mbw_get_option("make_img_middle_size");
+				if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small"); 
+				if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");			
+			}
 		}
 		return $upload_data;		
 	}

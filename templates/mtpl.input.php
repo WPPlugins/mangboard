@@ -230,12 +230,16 @@ if(!function_exists('mbw_get_input_template')){
 				if(!isset($t_data[$i])) $t_data[$i]			= "";
 				if(!isset($t_label[$i])) $t_label[$i]			= "";
 
-				if($t_data[$i]==$data["value"]){
-					$template_start	.= '<option value="'.$t_data[$i].'" selected>'.$t_label[$i].'</option>';
-					$item_check		= true;
-				}else{
-					$template_start	.= '<option value="'.$t_data[$i].'">'.$t_label[$i].'</option>';
+				$o_data		= ' value="'.$t_data[$i].'"';
+				if(strpos($t_data[$i],'select-disabled-')===0){
+					$o_data		= str_replace('select-disabled-','',$o_data);
+					$o_data		.= ' disabled';
 				}
+				if($t_data[$i]==$data["value"]){
+					$o_data				.= ' selected';					
+					$item_check		= true;
+				}
+				$template_start	.= '<option'.$o_data.'>'.$t_label[$i].'</option>';
 			}
 			if($data["value"]!="" && !$item_check)
 				$template_start	.= '<option value="'.$data["value"].'" selected>'.$data["value"].'</option>';

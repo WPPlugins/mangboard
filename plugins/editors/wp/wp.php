@@ -11,7 +11,7 @@ if(!function_exists('mbw_load_editor_w')){
 		}
 	}
 }
-add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_w',1); 
+add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_w',5); 
 
 if(!function_exists('mbw_editor_wp_template')){
 	function mbw_editor_wp_template($action, $data){	
@@ -26,5 +26,5 @@ if(!function_exists('mbw_editor_wp_template')){
 		echo '<input type="hidden" name="data_type" id="data_type" value="html" />';
 	}
 }
-add_action('mbw_editor_'.$editor_type, 'mbw_editor_wp_template',1,2);
+add_action('mbw_editor_'.$editor_type, 'mbw_editor_wp_template',5,2);
 ?>

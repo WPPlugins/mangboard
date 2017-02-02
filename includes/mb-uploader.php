@@ -15,7 +15,6 @@ $datePath			= date("Y/m/d/",mbw_get_timestamp());
 $file_pid				= "";
 
 if($mode=="html5"){
-
 	$sFileInfo = '';
 	$headers = array();	 
 	foreach($_SERVER as $k => $v) {
@@ -55,6 +54,8 @@ if($mode=="html5"){
 	}else if($mstore->get_result_data("state")=="error"){
 		echo mbw_data_encode($mstore->result_data);
 	}
+}else if($mode=="plugin"){
+	do_action('mbw_uploader_plugin');
 }else{
 	if((!empty($_FILES["Filedata"]) || !empty($_FILES["upload"]))&& mbw_check_api_file("editor")) { 		
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));

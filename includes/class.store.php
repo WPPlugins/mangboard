@@ -504,6 +504,25 @@ Class MStore
 		return $board_type;
 	}
 
+	public function get_board_meta($w_data,$column="*",$limit=1){
+		global $mb_fields,$mstore,$mdb,$mb_admin_tables;
+		$fields				= $mb_fields["meta"];
+		$o_data				= array($fields["fn_pid"]=>"DESC");
+		$select_query		= mbw_get_add_query(array("column"=>$column,"join"=>"none","table"=>$mb_admin_tables["meta"]),$w_data,$o_data)." limit ".$limit;
+		$result				= $mdb->get_results($select_query, ARRAY_A);
+		if($limit==1){
+			if(!empty($result[0])) return $result[0];
+			else return array();
+		}else{
+			return $result;
+		}
+	}
+
+	public function set_board_meta($command, $s_data,$w_data){
+		global $mb_fields,$mstore,$mdb,$mb_admin_tables;
+		$mdb->db_query($command,$mb_admin_tables["meta"], $s_data, $w_data);
+	}
+
 	public function set_db_options($key="",$category=""){		
 		global $mb_admin_tables,$mb_fields;
 		global $mb_vars,$mstore,$mdb;
@@ -651,30 +670,40 @@ Class MStore
 		}
 	}
 
-	public function set_board_files($pid=0,$table_name=""){
+	public function set_board_files($pid=0,$table_name="",$is_download="1"){
 		global $mb_admin_tables;
 		global $mb_fields,$mb_board_table_name;
 		if(!empty($pid) && !isset($this->board_files)) {			
 			if(empty($table_name))		$table_name		= $mb_board_table_name;
 
-			$this->board_files		= $this->db->get_results($this->db->prepare("select * from ".$mb_admin_tables["files"]." where `".$mb_fields["files"]["fn_table_name"]."`=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_is_download"]."='1' order by ".$mb_fields["files"]["fn_file_sequence"]." asc", $table_name,$pid),ARRAY_A);
+			$this->board_files		= $this->db->get_results($this->db->prepare("select * from ".$mb_admin_tables["files"]." where `".$mb_fields["files"]["fn_table_name"]."`=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_is_download"]."='".$is_download."' order by ".$mb_fields["files"]["fn_file_sequence"]." asc", $table_name,$pid),ARRAY_A);
 		}
 	}
-	public function get_board_files($pid=0,$table_name=""){
-		if(!empty($pid) && !isset($this->board_files)) $this->set_board_files($pid);
+	public function get_board_files($pid=0,$table_name="",$is_download="1"){
+		if(!empty($pid) && !isset($this->board_files)) $this->set_board_files($pid,$table_name,$is_download);
 		
 		if(!empty($this->board_files))
 			return $this->board_files;
-		else return "";
+		else return array();
 	}
-	public function get_board_file($pid=0,$table_name=""){
-		if(!empty($pid) && !isset($this->board_files)) $this->set_board_files($pid);
+	public function get_board_file($pid=0,$table_name="",$is_download="1"){
+		if(!empty($pid) && !isset($this->board_files)) $this->set_board_files($pid,$table_name,$is_download);
 		
 		if(!empty($this->board_files[$this->file_index])) {
 			$data		= $this->board_files[$this->file_index];
 			$this->file_index		= $this->file_index+1;
 			return $data;
-		}else return "";
+		}else return array();
+	}
+
+	public function get_editor_files($pid=0,$table_name="",$is_download="0"){
+		global $mb_admin_tables;
+		global $mb_fields,$mb_board_table_name;
+		if(!empty($pid)) {			
+			if(empty($table_name))		$table_name		= $mb_board_table_name;
+
+			return $this->db->get_results($this->db->prepare("select * from ".$mb_admin_tables["files"]." where `".$mb_fields["files"]["fn_table_name"]."`=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_is_download"]."='".$is_download."' order by ".$mb_fields["files"]["fn_file_sequence"]." asc", $table_name,$pid),ARRAY_A);
+		}else return array();
 	}
 	public function add_board_file($file){
 		if(!empty($file)){

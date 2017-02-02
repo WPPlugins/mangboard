@@ -11,8 +11,8 @@
 $mb_schema					= array();
 //회원 스키마 설정
 $mb_schema["users"]		= "(
-  `pid` int(20) unsigned NOT NULL AUTO_INCREMENT,
-  `wp_user_pid` int(20) unsigned NOT NULL DEFAULT '0',
+  `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `wp_user_pid` int(10) unsigned NOT NULL DEFAULT '0',
   `user_id` varchar(100) NOT NULL DEFAULT '',
   `passwd` varchar(100) NOT NULL DEFAULT '',
   `user_name` varchar(50) NOT NULL DEFAULT '',
@@ -50,6 +50,8 @@ $mb_schema["users"]		= "(
   `reply_count` int(10) unsigned NOT NULL DEFAULT '0',
   `comment_count` int(10) unsigned NOT NULL DEFAULT '0',
   `reg_mail` TINYINT(3) NOT NULL DEFAULT '0',  
+  `reg_phone` TINYINT(3) NOT NULL DEFAULT '0',  
+  `push_pid` int(10) unsigned NOT NULL DEFAULT '0',
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `last_login` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `user_memo` varchar(255) NOT NULL DEFAULT '',
@@ -143,7 +145,6 @@ $mb_schema["meta"]		= "(
 
 //게시판 관리 옵션 스키마
 $mb_schema["board_options"]	= "(
-
   `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `board_name` varchar(50) NOT NULL DEFAULT '',
   `description` VARCHAR(255) NOT NULL DEFAULT '',
@@ -180,10 +181,10 @@ $mb_schema["board_options"]	= "(
   `secret_level` tinyint(3) unsigned NOT NULL DEFAULT '8',
   `manage_level` tinyint(3) unsigned NOT NULL DEFAULT '8',
   `comment_level` tinyint(3) unsigned NOT NULL DEFAULT '0',
-  `point_board_read` int(10) unsigned NOT NULL DEFAULT '0',
-  `point_board_write` int(10) unsigned NOT NULL DEFAULT '0',
-  `point_board_reply` int(10) unsigned NOT NULL DEFAULT '0',
-  `point_comment_write` int(10) unsigned NOT NULL DEFAULT '0',
+  `point_board_read` int(10) NOT NULL DEFAULT '0',
+  `point_board_write` int(10) NOT NULL DEFAULT '0',
+  `point_board_reply` int(10) NOT NULL DEFAULT '0',
+  `point_comment_write` int(10) NOT NULL DEFAULT '0',
   `board_type` varchar(20) NOT NULL DEFAULT 'board',
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `is_show` tinyint(3) unsigned NOT NULL DEFAULT '1',
@@ -363,7 +364,7 @@ $mb_schema["logs"]		= "(
 
 //analytics 스키마 설정
 $mb_schema["analytics"]		= "(
-  `pid` int(20) unsigned NOT NULL AUTO_INCREMENT,
+  `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date` char(10) NOT NULL DEFAULT '',
   `today_visit` int(10) unsigned NOT NULL DEFAULT '0',
   `today_join` int(10) unsigned NOT NULL DEFAULT '0',
@@ -385,7 +386,7 @@ $mb_schema["analytics"]		= "(
 									
 //referer 스키마 설정
 $mb_schema["referers"]		= "(
-  `pid` int(20) unsigned NOT NULL AUTO_INCREMENT,
+  `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `date` char(10) NOT NULL DEFAULT '',
   `referer_host` varchar(255) NOT NULL DEFAULT '',
   `referer_url` varchar(255) NOT NULL DEFAULT '',
@@ -400,7 +401,7 @@ $mb_schema["referers"]		= "(
 ) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
 
 $mb_schema["access_ip"]		= "(
-  `pid` int(20) unsigned NOT NULL AUTO_INCREMENT,
+  `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `type` tinyint(3) NOT NULL DEFAULT '0',
   `ip` varchar(40) NOT NULL DEFAULT '',
   `description` varchar(255) NOT NULL DEFAULT '',

@@ -56,6 +56,10 @@ if(!function_exists('mbw_get_htmlpurify')){
 		$config->set('HTML.FlashAllowFullScreen', true);
 		$config->set('Output.FlashCompat', true);
 		$config->set('HTML.SafeIframe', true);
+		//$config->set('HTML.Allowed', 'p[style],p,br,hr,h1,h2,h3,h4,h5,h6,center,em,u,ul,li,font,ol,div[class|style],span[style],table,thead,tbody,tfoot,tr,td,th,blockquote,strike,b,strong,img[src|alt|style|class|title|height|width],a[href|rel|target],iframe[src|width|height|frameborder]');
+		//$config->set('HTML.AllowedAttributes','style,id,class,dir,title,lang,colspan,rowspan,a.href,a.target,img.src,img.style,img.width,img.height,img.alt,xml:lang');
+		$config->set('Core.RemoveInvalidImg', true);
+		//$config->set('Cache.DefinitionImpl', null);		//캐시 사용안함
 		$config->set('URI.SafeIframeRegexp', '#^(?:https?:)?//(?:'.implode('|', array(
 			'www\\.youtube(?:-nocookie)?\\.com/',
 			'maps\\.google\\.com/',

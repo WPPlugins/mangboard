@@ -2,9 +2,9 @@
 Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
-Requires at least: 3.8.0
-Tested up to: 4.7.0
-Stable tag: 1.4.1
+Requires at least: 4.0.0
+Tested up to: 4.7.2
+Stable tag: 1.4.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.2 =
+* 스마트 에디터 2.8.2 => 2.9.0 업그레이드
+* 모델링 - 2개 템플릿을 연결하는 join 속성 추가
+* 플러그인 확장 기능 수정
 
 = 1.4.1 =
 * IE11 다운로드시 한글파일 이름 깨지는 버그 수정

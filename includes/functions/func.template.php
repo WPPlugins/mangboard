@@ -23,7 +23,8 @@ if(!function_exists('mbw_init_item_data')){
 				$data[$key."class"]	= $data[$key."class"].$data["responsive"];
 			}
 			if(!empty($data[$key."class"])){
-				$data[$key."class"]		= ' class="'.trim($data[$key."class"]).'"';
+				$data[$key."o_class"]	= trim($data[$key."class"]);
+				$data[$key."class"]		= ' class="'.trim($data[$key."class"]).'"';				
 			}
 		}		
 		
@@ -177,43 +178,183 @@ if(!function_exists('mbw_get_item_template')){
 
 		if(!empty($data["type"])){
 			if(!empty($data["combo"])){
+				if(isset($data["combo"][0])){
+					$event_type		= "onclick";
+					$item_name		= $data["item_name"];
+					if($data["type"]=="select") $event_type		= "onchange";
+					$data["ext"]		= $data["ext"]." ".$event_type."=\"template_combo_handler('".$data["type"]."',this,'".$item_name."')\"";
+					$value			= "";
+					if(isset($data["value"])) $value		= $data["value"];
+					
+					$template_start			.= '<div class="mb-combo-wrapper">';
+					$template_start			.= mbw_create_template($mode, $data);
+					$template_combo		= '';
 
-				if(!empty($data["combo"]["class"])) $data["combo"]["class"]		= ' class="'.$data["combo"]["class"].'"';
-				else $data["combo"]["class"]		= '';
-				$combo_data				= mbw_init_item_property($mode,$data["combo"]);
-				unset($data["combo"]);				
-				
-				if(empty($combo_data["match_type"])) $combo_data["match_type"]		= "show";
-				if(!isset($combo_data["match_value"])) $combo_data["match_value"]		= "";					
-				$event_type		= "onchange";
-				if($data["type"]=="checkbox" || $data["type"]=="radio") $event_type		= "onclick";
+					foreach($data["combo"] as $item){					
+						if(!empty($item["class"])){
+							$item["o_class"]	= trim($item["class"]);
+							$item["class"]		= ' class="'.$item["o_class"].'"';							
+						}else{
+							$item["o_class"]	= '';
+							$item["class"]		= '';							
+						}
+						$combo_data				= mbw_init_item_property($mode,$item);						
+						if(!isset($combo_data["match_value"])) $combo_data["match_value"]		= "";						
+						
+						$t_data							= array_merge($data,$combo_data);
+						if($mode=="comment"){
+							$t_data["value"]			= mbw_get_comment_item($t_data["field"],false);				
+						}else{
+							$t_data["value"]			= mbw_get_board_item($t_data["field"],false);
+						}
+						if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && $t_data["value"]=="" && isset($combo_data["default"])) $t_data["value"]		=  $combo_data["default"];
 
-				$data["ext"]		= $data["ext"]." ".$event_type."=\"template_match_handler('".$data["type"]."',this,'".$combo_data["item_name"]."','".$combo_data["match_type"]."','".$combo_data["match_value"]."')\"";
-
-				$value			= "";
-				if(isset($data["value"])) $value		= $data["value"];
-				$template_start			.= mbw_create_template($mode, $data);
-				$data							= array_merge($data,$combo_data);
-				if($mode=="comment"){
-					$data["value"]			= mbw_get_comment_item($data["field"],false);				
-				}else{
-					$data["value"]			= mbw_get_board_item($data["field"],false);
-				}
-				$style					= "";
-				$parent_tag			= "div";
-				if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"].";";
-				if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
-
-				if(isset($value)){					
-					if(($combo_data["match_type"]=="show" && $combo_data["match_value"]!=$value) || ($combo_data["match_type"]=="hide" && $combo_data["match_value"]==$value)){
-						$style		.= "display:none;";
+						if($combo_data["match_value"]!=$value){					
+							$style		= "display:none;";
+						}else{
+							$style		= "";
+						}
+						$template_combo	.= '<div class="mb-combo-'.$item_name.'-'.$combo_data["match_value"].'" style="'.$style.'">';
+						$template_combo	.= mbw_create_template($mode, $t_data);
+						if(!empty($combo_data["description"])) $template_combo	.= '<span class="description">'.$combo_data["description"].'</span>';						
+						$template_combo	.= '</div>';
 					}
+					$style					= "";
+					$parent_tag			= "div";
+					$parent_class		= "mb-combo-items";
+					if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"];
+					if(!empty($data["parent_class"])) $parent_class	.= ' '.$data["parent_class"];
+					if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
+
+					$template_start	.= '<'.$parent_tag.' class="'.$parent_class.'" style="'.$style.'">';
+						$template_start	.= $template_combo;					
+					$template_start	.= '</'.$parent_tag.'>';
+					$template_start	.= '</div>';
+
+					unset($data["combo"]);
 				}else{
-					if($combo_data["match_type"]=="show") $style		.= "display:none;";
-				}				
-				$template_start	.= '<'.$parent_tag.' id="combo_'.$combo_data["item_name"].'" style="'.$style.'">'.mbw_create_template($mode, $data);
-				if(!empty($combo_data["description"])) $template_start	.= '<span class="description">'.$combo_data["description"].'</span>';
-				$template_start	.= '</'.$parent_tag.'>';
+
+					if(!empty($data["combo"]["class"])){
+						$data["combo"]["o_class"]		= trim($data["combo"]["class"]);
+						$data["combo"]["class"]		= ' class="'.$data["combo"]["o_class"].'"';						
+					}else{
+						$data["combo"]["o_class"]		= '';
+						$data["combo"]["class"]		= '';						
+					}
+					$combo_data				= mbw_init_item_property($mode,$data["combo"]);					
+					
+					if(empty($combo_data["match_type"])) $combo_data["match_type"]		= "show";
+					if(!isset($combo_data["match_value"])) $combo_data["match_value"]		= "";					
+					$event_type		= "onclick";
+					if($data["type"]=="select") $event_type		= "onchange";
+
+					$data["ext"]		= $data["ext"]." ".$event_type."=\"template_match_handler('".$data["type"]."',this,'".$combo_data["item_name"]."','".$combo_data["match_type"]."','".$combo_data["match_value"]."')\"";
+					$value			= "";
+					if(isset($data["value"])) $value		= $data["value"];
+					
+					$template_start			.= mbw_create_template($mode, $data);
+					$data							= array_merge($data,$combo_data);
+					if($mode=="comment"){
+						$data["value"]			= mbw_get_comment_item($data["field"],false);				
+					}else{
+						$data["value"]			= mbw_get_board_item($data["field"],false);
+					}
+	
+					if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && $data["value"]=="" && isset($combo_datadata["default"])) $data["value"]		=  $combo_data["default"];
+					unset($data["combo"]);
+
+					$style					= "";
+					$parent_tag			= "div";
+					$parent_class		= "";
+					if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"];
+					if(!empty($data["parent_class"])) $parent_class	= $data["parent_class"];
+					if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
+	
+					if(isset($value)){					
+						if(($combo_data["match_type"]=="show" && $combo_data["match_value"]!=$value) || ($combo_data["match_type"]=="hide" && $combo_data["match_value"]==$value)){
+							$style		.= "display:none;";
+						}
+					}else{
+						if($combo_data["match_type"]=="show") $style		.= "display:none;";
+					}				
+					$template_start	.= '<'.$parent_tag.' id="combo_'.$combo_data["item_name"].'" class="'.$parent_class.'" style="'.$style.'">'.mbw_create_template($mode, $data);
+					if(!empty($combo_data["description"])) $template_start	.= '<span class="description">'.$combo_data["description"].'</span>';
+					$template_start	.= '</'.$parent_tag.'>';
+				}
+				return $template_start;
+			}else if(!empty($data["join"])){
+				if(isset($data["join"][0])){
+					$item_name				= $data["item_name"];
+					$template_start			.= '<span class="mb-join-wrapper">';
+					$template_start			.= mbw_create_template($mode, $data);
+					$template_join				= '';
+
+					foreach($data["join"] as $item){					
+						if(!empty($item["class"])){
+							$item["o_class"]	= trim($item["class"]);
+							$item["class"]		= ' class="'.$item["o_class"].'"';							
+						}else {
+							$item["o_class"]	= '';
+							$item["class"]		= '';							
+						}
+						$join_data						= mbw_init_item_property($mode,$item);					
+						$t_data							=  $join_data;
+						if($mode=="comment"){
+							$t_data["value"]			= mbw_get_comment_item($t_data["field"],false);				
+						}else{
+							$t_data["value"]			= mbw_get_board_item($t_data["field"],false);
+						}
+						if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && $t_data["value"]=="" && isset($join_data["default"])){
+							$t_data["value"]		=  $join_data["default"];
+						}
+
+						$template_join	.= '<span class="mb-join-'.$item_name.'">';
+						$template_join	.= mbw_create_template($mode, $t_data);
+						$template_join	.= '</span>';
+					}
+					$style					= "";
+					$parent_tag			= "span";
+					$parent_class		= "mb-join-items";
+					if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"];
+					if(!empty($data["parent_class"])) $parent_class	.= ' '.$data["parent_class"];
+					if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
+
+					$template_start	.= '<'.$parent_tag.' class="'.$parent_class.'" style="'.$style.'">';
+						$template_start	.= $template_join;					
+					$template_start	.= '</'.$parent_tag.'>';
+					$template_start	.= '</span>';
+
+					unset($data["join"]);
+				}else{
+
+					if(!empty($data["join"]["class"])){
+						$data["join"]["o_class"]	= trim($data["join"]["class"]);
+						$data["join"]["class"]		= ' class="'.$data["join"]["o_class"].'"';						
+					}else{
+						$data["join"]["o_class"]	= '';
+						$data["join"]["class"]		= '';						
+					}
+					$join_data					= mbw_init_item_property($mode,$data["join"]);
+					$template_start			.= mbw_create_template($mode, $data);
+					$data							=  $join_data;
+					if($mode=="comment"){
+						$data["value"]			= mbw_get_comment_item($data["field"],false);				
+					}else{
+						$data["value"]			= mbw_get_board_item($data["field"],false);
+					}
+					if(!isset($join_data["value"])) $join_data["value"]			= "";
+					if((mbw_get_param("board_action")!="modify" || mbw_get_param("mode")!="write") && $join_data["value"]=="" && isset($join_data["default"])) $data["value"]		=  $join_data["default"];
+					unset($data["join"]);				
+
+					$style					= "";
+					$parent_tag			= "span";
+					if(!empty($data["parent_tag"])) $parent_tag		= $data["parent_tag"];
+					if(!empty($data["parent_class"])) $parent_class	= $data["parent_class"];
+					if(!empty($data["parent_style"])) $style				.= $data["parent_style"].";";
+
+					$template_start	.= '<'.$parent_tag.' id="join_'.$join_data["item_name"].'" class="'.$parent_class.'" style="'.$style.'">'.mbw_create_template($mode, $data);
+					$template_start	.= '</'.$parent_tag.'>';
+				}
 
 				return $template_start;
 			}else{
@@ -225,7 +366,7 @@ if(!function_exists('mbw_get_item_template')){
 
 if(!function_exists('mbw_create_template')){
 	function mbw_create_template($mode, $data){
-		global $mdb,$mstore,$mb_languages;
+		global $mdb,$mstore,$mb_languages;		
 				
 		if(empty($data["label"]) && isset($data["data"])) $data["label"]	= $data["data"];
 		if(empty($data["data"]) && isset($data["label"])) $data["data"]	= $data["label"];
@@ -241,7 +382,7 @@ if(!function_exists('mbw_create_template')){
 
 		if(!empty($data["type"])){
 			$item_type		= $data["type"];
-			$templates		= $mstore->get_templates();			
+			$templates		= $mstore->get_templates();
 			foreach($templates as $key=>$value){
 				if(strpos($item_type,$key."_")===0){
 					if(function_exists($templates[$key]))

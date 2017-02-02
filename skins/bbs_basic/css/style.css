@@ -33,7 +33,7 @@
 .mb-style1 .sub-text11{font-size:11px;color:#AAA;line-height:15px;}
 .mb-style1 .sub-text12{font-size:12px;color:#999;line-height:16px;}
 .mb-style1 .description,
-.mb-style1 .mb-description{display: inline !important;font-size:11px;padding:0 5px !important;color:#AAA;}
+.mb-style1 .mb-description{display: inline !important;font-size:11px;padding:0px;color:#AAA;}
 .mb-style1 .mb-tooltip{font-weight:bold !important;cursor:pointer !important;}
 
 /* list style start */

@@ -93,6 +93,11 @@ if(mbw_get_param("mode")=="comment"){
 	}
 }
 
+if($mstore->get_result_data("state")=="error"){
+	echo mbw_data_encode($mstore->result_data);	
+	exit;
+}
+
 //포인트 설정
 mbw_set_user_point("comment",mbw_get_param("board_action"));
 
@@ -161,10 +166,10 @@ mbw_set_comment_items_query($select_query.$where_query." order by ".$api_fields[
 $comment_data						= array();
 $comment_item						= array();
 $comment_count						= 0;
-$conntnet_items						= mbw_get_comment_items();
+$comment_items						= mbw_get_comment_items();
 $comment_model					= mbw_json_decode(mbw_get_model("comment_list"));
-if(!empty($conntnet_items)){
-	foreach($conntnet_items as $item){
+if(!empty($comment_items)){
+	foreach($comment_items as $item){
 		mbw_set_comment_item($item);				
 		
 		foreach($api_fields as $key=>$value){

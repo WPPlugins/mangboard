@@ -8,10 +8,15 @@
 .mb-board .pull-left {float:left;overflow:hidden;}
 .mb-board .pull-right {float:right;overflow:hidden;}
 .mb-board .clear {clear:both  !important;}
- 
+
+
 .mb-board .mb-hide {display:none !important;}
+.mb-board .mb-display-none {display:none;}
+.mb-board .mb-display-inline-block {display:inline-block;}
+.mb-board .mb-display-inline {display:inline;}
 .mb-board .border-none {border:none !important;}
 .mb-board .bg-none {background:none !important;}
+
 .mb-board .margin-0 {margin:0px !important;}
 .mb-board .margin-5 {margin:5px !important;}
 .mb-board .margin-left-5 {margin-left:5px !important;}
@@ -27,10 +32,22 @@
 .mb-board .padding-5 {padding:5px !important;}
 .mb-board .padding-left-5 {padding-left:5px !important;}
 .mb-board .padding-right-5 {padding-right:5px !important;}
+.mb-board .padding-top-5 {padding-top:5px !important;}
 .mb-board .padding-bottom-5 {padding-bottom:5px !important;}
 .mb-board .padding-left-10 {padding-left:10px !important;}
 .mb-board .padding-right-10 {padding-right:10px !important;}
+.mb-board .padding-top-10 {padding-top:10px !important;}
 .mb-board .padding-bottom-10 {padding-bottom:10px !important;}
+
+.mb-mobile .margin-mtop-5 {margin-top:5px !important;}
+.mb-mobile .margin-mbottom-5 {margin-bottom:5px !important;}
+.mb-mobile .margin-mtop-10 {margin-top:10px !important;}
+.mb-mobile .margin-mbottom-10 {margin-bottom:10px !important;}
+
+.mb-mobile .padding-mtop-5 {padding-top:5px !important;}
+.mb-mobile .padding-mbottom-5 {padding-bottom:5px !important;}
+.mb-mobile .padding-mtop-10 {padding-top:10px !important;}
+.mb-mobile .padding-mbottom-10 {padding-bottom:10px !important;}
 
 .mb-board .cursor_pointer{cursor:pointer !important;}
 .mb-board .cursor_default{cursor:default !important;}
@@ -103,8 +120,8 @@
 .mb-mobile .mb-mobile-hide,.mb-tablet .mb-tablet-hide,.mb-desktop .mb-desktop-hide,.mb-desktop-large .mb-desktop-large-hide{display:none !important;}
 
 /* gallery responsive style start */
-.col-555,.col-543,.col-532,
-.col-444,.col-442,.col-432,.col-422,.col-421,
+.col-555,.col-543,.col-542,.col-532,.col-531,
+.col-444,.col-442,.col-432,.col-431,.col-422,.col-421,
 .col-333,.col-322,.col-321,
 .col-222,.col-221{float:left;position:relative;min-height: 1px;}
 
@@ -118,10 +135,20 @@
 .mb-tablet .responsive-list .col-543, .mb-tablet .gallery-list .col-543{width: 25%;}
 .mb-mobile .responsive-list .col-543, .mb-mobile .gallery-list .col-543{width: 33.33333333%;}
 
+.mb-desktop-large .responsive-list .col-542, .mb-desktop-large .gallery-list .col-542,
+.mb-desktop .responsive-list .col-542, .mb-desktop .gallery-list .col-542{width: 20%;}
+.mb-tablet .responsive-list .col-542, .mb-tablet .gallery-list .col-542{width: 25%;}
+.mb-mobile .responsive-list .col-542, .mb-mobile .gallery-list .col-542{width: 50%;}
+
 .mb-desktop-large .responsive-list .col-532, .mb-desktop-large .gallery-list .col-532,
 .mb-desktop .responsive-list .col-532, .mb-desktop .gallery-list .col-532{width: 20%;}
 .mb-tablet .responsive-list .col-532, .mb-tablet .gallery-list .col-532{width: 33.33333333%;}
 .mb-mobile .responsive-list .col-532, .mb-mobile .gallery-list .col-532{width: 50%;}
+
+.mb-desktop-large .responsive-list .col-531, .mb-desktop-large .gallery-list .col-531,
+.mb-desktop .responsive-list .col-531, .mb-desktop .gallery-list .col-531{width: 20%;}
+.mb-tablet .responsive-list .col-531, .mb-tablet .gallery-list .col-531{width: 33.33333333%;}
+.mb-mobile .responsive-list .col-531, .mb-mobile .gallery-list .col-531{width: 100%;}
 
 .mb-desktop-large .responsive-list .col-444, .mb-desktop-large .gallery-list .col-444,
 .mb-desktop .responsive-list .col-444, .mb-desktop .gallery-list .col-444,
@@ -137,6 +164,11 @@
 .mb-desktop .responsive-list .col-432, .mb-desktop .gallery-list .col-432{width: 25%;}
 .mb-tablet .responsive-list .col-432, .mb-tablet .gallery-list .col-432{width: 33.33333333%;}
 .mb-mobile .responsive-list .col-432, .mb-mobile .gallery-list .col-432{width: 50%;}
+
+.mb-desktop-large .responsive-list .col-431, .mb-desktop-large .gallery-list .col-431,
+.mb-desktop .responsive-list .col-431, .mb-desktop .gallery-list .col-431{width: 25%;}
+.mb-tablet .responsive-list .col-431, .mb-tablet .gallery-list .col-431{width: 33.33333333%;}
+.mb-mobile .responsive-list .col-431, .mb-mobile .gallery-list .col-431{width: 100%;}
 
 .mb-desktop-large .responsive-list .col-422, .mb-desktop-large .gallery-list .col-422,
 .mb-desktop .responsive-list .col-422, .mb-desktop .gallery-list .col-422{width: 25%;}

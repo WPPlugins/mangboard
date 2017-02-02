@@ -64,7 +64,6 @@ $desktop_model['view']		= '
 
 {"tpl":"tag","tag_name":"div","text":"■ 포인트 설정","style":"margin-top:20px;font-weight:600;font-size:14px;padding:5px 2px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"포인트 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
-{"field":"fn_point_board_read","name":"읽기 포인트","width":"100px","format":"point"},
 {"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px","format":"point"},
 {"field":"fn_point_board_reply","name":"답변 포인트","width":"100px","format":"point"},
 {"field":"fn_point_comment_write","name":"댓글 포인트","width":"100px","format":"point"},
@@ -119,13 +118,11 @@ $desktop_model['write']		= '
 {"field":"fn_manage_level","name":"관리 권한","width":"100px","type":"select","data":"0,1,2,3,4,5,6,7,8,9,10","default":"8","description":"<br>(게시물 복사, 이동 등 게시판을 관리 할 수 있는 권한을 설정합니다)"},
 {"tpl":"tag","tag_name":"table","type":"end"},
 
-
 {"tpl":"tag","tag_name":"div","text":"■ 포인트 설정","style":"margin-top:20px;font-weight:600;font-size:14px;padding:5px 2px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"포인트 설정","width":"20%,*","mobile_width":"90px,*","class":"table table-view","style":""},
-{"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px","default":"0","maxlength":"5","event":"onkeydown=\"return inputOnlyNumber(event)\"","description":"<br>(글작성시 지급할 포인트를 입력합니다)"},
-{"field":"fn_point_board_reply","name":"답변 포인트","width":"100px","default":"0","maxlength":"5","event":"onkeydown=\"return inputOnlyNumber(event)\"","description":"<br>(답변 작성시 지급할 포인트를 입력합니다)"},
-{"field":"fn_point_comment_write","name":"댓글 포인트","width":"100px","default":"0","maxlength":"5","event":"onkeydown=\"return inputOnlyNumber(event)\"","description":"<br>(댓글 작성시 지급할 포인트를 입력합니다)"},
-
+{"field":"fn_point_board_write","name":"쓰기 포인트","width":"100px","default":"0","maxlength":"8","description":"<br>(글작성시 지급할 포인트를 입력합니다)"},
+{"field":"fn_point_board_reply","name":"답변 포인트","width":"100px","default":"0","maxlength":"8","description":"<br>(답변 작성시 지급할 포인트를 입력합니다)"},
+{"field":"fn_point_comment_write","name":"댓글 포인트","width":"100px","default":"0","maxlength":"8","description":"<br>(댓글 작성시 지급할 포인트를 입력합니다)"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
