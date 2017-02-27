@@ -5,7 +5,7 @@ $mb_version			= mbw_get_option("mb_version");
 
 function mbw_dashboard_plugin_update($version){
 	if(empty($version)) return false;	
-	$update_file		= download_url("https://downloads.wordpress.org/plugin/mangboard.".$version.".zip");
+	$update_file		= download_url("http://demo.mangboard.com/update/mangboard.".$version.".zip");
 
 	if(is_wp_error($update_file)){@unlink($update_file);echo '<script>alert("MangBoard '.$version.' download failed");moveURL("admin.php?page=mbw_dashboard");</script>';exit;}
 

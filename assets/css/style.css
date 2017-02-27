@@ -100,7 +100,7 @@
 
 .mb-board ul.list-unstyled{list-style:none !important;}
 .mb-board div, .mb-board span,.mb-board p,.mb-board ul,.mb-board li,.mb-board label, .mb-board legend, .mb-board caption{margin:0; padding:0;}
-.mb-board h1,.mb-board h2,.mb-board h3,.mb-board h4,.mb-board h5,.mb-board h6{margin:0 0 3px 0;}
+.mb-board h1,.mb-board h2,.mb-board h3,.mb-board h4,.mb-board h5,.mb-board h6{margin:0 0 3px 0;line-height:normal;}
 
 .mb-board fieldset,.mb-board img,.mb-board iframe,.mb-board form{border:none !important;margin: 0;margin-bottom:0 !important;padding:0;}
 

@@ -459,6 +459,54 @@ if(!function_exists('mbw_set_format')){
 }
 
 
+if(!function_exists('mbw_convert_to_bytes')){
+	function mbw_convert_to_bytes($value,$output='b'){
+		$unit			= preg_replace('/[^a-zA-Z]/', '', $value);
+		$unit			= strtolower($unit);		
+		$number	= floatval(preg_replace('/\D\.\D/', '', $value));
+
+		switch ($unit) {
+			case 'p':	//peta
+			case 'pb':
+				$number *= 1024*1024*1024*1024*1024;break;
+			case 't':	//tera
+			case 'tb':
+				$number *= 1024*1024*1024*1024;break;
+			case 'g':	//giga
+			case 'gb':
+				$number *= 1024*1024*1024;break;
+			case 'm':	//mega
+			case 'mb':
+				$number *= 1024*1024;break;
+			case 'k':	//kilo
+			case 'kb':
+				$number *= 1024;break;
+		}
+
+		$output			= strtolower($output);
+		switch ($output) {
+			case 'b':
+				break;
+			case 'p':	//peta
+			case 'pb':
+				$number /= (1024*1024*1024*1024*1024);break;
+			case 't':	//tera
+			case 'tb':
+				$number /= (1024*1024*1024*1024);break;
+			case 'g':	//giga
+			case 'gb':
+				$number /= (1024*1024*1024);break;
+			case 'm':	//mega
+			case 'mb':
+				$number /= (1024*1024);break;
+			case 'k':	//kilo
+			case 'kb':
+				$number /= (1024);break;
+		}
+		return $number;
+	}
+}
+
 if(!function_exists('mbw_iconv')){
 	function mbw_iconv($charset,$str){
 		$value	= $str;

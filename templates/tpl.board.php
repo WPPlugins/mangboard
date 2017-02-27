@@ -33,9 +33,9 @@ if(!function_exists('mbw_get_list_template')){
 				$link_url		= $data["link"];
 			}
 			if(!empty($data["link_target"])){
-				$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
+				$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.esc_attr(strip_tags(mbw_get_board_item('fn_title',false))).'">';
 			}else{
-				$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
+				$template_start	.= '<a href="'.$link_url.'" title="'.esc_attr(strip_tags(mbw_get_board_item('fn_title',false))).'">';
 			}
 			
 			$template_end	= '</a>'.$template_end;
@@ -277,9 +277,9 @@ if(!function_exists('mbw_get_list_template')){
 							$reg_date	= substr($reg_date,11,5);
 						}else{
 							$reg_date	= substr($reg_date,0,10);
-						}
+						}						
 			
-						$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span><br>';
+						$template_start	.= '<a'.$title_url.' title="'.esc_attr(strip_tags($data["value"])).'"><div><span>'.$reply_space.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span><br>';
 						$template_start	.= '<span class="info-group"><span class="info-name">'.mbw_get_board_item("fn_user_name",false).'</span><span class="info-name">'.$reg_date.'</span><span class="info_hit">'.mbw_get_board_item("fn_hit").'</span></span>';
 						$template_start	.= '</div></a>';
 
@@ -358,7 +358,7 @@ if(!function_exists('mbw_get_view_template')){
 					$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
 				}else{
 					$template_start	.= '<a href="'.$link_url.'" title="'.$data["name"].'">';
-				}				
+				}
 				$template_end	= '</a>'.$template_end;
 			}
 
@@ -504,11 +504,9 @@ if(!function_exists('mbw_get_write_template')){
 					}
 				}else if($data["type"]=='category1'){
 					$category_data		= mbw_get_board_option("fn_category_data");
-					if(empty($category_data)) return;
-
-					if(mbw_get_board_option("fn_category_data")!=""){
-						$template_start	.= mbw_get_category_template("SELECT",mbw_get_board_option("fn_category_data"));
-					}
+					if(!empty($category_data)){
+						$template_start	.= mbw_get_category_template("SELECT",$category_data);
+					}else return;
 				}else{
 					$item_template	= mbw_get_item_template("write",$data);
 					if($item_template=="") return;

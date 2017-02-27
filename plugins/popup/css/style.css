@@ -8,12 +8,12 @@
 .pop .pop-title-message{font-size:13px;padding:25px 10px 2px !important;line-height:22px !important;}
 .pop-confirm,.pop-alert{border:1px solid #888;-webkit-box-shadow: 1px 1px 12px #939393;box-shadow: 1px 1px 12px #939393;}
 
-.pop-info{z-index:9991;}
-.pop-html{z-index:9992;display:none; position:absolute;left:0;top:0;text-align:center !important;}
-.pop-confirm{z-index:9993;}
-.pop-alert{z-index:9994;}
+.pop-info{z-index:999991;}
+.pop-html{z-index:999992;display:none; position:absolute;left:0;top:0;text-align:center !important;}
+.pop-confirm{z-index:999993;}
+.pop-alert{z-index:999994;}
 
-.pop-bg{display:none;background-image: url(../images/bg_popup_black.png); position: absolute; width:100%; left:0; top:0;z-index: 9990;}
+.pop-bg{display:none;background-image: url(../images/bg_popup_black.png); position: absolute; width:100%; left:0; top:0;z-index: 999990;}
 .pop .pop-title{padding:0px 0px 3px !important;font-weight:bold;line-height:20px !important;}
 .pop .pop-title-confirm{padding:18px 0px 4px !important;line-height:20px !important;}
 

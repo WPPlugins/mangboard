@@ -103,14 +103,27 @@ function mb_appendHtml(name,message){
 	jQuery(name).append(message);	
 }
 
-var checkState	= false;
-function checkCSSDisplayID(id){
-	if(jQuery("#"+id).css("display")=="none"){		
-		checkState		= true;
-		jQuery("#"+id).show();
-	}else if(checkState) {		
-		checkState		= false;
-		jQuery("#"+id).hide();
+function checkCSSDisplay(name,time){
+	if(typeof(time)==='undefined') time = 0;
+	var objTarget		= jQuery(name);
+	if(objTarget.css("display")=="none"){
+		if(time==0) objTarget.show();
+		else objTarget.slideDown( time );
+	}else{		
+		if(time==0) objTarget.hide();
+		else objTarget.slideUp( time );
+	}
+}
+
+function checkCSSDisplayID(id,time){
+	if(typeof(time)==='undefined') time = 0;
+	var objTarget		= jQuery("#"+id);
+	if(objTarget.css("display")=="none"){
+		if(time==0) objTarget.show();
+		else objTarget.slideDown( time );
+	}else{		
+		if(time==0) objTarget.hide();
+		else objTarget.slideUp( time );
 	}
 }
 
@@ -373,7 +386,7 @@ function template_match_handler(type,obj,name,match_type,match_value){
 	}
 	match_value	= ","+match_value+",";
 	value				= ","+value+",";
-	var target		= jQuery("#combo_"+name);
+	var target		= jQuery(".combo-"+name);
 	if(match_type=="show"){
 		if(match_value.indexOf(value)!=-1) target.show();
 		else{

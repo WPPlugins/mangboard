@@ -67,6 +67,29 @@ if(!function_exists('mbw_get_hash_key')){
 	}
 }
 
+if(!function_exists('mbw_check_request_size')){
+	function mbw_check_request_size(){
+		if(!empty($_SERVER['CONTENT_LENGTH'])){
+			global $mstore;
+			$content_length		= $_SERVER['CONTENT_LENGTH'];
+			$upload_max			= mbw_convert_to_bytes(ini_get("upload_max_filesize"));
+			$post_max				= mbw_convert_to_bytes(ini_get("post_max_size"));
+			if($post_max<$upload_max) $upload_max		= $post_max;
+
+			if($upload_max<$content_length){			
+				mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_convert_to_bytes($upload_max,'mb'),"1503");
+
+				if(mbw_get_param('mode')=='basic' && mbw_get_param('action')=='mb_uploader'){
+					echo $mstore->get_result_data("message");
+				}else{
+					echo mbw_data_encode($mstore->result_data);	
+				}	
+				exit;			
+			}			
+		}
+	}
+}
+
 if(!function_exists('mbw_verify_nonce')){
 	function mbw_verify_nonce(){
 		global $mstore;		

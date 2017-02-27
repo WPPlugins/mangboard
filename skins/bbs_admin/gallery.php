@@ -1,6 +1,6 @@
 <?php
 	//반응형 클래스
-	$responsive_class		= "col-543";		//col-432, col-555, col-444, col-333
+	$responsive_class		= "col-421";		//col-432, col-555, col-444, col-333
 	//갤러리 모델 설정
 	$gallery_model		= mbw_get_model("list_gallery");
 	if(empty($gallery_model)) $gallery_model		= '{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img","search":"false"},{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},{"field":"fn_content","name":"내용","type":"search"},{"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},{"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}';
@@ -171,9 +171,9 @@ function sendBoardListDataHandler(response, state)
 	<?php
 	if(mbw_get_option("use_list_pagination")){
 		if($list_data["total_count"] > 0){
-			echo '<div id="'.$mb_board_name.'_pagination_box" class="pagination_box">'.mbw_get_pagination_template(array("total_count"=>$list_data["total_count"])).'</div>';
+			echo '<div id="'.$mb_board_name.'_pagination_box" class="pagination-box">'.mbw_get_pagination_template(array("total_count"=>$list_data["total_count"])).'</div>';
 			//AJAX 방식으로 URL 이동없이 페이지 전환하려면 아래 코드 사용
-			//echo '<div id="'.$mb_board_name.'_pagination_box" class="pagination_box">'.mbw_get_pagination_template(array("total_count"=>$list_data["total_count"],"page_type"=>"ajax")).'</div>';
+			//echo '<div id="'.$mb_board_name.'_pagination_box" class="pagination-box">'.mbw_get_pagination_template(array("total_count"=>$list_data["total_count"],"page_type"=>"ajax")).'</div>';
 		}
 	}
 	?>

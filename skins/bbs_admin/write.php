@@ -1,6 +1,9 @@
 <?php
 
-	$write_model				= mbw_json_decode(mbw_get_model("write"));
+	$board_action				= mbw_get_param("board_action");
+	if(mbw_get_model("write_".$board_action)!="") $model_name				= "write_".$board_action;
+	else $model_name				= "write";
+	$write_model				= mbw_json_decode(mbw_get_model($model_name));
 
 	if(mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply" || mbw_get_param("board_action")=="copy"){
 		$column		= "*";
@@ -26,7 +29,11 @@
 		//비밀글인지 확인(비밀글의 답변글은 비밀글 작성자가 비밀번호 없이 볼 수 있도록 설정)
 		if(intval(mbw_get_board_item("fn_is_secret"))==1 && mbw_is_secret(array(mbw_get_board_item("fn_user_pid"),mbw_get_board_item("fn_parent_user_pid")),mbw_get_board_item("fn_passwd"))){
 			require_once(MBW_SKIN_PATH."secret.php");return;
-		}
+		//회원이 작성한 게시물을 본인이 아닌 다른 사람이 수정모드로 접근할 경우 차단
+		}else if(($board_action=="modify" || $board_action=="copy") && intval(mbw_get_board_item("fn_user_pid"))!=0){
+			if(!mbw_is_user_pid() && intval(mbw_get_board_option("fn_modify_level")) > $mb_user_level) return;
+		}else if($board_action=="reply" &&  intval(mbw_get_board_option("fn_reply_level")) > $mb_user_level) return;
+
 	}else{
 		mbw_set_param("board_action","write");
 	}

@@ -113,6 +113,7 @@ function mbw_board_send_mail_api_footer(){
 				$from		= "";
 				if(mbw_get_param("board_action")=="write"){		
 					$from			= mbw_get_param("email");			//작성자 이메일
+					if(empty($from)) $from	= get_option("admin_email");				//워드프레스 관리자 이메일
 				}else if(mbw_get_param("board_action")=="reply"){
 					$from			= mbw_get_param("email");			//답변자 이메일
 					if(empty($from)){

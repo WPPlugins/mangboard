@@ -263,10 +263,10 @@ if(!function_exists('mbw_check_api_required')){
 		mbw_add_trace("mbw_check_api_required");
 		global $mstore,$mdb;		
 		$api_fields				= $fields;		
-		if(mbw_get_model(mbw_get_param("mode"))!=""){
-			$model_name				= mbw_get_param("mode");			
-		}else{
+		if(mbw_get_model(mbw_get_param("mode")."_".mbw_get_param("board_action"))!=""){
 			$model_name				= mbw_get_param("mode")."_".mbw_get_param("board_action");			
+		}else{
+			$model_name				= mbw_get_param("mode");
 		}
 
 		$model							= mbw_get_model($model_name);

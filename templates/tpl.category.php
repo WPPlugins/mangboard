@@ -32,10 +32,17 @@ if(!function_exists('mbw_get_category_template')){
 				$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category2").'" value="' . mbw_get_param("category2") . '" />';
 				$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category3").'" value="' . mbw_get_param("category3") . '" />';
 			}else{
+				$category1				= mbw_get_param("category1");
+				if(mbw_get_board_item("fn_category1")!="") $category1				= mbw_get_board_item("fn_category1");
+				$category2				= mbw_get_param("category2");
+				if(mbw_get_board_item("fn_category2")!="") $category2				= mbw_get_board_item("fn_category2");
 				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category1","item_id"=>$board_name."_category1","event"=>"onchange='category_select(1);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));
 				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category2","item_id"=>$board_name."_category2","event"=>"onchange='category_select(2);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));
 				$template_category	.= mbw_get_item_template("search",array("field"=>"fn_category3","item_id"=>$board_name."_category3","event"=>"onchange='category_select(3);".$add_event."'","type"=>"select","data"=>"","value"=>"","style"=>"display:none;"));	
-				$add_script		= '<script type="text/javascript">jQuery( document ).ready(function() {category_select(0);}); </script>';
+				$add_script		= '<script type="text/javascript">jQuery( document ).ready(function() {';
+				if(!empty($category1)) $add_script		.= 'mb_categorys["value1"]	= "'.$category1.'";';
+				if(!empty($category2)) $add_script		.= 'mb_categorys["value2"]	= "'.$category2.'";';
+				$add_script		.= 'category_select(0);}); </script>';
 			}
 		// 카테고리를 탭메뉴로 보여주기
 		}else if(strpos($type, "TAB")===0 && $data!=""){

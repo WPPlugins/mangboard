@@ -201,8 +201,14 @@ if(!function_exists('mbw_get_admin_template')){
 				$template_start	.= $data["value"];
 			}
 
-		}else if($item_type=='admin_file_name_size'){
-			$template_start	.= '<p>'.$data["value"].'</p>';
+		}else if($item_type=='admin_file_name_size'){			
+			if(mbw_is_image_file($data["value"])){
+				$file_url			= mbw_get_image_url("path",mbw_get_board_item("fn_file_path"));
+			}else{
+				$file_url			= mbw_get_image_url("path",base64_encode(mbw_get_board_item("fn_file_path")));
+				$file_url			.= "&type=download&name=".$data["value"];
+			}
+			$template_start	.= '<p><a href="'.($file_url).'" target="_blank">'.$data["value"].'</a></p>';
 			$file_size			= mbw_set_format(mbw_get_board_item("fn_file_size"),"file_size");
 			if(!empty($file_size)) $template_start	.= '<p style="font-size:11px;">('.$file_size.')</p>';
 		}else if($item_type=='admin_reg_date_last_login'){
