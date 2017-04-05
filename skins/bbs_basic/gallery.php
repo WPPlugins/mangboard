@@ -1,6 +1,6 @@
 <?php
 	//반응형 클래스
-	$responsive_class		= "col-421";		//col-432, col-555, col-444, col-333
+	$responsive_class		= "col-432";		//col-432, col-543, col-555, col-444, col-421, col-333
 	//갤러리 모델 설정
 	$gallery_model		= mbw_get_model("list_gallery");
 	if(empty($gallery_model)) $gallery_model		= '{"field":"fn_image_path","name":"이미지","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img","search":"false"},{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},{"field":"fn_content","name":"내용","type":"search"},{"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},{"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}';
@@ -93,7 +93,7 @@ function sendBoardListDataHandler(response, state)
 	<div class="list-head">
 
 		<?php
-		echo '<div class="category">';			
+		echo '<div class="mb-category">';			
 			echo mbw_get_category_template(mbw_get_board_option("fn_category_type"),mbw_get_board_option("fn_category_data"));
 		echo '</div>';	
 		?>

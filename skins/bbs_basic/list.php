@@ -104,7 +104,7 @@ function sendBoardListDataHandler(response, state)
 	<div class="list-head">
 	
 		<?php
-		echo '<div class="category">';			
+		echo '<div class="mb-category">';			
 			echo mbw_get_category_template(mbw_get_board_option("fn_category_type"),mbw_get_board_option("fn_category_data"));
 		echo '</div>';	
 		?>

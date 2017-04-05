@@ -5,7 +5,7 @@ function sendFormDataRequest(form, action, successCallback, errorCallback, type,
 	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
 
 	if(action.indexOf('http')==-1) {
-		action	= ajax_object.ajax_url+"?action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
+		action	= mb_ajax_object.ajax_url+"?action="+action+"&admin_page="+mb_ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
 	}
 	form.attr("action", action);
 	form.ajaxForm({
@@ -41,8 +41,8 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 	else param	= param+"&"+mb_options["nonce"];
 
 	if(action.indexOf('http')==-1){		
-		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
-		action	= ajax_object.ajax_url;
+		param	= param+"&action="+action+"&admin_page="+mb_ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
+		action	= mb_ajax_object.ajax_url;
 	}
 	showLoadingBox();
 
@@ -77,8 +77,8 @@ function sendDataRequest2(action, param, successCallback, errorCallback, type, d
 	else param	= param+"&"+mb_options["nonce"];
 
 	if(action.indexOf('http')==-1){		
-		param	= param+"&action="+action+"&admin_page="+ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
-		action	= ajax_object.ajax_url;
+		param	= param+"&action="+action+"&admin_page="+mb_ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
+		action	= mb_ajax_object.ajax_url;
 	}
 	jQuery.ajax({
 		url: action,

@@ -14,14 +14,7 @@ if(!function_exists('mbw_get_btn_template')){
 		if(!empty($args["start"])) $start_tag			= $args["start"];
 		if(!empty($args["end"])) $end_tag			= $args["end"];
 		if(!empty($data["type"])) $btn_type			= $data["type"];
-			
-		
-		if($btn_type=="a"){
-			$btn_attribute			= ' role="button"';
-		}else if($btn_type=="button"){
-			$btn_attribute			= ' type="button"';
-		}
-		
+				
 		if(!empty($data["name"])){
 			if(isset($mb_words[$data["name"]])) 
 				$btn_name		= __MW($mb_words[$data["name"]]);
@@ -38,6 +31,12 @@ if(!function_exists('mbw_get_btn_template')){
 			if(!empty($args['height'])) $main_tag		= $main_tag.' height="'.$args['height'].'"';
 			$main_tag		= $main_tag.' />';		
 			$btn_type		= "a";
+		}
+
+		if($btn_type=="a"){
+			$btn_attribute			= ' role="button"';
+		}else if($btn_type=="button"){
+			$btn_attribute			= ' type="button"';
 		}
 
 		$template_btn				= "<".$btn_type;	

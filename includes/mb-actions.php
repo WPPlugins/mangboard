@@ -76,7 +76,7 @@ if(!function_exists('mbw_head_meta')){
 				if(is_singular()){				
 					$large_image_url = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), 'large' );
 					if(!empty($large_image_url[0])) $image_path		= $large_image_url[0];
-					$author			= get_the_author_meta('display_name', $post->post_author);
+					//$author			= get_the_author_meta('display_name', $post->post_author);
 
 					$published_time	= get_the_date( DATE_W3C );
 					$updated_time	= get_the_modified_date( DATE_W3C );

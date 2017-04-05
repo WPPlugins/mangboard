@@ -46,7 +46,7 @@ if($mode=="html5"){
 		}else if(!empty($upload_data["path"])){
 			$file_data					= array();
 			$file_data["name"]		= $file_name;
-			$file_data["url"]			= mbw_get_image_url("path",$upload_data["path"]);
+			$file_data["url"]			= mbw_get_image_url("url",$upload_data["path"]);
 
 			$mstore->set_result_data(array("data"=>$file_data));
 			echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	

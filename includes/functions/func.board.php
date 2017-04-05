@@ -132,12 +132,31 @@ if(!function_exists('mbw_get_file_name')){
 if(!function_exists('mbw_get_image_url')){
 	function mbw_get_image_url($type="",$data=""){
 		$param		= "";		
-		if($type=="download"){
+		$image_url		= MBW_PLUGIN_URL."includes/mb-file.php";
+
+		if(strpos($type, 'url')===0){
+			$upload_url			= MBW_CONTENT_URL."/uploads/mangboard/";
+			$file_path			= $data;
+			$file_name			= basename($file_path);
+			$file_name2		= $file_name;
+
+			if($type=="url_small" || $type=="url_middle"){
+				$image_type		= "small";
+				if($type=="url_middle")	$image_type		= "middle";
+				$temp_name		= (substr($file_name,0,strrpos($file_name, "."))."_".$image_type.substr($file_name,strrpos($file_name, "."),strlen($file_name)));
+				$temp_path		= str_replace($file_name, $temp_name, $file_path);
+				if(is_file(MBW_UPLOAD_PATH.$temp_path)) $file_name2		= $temp_name;
+			}
+			$file_path			= str_replace($file_name, rawurlencode($file_name2), $file_path);
+			$image_url			= $upload_url.$file_path;
+		}else if($type=="download"){
 			$param			= "?type=download&pid=".$data;
+			$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
 		}else if($type!=""){
 			$param			= "?".$type."=".rawurlencode($data);
-		}
-		$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
+			$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
+		}		
+
 		if(has_filter('mf_board_image_url')) $image_url			= apply_filters("mf_board_image_url",$image_url, $type, $data);
 		return $image_url;
 	}
@@ -466,7 +485,7 @@ if(!function_exists('mbw_is_permission_level')){
 			
 			//자기글일 경우 보기 허용
 			if(mbw_is_user_pid("permission")) $permission_level		= 1;
-
+			
 		}else if(mbw_get_param("mode")=="write"){
 
 			if(mbw_get_param("board_action")=="write"){
@@ -524,6 +543,9 @@ if(!function_exists('mbw_is_permission_level')){
 			}else if(mbw_get_param("board_action")=="modify_password"){
 				$permission_level						= 1;
 			}		
+		}else if(mbw_get_param("mode")=="list"){
+			$permission_level					= mbw_get_board_option("fn_list_level");
+			$permission_name				= __MW("W_VIEW");
 		}else{			
 			if(mbw_get_param("board_action")=="write" || mbw_get_param("board_action")=="modify" || mbw_get_param("board_action")=="reply"){
 				$permission_level				= mbw_get_board_option("fn_write_level");
@@ -699,7 +721,8 @@ if(!function_exists('mbw_init_javascript')){
 		}
 		$admin_ajax_url		= mbw_check_url(admin_url( 'admin-ajax.php' ));
 		if(!mbw_is_ssl() && strpos($admin_ajax_url, 'https://') !== false) $admin_ajax_url		= mbw_get_http_url($admin_ajax_url);
-		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
+		wp_localize_script( 'assets-js-common-js', 'mb_ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
+		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));		//차후 삭제 예정
 		
 		if(mbw_get_option("commerce_version")!="" && mbw_get_option("commerce_version")<"1.0.5") echo '<script type="text/javascript">var mb_urls = []; </script>';
 		$script		= "";

@@ -864,13 +864,17 @@ if(!function_exists('mbw_create_image')){
 		
 		$create_img		= imagecreatetruecolor($create_width, $create_height);
 		if($type==2){		//jpg
-			$img		= imagecreatefromjpeg($path);
-			imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
-			imagejpeg($create_img, $file_path, 80);
+			$img		= @imagecreatefromjpeg($path);
+			if(!empty($img)){
+				imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
+				imagejpeg($create_img, $file_path, 80);
+			}else return;
 		}else if($type==3){	//png
-			$img		= imagecreatefrompng($path);
-			imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
-			imagepng($create_img, $file_path, 8);
+			$img		= @imagecreatefrompng($path);
+			if(!empty($img)){
+				imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
+				imagepng($create_img, $file_path, 8);
+			}else return;
 		}else return;
 		chmod($file_path, 0707);		
 	}

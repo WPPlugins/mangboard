@@ -6,6 +6,7 @@ $desktop_model['version']	= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
+{"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_user_id","name":"아이디","width":"","width":"100px","mobile_width":"70px","link":"view"},
 {"field":"fn_user_name","name":"이름","width":"100px","type":"text","mobile_width":"70px"},
 {"field":"fn_user_level","name":"레벨","width":"50px","type":"select","data":"1,2,3,4,5,6,7,8,9,10","default":"1","description":""},

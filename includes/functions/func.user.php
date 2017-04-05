@@ -339,7 +339,7 @@ if(!function_exists('mbw_join_user_phone')){
 if(!function_exists('mbw_get_level_item')){
 	function mbw_get_level_item($level){
 		$level_icon		= 'images/icon_level'.$level.'.gif';
-		if(is_file(MBW_SKIN_PATH.$level_icon)) return ' <img class="user-i-level level-'.$level.'" src="'.MBW_SKIN_URL.$level_icon.'" />';
+		if(is_file(MBW_SKIN_PATH.$level_icon)) return ' <img class="user-i-level mb-level-'.$level.'" src="'.MBW_SKIN_URL.$level_icon.'" />';
 		else return "[".$level."]";
 	}
 }

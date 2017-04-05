@@ -28,19 +28,21 @@ function mbw_filter_board_item($item,$data=null){
 		if(!empty($data["ip"])) $ip_address			= $data["ip"];
 
 		if(!empty($data["user_pid"])){
-			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["user_pid"]."','".$data[$mb_fields["board"]["fn_pid"]]."')","title"=>$item["value"]." ".substr($ip_address,0,-2)."**","class"=>"btn-user-info","type"=>"a"));
+			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"onclick"=>"getUserMenu('".$data["user_pid"]."','".$data[$mb_fields["board"]["fn_pid"]]."')","title"=>$item["value"]." **".substr($ip_address,2,-2)."**","class"=>"btn-user-info","type"=>"a"));
 		}else{
-			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"title"=>$item["value"]." ".substr($ip_address,0,-2)."**","class"=>"btn-user-info","type"=>"span"));
+			$item["value"]		= mbw_get_btn_template(array("name"=>$item["value"],"title"=>$item["value"]." **".substr($ip_address,2,-2)."**","class"=>"btn-user-info","type"=>"span"));
 		}
 
 		if(mbw_get_option("show_user_picture") && !empty($mb_fields["users"]["fn_user_picture"]) && !empty($data[$mb_fields["users"]["fn_user_picture"]])){
 			$img_path			= $data[$mb_fields["users"]["fn_user_picture"]];
-			if($img_path!="" && strpos($img_path,'http')!==0)
-				$img_path		= mbw_get_image_url("path",$img_path)."&size=small";
+			if($img_path!="" && strpos($img_path,'http')!==0){
+				//$img_path		= mbw_get_image_url("path",$img_path)."&size=small";
+				$img_path		= mbw_get_image_url("url_small",$img_path);
+			}
 
 			if(!empty($img_path)){
 				if(mbw_get_param("mode")!="list" || mbw_get_param("list_type")!="gallery"){		//갤러리 리스트가 아닐경우에만 회원 썸네일 표시
-					$add_icon1			= '<img class="radius-3" style="vertical-align:middle;max-width:20px;max-height:20px;" src="'.$img_path.'" /> ';
+					$add_icon1			= '<img class="mb-user-small-picture radius-3" style="vertical-align:middle;max-width:20px;max-height:20px;" src="'.$img_path.'" /> ';
 					$item["value"]				= $add_icon1.$item["value"];
 				}
 			}			

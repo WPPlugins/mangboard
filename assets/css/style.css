@@ -115,7 +115,7 @@
 .mb-tablet .mb-show-mobile,.mb-desktop .mb-show-mobile,.mb-desktop-large .mb-show-mobile,
 .mb-mobile .mb-show-tablet,.mb-desktop .mb-show-tablet,.mb-desktop-large .mb-show-tablet,
 .mb-mobile .mb-show-desktop,.mb-tablet .mb-show-desktop,.mb-desktop-large .mb-show-desktop,
-.mb-mobile .mb-show-desktop-large,.mb-tablet .mb-show-desktop-large,.mb-desktop .mb-show-desktop-large{visibility:hidden !important;width:0 !important;height:0 !important;white-space:nowrap;font-size:0 !important;overflow:hidden !important;}
+.mb-mobile .mb-show-desktop-large,.mb-tablet .mb-show-desktop-large,.mb-desktop .mb-show-desktop-large{visibility:hidden !important;width:0 !important;height:0 !important;white-space:nowrap;font-size:0 !important;line-height:0 !important;overflow:hidden !important;}
 
 .mb-mobile .mb-mobile-hide,.mb-tablet .mb-tablet-hide,.mb-desktop .mb-desktop-hide,.mb-desktop-large .mb-desktop-large-hide{display:none !important;}
 

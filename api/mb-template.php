@@ -39,6 +39,8 @@ if(mbw_get_param("mode")=="user"){
 		if(strpos($menu_options, 'homepage')!==false && !empty($user_data[$mb_fields["users"]["fn_user_homepage"]])) $menu_body[]		= '<a href="'.$user_data[$mb_fields["users"]["fn_user_homepage"]].'" target="_blank"><span>'.__MW("W_USER_HOMEPAGE").'</span></a>';
 		if(strpos($menu_options, 'blog')!==false && !empty($user_data[$mb_fields["users"]["fn_user_blog"]])) $menu_body[]		= '<a href="'.$user_data[$mb_fields["users"]["fn_user_blog"]].'" target="_blank"><span>'.__MW("W_USER_BLOG").'</span></a>';
 
+		if(has_filter('mf_user_popup_menu')) $menu_body			= apply_filters("mf_user_popup_menu",$menu_body);
+
 		$menu_data["head"]						= '';
 		$menu_data["user"]						= array("name"=>$user_data[$mb_fields["users"]["fn_user_name"]],"point"=>$user_data[$mb_fields["users"]["fn_user_point"]],"level"=>$user_data[$mb_fields["users"]["fn_user_level"]]);
 		$menu_data["body"]						= $menu_body;

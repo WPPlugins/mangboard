@@ -22,8 +22,9 @@ if(!function_exists('mbw_get_input_template')){
 			}else if(strpos($item_type,'file_singular')===0){
 
 				$img_path			= $data["value"];
-				if($img_path!="" && strpos($img_path,'http')!==0)
-					$img_path		= mbw_get_image_url("path",$img_path);
+				if($img_path!="" && strpos($img_path,'http')!==0){
+					$img_path		= mbw_get_image_url("url_small",$img_path);
+				}
 
 				if(empty($data["img_width"])) $data["img_width"]			= "50px";
 				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
@@ -69,9 +70,13 @@ if(!function_exists('mbw_get_input_template')){
 			if(!empty($data["value"])){
 				$img_url			= "";
 				$img_link		= "";
+				$img_size		= "";
 				$file_name		= "";
-				if(!empty($data["size"])) $data["size"]		= "&size=".$data["size"];
-				else $data["size"]		= "";
+
+				if(!empty($data["size"])){
+					$img_size			= $data["size"];
+					$data["size"]		= "&size=".$data["size"];
+				} else $data["size"]		= "";
 				if(empty($data["width"])) $data["width"]			= "50px";
 				if(empty($data["height"])) $data["height"]		= $data["width"];
 
@@ -79,7 +84,7 @@ if(!function_exists('mbw_get_input_template')){
 				if(strpos($data["value"],'http')===0){
 					$img_url			= $data["value"];
 					$img_link		= $data["value"];
-				}else if(mbw_is_image_file($data["value"])){					
+				}else if(mbw_is_image_file($data["value"])){
 					
 					if(!empty($data["value"])) {
 						$file_name		= $data["value"];
@@ -87,7 +92,9 @@ if(!function_exists('mbw_get_input_template')){
 						$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
 					}
 					$img_link	= mbw_get_image_url("path",$data["value"]);
-					$img_url		= mbw_get_image_url("path",$data["value"]).$data["size"];
+					//$img_url		= mbw_get_image_url("path",$data["value"]).$data["size"];
+					if(!empty($img_size)) $img_url		= mbw_get_image_url("url_".$img_size,$data["value"]);
+					else $img_url		= mbw_get_image_url("url",$data["value"]);					
 				}
 
 				if(!empty($img_url)){

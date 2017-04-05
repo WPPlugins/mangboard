@@ -1,7 +1,7 @@
 <?php
 
-$mb_version			= '1.4.3';
+$mb_version			= '1.4.4';
 
-$mb_db_version		= '1.0.2';
+$mb_db_version		= '1.0.3';
 
 ?>

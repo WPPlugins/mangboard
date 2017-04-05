@@ -606,6 +606,9 @@ if(!function_exists('__MM')){
 	function __MM($message,$args=NULL,$count=1){
 		if(strpos($message, 'MSG_')===0 || strpos($message, 'W_')===0)
 			$message			= mbw_get_message($message);
+		else if(strpos($message, '<br>MSG_')===0){
+			$message			= '<br>'.mbw_get_message(ltrim($message,'<br>'));
+		}
 
 		if(isset($args) && strpos($message, '%')!==false){
 			$args		= __MW($args,$count);

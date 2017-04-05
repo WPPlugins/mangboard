@@ -71,15 +71,17 @@ if(!function_exists('mbw_init_item_data')){
 					$data["value"]			= mbw_get_board_item($data["field"],$item_filter);
 					$type						= "board";
 				}
+			}	
+			if(!empty($data["translate"])){
+				$data["value"]		= __MW($data["value"]);
 			}
-
 			if(!empty($data["format"])){
 				$data["value"]			= mbw_set_format($data["value"],$data["format"]);
 			}
 			
 			if($data["value"]!="" && ($data["type"]=="" || $data["type"]=="static" || $data["type"]=="view") && (!empty($data["label"]) || !empty($data["data"]))){
-				if(empty($data["label"]) && !empty($data["data"])) $data["label"]		= $data["data"];
-				if(empty($data["data"]) && !empty($data["label"])) $data["data"]		= $data["label"];
+				if(!isset($data["label"]) && isset($data["data"])) $data["label"]		= $data["data"];
+				if(!isset($data["data"]) && isset($data["label"])) $data["data"]		= $data["label"];
 				$t_data				= explode(",",$data["data"]);
 				$t_label				= explode(",",$data["label"]);
 				$count				= count($t_data);

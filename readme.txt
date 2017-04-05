@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
 Requires at least: 4.0.0
 Tested up to: 4.7.2
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.4 =
+* 일부 플러그인과의 충돌문제 수정
+* 기본스킨(bbs_basic) 폰트 13px로 수정
+* 스마트에디터 기본 폰트 크기 10pt로 수정
+* 이미지 로딩 방식 및 회원 필드 수정
 
 = 1.4.3 =
 * 망보드 검색엔진 최적화(SEO) 기능 개선

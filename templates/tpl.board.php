@@ -264,7 +264,7 @@ if(!function_exists('mbw_get_list_template')){
 					if(empty($data["background-position"])) $data["background-position"] = "center center";
 
 					$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'">';
-					$template_start	.= '<div class="pull-left" style="margin-right:5px !important;"><div class="border-eee-1"><div'.$data["ext"].__STYLE("width:".$data["img_width"].";height:".$data["img_height"].";background-image:url(".mbw_get_image_url("path",mbw_get_board_item('fn_image_path')).$data["size"].");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div></div></div>';
+					$template_start	.= '<div class="pull-left" style="margin-right:5px !important;"><div class="border-eee-1"><div'.$data["ext"].__STYLE("width:".$data["img_width"].";height:".$data["img_height"].";background-image:url(".mbw_get_image_url("url_small",mbw_get_board_item('fn_image_path')).");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div></div></div>';
 					$template_start	.= '</a>';
 				}
 

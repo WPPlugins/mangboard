@@ -17,14 +17,14 @@ $desktop_model['list']		= '
 ';
 
 $desktop_model['list_gallery']		= '
-{"field":"fn_image_path","name":"이미지","width":"100%","height":"140px","type":"img_bg","class":"img","link":"view","td_class":"gallery-item-img","search":"false","size":"small"},
-{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},
+{"field":"fn_image_path","name":"이미지","width":"100%","height":"160px","tablet_height":"140px","mobile_height":"120px","type":"img_bg","class":"img","link":"view","td_class":"gallery-item-img","search":"false","size":"small"},
+{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"19","maxtext":"..","td_class":"gallery-title"},
 {"field":"fn_content","name":"내용","type":"search"},
 {"field":"fn_reg_date","name":"날짜","width":"115px","type":"gallery_date","td_class":"gallery-date"},
 {"field":"fn_user_name","name":"작성자","width":"115px","td_class":"gallery-name"}
 ';
 $desktop_model['list_calendar']		= '
-{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"8","maxtext":"..","td_class":"text-left"},
+{"field":"fn_title","name":"제목","width":"","type":"title_checkbox","maxlength":"19","maxtext":"..","td_class":"text-left"},
 {"field":"fn_content","name":"내용","type":"search"}
 ';
 

@@ -62,6 +62,7 @@ if(!function_exists('mbw_editor_smart_template')){
 			else if($locale=='zh_TW') $editor_locale	= 'zh_TW';
 			else if($locale=='ko_KR') $editor_locale	= 'ko_KR';
 			*/
+			if(empty($data["value"])) $data["value"]	= '<p><span style="font-size: 10pt;line-height:1.6"><br></span></p>';
 
 			$item_html		= "";
 			$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
