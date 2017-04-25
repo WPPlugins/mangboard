@@ -146,21 +146,23 @@ if(mbw_is_login()) echo '<input type="password" style="display:none !important;"
 
 <div class="mb-style1">	
 	<div class="main-style1" id="<?php echo $mb_board_name;?>_board_box">
-		<div class="pull-right">
-			<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>			
-				<label><input name="is_secret" type="checkbox" value="1" <?php if(mbw_is_login()) echo ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  if((intval(mbw_get_board_item("fn_is_secret")) == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
-			<?php }else if(intval(mbw_get_board_option("fn_use_secret")) == 2){
-				$click_event		= ' onclick="return false;"';
-				if(mbw_is_login() && mbw_get_param("board_action") == "modify") $click_event	= ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  			
-			?>			
-				<label><input name="is_secret" type="checkbox" value="1"<?php echo $click_event; if(intval(mbw_get_board_item("fn_is_secret")) == 1 || mbw_get_param("board_action")!="modify") echo " checked";?>  /><?php echo __MW("W_SECRET")?></label> 
-			<?php }
-				if(intval(mbw_get_board_option("fn_use_notice")) == 1 && $mb_user_level>=mbw_get_option("admin_level")){
-			?>
-			<label><input name="is_notice" type="checkbox" value="1"<?php if(mbw_get_board_item("fn_is_notice") == 1) echo " checked";?> /><?php echo __MW("W_NOTICE")?></label>
-			<?php }?>
+		<div>
+			<div class="pull-right">
+				<?php if(intval(mbw_get_board_option("fn_use_secret")) == 1){?>			
+					<label><input name="is_secret" type="checkbox" value="1" <?php if(mbw_is_login()) echo ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  if((intval(mbw_get_board_item("fn_is_secret")) == 1) && (mbw_get_param("board_action") == "modify" || mbw_get_param("board_action") == "reply")) echo " checked";?> /><?php echo __MW("W_SECRET")?></label> 
+				<?php }else if(intval(mbw_get_board_option("fn_use_secret")) == 2){
+					$click_event		= ' onclick="return false;"';
+					if(mbw_is_login() && mbw_get_param("board_action") == "modify") $click_event	= ' onclick="checkBoxDisplayID(this,\''.mbw_get_id_prefix().'tr_passwd\');"';  			
+				?>			
+					<label><input name="is_secret" type="checkbox" value="1"<?php echo $click_event; if(intval(mbw_get_board_item("fn_is_secret")) == 1 || mbw_get_param("board_action")!="modify") echo " checked";?>  /><?php echo __MW("W_SECRET")?></label> 
+				<?php }
+					if(intval(mbw_get_board_option("fn_use_notice")) == 1 && $mb_user_level>=mbw_get_option("admin_level")){
+				?>
+				<label><input name="is_notice" type="checkbox" value="1"<?php if(mbw_get_board_item("fn_is_notice") == 1) echo " checked";?> /><?php echo __MW("W_NOTICE")?></label>
+				<?php }?>
+			</div>
+			<div class="clear"></div>
 		</div>
-		<div class="clear"></div>
 
 		<?php
 			foreach($write_model as $data){

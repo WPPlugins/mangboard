@@ -305,6 +305,8 @@ if(!function_exists('mbw_get_table_list')){
 		global $mdb,$mb_fields,$mb_admin_tables;
 		if(empty($type))
 			$query	= "select ".$mb_fields["board_options"]["fn_board_name2"]." from ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_table_link"]."='' and ".$mb_fields["board_options"]["fn_is_show"]."='1'";
+		else if($type=="all")
+			$query	= "select ".$mb_fields["board_options"]["fn_board_name2"]." from ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_table_link"]."=''";
 		else
 			$query	= "select ".$mb_fields["board_options"]["fn_board_name2"]." from ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_type"]."='".$type."' and ".$mb_fields["board_options"]["fn_table_link"]."='' and ".$mb_fields["board_options"]["fn_is_show"]."='1'";
 
@@ -1032,7 +1034,7 @@ if(!function_exists('mbw_refresh_auth_cookie')){
 		$hash					= mbw_get_hash_key("cookie",$expiration,$user_id,$user_access_token);
 		
 		if($hmac==$hash){
-			$expire		= mbw_get_timestamp() + 1209600;			
+			$expire		= mbw_get_timestamp() + 7776000;			
 			mbw_generate_auth_cookie($user_id,$user_mode,$expire);
 			$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_access_token"]."='".mbw_generate_access_token()."' where ".$mb_fields["users"]["fn_user_id"]."=%s",$user_id));
 		}
@@ -1114,7 +1116,7 @@ if(!function_exists('mbw_generate_access_token')){
 			}else{
 				$auth_key		= md5(time());
 			}
-			mbw_set_cookie("mb_access_token",$auth_key);
+			mbw_set_cookie("mb_access_token",$auth_key,(mbw_get_timestamp()+7776000));
 			return $auth_key;
 		}		
 	}

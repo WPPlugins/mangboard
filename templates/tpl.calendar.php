@@ -59,6 +59,9 @@ if(!function_exists('mbw_get_calendar_template')){
 		if(empty($list_model)) $list_model		= '{"field":"fn_title","name":"Title","width":"","type":"title","maxlength":"8","maxtext":"..","td_class":"text-left"}';
 		$list_data			= mbw_json_decode($list_model);
 
+		$write_level			= intval(mbw_get_board_option("fn_write_level"));
+		$user_level			= intval(mbw_get_user("fn_user_level"));
+
 		for($i=0;$i<=$week_size;$i++){
 			$template_calendar	.= '<tr>';
 				for($j=1;$j<=$box_size;$j++){
@@ -85,9 +88,11 @@ if(!function_exists('mbw_get_calendar_template')){
 						}else{
 							$box_class		= ' class="i-date"';
 						}
-						$template_calendar	.= '<div'.$box_class.'><a href="'.$write_url.'&calendar_date='.$date_ymd.'">';
-						$template_calendar	.= $item_date;
-						$template_calendar	.= '</a></div>';						
+						if($write_level<=$user_level){
+							$template_calendar	.= '<div'.$box_class.'><a href="'.$write_url.'&calendar_date='.$date_ymd.'">'.$item_date.'</a></div>';
+						}else{
+							$template_calendar	.= '<div'.$box_class.'>'.$item_date.'</div>';
+						}
 
 						$board_items				= mbw_get_board_items();
 						if(!empty($board_items)){

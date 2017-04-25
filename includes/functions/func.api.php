@@ -595,6 +595,7 @@ if(!function_exists('mbw_check_upload_filename')){
 		$file_name		= str_replace(array('"',"'",";","\0"), "", $file_name);
 		$file_name		= str_replace('#','＃',$file_name);
 		$file_name		= str_replace('%','％',$file_name);
+		if(strpos($file_name, '.php')!==false) exit;
 		return $file_name;
 	}
 }
@@ -665,6 +666,8 @@ if(!function_exists('mbw_file_upload')){
 
 							if(!is_uploaded_file($file_tmp)){
 								mbw_error_message("MSG_ERROR", "Upload","1500");
+							}else if($args["type"]=="editor" && getimagesize($file_tmp)===false){
+								mbw_error_message("MSG_ERROR", "Upload","1500");
 							}else if(!in_array($file_ext, $check_ext)){
 								mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
 							}else if($file_size>$limit_size){
@@ -707,6 +710,8 @@ if(!function_exists('mbw_file_upload')){
 
 						if(!is_uploaded_file($file_tmp)){
 							mbw_error_message("MSG_ERROR", "Upload","1500");
+						}else if($args["type"]=="editor" && getimagesize($file_tmp)===false){
+							mbw_error_message("MSG_ERROR", "Upload","1500");
 						}else if(!in_array($file_ext, $check_ext)){
 							mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
 						}else if($file_size>$limit_size){
@@ -744,10 +749,12 @@ if(!function_exists('mbw_file_upload')){
 			if(mbw_get_param("board_action") == "modify"){
 				$file_sequence		= intval($mdb->get_var("select ".$api_fields["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."='".$send_data[$api_fields["fn_board_pid"]]."' and ".$mb_fields["files"]["fn_table_name"]."='".$send_data[$api_fields["fn_table_name"]]."' ORDER BY ".$api_fields["fn_file_sequence"]." DESC limit 1"))+1;
 			}
-			$file_data						= file_get_contents("php://input");
+			$file_data						= file_get_contents('php://input');
+			$file_info						= new finfo(FILEINFO_MIME_TYPE);
+			$mime_type					= $file_info->buffer($file_data);
+
 			$upload_data["name"]		= rawurldecode($html5_file['file_name']);
 			$upload_data["name"]		= mbw_check_upload_filename($upload_data["name"]);
-
 			$file_size						= $html5_file["file_size"];			
 			
 			$name_array		= explode('.',$upload_data["name"]);
@@ -757,6 +764,8 @@ if(!function_exists('mbw_file_upload')){
 
 			if(!in_array($file_ext, $check_ext)){
 				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
+			}else if($args["type"]=="editor" && strpos($mime_type,"image/")!==0){
+				mbw_error_message("MSG_ERROR", "Upload","1500");			
 			}else if($file_size>$limit_size){
 				mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 			}else{
@@ -823,15 +832,18 @@ if(!function_exists('mbw_file_upload')){
 				}else{
 					$upload_data["path"]		= ($mdb->get_var("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_file_name"]."='".$file_prefix.$args["board_pid"].".jpg"."' limit 1"));				
 				}			
-				$fp				= fopen($uploadPath.$upload_data["path"],"w");
-				fwrite($fp,base64_decode($_POST["img64"]));
-				fclose($fp);
-				@chmod($uploadPath.$upload_data["path"], 0707);
-
-				$img_small_size		= mbw_get_option("make_img_small_size");
-				$img_middle_size		= mbw_get_option("make_img_middle_size");
-				if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small"); 
-				if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");			
+				
+				$fd				= base64_decode($_POST["img64"]);
+				if(strpos($fd, '<?')===false){
+					$fp		= fopen($uploadPath.$upload_data["path"],"w");
+					fwrite($fp,$fd);				
+					fclose($fp);				
+					@chmod($uploadPath.$upload_data["path"], 0707);
+					$img_small_size		= mbw_get_option("make_img_small_size");
+					$img_middle_size		= mbw_get_option("make_img_middle_size");
+					if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small"); 
+					if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");			
+				}				
 			}
 		}
 		return $upload_data;		
@@ -862,7 +874,9 @@ if(!function_exists('mbw_create_image')){
 			}else return;
 		}
 		
-		$create_img		= imagecreatetruecolor($create_width, $create_height);
+		$create_img	= imagecreatetruecolor($create_width, $create_height);
+		imagefill($create_img,0,0,imagecolorallocate($create_img, 255, 255, 255));
+
 		if($type==2){		//jpg
 			$img		= @imagecreatefromjpeg($path);
 			if(!empty($img)){

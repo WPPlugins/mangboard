@@ -150,7 +150,7 @@ if(!function_exists('mbw_get_list_template')){
 				$template_start	.= '<a'.$title_url.' title="'.strip_tags($data["value"]).'"><div class="webzine-item-title"><span>'.$add_start_icon.$data["value"].$add_comment.$add_end_icon.'</span></div><div class="webzine-item-content">';
 				$webzine_content			= mbw_get_board_item("fn_content",false);
 				if(mbw_get_board_item("fn_data_type")=="html") $webzine_content			= mbw_htmlspecialchars_decode($webzine_content);
-				$webzine_content			= strip_tags(html_entity_decode($webzine_content));
+				$webzine_content			= strip_tags(html_entity_decode($webzine_content, ENT_QUOTES));
 				$webzine_content			= trim(str_replace(array("&nbsp;","　"," ","  "), " ", $webzine_content));
 
 				if(empty($data["content_maxlength"])) $data["content_maxlength"]		= 200;
