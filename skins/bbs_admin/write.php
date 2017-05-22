@@ -98,7 +98,7 @@ function sendBoardWriteDataErrorHandler(e){
 </script>
 
 <?php do_action('mbw_board_skin_header'); ?>
-<form name="<?php echo $mb_board_name;?>_form_board_write" id="<?php echo $mb_board_name;?>_form_board_write" method="post" enctype="multipart/form-data" autocomplete="off">
+<form name="<?php echo $mb_board_name;?>_form_board_write" id="<?php echo $mb_board_name;?>_form_board_write" method="post" enctype="multipart/form-data" autocomplete="off" onsubmit="return false;">
 <?php echo mbw_create_nonce("form"); ?>
 <input type="hidden" name="board_name" id="board_name" value="<?php echo $mb_board_name;?>" />
 <input type="hidden" name="mode" id="mode" value="<?php echo mbw_get_param("mode");?>" />

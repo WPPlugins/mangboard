@@ -43,6 +43,7 @@ function mbw_filter_board_item($item,$data=null){
 			if(!empty($img_path)){
 				if(mbw_get_param("mode")!="list" || mbw_get_param("list_type")!="gallery"){		//갤러리 리스트가 아닐경우에만 회원 썸네일 표시
 					$add_icon1			= '<img class="mb-user-small-picture radius-3" style="vertical-align:middle;max-width:20px;max-height:20px;" src="'.$img_path.'" /> ';
+					if(!empty($data["user_pid"])) $add_icon1	= '<a href="javascript:;" onclick="getUserMenu(\''.$data["user_pid"].'\',\''.$data[$mb_fields["board"]["fn_pid"]].'\');return false;" class="btn-user-picture" role="button">'.$add_icon1.'</a>';
 					$item["value"]				= $add_icon1.$item["value"];
 				}
 			}			
@@ -58,6 +59,7 @@ function mbw_filter_board_item($item,$data=null){
 		if(!empty($mb_fields["select_board"]["fn_data_type"]) && !empty($data[$mb_fields["select_board"]["fn_data_type"]]) && ($data[$mb_fields["select_board"]["fn_data_type"]]=="html") || mbw_get_board_option("fn_editor_type")=="H"){
 			//html 에디터로 작성된 글만 디코드
 			$item["value"]			= mbw_htmlspecialchars_decode($item["value"]);
+			if(mbw_get_param("mode")=="view" && function_exists('mbw_replace_image_url')) $item["value"]			= mbw_replace_image_url($item["value"]);
 		}else if($item["type"]!="comment" && mbw_get_param("mode")!="write"){
 			$item["value"]			= nl2br($item["value"]);
 		}

@@ -279,6 +279,12 @@ if(!function_exists('mbw_options_meta_refresh')){
 	}
 }
 
+if(!function_exists('mbw_set_board_languages')){
+	function mbw_set_board_languages(){
+		global $mstore;
+		$mstore->set_board_languages();
+	}	
+}
 if(!function_exists('mbw_set_board_meta')){
 	function mbw_set_board_meta($command, $s_data,$w_data){
 		global $mstore;

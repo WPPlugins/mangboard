@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.4.5
+ * Version: 1.4.6
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -74,8 +74,9 @@ function mbw_init(){
 		}
 	}
 	mbw_is_permission_level();
-	if(is_admin()){
-		if(!empty($_GET["page"]) && strpos($_GET["page"], 'mbw_')===0 && $_GET["page"]!="mbw_dashboard"){
+	if(is_admin() && !empty($_GET["page"])){
+		$page_name		= $_GET["page"];
+		if(strpos($page_name, 'mbw_')===0 && $page_name!="mbw_dashboard" && $page_name!="mbw_commerce_dashboard" && $page_name!="mbw_commerce_category"){
 			$mstore->set_board_options(mbw_get_admin_board_name());
 		}
 	}

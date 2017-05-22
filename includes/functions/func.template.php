@@ -75,6 +75,8 @@ if(!function_exists('mbw_init_item_data')){
 			if(!empty($data["translate"])){
 				$data["value"]		= __MW($data["value"]);
 			}
+			if(!empty($data["label"])) $data["label"]		= __MW($data["label"]);
+			if(!empty($data["data"])) $data["data"]			= __MW($data["data"]);
 			if(!empty($data["format"])){
 				$data["value"]			= mbw_set_format($data["value"],$data["format"]);
 			}
@@ -387,6 +389,7 @@ if(!function_exists('mbw_get_item_template')){
 	}
 }
 
+
 if(!function_exists('mbw_create_template')){
 	function mbw_create_template($mode, $data){
 		global $mdb,$mstore,$mb_languages;		
@@ -406,15 +409,17 @@ if(!function_exists('mbw_create_template')){
 		if(!empty($data["type"])){
 			$item_type		= $data["type"];
 			$templates		= $mstore->get_templates();
-			foreach($templates as $key=>$value){
-				if(strpos($item_type,$key."_")===0){
-					if(function_exists($templates[$key]))
-						$template_start		= call_user_func($templates[$key],$mode, $data);
-					break;
+			if(!empty($templates)){
+				foreach($templates as $key=>$value){
+					if(strpos($item_type,$key."_")===0){
+						if(function_exists($templates[$key]))
+							$template_start		= call_user_func($templates[$key],$mode, $data);
+						break;
+					}
 				}
 			}
 			if($template_start=="none" || $template_start=="empty") $template_start		= "";
-			else if(empty($template_start) && function_exists($templates[$key])) $template_start		= call_user_func("mbw_get_input_template",$mode, $data);			
+			else if(empty($template_start) && function_exists('mbw_get_input_template')) $template_start		= call_user_func("mbw_get_input_template",$mode, $data);			
 		}
 		return $template_start;
 	}

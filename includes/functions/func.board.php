@@ -135,6 +135,7 @@ if(!function_exists('mbw_get_image_url')){
 		$image_url		= MBW_PLUGIN_URL."includes/mb-file.php";
 
 		if(strpos($type, 'url')===0){
+			if(strpos($data, 'http') === 0) return $data;
 			$upload_url			= MBW_CONTENT_URL."/uploads/mangboard/";
 			$file_path			= $data;
 			$file_name			= basename($file_path);
@@ -159,6 +160,35 @@ if(!function_exists('mbw_get_image_url')){
 
 		if(has_filter('mf_board_image_url')) $image_url			= apply_filters("mf_board_image_url",$image_url, $type, $data);
 		return $image_url;
+	}
+}
+
+if(!function_exists('mbw_replace_image_url')){
+	function mbw_replace_image_url($content){
+		$index1			= 0;
+		$url_data1		= array();
+		$url_data2		= array();
+		$file_url			= MBW_PLUGIN_URL."includes/mb-file.php?path=";
+		$file_url			= str_replace(array("http://","https://"), "", $file_url);
+
+		while(($index1= strpos($content,$file_url,$index1))!==false){
+			$start_index		= $index1;		
+			$end_index			= strpos($content,'"',$index1);		
+			if(empty($end_index)) break;
+
+			$image_url			= substr($content,$start_index,$end_index-$start_index);
+			$url_data1[]		= $image_url;
+			$index1				= $end_index;
+		}
+
+		if(!empty($url_data1)){
+			foreach($url_data1 as $value){
+				$url				= mbw_get_image_url("url",urldecode(str_replace($file_url, "", $value)));
+				$url_data2[]	= str_replace(array("http://","https://"), "", $url);
+			}
+			$content		= str_replace($url_data1, $url_data2, $content);
+		}
+		return $content;
 	}
 }
 

@@ -590,13 +590,7 @@ Class MStore
 			define("MBW_SKIN_PATH", $skin_path."skins/".$skin_name."/");
 			define("MBW_SKIN_URL", $skin_url."skins/".$skin_name."/");
 
-			if(is_file(MBW_SKIN_PATH."includes/languages/skin-languages-".$this->get_option("locale").".php")){
-				require_once(MBW_SKIN_PATH."includes/languages/skin-languages-".$this->get_option("locale").".php");
-				$this->set_messages($mb_languages);
-			}else if(is_file(MBW_SKIN_PATH."includes/languages/skin-languages.php")){
-				require_once(MBW_SKIN_PATH."includes/languages/skin-languages.php");
-				$this->set_messages($mb_languages);
-			}
+			$this->set_board_languages();
 
 			//스킨 템플릿 파일 읽어오기
 			if(is_file(MBW_SKIN_PATH."includes/skin-template.php")) require_once(MBW_SKIN_PATH."includes/skin-template.php");
@@ -667,6 +661,41 @@ Class MStore
 					return;
 				}
 			}
+		}
+	}
+	public function set_board_languages(){
+		global $mb_languages;
+
+		if(mbw_get_param("mb_locale")!=""){
+			$locale		= mbw_get_param("mb_locale");		
+		}else if(mbw_get_param("lang")!=""){
+			$lang			= mbw_get_param("lang");
+			if($lang=="ko") $locale		= 'ko_KR';
+			else if($lang=="ja") $locale		= 'ja';
+			else if($lang=="zh") $locale		= 'zh_CN';
+			else $locale		= 'en_US';
+		}else if(mbw_get_vars("mb_locale")!=""){
+			$locale		= mbw_get_vars("mb_locale");
+		}else if(defined("ICL_LANGUAGE_CODE")){
+			$lang			= ICL_LANGUAGE_CODE;
+			if($lang=="ko") $locale		= 'ko_KR';
+			else if($lang=="ja") $locale		= 'ja';
+			else if($lang=="zh-hans" || $lang=="zh-hant") $locale		= 'zh_CN';
+			else $locale		= 'en_US';		
+		}else{
+			$locale		= $this->get_option("locale");
+		}
+
+		if(get_locale()!=$locale && is_file(MBW_PLUGIN_PATH."includes/languages/mb-languages-".$locale.".php")){				
+			require_once(MBW_PLUGIN_PATH."includes/languages/mb-languages-".$locale.".php");
+			$this->set_messages($mb_languages);
+		}
+		if(is_file(MBW_SKIN_PATH."includes/languages/skin-languages-".$locale.".php")){
+			require_once(MBW_SKIN_PATH."includes/languages/skin-languages-".$locale.".php");
+			$this->set_messages($mb_languages);
+		}else if(is_file(MBW_SKIN_PATH."includes/languages/skin-languages.php")){
+			require_once(MBW_SKIN_PATH."includes/languages/skin-languages.php");
+			$this->set_messages($mb_languages);
 		}
 	}
 

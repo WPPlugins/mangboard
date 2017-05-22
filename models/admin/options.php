@@ -6,46 +6,46 @@ $desktop_model['version']		= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"50px","level":"10","class":"list_check"},
-{"field":"fn_option_title","name":"구 분","width":"200px","mobile_width":"80px","type":"title","td_class":"text-left","translate":"true"},
-{"field":"fn_option_value","name":"내 용","width":"","type":"db_type","type_field":"fn_option_type","data_field":"fn_option_data","label_field":"fn_option_label","style_field":"fn_option_style","class_field":"fn_option_class","event_field":"fn_option_event","attribute_field":"fn_option_attribute","description_field":"fn_description","td_class":"text-left"},
-{"field":"admin_btn","name":"","name_btn":"수정","width":"60px","type":"admin_option_modify"}
+{"field":"fn_option_title","name":"W_TYPE","width":"200px","mobile_width":"80px","type":"title","td_class":"text-left","translate":"true"},
+{"field":"fn_option_value","name":"W_CONTENT","width":"","type":"db_type","type_field":"fn_option_type","data_field":"fn_option_data","label_field":"fn_option_label","style_field":"fn_option_style","class_field":"fn_option_class","event_field":"fn_option_event","attribute_field":"fn_option_attribute","description_field":"fn_description","td_class":"text-left"},
+{"field":"admin_btn","name":"","name_btn":"W_MODIFICATION","width":"70px","type":"admin_option_modify"}
 ';
 
 
 //글보기 스킨 수정
 $desktop_model['view']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"200px,*","mobile_width":"90px,*","class":"table table-view"},
-{"field":"fn_option_title","name":"구 분","width":"300px","type":"title"},
-{"field":"fn_option_name","name":"옵션 이름","width":"300px"},
-{"field":"fn_option_value","name":"옵션 값","width":"300px"},
-{"field":"fn_option_type","name":"INPUT 타입","width":"300px"},
-{"field":"fn_option_label","name":"INPUT 옵션 이름","width":"600px"},
-{"field":"fn_option_data","name":"INPUT 옵션 값","width":"600px"},
-{"field":"fn_option_style","name":"INPUT Style 설정","width":"600px"},
-{"field":"fn_option_class","name":"INPUT Class 설정","width":"600px"},
-{"field":"fn_option_event","name":"INPUT Event 설정","width":"600px"},
-{"field":"fn_option_attribute","name":"INPUT Attribute 설정","width":"600px"},
-{"field":"fn_description","name":"옵션 설명","width":"600px"},
-{"field":"fn_option_category","name":"카테고리","width":"300px"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"W_VIEW_MSG","width":"200px,*","mobile_width":"90px,*","class":"table table-view"},
+{"field":"fn_option_title","name":"W_TYPE","width":"300px","type":"title"},
+{"field":"fn_option_name","name":"W_OPTION_NAME","width":"300px"},
+{"field":"fn_option_value","name":"W_OPTION_VALUE","width":"300px"},
+{"field":"fn_option_type","name":"W_INPUT_TYPE","width":"300px"},
+{"field":"fn_option_label","name":"W_INPUT_OPTION_NAME","width":"600px"},
+{"field":"fn_option_data","name":"W_INPUT_OPTION","width":"600px"},
+{"field":"fn_option_style","name":"W_INPUT_STYLE_SET","width":"600px"},
+{"field":"fn_option_class","name":"W_INPUT_CLASS_SET","width":"600px"},
+{"field":"fn_option_event","name":"W_INPUT_EVENT_SET","width":"600px"},
+{"field":"fn_option_attribute","name":"W_INPUT_ATTRIBUTE_SET","width":"600px"},
+{"field":"fn_description","name":"W_EXPLANATION_OPTIONS","width":"600px"},
+{"field":"fn_option_category","name":"W_CATEGORY","width":"300px"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
 //글작성 스킨 수정
 $desktop_model['write']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"200px,*","mobile_width":"90px,*","class":"table table-write"},
-{"field":"fn_option_title","name":"구 분","width":"300px","type":"title"},
-{"field":"fn_option_name","name":"옵션 이름","width":"300px"},
-{"field":"fn_option_value","name":"옵션 값","width":"300px"},
-{"field":"fn_option_type","name":"INPUT 타입","width":"300px","description":"<br>옵션 입력을 받을 Input 태그 설정 (text,select,textarea,radiobox)"},
-{"field":"fn_option_label","name":"INPUT 옵션 이름","width":"600px","description":"<br>사용,미사용 (INPUT 타입이 select,radiobox 일 경우에만 사용)"},
-{"field":"fn_option_data","name":"INPUT 옵션 값","width":"600px","description":"<br>true,false (INPUT 타입이 select,radiobox 일 경우에만 사용)"},
-{"field":"fn_option_style","name":"INPUT Style 설정","width":"600px","description":"<br>옵션 INPUT 타입에 Style 설정"},
-{"field":"fn_option_class","name":"INPUT Class 설정","width":"600px","description":"<br>옵션 INPUT 타입에 Class 설정"},
-{"field":"fn_option_event","name":"INPUT Event 설정","width":"600px","description":"<br>옵션 INPUT 타입에 Event 설정"},
-{"field":"fn_option_attribute","name":"INPUT Attribute 설정","width":"600px","description":"<br>옵션 INPUT 타입에 Attribute 설정"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"W_WRITE","width":"200px,*","mobile_width":"90px,*","class":"table table-write"},
+{"field":"fn_option_title","name":"W_TYPE","width":"300px","type":"title"},
+{"field":"fn_option_name","name":"W_OPTION_NAME","width":"300px"},
+{"field":"fn_option_value","name":"W_OPTION_VALUE","width":"300px"},
+{"field":"fn_option_type","name":"W_INPUT_TYPE","width":"300px","description":"<br>W_INPUT_OPTION_SET"},
+{"field":"fn_option_label","name":"W_INPUT_OPTION_NAME","width":"600px","description":"<br>'.__MW('W_ON_OFF').' ('.__MW('W_INPUT_SELECT_RADIO').')"},
+{"field":"fn_option_data","name":"W_INPUT_OPTION","width":"600px","description":"<br>true,false ('.__MW('W_INPUT_SELECT_RADIO').')"},
+{"field":"fn_option_style","name":"W_INPUT_STYLE_SET","width":"600px","description":"<br>W_INPUT_STYLE_SET_DESC"},
+{"field":"fn_option_class","name":"W_INPUT_CLASS_SET","width":"600px","description":"<br>W_INPUT_CLASS_SET_DESC"},
+{"field":"fn_option_event","name":"W_INPUT_EVENT_SET","width":"600px","description":"<br>W_INPUT_EVENT_SET_DESC"},
+{"field":"fn_option_attribute","name":"W_INPUT_ATTRIBUTE_SET","width":"600px","description":"<br>W_INPUT_ATTRIBUTE_SET_DESC"},
 
-{"field":"fn_description","name":"옵션 설명","width":"600px"},
-{"field":"fn_option_category","name":"카테고리","width":"300px"},
+{"field":"fn_description","name":"W_EXPLANATION_OPTIONS","width":"600px"},
+{"field":"fn_option_category","name":"W_CATEGORY","width":"300px"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 

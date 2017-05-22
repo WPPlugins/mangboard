@@ -6,30 +6,30 @@ $desktop_model['version']		= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"40px","level":"10","class":"list_check"},
-{"field":"fn_pid","name":"번호","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-show-desktop-large"},
+{"field":"fn_pid","name":"W_PID","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-show-desktop-large"},
 {"field":"fn_referer_url","name":"Referer","width":"","type":"url_link","td_class":"text-left"},
 {"field":"fn_ip","name":"IP","width":"120px","type":"admin_ip_agent","responsive":"mb-hide-mobile mb-hide-tablet"},
-{"field":"fn_reg_date","name":"등록일","width":"130px","responsive":"mb-hide-mobile"},
+{"field":"fn_reg_date","name":"W_REGDATE","width":"130px","responsive":"mb-hide-mobile"},
 ';
 
 //글보기 스킨 수정
 $desktop_model['view']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"글보기","width":"20%,*","mobile_width":"90px,*","class":"table table-view"},
-{"field":"fn_pid","name":"번호","width":"60px"},
-{"field":"fn_date","name":"날짜","width":"300px"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"W_VIEW_MSG","width":"20%,*","mobile_width":"90px,*","class":"table table-view"},
+{"field":"fn_pid","name":"W_PID","width":"60px"},
+{"field":"fn_date","name":"W_DATE","width":"300px"},
 {"field":"fn_referer_host","name":"Host","width":"300px"},
 {"field":"fn_referer_url","name":"Referer","width":"300px"},
 {"field":"fn_agent","name":"Agent","width":"300px"},
 {"field":"fn_ip","name":"IP","width":"300px"},
-{"field":"fn_reg_date","name":"등록일","width":"300px"},
+{"field":"fn_reg_date","name":"W_REGDATE","width":"300px"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
 
 //글작성 스킨 수정
 $desktop_model['write']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"글쓰기","width":"20%,*","mobile_width":"90px,*","class":"table table-write"},
-{"field":"fn_date","name":"날짜","width":"300px"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"W_WRITE","width":"20%,*","mobile_width":"90px,*","class":"table table-write"},
+{"field":"fn_date","name":"W_DATE","width":"300px"},
 {"field":"fn_referer_host","name":"Host","width":"300px"},
 {"field":"fn_referer_url","name":"Referer","width":"300px"},
 {"tpl":"tag","tag_name":"table","type":"end"}

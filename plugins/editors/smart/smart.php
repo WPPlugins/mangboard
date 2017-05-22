@@ -47,21 +47,28 @@ if(!function_exists('mbw_editor_smart_template')){
 			if(empty($data["width"])) $data["width"]			= '100%';
 			if(empty($data["height"])) $data["height"]		= '360px';
 
-			$editor_skin					= "SmartEditor2Skin.html";
+			
 			$use_photo_upload			= "true";
 			if(mbw_get_vars("device_type")!="desktop" && mbw_get_vars("use_editor_mobile_upload")=="false"){
 				$use_photo_upload			= "false";
 			}
 
-			$locale			= get_locale();
-			$editor_locale	= 'ko_KR';
-			/*
+			$locale			= mbw_get_option("locale");
+
 			if($locale=='en_US') $editor_locale	= 'en_US';
-			else if($locale=='ja_JP') $editor_locale	= 'ja_JP';
+			else if($locale=='ja') $editor_locale	= 'ja_JP';
 			else if($locale=='zh_CN') $editor_locale	= 'zh_CN';
 			else if($locale=='zh_TW') $editor_locale	= 'zh_TW';
 			else if($locale=='ko_KR') $editor_locale	= 'ko_KR';
-			*/
+			else $editor_locale		= '';
+
+			if(!empty($editor_locale)){
+				$editor_skin				= "SmartEditor2Skin_".$editor_locale.".html";
+			}else{
+				$editor_skin				= "SmartEditor2Skin".$editor_locale.".html";
+			}
+			
+
 			if(empty($data["value"])) $data["value"]	= '<p><span style="font-size: 10pt;line-height:1.6"><br></span></p>';
 
 			$item_html		= "";

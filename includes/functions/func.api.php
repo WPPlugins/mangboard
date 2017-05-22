@@ -765,7 +765,7 @@ if(!function_exists('mbw_file_upload')){
 			if(!in_array($file_ext, $check_ext)){
 				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");
 			}else if($args["type"]=="editor" && strpos($mime_type,"image/")!==0){
-				mbw_error_message("MSG_ERROR", "Upload","1500");			
+				mbw_error_message("MSG_ERROR", "Upload","1500");
 			}else if($file_size>$limit_size){
 				mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 			}else{
@@ -833,17 +833,21 @@ if(!function_exists('mbw_file_upload')){
 					$upload_data["path"]		= ($mdb->get_var("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_file_name"]."='".$file_prefix.$args["board_pid"].".jpg"."' limit 1"));				
 				}			
 				
-				$fd				= base64_decode($_POST["img64"]);
-				if(strpos($fd, '<?')===false){
+				$fd								= base64_decode($_POST["img64"]);
+				$file_info						= new finfo(FILEINFO_MIME_TYPE);
+				$mime_type					= $file_info->buffer($fd);
+				if(strpos($mime_type,"image/")!==0){
+					mbw_error_message("MSG_ERROR", "Upload","1500");
+				}else{
 					$fp		= fopen($uploadPath.$upload_data["path"],"w");
 					fwrite($fp,$fd);				
-					fclose($fp);				
+					fclose($fp);
 					@chmod($uploadPath.$upload_data["path"], 0707);
 					$img_small_size		= mbw_get_option("make_img_small_size");
 					$img_middle_size		= mbw_get_option("make_img_middle_size");
-					if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small"); 
-					if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");			
-				}				
+					if(!empty($img_small_size)) mbw_create_image($uploadPath.$upload_data["path"],"small");
+					if(!empty($img_middle_size)) mbw_create_image($uploadPath.$upload_data["path"],"middle");
+				}
 			}
 		}
 		return $upload_data;		
@@ -909,8 +913,10 @@ if(!function_exists('mbw_file_check')){
 
 			$file_sequence		= intval($mdb->get_var($mdb->prepare("select ".$mb_fields["files"]["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_table_name"]."=%s ORDER BY ".$mb_fields["files"]["fn_file_sequence"]." DESC limit 1", $board_pid,$mb_board_table_name)))+1;
 
-			while(($index1= strpos($content,"mb-file.php",$index1))!==false)
-			{
+			$image_url		= MBW_PLUGIN_URL."includes/mb-file.php";
+			$image_url		= str_replace(array("http://","https://"), "", $image_url);
+
+			while(($index1= strpos($content,$image_url,$index1))!==false){
 				if(strpos($content,"%2FF",$index1)!==false){
 					$index1		= strpos($content,"%2FF",$index1)+4;
 				}else if(strpos($content,"/F",$index1)!==false){

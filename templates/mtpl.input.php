@@ -108,11 +108,11 @@ if(!function_exists('mbw_get_input_template')){
 					}else if($item_type=='img_link'){
 						$template_start	= '<a href="'.$img_link.'" target="_blank"><img'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.' /></a>';
 					}else if($item_type=='img_ratio'){
-						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
+						$template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
 					}else if($item_type=='img_masonry'){
 						$template_start	= '<img'.$data["ext"].__STYLE("width:".$data["width"].";min-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/>';
 					}else if($item_type=='img_ratio_link'){
-						$template_start	= '<a href="'.$img_link.'" target="_blank"><img'.$data["ext"].__STYLE("max-width:".$data["width"].";height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/></a>';
+						$template_start	= '<a href="'.$img_link.'" target="_blank"><img'.$data["ext"].__STYLE("max-width:".$data["width"].";max-height:".$data["height"].";".$data["style"]).' src="'.$img_url.'"'.$file_attr.'/></a>';
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";

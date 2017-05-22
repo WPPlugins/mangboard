@@ -14,7 +14,8 @@
 <script type="text/javascript" src="./js/service/SE2M_Configuration.js" charset="utf-8"></script>	<!-- 설정 파일 -->
 <script type="text/javascript" src="./js/service/SE2BasicCreator.js" charset="utf-8"></script>
 <script type="text/javascript" src="./js/smarteditor2.min.js" charset="utf-8"></script>
-
+<!-- 사진첨부기능 edit --> 
+<script type="text/javascript" src="./sample/js/plugin/hp_SE2M_AttachQuickPhoto.js" charset="utf-8"></script>
 </head>
 <body>
 
@@ -503,7 +504,7 @@
 								<h3>찾기/바꾸기</h3>
 								<ul>
 								<li class="active"><button type="button" class="se2_tabfind"><span>찾기</span></button></li>
-								<li><button type="button" class="se2_tabrevise"><span>바꾸기</span></button></li>
+								<li><button type="button" class="se2_tabrevise"><span>바꾸기</span></button></li>								
 								</ul>
 								<div class="se2_in_bx_find husky_se2m_find_ui" style="display:block">
 									<dl>
@@ -529,7 +530,11 @@
 					<!-- //찾기/바꾸기 -->
 					<!--//@lazyload_html-->
 				</li>
-</ul>
+			</ul>
+			<!-- 사진첨부기능 edit --> 
+			<ul class="se2_multy">
+					<li class="se2_mn husky_seditor_ui_photo_attach"><button type="button" class="se2_photo ico_btn"><span class="se2_icon"></span><span class="se2_mntxt">사진<span class="se2_new"></span></span></button></li>
+			</ul>
 			</div>
 			<!-- //704이상 -->
 		</div>

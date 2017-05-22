@@ -56,7 +56,7 @@ if(!empty($_REQUEST['path'])){
 
 		if(in_array($file_ext, $check_ext)){
 			if($file_ext=="php") exit;
-			if(strpos($file_name, '_')!==false){
+			if(strpos($file_name, 'F')===0 && strpos($file_name, '_')!==false){
 				if(function_exists('mb_substr')) $file_name		= mb_substr($file_name,mb_strpos($file_name, '_',0)+1, mb_strlen($file_name));
 				else $file_name		= substr($file_name,strpos($file_name, '_')+1, strlen($file_name));
 			}

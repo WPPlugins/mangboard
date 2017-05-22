@@ -98,7 +98,7 @@
 			
 			addHtml= '<div class="cmt-input-box">';
 			addHtml=addHtml+ '<div class="cmt-input-head">';
-			addHtml=addHtml+ '<form name="<?php echo $mb_board_name;?>_form_comment_reply" id="<?php echo $mb_board_name;?>_form_comment_reply" method="post" action="">';
+			addHtml=addHtml+ '<form name="<?php echo $mb_board_name;?>_form_comment_reply" id="<?php echo $mb_board_name;?>_form_comment_reply" method="post" action="" onsubmit="return false;">';
 
 			<?php		
 				$comment_reply_data				= mbw_json_decode(mbw_get_model("comment_reply"));
@@ -169,7 +169,7 @@
 				}
 
 				comment_item	= '';
-				comment_item	= comment_item+'<li class="cmt-list-item'+reply_class+'">';
+				comment_item	= comment_item+'<li id="mb_cmt'+value[fn_pid]+'" class="cmt-list-item'+reply_class+'">';
 
 				<?php
 					$comment_list_data				= mbw_json_decode(mbw_get_model("comment_list"));
@@ -253,7 +253,7 @@
 		<?php if((intval(mbw_get_board_option("fn_comment_level"))==1 || intval(mbw_get_board_option("fn_comment_level")) <= $mb_user_level) && mbw_get_param("board_pid")!=""){ ?>
 		<div id="mb_comment_write_box" class="cmt-input-box">
 			<div class="cmt-input-head">
-				<form name="<?php echo $mb_board_name;?>_form_comment_write" id="<?php echo $mb_board_name;?>_form_comment_write" method="post" action="">
+				<form name="<?php echo $mb_board_name;?>_form_comment_write" id="<?php echo $mb_board_name;?>_form_comment_write" method="post" action="" onsubmit="return false;">
 					<?php
 						$comment_write_data				= mbw_json_decode(mbw_get_model("comment_write"));
 						foreach($comment_write_data as $data){

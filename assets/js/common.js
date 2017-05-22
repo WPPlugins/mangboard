@@ -472,7 +472,21 @@ function sendContentDataHandler(response, state){
 		showAlertPopup(response);
 	}
 }
+function mb_reloadImage_class(name){
+	if(typeof(name)==='undefined' || name=='') name = "mb_kcaptcha";
 
+	var img_url			= jQuery("."+name).attr("src");
+	var timestamp		= new Date().getTime();
+
+	if(img_url.indexOf('?')==-1){
+		img_url		= img_url+'?time=';
+	}else{
+		img_url		= img_url+'&time=';
+	}
+	img_url		= img_url+timestamp;
+
+	jQuery("."+name).attr("src",img_url)
+}
 function mb_reloadImage(id){
 	if(typeof(id)==='undefined') id = "mb_kcaptcha";
 

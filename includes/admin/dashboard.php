@@ -22,6 +22,10 @@ function mbw_dashboard_plugin_update($version){
 	return true;
 }
 
+if(!empty($_GET["lang"]) && mbw_is_admin()){	
+	update_option("mb_locale",$_GET["lang"]);
+}
+
 if(!empty($_GET["update_version"])){
 	if(!current_user_can('activate_plugins')){
 			echo '<script>alert("'.__MM('MSG_UPDATE_PERMISSION_ERROR').'");moveURL("admin.php?page=mbw_dashboard");</script>';
@@ -35,7 +39,8 @@ if(!empty($_GET["update_version"])){
 			mbw_dashboard_plugin_update($update_version);
 	}
 }
-$rss_url					= "http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version."&lang=".mbw_get_option("locale")."&site=".urlencode(MBW_SITE_URL);
+$mb_locale				= mbw_get_option("locale");
+$rss_url					= "http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version."&lang=".$mb_locale."&site=".urlencode(MBW_SITE_URL);
 $rss						= fetch_feed($rss_url);
 $latest_version			= '1.0.0';
 
@@ -43,7 +48,7 @@ if(!empty($rss)){
 	$item								= $rss->get_items( 0, 1 );
 	$dashboard_charset			= get_option('blog_charset');		
 	$dashboard_title				= @html_entity_decode( $rss->get_title(), ENT_QUOTES, $dashboard_charset );	
-	$dashboard_desc				= @html_entity_decode( $item[0]->get_description(), ENT_QUOTES, $dashboard_charset );
+	if(!empty($item[0])) $dashboard_desc				= @html_entity_decode( $item[0]->get_description(), ENT_QUOTES, $dashboard_charset );
 	$latest_version					= $rss->get_description();
 	
 	foreach ( $rss->get_items( 0, 10 ) as $item ) {
@@ -62,6 +67,11 @@ function mbw_update_confirm(){
 	if(confirm("<?php echo __MM('MSG_UPDATE_CONFIRM'); ?>")){
 		moveURL("admin.php?page=mbw_dashboard&update_version=<?php echo $latest_version; ?>");	
 	}	
+}
+function mbw_dsahboard_language(){
+	var objSelect	= document.getElementById("mb_site_locale");
+	var lang			= objSelect.options[objSelect.selectedIndex].value;
+	moveURL("admin.php?page=mbw_dashboard&lang="+lang);
 }
 </script>
 <style type="text/css">
@@ -87,10 +97,10 @@ function mbw_update_confirm(){
 		
 		<div>
 			<div class="mb-dash-title"><?php echo __MW('W_MANGBOARD').' '.__MW('W_DASHBOARD');?></div>
-			<div style="float:left;width:300px;">
-				<div class="button"><a href="http://www.mangboard.com" target="_blank"><?php echo __MW('W_HOMEPAGE'); ?></a></div>
-				<div class="button"><a href="http://www.mangboard.com/manual/" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
-				<div class="button"><a href="http://www.mangboard.com/tech_support/" target="_blank"><?php echo __MW('W_TECH_SUPPORT'); ?></a></div>				
+			<div style="float:left;width:500px;">
+				<div class="button"><a href="http://www.mangboard.com/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_HOMEPAGE'); ?></a></div>
+				<div class="button"><a href="http://www.mangboard.com/manual/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
+				<div class="button"><a href="http://www.mangboard.com/tech_support/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_TECH_SUPPORT'); ?></a></div>				
 				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank"><?php echo __MW('W_COMMUNITY'); ?></a></div>
 			</div>
 			<div class="clear"></div>
@@ -108,13 +118,13 @@ function mbw_update_confirm(){
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="40%"><col style="width:30%"><col style="width:30%"></colgroup>';
 					echo '<thead><tr><th scope="col">'.__MW('W_TYPE').'</th><th scope="col">'.__MW('W_YESTERDAY').'</th><th scope="col">'.__MW('W_TODAY').'</th></tr></thead>';
-					echo '<tbody>';					
-					echo '<tr><td>페이지 뷰</td><td>'.$items[1]["today_page_view"].'</td><td>'.$items[0]["today_page_view"].'</td></tr>';
-					echo '<tr><td>게시물 수</td><td>'.(intval($items[1]["today_write"])+intval($items[1]["today_reply"])).'</td><td>'.(intval($items[0]["today_write"])+intval($items[0]["today_reply"])).'</td></tr>';
-					echo '<tr><td>댓글 수</td><td>'.$items[1]["today_comment"].'</td><td>'.$items[0]["today_comment"].'</td></tr>';
-					echo '<tr><td>신규 회원</td><td>'.$items[1]["today_join"].'</td><td>'.$items[0]["today_join"].'</td></tr>';
-					echo '<tr><td>파일 업로드</td><td>'.$items[1]["today_upload"].'</td><td>'.$items[0]["today_upload"].'</td></tr>';
-					echo '<tr><td>방문 횟수</td><td>'.$items[1]["today_visit"].'</td><td>'.$items[0]["today_visit"].'</td></tr>';
+					echo '<tbody>';
+					echo '<tr><td>'.__MW('W_TODAY_PAGE_VIEW').'</td><td>'.$items[1]["today_page_view"].'</td><td>'.$items[0]["today_page_view"].'</td></tr>';
+					echo '<tr><td>'.__MW('W_TODAY_WRITE').'</td><td>'.(intval($items[1]["today_write"])+intval($items[1]["today_reply"])).'</td><td>'.(intval($items[0]["today_write"])+intval($items[0]["today_reply"])).'</td></tr>';
+					echo '<tr><td>'.__MW('W_TODAY_COMMENT').'</td><td>'.$items[1]["today_comment"].'</td><td>'.$items[0]["today_comment"].'</td></tr>';
+					echo '<tr><td>'.__MW('W_TODAY_JOIN').'</td><td>'.$items[1]["today_join"].'</td><td>'.$items[0]["today_join"].'</td></tr>';
+					echo '<tr><td>'.__MW('W_TODAY_UPLOAD').'</td><td>'.$items[1]["today_upload"].'</td><td>'.$items[0]["today_upload"].'</td></tr>';
+					echo '<tr><td>'.__MW('W_TODAY_VISIT').'</td><td>'.$items[1]["today_visit"].'</td><td>'.$items[0]["today_visit"].'</td></tr>';
 					echo '</tbody></table>';
 
 					?>
@@ -155,12 +165,24 @@ function mbw_update_confirm(){
 					if(version_compare($mb_version, $latest_version, '<'))
 						$update_button		= '=&gt;<div class="button"><a href="javascript:;" onclick="mbw_update_confirm();return false;">'.$latest_version.' '.__MW('W_UPDATE').'</a></div>';
 					else $update_button		= '(DB:'.mbw_get_option("db_version").') ';
-					echo '<tr><td>망보드 버젼</td><td>'.$mb_version.' '.$update_button.'</td></tr>';
-					echo '<tr><td>PHP 버젼</td><td>'.phpversion()." (Upload Max: ".ini_get("upload_max_filesize").", Post: ".ini_get("post_max_size").')</td></tr>';
-					echo '<tr><td>사용 언어</td><td>'.mbw_get_option("locale").'</td></tr>';					
-					echo '<tr><td>전체 회원</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
-					echo '<tr><td>전체 파일</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';
-					echo '<tr><td>전체 방문</td><td>'.$items[0]["total_visit"].'</td></tr>';					
+					echo '<tr><td>'.__MW('W_MANGBOARD_VERSION').'</td><td>'.$mb_version.' '.$update_button.'</td></tr>';
+					echo '<tr><td>'.__MW('W_PHP_VERSION').'</td><td>'.phpversion()." (Upload Max: ".ini_get("upload_max_filesize").", Post: ".ini_get("post_max_size").')</td></tr>';
+					
+					include(MBW_PLUGIN_PATH."templates/mtpl.input.php");
+					$data					= array("type"=>"select","ext"=>"","style"=>"");
+					$data["value"]		= $mb_locale;
+					if($data["value"]!='ko_KR' && $data["value"]!='ja' && $data["value"]!='zh_CN') $data["value"]		= 'en_US';
+					$data["data"]		= "en_US,ko_KR,zh_CN,ja";
+					$data["label"]		= "English,Korean,Chinese,Japanese";
+					$data["item_id"]	= "mb_site_locale";
+					$data["ext"]		= " onchange=\"mbw_dsahboard_language();\"";
+
+					$lang_html		= mbw_get_input_template("admin",$data);
+					echo '<tr><td>'.__MW('W_SITE_LOCALE').'</td><td>'.$lang_html.'</td></tr>';
+
+					echo '<tr><td>'.__MW('W_TOTAL_USER').'</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["users"]).'</td></tr>';
+					echo '<tr><td>'.__MW('W_TOTAL_FILE').'</td><td>'.$mdb->get_var("SELECT count(*) FROM ".$mb_admin_tables["files"]).'</td></tr>';
+					echo '<tr><td>'.__MW('W_TOTAL_VISIT').'</td><td>'.$items[0]["total_visit"].'</td></tr>';					
 					echo '</tbody></table>';
 
 					?>

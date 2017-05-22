@@ -63,29 +63,29 @@ function mbw_basic_install(){
 	mbw_install_add_board_options($board_options_rows,$mb_admin_tables["board_options"]);
 
 	$options_rows										= array();	
-	$options_rows['mb_version']					= "('setup', 'board', '망보드 버젼', 'mb_version', '".$mb_version."', '', '', '', 'width:300px;', '', '', 'text_static', '')";
-	$options_rows['db_version']					= "('setup', 'board', '디비 버젼', 'db_version', '".$mb_db_version."', '', '', '', 'width:300px;', '', '', 'text_static', '')";
-	$options_rows['admin_email']					= "('setup', 'board', '관리자 이메일', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
-	$options_rows['google_analytics_id']		= "('setup', 'board', '구글 Analytics ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
-	$options_rows['naver_analytics_id']			= "('setup', 'board', '네이버 Analytics ID', 'naver_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
-	$options_rows['prevent_content_copy']	= "('setup', 'board', '콘텐츠 복사 방지 ', 'prevent_content_copy', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>마우스 우클릭 및 드래그 안되도록 설정(관리자 예외)')";
-	$options_rows['admin_level']					= "('setup', 'user', '관리자 레벨', 'admin_level', '10', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>관리자 레벨 설정(공지기능 사용 및 일부 제한 기능 예외됨)')";
-	$options_rows['show_user_level']				= "('setup', 'user', '회원 레벨 표시', 'show_user_level', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>회원 이름 옆에 레벨 표시')";
-	$options_rows['show_user_picture']			= "('setup', 'user', '회원 썸네일 표시', 'show_user_picture', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>회원 이름 앞에 사진 표시')";
-	$options_rows['show_name_popup']		= "('setup', 'user', '회원 팝업창 표시', 'show_name_popup', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>회원 이름 클릭시 회원정보 팝업창 표시')";
-	$options_rows['user_login_point']			= "('setup', 'user', '회원 로그인 포인트', 'user_login_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>로그인 포인트 (미사용시 0으로 설정)')";
-	$options_rows['user_join_point']				= "('setup', 'user', '회원 가입 포인트', 'user_join_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>회원 가입 포인트 (미사용시 0으로 설정)')";
-	$options_rows['ssl_port']						= "('setup', 'board', 'SSL 포트번호', 'ssl_port', '443', '', '', '', 'width:200px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"6\"', 'text', '<br>SSL 포트번호를 입력합니다 (443 포트는 생략 가능)')";
-	$options_rows['ssl_domain']					= "('setup', 'board', 'SSL 도메인주소', 'ssl_domain', '', '', '', '', '', '', '', 'text', '<br>SSL 도메인 주소를 입력합니다 (www.mangboard.com 접속 주소와 동일하면 생략 가능)')";
-	$options_rows['ssl_mode']						= "('setup', 'board', 'SSL 인증서', 'ssl_mode', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>SSL 인증서가 설치되어 있을 경우 회원 관련 주소에 인증서를 적용합니다')";
-	$options_rows['use_seo']						= "('setup', 'board', '검색 엔진 최적화(SEO)', 'use_seo', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '')";
+	$options_rows['mb_version']					= "('setup', 'board', 'W_MANGBOARD_VERSION', 'mb_version', '".$mb_version."', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['db_version']					= "('setup', 'board', 'W_DB_VERSION', 'db_version', '".$mb_db_version."', '', '', '', 'width:300px;', '', '', 'text_static', '')";
+	$options_rows['admin_email']					= "('setup', 'board', 'W_ADMIN_EMAIL', 'admin_email', '', '', '', '', 'width:300px;', '', '', 'text', '')";	
+	$options_rows['google_analytics_id']		= "('setup', 'board', 'W_GOOGLE_ANALYTICS_ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
+	$options_rows['naver_analytics_id']			= "('setup', 'board', 'W_NAVER_ANALYTICS_ID', 'naver_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
+	$options_rows['prevent_content_copy']	= "('setup', 'board', 'W_COPY_PREVENTION', 'prevent_content_copy', '0', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_COPY_MOUSE_PREVENT')";
+	$options_rows['admin_level']					= "('setup', 'user', 'W_ADMIN_LEVEL', 'admin_level', '10', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>MSG_ADMIN_LEVEL_SET')";
+	$options_rows['show_user_level']				= "('setup', 'user', 'W_USER_LEVEL_DISPLAY', 'show_user_level', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_USER_NAME_LEVEL_SET')";
+	$options_rows['show_user_picture']			= "('setup', 'user', 'W_USER_THUMBNAILS', 'show_user_picture', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_USER_NAME_PHOTO_SET')";
+	$options_rows['show_name_popup']		= "('setup', 'user', 'W_SHOW_USER_POP', 'show_name_popup', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_USER_NAME_POPUP_SET')";
+	$options_rows['user_login_point']			= "('setup', 'user', 'W_LOGIN_POINT', 'user_login_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_LOGIN_POINT_SET')";
+	$options_rows['user_join_point']				= "('setup', 'user', 'W_SING_UP_POINT', 'user_join_point', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_SING_UP_POINT_SET')";
+	$options_rows['ssl_port']						= "('setup', 'board', 'W_SSL_PORT_NUM', 'ssl_port', '443', '', '', '', 'width:200px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"6\"', 'text', '<br>MSG_ENTER_SSL_PORT_NUM')";
+	$options_rows['ssl_domain']					= "('setup', 'board', 'W_SSL_DOMAIN', 'ssl_domain', '', '', '', '', '', '', '', 'text', '<br>MSG_ENTER_SSL_DOMAIN')";
+	$options_rows['ssl_mode']						= "('setup', 'board', 'W_SSL_CERTIFICATE', 'ssl_mode', '0', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_ADDRESS_CERTIFICATE')";
+	$options_rows['use_seo']						= "('setup', 'board', 'W_SEO', 'use_seo', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '')";
 
-	$options_rows['upload_file_size']				= "('setup', 'file', '업로드 파일 용량', 'upload_file_size', '2', '', '', '', 'width:100px;', '', 'maxlength=\"5\"', 'text', '<br>파일 업로드 용량 (MB)')";
-	$options_rows['make_img_small_size']		= "('setup', 'file', '이미지 크기(Small)', 'make_img_small_size', '330', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"small\") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴')";
-	$options_rows['make_img_middle_size']	= "('setup', 'file', '이미지 크기(Middle)', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 (\"field\":\"fn_image_path\",\"size\":\"middle\") 사이즈 지정 가능, middle 이미지가 없으면 원본 이미지를 불러옴')";
-	$options_rows['login_log']						= "('setup', 'log', '로그인 로그', 'login_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>로그인 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";
-	$options_rows['point_log']						= "('setup', 'log', '포인트 로그', 'point_log', '1', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>포인트 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";
-	$options_rows['error_log']						= "('setup', 'log', '에러 로그', 'error_log', '0', '1,0', '사용,사용안함', '', '', '', '', 'radio', '<br>에러 로그를  디비에 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다')";
+	$options_rows['upload_file_size']				= "('setup', 'file', 'W_UPLOAD_SIZE', 'upload_file_size', '2', '', '', '', 'width:100px;', '', 'maxlength=\"5\"', 'text', '<br>MSG_FILE_UPLOAD_SIZE')";
+	$options_rows['make_img_small_size']		= "('setup', 'file', 'W_IMAGE_SIZE_SMALL', 'make_img_small_size', '330', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_MAKE_IMAGE_SMALL_DESC')";
+	$options_rows['make_img_middle_size']	= "('setup', 'file', 'W_IMAGE_SIZE_MIDDLE', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_MAKE_IMAGE_MIDDLE_DESC')";
+	$options_rows['login_log']						= "('setup', 'log', 'W_LOGIN_LOG', 'login_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_LOG_SAVE_SHOW')";
+	$options_rows['point_log']						= "('setup', 'log', 'W_POINT_LOG', 'point_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_POINT_LOG_SAVE_SHOW')";
+	$options_rows['error_log']						= "('setup', 'log', 'W_ERROR_LOG', 'error_log', '0', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_ERROR_LOG_SHOW')";
 	mbw_install_add_options($options_rows,$mb_admin_tables["options"]);
 }
 

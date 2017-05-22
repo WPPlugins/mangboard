@@ -8,7 +8,7 @@ if(!empty($_GET["mode"])){
 }else
 	$mode		= "mb";
 
-if(strpos($mode, 'comment') === false && isset($_SESSION[$mode.'_captcha_time']) && $_SESSION[$mode.'_captcha_time']>=time()-1)
+if(strpos($mode, 'comment') === false && isset($_SESSION[$mode.'_captcha_time']) && $_SESSION[$mode.'_captcha_time']>=time())
 	exit;
 
 require(dirname(__FILE__).'/class.kcaptcha.php');

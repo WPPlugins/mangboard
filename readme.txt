@@ -1,10 +1,10 @@
 ﻿=== Mang Board WP===
 Contributors: kitae-park
 Donate link: http://www.mangboard.com
-Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,한국형게시판,게시판
+Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
 Requires at least: 4.0.0
-Tested up to: 4.7.4
-Stable tag: 1.4.5
+Tested up to: 4.7.5
+Stable tag: 1.4.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 **Mang Board WP란??**
 
-* Mang Board WP는 워드프레스 플러그인 형태로 제공되는 프로그램으로
+* Mang Board WP는 워드프레스 게시판 형태로 제공되는 플러그인으로
 자료실 게시판, 갤러리(Gallery) 게시판, 캘린더(Calendar) 게시판, 회원관리, 통계관리, 쇼핑몰, 
 소셜로그인, 소셜공유, 검색엔진최적화(SEO) 등의 다양한 기능을 제공합니다.
 
@@ -35,10 +35,12 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 **Mang Board Support**
 
-* Homepage: http://www.mangboard.com
-* Demo: http://demo.mangboard.com
-* Manual: http://www.mangboard.com/manual/
-* Community: http://cafe.naver.com/wpschool
+* Homepage: [http://www.mangboard.com](http://www.mangboard.com)
+* Demo: [http://demo.mangboard.com](http://demo.mangboard.com)
+* Manual: [http://www.mangboard.com/manual](http://www.mangboard.com/manual)
+* Community: [http://cafe.naver.com/wpschool](http://cafe.naver.com/wpschool)
+
+
 
 == Installation ==
 
@@ -94,6 +96,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.6 =
+* 다국어 기능 개선 및 언어 추가 (영어,중국어,일본어)
+* 망보드 대시보드에서 언어(영어,중국어,일본어,한국어) 변경 기능 추가
+* 파일 업로드 버그 수정 (에디터 이미지 업로드 플러그인만 해당)
 
 = 1.4.5 =
 * 템플릿 확장 기능 수정

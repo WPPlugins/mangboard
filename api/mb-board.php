@@ -112,8 +112,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 	if(isset($api_fields["fn_reply_depth"]))	$send_data[$api_fields["fn_reply_depth"]]			= intval(mbw_get_param("reply_depth"))+1;
 	
 
-	$mdb->query("update ".$mb_board_table_name." set ".$api_fields["fn_reply"]."=".$api_fields["fn_reply"]."+1 where ".$api_fields["fn_gid"]."='".$board_gid."' and 
-	".$api_fields["fn_reply"].">".$board_reply);
+	$mdb->query("update ".$mb_board_table_name." set ".$api_fields["fn_reply"]."=".$api_fields["fn_reply"]."+1 where ".$api_fields["fn_gid"]."='".$board_gid."' and ".$api_fields["fn_reply"].">".$board_reply);
 
 }else if(mbw_get_param("board_action")=="delete"){
 	$query_command														= "DELETE";

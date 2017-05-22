@@ -47,9 +47,13 @@ if(!function_exists('mbw_get_btn_template')){
 			}else if($btn_type=="button"){
 				$template_btn	.= ' onclick="movePage(\''.$data['href'].'\');return false;"';
 			}
+		}else if(!empty($data['onclick'])){
+			if($btn_type=="a"){
+				$template_btn	= $template_btn.' href="javascript:;" onclick="'.$data['onclick'].';return false;"';
+			}else{
+				$template_btn	= $template_btn.' onclick="'.$data['onclick'].';return false;"';
+			}			
 		}
-
-		if(!empty($data['onclick'])) $template_btn	= $template_btn.' onclick="'.$data['onclick'].';return false;"';
 
 		if(!empty($data['title'])){
 			if(strpos($data['title'], 'title=') === false){
