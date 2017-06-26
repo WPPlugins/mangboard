@@ -62,9 +62,13 @@ if(!function_exists('mbw_set_user_point')){
 						else $options["user_name"]		= $user_name;
 					}
 					
-					if(!empty($user_pid)) $mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",$user_pid));				
-					//포인트 로그 남기기
-					if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,$options);				
+					if(!empty($user_pid)) {
+						$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_point"]."=".$mb_fields["users"]["fn_user_point"].$sign.$point." where ".$mb_fields["users"]["fn_pid"]."=%d",$user_pid));				
+						do_action('mbw_user_point');
+
+						//포인트 로그 남기기
+						if(mbw_get_option("point_log")) mbw_set_log("point",$sign.$point,$options);				
+					}
 				}
 			}
 		}

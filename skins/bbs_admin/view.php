@@ -146,7 +146,4 @@ function sendBoardViewDataHandler(response, state)
 
 	?>
 </div>
-<script type="text/javascript">
-sendBoardViewData('board_hit');
-</script>
-
+<script type="text/javascript"> jQuery( document ).ready(function(){ sendBoardViewData('board_hit'); });</script>

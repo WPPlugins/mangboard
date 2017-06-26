@@ -100,7 +100,7 @@ if(!function_exists('mbw_get_input_template')){
 				if(!empty($img_url)){
 					if(!empty($file_name)){
 						if(empty($data["alt"])) $file_attr			= $file_attr.' alt="'.$file_name.'"';
-						if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
+						//if(empty($data["title"])) $file_attr			= $file_attr.' title="'.$file_name.'"';
 					}
 
 					if($item_type=='img'){						

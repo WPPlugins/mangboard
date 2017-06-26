@@ -3,8 +3,8 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
 Requires at least: 4.0.0
-Tested up to: 4.7.5
-Stable tag: 1.4.6
+Tested up to: 4.8
+Stable tag: 1.4.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 **Mang Board 특징**
 
 * 빠르게 변화하는 기술, 플랫폼에 보다 쉽게 대응할 수 있다
-* 커스터마이징을 위한 게시판으로 구조를 쉽게 변현할 수 있다
+* 커스터마이징을 위한 게시판으로 구조를 쉽게 변형할 수 있다
 * 데스크탑, 태블릿, 모바일 등 다양한 디바이스에 맞는 반응형웹 구축이 가능하다
 * 플러그인 기능을 통해 다양한 기능을 추가할 수 있다
 * 다국어 기능 및 보안 인증서(SSL) 기능을 지원한다
@@ -38,11 +38,16 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * Homepage: [http://www.mangboard.com](http://www.mangboard.com)
 * Demo: [http://demo.mangboard.com](http://demo.mangboard.com)
 * Manual: [http://www.mangboard.com/manual](http://www.mangboard.com/manual)
-* Community: [http://cafe.naver.com/wpschool](http://cafe.naver.com/wpschool)
 
 
 
 == Installation ==
+
+**Mang Board Installation (English)**
+
+* Upload the entire "mangboard" folder to the "/wp-content/plugins/" directory.
+* Activate the plugin through the 'Plugins' menu in WordPress.
+
 
 **Mang Board Installation (Korean)**
 
@@ -51,10 +56,6 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 워드프레스 관리자 화면에서 “플러그인>설치된 플러그인” 목록에서 “Mang Board WP” 플러그인을 찾아 활성화 버튼을 클릭합니다
 * 왼쪽에 있는 워드프레스 관리자 메뉴에서 “Mang Board” 메뉴가 보이시면 설치가 정상적으로 완료 되었습니다
 
-**Mang Board Installation (English)**
-
-* Upload the entire "mangboard" folder to the "/wp-content/plugins/" directory.
-* Activate the plugin through the 'Plugins' menu in WordPress.
 
 == Frequently Asked Questions ==
 
@@ -96,6 +97,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.7 =
+* 게시물 바로가기 파라미터(vid) 추가 (http://홈페이지/board/?vid=글번호)
+* PHP GD 라이브러리를 지원하지 않는 계정에서 썸네일을 생성하지 못해 업로드(이미지) 안되는 버그 수정
+* 다국어 기능 수정
 
 = 1.4.6 =
 * 다국어 기능 개선 및 언어 추가 (영어,중국어,일본어)

@@ -26,7 +26,7 @@ if(!function_exists('loadStyle')){
 				$temp	= explode('/mangboard/', $src);
 				$handle	= str_replace("/", "-", $temp[1]);
 			}
-			$handle	= str_replace( array(".","_"), "-", $handle);
+			$handle	= str_replace( array(".","_"), "-", substr($handle, 0, -4));
 		}
 		wp_enqueue_style($handle, $src);
 	}
@@ -203,11 +203,10 @@ if(!function_exists('mbw_check_permalink')){
 if(!function_exists('mbw_is_search_engine')){
 	function mbw_is_search_engine(){
 		if(isset($_SERVER['HTTP_USER_AGENT']) && preg_match('/bot|crawl|slurp|spider|feedfetcher|ia_archiver|scooter|teoma|lycos|libwww-perl|facebookexternalhit/i', $_SERVER['HTTP_USER_AGENT'])) return true;
+		else if(!empty($_SERVER['HTTP_REFERER']) && $_SERVER['HTTP_REFERER']=="http://www.naver.com") return true;		
 		else return false;
 	}
 }
-
-
 
 
 if(!function_exists('mbw_stripslashes')){

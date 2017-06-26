@@ -1,5 +1,6 @@
 <?php 
 if(!defined('_MB_')) exit();
+do_action('mbw_dashboard_init');
 $dashboard_data		= array();
 $mb_version			= mbw_get_option("mb_version");
 
@@ -87,6 +88,7 @@ function mbw_dsahboard_language(){
 .mb-dash .welcome-panel-content{margin-left:13px;max-width:1500px;}
 .mb-dash .mb-dash-box{border: 1px solid #e5e5e5;border-top:none;box-shadow: 0 1px 1px rgba(0,0,0,.04);background: #fff;}
 </style>
+<?php do_action('mbw_dashboard_header'); ?>
 
 <?php if(!empty($dashboard_title)) echo "<div>".$dashboard_title."</div>"; ?>		
 <div id="wpbody" role="main" class="mb-dash">
@@ -101,7 +103,6 @@ function mbw_dsahboard_language(){
 				<div class="button"><a href="http://www.mangboard.com/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_HOMEPAGE'); ?></a></div>
 				<div class="button"><a href="http://www.mangboard.com/manual/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_MANUAL'); ?></a></div>
 				<div class="button"><a href="http://www.mangboard.com/tech_support/?lang=<?php echo $mb_locale;?>" target="_blank"><?php echo __MW('W_TECH_SUPPORT'); ?></a></div>				
-				<div class="button"><a href="http://cafe.naver.com/wpschool" target="_blank"><?php echo __MW('W_COMMUNITY'); ?></a></div>
 			</div>
 			<div class="clear"></div>
 		</div>
@@ -113,7 +114,8 @@ function mbw_dsahboard_language(){
 				<div class="mb-dash-panel-title"><?php echo __MW('W_SUMMARY_STATISTICS'); ?></div>			
 				<div style="text-align:center;width:90%;">
 					<?php
-					$items		= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
+					$today_date	= date("Y-m-d", mbw_get_timestamp());
+					$items			= $mdb->get_results("select * from `".$mb_admin_tables["analytics"]."` where ".$mb_fields["analytics"]["fn_date"]."<='".$today_date."' order by ".$mb_fields["analytics"]["fn_pid"]." desc limit 0,2",ARRAY_A);
 					if(count($items)==1) $items[]	= array("today_page_view"=>0,"today_write"=>0,"today_comment"=>0,"today_join"=>0,"today_upload"=>0,"today_visit"=>0,"total_visit"=>0,"today_reply"=>0);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="40%"><col style="width:30%"><col style="width:30%"></colgroup>';
@@ -304,8 +306,12 @@ function mbw_dsahboard_language(){
 		<!-- widget1 end -->
 	<?php $index++; }}?>
 
+	<?php do_action('mbw_dashboard_widget'); ?>
+
 
 	</div></div><!-- dashboard-widgets-wrap -->
 
 <div class="clear"></div></div><!-- wpbody-content -->
 <div class="clear"></div></div>
+
+<?php do_action('mbw_dashboard_footer'); ?>

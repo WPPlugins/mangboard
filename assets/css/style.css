@@ -123,7 +123,7 @@
 .col-555,.col-543,.col-542,.col-532,.col-531,
 .col-444,.col-442,.col-432,.col-431,.col-422,.col-421,
 .col-333,.col-322,.col-321,
-.col-222,.col-221{float:left;position:relative;min-height: 1px;}
+.col-222,.col-221,.col-111{float:left;position:relative;min-height: 1px;}
 
 .mb-desktop-large .responsive-list .col-555, .mb-desktop-large .gallery-list .col-555,
 .mb-desktop .responsive-list .col-555, .mb-desktop .gallery-list .col-555,
@@ -205,6 +205,10 @@
 .mb-tablet .responsive-list .col-221, .mb-tablet .gallery-list .col-221{width: 50%;}
 .mb-mobile .responsive-list .col-221, .mb-mobile .gallery-list .col-221{width: 100%;}
 
+.mb-desktop-large .responsive-list .col-111, .mb-desktop-large .gallery-list .col-111,
+.mb-desktop .responsive-list .col-111, .mb-desktop .gallery-list .col-111,
+.mb-tablet .responsive-list .col-111, .mb-tablet .gallery-list .col-111,
+.mb-mobile .responsive-list .col-111, .mb-mobile .gallery-list .col-111{width: 100%;}
 
 /* gallery responsive style end */
 

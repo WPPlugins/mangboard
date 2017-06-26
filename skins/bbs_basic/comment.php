@@ -276,7 +276,7 @@
 	</fieldset>	
 </div>
 <?php
-	echo '<div id="comment_add_list" class="cmt-add-list" style="display:none;">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendCommentList()","class"=>"btn btn-more"))."</div>";
+	echo '<div id="comment_add_list" class="cmt-add-list" style="display:none;">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendCommentList()","class"=>"btn btn-default btn-more"))."</div>";
 	if($comment_total_count>0)
 		echo '<script type="text/javascript">sendCommentList();</script>';
 ?>

@@ -854,50 +854,53 @@ if(!function_exists('mbw_file_upload')){
 	}
 }
 
-if(!function_exists('mbw_create_image')){
+if(!function_exists('mbw_create_image')){	
 	function mbw_create_image($path,$size="200"){
-		global $mstore;
-		$add_name		= "_".$size;
-		if($size=="small") $size				= mbw_get_option("make_img_small_size");
-		else if($size=="middle") $size				= mbw_get_option("make_img_middle_size");
+		if(function_exists("imagejpeg") || function_exists("imagepng")){		
+			global $mstore;
+			$add_name		= "_".$size;
+			if($size=="small") $size				= mbw_get_option("make_img_small_size");
+			else if($size=="middle") $size				= mbw_get_option("make_img_middle_size");
 
-		$max_size			= intval($size);
-		$file_path			= substr($path,0,strrpos($path, ".")).$add_name.substr($path,strrpos($path, "."),strlen($path));
+			$max_size			= intval($size);
+			$file_path			= substr($path,0,strrpos($path, ".")).$add_name.substr($path,strrpos($path, "."),strlen($path));
 
-		list($img_width, $img_height, $type, $attr) = getimagesize($path);
+			list($img_width, $img_height, $type, $attr) = getimagesize($path);
 
-		if($img_width>=$img_height){
-			if($img_width >$max_size){			
-				$create_width			= $max_size; 
-				$create_height		= intval($img_height * ($create_width	/$img_width));
+			if($img_width>=$img_height){
+				if($img_width >$max_size){			
+					$create_width			= $max_size; 
+					$create_height		= intval($img_height * ($create_width	/$img_width));
+				}else return;			
+			}else{
+				if($img_height >$max_size){
+					$create_height		= $max_size; 
+					$create_width			= intval($img_width * ($create_height	/$img_height));
+				}else return;
+			}			
+
+			if($type==2 && function_exists("imagejpeg")){		//jpg
+				$create_img	= imagecreatetruecolor($create_width, $create_height);
+				imagefill($create_img,0,0,imagecolorallocate($create_img, 255, 255, 255));		
+				$img		= @imagecreatefromjpeg($path);
+				if(!empty($img)){
+					imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
+					imagejpeg($create_img, $file_path, 80);
+					@chmod($file_path, 0707);
+				}else return;
+			}else if($type==3 && function_exists("imagepng")){	//png
+				$create_img	= imagecreatetruecolor($create_width, $create_height);
+				imagefill($create_img,0,0,imagecolorallocate($create_img, 255, 255, 255));		
+				$img		= @imagecreatefrompng($path);
+				if(!empty($img)){
+					imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
+					imagepng($create_img, $file_path, 8);
+					@chmod($file_path, 0707);
+				}else return;
 			}else return;			
-		}else{
-			if($img_height >$max_size){
-				$create_height		= $max_size; 
-				$create_width			= intval($img_width * ($create_height	/$img_height));
-			}else return;
-		}
-		
-		$create_img	= imagecreatetruecolor($create_width, $create_height);
-		imagefill($create_img,0,0,imagecolorallocate($create_img, 255, 255, 255));
-
-		if($type==2){		//jpg
-			$img		= @imagecreatefromjpeg($path);
-			if(!empty($img)){
-				imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
-				imagejpeg($create_img, $file_path, 80);
-			}else return;
-		}else if($type==3){	//png
-			$img		= @imagecreatefrompng($path);
-			if(!empty($img)){
-				imagecopyresampled($create_img, $img, 0, 0, 0, 0, $create_width, $create_height, $img_width, $img_height);
-				imagepng($create_img, $file_path, 8);
-			}else return;
-		}else return;
-		chmod($file_path, 0707);		
+		}	
 	}
 }
-
 
 if(!function_exists('mbw_file_check')){
 	function mbw_file_check($content,$board_pid, $type){

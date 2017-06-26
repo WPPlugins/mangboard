@@ -3,7 +3,7 @@
 .mb-board div form {font-size:12px; line-height:1.5em;margin:0px !important;}
 .mb-board div table {width:100%;table-layout:fixed; word-break:break-all;font-size:12px; line-height:1.5em;border-collapse: collapse;border:none;background:none;margin:0; padding:0;}
 .mb-board div .table>thead>tr>th,
-.mb-board div .table>tbody>tr>th {font-weight:bold;vertical-align:middle !important;text-align:left;border:0 none;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
+.mb-board div .table>tbody>tr>th {font-weight:bold;vertical-align:middle !important;text-align:left;border:0 none !important;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
 .mb-board div .table>tbody>tr>td {border:0 none !important;border-bottom:solid 1px #dbdbdb !important;margin: 0 !important; padding: 0;overflow:hidden;}
 .mb-board div .table>tbody, .mb-board tfoot, .mb-board thead{margin:0;padding:0;}
 
@@ -38,7 +38,7 @@
 
 /* list style start */
 .mb-style1 .search-field{display:inline-block !important;}
-.mb-style1 .search-text{width:130px !important;}
+.mb-style1 .search-text{width:120px !important;}
 .mb-style1 .list-i-new,.mb-style1 .list-i-img, .mb-style1 .list-i-file, .mb-style1 .list-i-secret{padding-bottom:3px;}
 .mb-style1 .user-i-level {padding-bottom:2px;}
 .mb-style1 .mb-category{padding-left:1px;}
@@ -70,8 +70,8 @@
 .gallery-list .gallery-list-body .gallery-item-box{padding:10px 5px 0 5px !important;}
 .gallery-list .gallery-list-body .gallery-item-img{text-align:center !important;padding:10px !important;margin-bottom:2px !important;border: 1px solid #DDD !important;}
 .gallery-list .gallery-list-body .gallery-title {text-align:left;padding-left:2px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:18px;}
-.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:15px;}
-.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:15px;}
+.gallery-list .gallery-list-body .gallery-date {text-align:left;padding-left:3px;font-size:11px;color:#AAA;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:18px;}
+.gallery-list .gallery-list-body .gallery-name {text-align:left;padding-left:3px;font-size:11px;color:#666;line-height: 1.4em !important;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;height:17px;}
 .gallery-list .gallery-list-body .cmt-count {font-size:10px;color:#AAA;}
 
 /* calendar list style*/

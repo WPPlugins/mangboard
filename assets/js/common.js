@@ -44,7 +44,7 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 		param	= param+"&action="+action+"&admin_page="+mb_ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
 		action	= mb_ajax_object.ajax_url;
 	}
-	showLoadingBox();
+	if(param.indexOf('board_action=board_hit')==-1) showLoadingBox();
 
 	jQuery.ajax({
 		url: action,
@@ -301,11 +301,9 @@ function sendListTemplateData(data){
 	else page = data.page;	
 	
 	listTemplateBoard					= board_name;
-	listTemplateMode					= mode;
-	listTemplateAction				= document.forms[listTemplateBoard+'_form_board_list'].board_action.value;
-	document.forms[listTemplateBoard+'_form_board_list'].board_action.value = "load";
+	listTemplateMode					= mode;	
 	var params		= jQuery('#'+listTemplateBoard+'_form_board_search').serialize();
-	params		= params+"&"+jQuery('#'+listTemplateBoard+'_form_board_list').serialize();
+	params		= params+"&"+jQuery('#'+listTemplateBoard+'_form_board_list').serialize()+"&board_action=load";
 
 	if(typeof(data.category)!=='undefined'){
 		if(typeof(data.idx)==='undefined') idx = "1";
@@ -321,7 +319,6 @@ function sendListTemplateData(data){
 }
 
 function sendListTemplateDataHandler(response, state){		
-	document.forms[listTemplateBoard+'_form_board_list'].board_action.value		= listTemplateAction;
 	if(listTemplateCheck){
 		if(response.state == "success"){
 			if(listTemplateMode!="append"){

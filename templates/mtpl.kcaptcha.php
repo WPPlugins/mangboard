@@ -25,24 +25,19 @@ if(!function_exists('mbw_get_kcaptcha_template')){
 				$session = @session_id();
 				if(empty($session)) @session_start();
 
-				if(!empty($_GET["mode"])){
-					$mode		= $_GET["mode"];
-					if(!empty($_GET["board_action"]))
-						$mode		= $mode."_".$_GET["board_action"];
-				}else
-					$mode		= "mb";
+				if(mbw_get_param("board_action")!="")
+					$mode		= $mode."_".mbw_get_param("board_action");
 
-				if(strpos($mode, 'comment') === false && isset($_SESSION[$mode.'_captcha_time']) && $_SESSION[$mode.'_captcha_time']>=time()-1) exit;
+				if(strpos($mode, 'comment') === false && isset($_SESSION[$mode.'_captcha_time']) && $_SESSION[$mode.'_captcha_time']>=time()) exit;
 
 				$keystring												= rand(1,9).rand(0,9).rand(0,9).rand(0,9).rand(0,9).rand(0,9);
 				$_SESSION[$mode.'_captcha_keystring']		= $keystring;
 				$_SESSION[$mode.'_captcha_time']				= time();
 
-				$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;margin:0 !important;".$data["style"]).' maxlength="6" value="'.$keystring.'" type="text" readonly />';
+				$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;border:1px solid #ccc;margin:0 !important;".$data["style"]).' maxlength="6" value="'.$keystring.'"  readonly />';
 			}
 			$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;".$data["style"]).' name="'.mbw_set_form_name($data["type"]).'" maxlength="6" id="'.$data["item_id"].'" value="'.$data["value"].'" type="text" />';
-		}
-		
+		}		
 		return $template_start;
 	}
 }

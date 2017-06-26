@@ -47,7 +47,7 @@ $mb_languages["MSG_USER_NOT_EXIST"]						= "일치하는 회원정보가 존재�
 $mb_languages["MSG_PASSWORD_RESET"]						= "새로운 비밀번호 : ";		// 비밀번호 초기화시 비밀번호 앞에 들어갈 내용
 
 
-$mb_languages["MSG_VOTE_PARTICIPATE_ERROR"]			= "이미 투표에 참여하셨습니다";
+$mb_languages["MSG_VOTE_PARTICIPATE_ERROR"]			= "이미 참여하셨습니다";
 $mb_languages["MSG_REQUIRE_LOGIN"]							= "로그인이 필요한 기능입니다";
 $mb_languages["MSG_MOVE_LOGIN"]								= "로그인 페이지로 이동합니다";
 $mb_languages["MSG_MOVE_PREV"]								= "이전 페이지로 이동합니다";

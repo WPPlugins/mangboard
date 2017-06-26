@@ -167,7 +167,7 @@ function sendBoardListDataHandler(response, state)
 	<?php do_action('mbw_board_skin_footer'); ?>
 	
 </div>
-<script type="text/javascript">setCalendar(<?php echo '"'.mbw_get_param("calendar_date").'"';?>);</script>
+<script type="text/javascript"> jQuery( document ).ready(function(){ setCalendar(<?php echo '"'.mbw_get_param("calendar_date").'"';?>); });</script>
 
 
 

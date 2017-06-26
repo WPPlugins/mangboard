@@ -1,13 +1,15 @@
 <?php
-$mb_locale					= get_locale();
-$mb_uri						= '';
-if(!empty($_SERVER["REQUEST_URI"])) $mb_uri						= strtolower($_SERVER["REQUEST_URI"]);
+$mb_locale			= get_locale();
+$mb_uri				= '';
+if(!empty($_SERVER["HTTP_HOST"]) && !empty($_SERVER["REQUEST_URI"])) $mb_uri	= $_SERVER["HTTP_HOST"].strtolower($_SERVER["REQUEST_URI"]);
+$mb_home_url	= str_replace(array("http://","https://"), "", MBW_HOME_URL);
+$mb_uri				= str_replace($mb_home_url, "", $mb_uri);
 
 if(!empty($_GET["lang"])) $mb_locale	= preg_replace("/[^0-9a-zA-Z_,-]/u", '', $_GET["lang"]);
 else if(strpos($mb_uri, '/en/')===0) $mb_locale	= 'en_US';
-else if(strpos($mb_uri, '/ko/')===0) $mb_locale	= 'ko_KR';
-else if(strpos($mb_uri, '/zh/')===0) $mb_locale	= 'zh_CN';
-else if(strpos($mb_uri, '/ja/')===0) $mb_locale	= 'ja';
+else if(strpos($mb_uri, '/ko/')===0 || strpos($mb_uri, '/kr/')===0) $mb_locale	= 'ko_KR';
+else if(strpos($mb_uri, '/zh/')===0 || strpos($mb_uri, '/ch/')===0) $mb_locale	= 'zh_CN';
+else if(strpos($mb_uri, '/ja/')===0 || strpos($mb_uri, '/jp/')===0) $mb_locale	= 'ja';
 else if(get_option("mb_locale")!="") $mb_locale	= get_option("mb_locale");
 
 //설정 데이타
@@ -16,7 +18,7 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"cookie_expire"=>(60*60*24),
 										"date_format"=>"Y-m-d",	// 날짜 년-월-일 포맷 (수정 금지)
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
-										"mb_version"=>"1.4.6",	
+										"mb_version"=>"1.4.7",	
 										"db_version"=>"1.0.3",
 										"encoding"=>"UTF-8",
 

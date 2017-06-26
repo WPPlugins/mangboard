@@ -203,6 +203,9 @@ if(!function_exists('mbw_set_params')){
 				foreach($mb_basic_params as $key => $value){
 					mbw_set_param($key,$value);
 				}
+				if(!empty($_GET["vid"])){
+					$mstore->set_params(array('mode'=>'view','board_pid'=>intval($_GET["vid"])));
+				}
 				if(!empty($_GET["p"])){
 					$mstore->set_params(mbw_get_decryption($_GET["p"]));
 				}
@@ -1155,7 +1158,7 @@ if(!function_exists('mbw_generate_access_token')){
 
 if(!function_exists('mbw_analytics')){
 	function mbw_analytics($mode,$value=1){
-		if(mbw_is_search_engine()) return;
+		if(empty($mode) || mbw_is_search_engine()) return;
 
 		global $mdb, $mstore, $mb_admin_tables,$mb_fields,$mb_vars;
 		$today					= date('Y-m-d',mbw_get_timestamp());	
@@ -1195,6 +1198,4 @@ if(!function_exists('mbw_analytics')){
 		}		
 	}
 }
-
-
 ?>

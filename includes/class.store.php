@@ -39,6 +39,7 @@ Class MStore
 
 	public $where_data				= array();
 	public $order_data				= array();
+	public $board_pid				= 0;
 	public $file_index					= 0;
 	public $item_index				= 0;
 	
@@ -702,14 +703,15 @@ Class MStore
 	public function set_board_files($pid=0,$table_name="",$is_download="1"){
 		global $mb_admin_tables;
 		global $mb_fields,$mb_board_table_name;
-		if(!empty($pid) && !isset($this->board_files)) {			
+		if(!empty($pid) && (!isset($this->board_files) || $this->board_pid!=$pid)) {
 			if(empty($table_name))		$table_name		= $mb_board_table_name;
 
-			$this->board_files		= $this->db->get_results($this->db->prepare("select * from ".$mb_admin_tables["files"]." where `".$mb_fields["files"]["fn_table_name"]."`=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_is_download"]."='".$is_download."' order by ".$mb_fields["files"]["fn_file_sequence"]." asc", $table_name,$pid),ARRAY_A);
+			$this->board_pid		= $pid;
+			$this->board_files	= $this->db->get_results($this->db->prepare("select * from ".$mb_admin_tables["files"]." where `".$mb_fields["files"]["fn_table_name"]."`=%s and ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_is_download"]."='".$is_download."' order by ".$mb_fields["files"]["fn_file_sequence"]." asc", $table_name,$pid),ARRAY_A);
 		}
 	}
-	public function get_board_files($pid=0,$table_name="",$is_download="1"){
-		if(!empty($pid) && !isset($this->board_files)) $this->set_board_files($pid,$table_name,$is_download);
+	public function get_board_files($pid=0,$table_name="",$is_download="1"){		
+		if(!empty($pid) && (!isset($this->board_files) || $this->board_pid!=$pid)) $this->set_board_files($pid,$table_name,$is_download);
 		
 		if(!empty($this->board_files))
 			return $this->board_files;

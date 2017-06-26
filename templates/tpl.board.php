@@ -43,7 +43,7 @@ if(!function_exists('mbw_get_list_template')){
 
 		if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
 			
-		if($data["display"]=="hide"){
+		if($data["display"]=="hide" || $data["type"]=="hide"){
 			$data["td_style"]			= $data["td_style"].";display:none;";
 			$data["display"]		= "hide";
 		}else if($data["display"]=="none" || $data["type"]=="none" || $data["type"]=="search"){
@@ -364,7 +364,7 @@ if(!function_exists('mbw_get_view_template')){
 
 			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
 			
-			if($data["display"]=="hide"){
+			if($data["display"]=="hide" || $data["type"]=="hide"){
 				$data["tr_style"]			= $data["tr_style"].";display:none;";
 				$data["display"]		= "hide";
 			}else if($data["display"]=="none" || $data["type"]=="none"){
@@ -444,7 +444,7 @@ if(!function_exists('mbw_get_write_template')){
 		}else{
 			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
 			
-			if($data["display"]=="hide"){
+			if($data["display"]=="hide" || $data["type"]=="hide"){
 				$data["tr_style"]			= $data["tr_style"].";display:none;";
 				$data["display"]		= "hide";
 			}else if($data["display"]=="none" || $data["type"]=="none"){
@@ -583,7 +583,7 @@ if(!function_exists('mbw_get_comment_template')){
 			
 			if(isset($data["display_check"])) $data	= mbw_is_display_item($data);
 			
-			if($data["display"]=="hide"){
+			if($data["display"]=="hide" || $data["type"]=="hide"){
 				$data["tr_style"]			= $data["tr_style"].";display:none;";
 				$data["display"]		= "hide";
 			}else if($data["display"]=="none" || $data["type"]=="none"){
