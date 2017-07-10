@@ -4,7 +4,7 @@ Donate link: http://www.mangboard.com
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
 Requires at least: 4.0.0
 Tested up to: 4.8
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,9 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 6. Mang Board > Form
 
 == Changelog ==
+
+= 1.4.8 =
+* PHP안티웹셸(카페24) 환경 지원을 위한 플러그인 구조 변경(스마트에디터,자동등록방지,파일)
 
 = 1.4.7 =
 * 게시물 바로가기 파라미터(vid) 추가 (http://홈페이지/board/?vid=글번호)

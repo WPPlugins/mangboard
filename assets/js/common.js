@@ -262,12 +262,12 @@ function downloadFile(url, param){
 		url		= url+param;
 	}
 	if(typeof(mb_hybrid_app)==='undefined' || mb_hybrid_app==""){
-		window.location.href		= decodeURIComponent(url+"&type=download&name="+mb_selectFileName);
+		window.location.href		= decodeURIComponent(url+"&type=download&file_name="+mb_selectFileName);
 	}else{
 		if(mb_hybrid_app=="ios"){
-			openWindow(decodeURIComponent(url+"&type=download&name="+mb_selectFileName));
+			openWindow(decodeURIComponent(url+"&type=download&file_name="+mb_selectFileName));
 		}else{
-			window.location.href		= decodeURIComponent(url+"&type=download&name="+mb_selectFileName);
+			window.location.href		= decodeURIComponent(url+"&type=download&file_name="+mb_selectFileName);
 		}		
 	}
 }
@@ -309,6 +309,16 @@ function sendListTemplateData(data){
 		if(typeof(data.idx)==='undefined') idx = "1";
 		else idx = data.idx;
 		params					= params+"&category"+idx+"="+encodeURIComponent(data.category);
+	}else if(typeof(data.page_type)!=='undefined' && data.page_type=="ajax"){
+		if(typeof(mb_categorys["value1"])!=='undefined' && mb_categorys["value1"]!=""){		
+			params					= params+"&category1="+encodeURIComponent(mb_categorys["value1"]);
+			if(typeof(mb_categorys["value2"])!=='undefined' && mb_categorys["value2"]!=""){		
+				params					= params+"&category2="+encodeURIComponent(mb_categorys["value2"]);
+				if(typeof(mb_categorys["value3"])!=='undefined' && mb_categorys["value3"]!=""){		
+					params					= params+"&category3="+encodeURIComponent(mb_categorys["value3"]);
+				}
+			}
+		}
 	}
 
 	if(typeof(data.page_type)!=='undefined'){

@@ -60,21 +60,15 @@ if(!function_exists('mbw_editor_smart_template')){
 			else if($locale=='zh_CN') $editor_locale	= 'zh_CN';
 			else if($locale=='zh_TW') $editor_locale	= 'zh_TW';
 			else if($locale=='ko_KR') $editor_locale	= 'ko_KR';
-			else $editor_locale		= '';
+			else $editor_locale		= 'ko_KR';
 
-			if(!empty($editor_locale)){
-				$editor_skin				= "SmartEditor2Skin_".$editor_locale.".html";
-			}else{
-				$editor_skin				= "SmartEditor2Skin".$editor_locale.".html";
-			}
-			
-
+			$editor_skin	= mbw_check_url(MBW_HOME_URL)."/?mb_ext=seditor&se_skin=SmartEditor2Skin_".$editor_locale."&se_locale=".$editor_locale;
 			if(empty($data["value"])) $data["value"]	= '<p><span style="font-size: 10pt;line-height:1.6"><br></span></p>';
 
 			$item_html		= "";
 			$item_html		.= '<input type="hidden" name="'.mbw_set_form_name("data_type").'" id="data_type" value="html" />';
 			$item_html		.= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"].";visibility:hidden;").' name="'.$data["item_name"].'" id="se_content" title="'.$data["name"].'">'.$data["value"].'</textarea>';
-			$item_html		.= '<script type="text/javascript">if(typeof(oEditors)==="undefined"){var oEditors = [];};jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "se_content",sSkinURI:"'.MBW_PLUGIN_URL.'plugins/editors/smart/'.$editor_skin.'",fCreator:"createSEditor2",htParams:{bUseToolbar:true,bSkipXssFilter : true,I18N_LOCALE:"'.$editor_locale.'",bUsePhotoUpload:'.$use_photo_upload.',bUseVerticalResizer:true,bUseModeChanger:true,aAdditionalFontList:[["Noto Sans","Noto Sans KR"]]},fOnAppLoad : function(){/*oEditors.getById["se_content"].setDefaultFont("나눔고딕", 9);*/}});   });</script>';	
+			$item_html		.= '<script type="text/javascript">if(typeof(oEditors)==="undefined"){var oEditors = [];};jQuery(document).ready(function(){nhn.husky.EZCreator.createInIFrame({oAppRef: oEditors,elPlaceHolder: "se_content",sSkinURI:"'.$editor_skin.'",fCreator:"createSEditor2",htParams:{bUseToolbar:true,bSkipXssFilter : true,I18N_LOCALE:"'.$editor_locale.'",bUsePhotoUpload:'.$use_photo_upload.',bUseVerticalResizer:true,bUseModeChanger:true,aAdditionalFontList:[["Noto Sans","Noto Sans KR"]]},fOnAppLoad : function(){/*oEditors.getById["se_content"].setDefaultFont("나눔고딕", 9);*/}});   });</script>';	
 			echo $item_html;
 		}
 	}

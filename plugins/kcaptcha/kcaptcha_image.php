@@ -1,4 +1,5 @@
 <?php
+if(!defined('_MB_')) exit();
 $session = @session_id();
 if(empty($session)) @session_start();
 if(!empty($_GET["mode"])){

@@ -14,11 +14,13 @@ if(!function_exists('mbw_get_kcaptcha_template')){
 			$index				= 1;
 			if(mbw_get_vars('kcaptcha_index')!="") $index	= intval(mbw_get_vars('kcaptcha_index'))+1;
 
+			$kcaptcha_url		= MBW_HOME_URL."/?mb_ext=captcha";
+
 			if(function_exists("imagejpeg") || function_exists("imagepng") || function_exists("imagegif")){
 				if($index==1){
-					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage()" class="mb_kcaptcha cursor_pointer" src="'.mbw_get_option("kcaptcha_image_url").'?mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.'" class="border-ccc-1"/>';				
+					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'&mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.'" class="border-ccc-1"/>';				
 				}else{
-					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage_class()" class="mb_kcaptcha cursor_pointer" src="'.mbw_get_option("kcaptcha_image_url").'?mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.$index.'" class="border-ccc-1"/>';				
+					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage_class()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'&mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.$index.'" class="border-ccc-1"/>';				
 				}		
 				mbw_set_vars('kcaptcha_index',$index);
 			}else{

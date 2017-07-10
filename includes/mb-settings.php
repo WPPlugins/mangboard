@@ -122,6 +122,8 @@ if((defined("MBW_REQUEST_MODE") && (MBW_REQUEST_MODE=="API")) || !empty($_REQUES
 }else{
 	require_once(MBW_PLUGIN_PATH."includes/class.board.php");			// Board Class
 }
+if(!empty($_REQUEST["mb_ext"])) { error_reporting(0); @ini_set('display_errors',0);}
+
 
 $require_files		= array();
 if(mbw_get_option("editor_mode")&& $mb_request_mode=="Frontend")

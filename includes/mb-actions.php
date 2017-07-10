@@ -51,7 +51,7 @@ if(!function_exists('mbw_head_meta')){
 						if(mbw_get_board_item("fn_data_type")=="html") $description			= mbw_htmlspecialchars_decode($description);
 					}
 					if(mbw_get_board_item("fn_image_path")!="") 
-						$image_path	= mbw_get_image_url("path",mbw_get_board_item("fn_image_path"));
+						$image_path	= mbw_get_image_url("url",mbw_get_board_item("fn_image_path"));
 				}
 			}else{				
 				$post_id			= 0;
@@ -239,10 +239,11 @@ if(!function_exists('mbw_wp_logout')){
 	}
 }
 add_filter('query_vars','mbw_plugin_add_trigger');
-if(!function_exists('mbw_plugin_add_trigger')){	
+if(!function_exists('mbw_plugin_add_trigger')){
 	function mbw_plugin_add_trigger($vars) {
 		$vars[] = 'mb_trigger';
 		$vars[] = 'mb_user';
+		$vars[] = 'mb_ext';
 		return $vars;
 	}
 }
@@ -251,18 +252,18 @@ if(!function_exists('mbw_plugin_trigger_check')){
 	function mbw_plugin_trigger_check() {
 		if((get_query_var('mb_trigger')) == "rss") {
 			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss.php"))
-				require_once(MBW_PLUGIN_PATH."includes/mb-rss.php");
+				require(MBW_PLUGIN_PATH."includes/mb-rss.php");
 			exit;
 		}else if((get_query_var('mb_trigger')) == "rss2") {
 			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss2.php"))
-				require_once(MBW_PLUGIN_PATH."includes/mb-rss2.php");
+				require(MBW_PLUGIN_PATH."includes/mb-rss2.php");
 			exit;
 		}else if((get_query_var('mb_trigger')) == "rss3") {
 			if(is_file(MBW_PLUGIN_PATH."includes/mb-rss3.php"))
-				require_once(MBW_PLUGIN_PATH."includes/mb-rss3.php");
+				require(MBW_PLUGIN_PATH."includes/mb-rss3.php");
 			exit;
 		}else if((get_query_var('mb_trigger')) == "file") {
-			$file_type		= "application/unknown";
+			$file_type		= "application/octet-stream";
 			if(mbw_get_param("file_type")!="") $file_type	= mbw_get_param("file_type");
 			header("Content-type: ".$file_type);
 			header("Content-charset=UTF-8");
@@ -271,12 +272,28 @@ if(!function_exists('mbw_plugin_trigger_check')){
 			echo mbw_get_param("file_content");
 			echo '</body></html>';
 			exit;
-		}else if((get_query_var('mb_user')) == "logout") {			
+		}else if((get_query_var('mb_user')) == "logout") {
 			$logout_redirect_to		= home_url();
 			if(has_filter('mf_user_logout_redirect_to')) 
 				$logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
 			mbw_logout();
 			header('Location: '.$logout_redirect_to);
+			exit;
+		}else if((get_query_var('mb_ext')) == "file") {
+			include(MBW_PLUGIN_PATH."includes/mb-file.php");
+			exit;
+		}else if((get_query_var('mb_ext')) == "seditor" && mbw_get_param("se_skin")!="") {
+			$skin_name		= mbw_value_filter(mbw_get_param("se_skin"));
+			include(MBW_PLUGIN_PATH."plugins/editors/smart/".$skin_name.".php");
+			exit;
+		}else if((get_query_var('mb_ext')) == "seditor_uploader") {
+			include(MBW_PLUGIN_PATH."plugins/editors/smart/sample/photo_uploader/photo_uploader.php");
+			exit;
+		}else if((get_query_var('mb_ext')) == "seditor_callback") {
+			include(MBW_PLUGIN_PATH."plugins/editors/smart/sample/photo_uploader/callback.php");
+			exit;
+		}else if((get_query_var('mb_ext')) == "captcha" && mbw_get_option("kcaptcha_image_path")!="") {
+			include(mbw_get_option("kcaptcha_image_path"));
 			exit;
 		}
 	}

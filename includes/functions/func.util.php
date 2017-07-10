@@ -12,7 +12,7 @@ if(!function_exists('loadScript')){
 			}
 			$handle	= str_replace( array(".","_"), "-", $handle);
 		}
-		wp_enqueue_script($handle, $src, $deps);
+		wp_enqueue_script($handle, $src, $deps, mbw_get_option("mb_version"));
 	}
 }
 if(!function_exists('loadStyle')){
@@ -149,8 +149,7 @@ if(!function_exists('mbw_get_ssl_url')){
 			if(empty($parse_url["host"])) $parse_url["host"]		= "";
 			if(!empty($parse_url["query"])) $query		= "?".$parse_url["query"];
 			if(mbw_get_option("ssl_domain")!=""){					
-				$parse_url["host"]		= mbw_get_option("ssl_domain");
-				if(strpos($parse_url["host"], 'http://') !== false)	$parse_url["host"]	= str_replace("http://", "", $parse_url["host"]);
+				$parse_url["host"]		= str_replace(array("http://","https://"), "", untrailingslashit(mbw_get_option("ssl_domain")));
 			}
 			if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443")
 				$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
@@ -324,8 +323,9 @@ if(!function_exists('mbw_get_decryption')){
 	function mbw_get_decryption($data){
 		$get_params		= array();
 		$temp_values		= array();
-		$param_data		= explode("&", base64_decode($data));
-
+		$decode_data		= base64_decode($data);
+		if(strpos($decode_data, '=')===false) return array();
+		$param_data		= explode("&", $decode_data);
 		foreach($param_data as $value){
 			$temp_values		= explode("=", $value);
 			if(count($temp_values)==2)

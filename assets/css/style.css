@@ -95,8 +95,6 @@
 .mb-board .box-shadow-2-blur{-webkit-box-shadow: 0 0 2px  #929292;box-shadow: 0 0 2px #929292;}
 .mb-board .box-shadow-inset{box-shadow: 2px 1px 1px  #CECECE inset;-webkit-box-shadow: 2px 1px 1px  #CECECE inset;	}
 .mb-board .show-datepicker{width:100px;text-align:center;}
-	
-
 
 .mb-board ul.list-unstyled{list-style:none !important;}
 .mb-board div, .mb-board span,.mb-board p,.mb-board ul,.mb-board li,.mb-board label, .mb-board legend, .mb-board caption{margin:0; padding:0;}
@@ -107,8 +105,6 @@
 .mb-board select,.mb-board input[type="text"],
 .mb-board input[type="password"],.mb-board input[type="datetime"],.mb-board input[type="datetime-local"],.mb-board input[type="date"],.mb-board input[type="month"],.mb-board input[type="color"],
 .mb-board input[type="time"],.mb-board input[type="week"],.mb-board input[type="number"],.mb-board input[type="email"],.mb-board input[type="url"],.mb-board input[type="search"],.mb-board input[type="tel"]{margin:0;margin-bottom:0 !important;}
-
-
 
 /* responsive style start */
 .mb-mobile .mb-hide-mobile,.mb-tablet .mb-hide-tablet,.mb-desktop .mb-hide-desktop,.mb-desktop-large .mb-hide-desktop-large,

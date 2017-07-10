@@ -1,9 +1,7 @@
 <?php
 class MangBoard
 {
-
 	public function __construct($db=NULL,$mstore=NULL){
-
 	}
 	
 	public function get_board_panel($args=NULL){
@@ -53,17 +51,16 @@ class MangBoard
 			echo '<div class="mb-'.$mb_vars["device_type"].'">';
 			echo '<div id="'.$mb_board_name.'_board" class="mb-board"'.$board_style.'>';
 				if(mbw_get_param("list_type")=="") mbw_set_param("list_type", $mstore->get_list_type());
-				require_once($file_path["base"]."_header.php");
+				require($file_path["base"]."_header.php");
 				do_action('mbw_board_header');
-				echo mbw_get_board_option("fn_board_header");
-				
+				echo mbw_get_board_option("fn_board_header");				
 
 				if(mbw_get_param($board_mode."_type")!="" && is_file($file_path["base"].$file_path["prefix"].mbw_get_param($board_mode."_type").".php")){
-					require_once($file_path["base"].$file_path["prefix"].mbw_get_param($board_mode."_type").".php");
+					require($file_path["base"].$file_path["prefix"].mbw_get_param($board_mode."_type").".php");
 				}else if(is_file($file_path["base"].$file_path["prefix"].$file_path["mode"].".php"))
-					require_once($file_path["base"].$file_path["prefix"].$file_path["mode"].".php");
+					require($file_path["base"].$file_path["prefix"].$file_path["mode"].".php");
 								
-				require_once($file_path["base"]."_footer.php");
+				require($file_path["base"]."_footer.php");
 				do_action('mbw_board_footer');
 				echo mbw_get_board_option("fn_board_footer");
 

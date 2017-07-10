@@ -94,9 +94,9 @@ function mbw_user_synchronize(){
 	if(mbw_is_admin() && mbw_get_param("board_action")=="user_wp_synchronize"){
 		$synchronize_count		= mbw_synchronize_wp_user_data();
 		if($synchronize_count>0){
-			$mstore->set_result_data(array("message"=>$synchronize_count."MSG_USER_SYNCED"));
+			$mstore->set_result_data(array("message"=>$synchronize_count.__MM("MSG_USER_SYNCED")));
 		}else{
-			$mstore->set_result_data(array("message"=>"MSG_SYNC_NO_USERS"));
+			$mstore->set_result_data(array("message"=>__MM("MSG_SYNC_NO_USERS")));
 		}
 	}
 }

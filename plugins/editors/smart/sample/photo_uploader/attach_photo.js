@@ -317,7 +317,7 @@
     		//List 마크업 생성하기
 			aFileList.push('	<li id="img'+nImageInfoCnt+'" class="imgLi"><span>'+ sFileName +'</span>');
 			aFileList.push('	<em>'+ sFileSize +'</em>');
-	        aFileList.push('	<a onclick="delImage(\'img'+nImageInfoCnt+'\')"><img class="del_button" src="./img/btn_del.png"  width="14" height="13" alt="첨부 사진 삭제"></a>');
+	        aFileList.push('	<a onclick="delImage(\'img'+nImageInfoCnt+'\')"><img class="del_button" src="'+mb_editor_url+'sample/photo_uploader/img/btn_del.png"  width="14" height="13" alt="첨부 사진 삭제"></a>');
 			aFileList.push('	</li> ');   
 			
 			sLiTag = aFileList.join(" ");
@@ -336,7 +336,7 @@
     	
 		//sUploadURL= 'file_uploader_html5.php'; 	//upload URL
 
-		var ajax_url			= "../../../../../../../../wp-admin/admin-ajax.php";		//mangboard wp edit		
+		var ajax_url			= mb_admin_url+"admin-ajax.php";		//mangboard wp edit		
 		if(opener.parent.mb_urls["ajax_url"]) ajax_url			= opener.parent.mb_urls["ajax_url"];	//mangboard wp edit		
 		sUploadURL= ajax_url+"?mode=html5&action=mb_uploader";		//mangboard wp edit		
     	
@@ -396,7 +396,7 @@
 	    			aSubTemp = aTemp[i].split("=");
 					//mangboard wp edit
 					if(typeof(aSubTemp[2])==='undefined'){
-						htTemp[aSubTemp[0]] = aSubTemp[1];
+						htTemp[aSubTemp[0]] = decodeURIComponent(aSubTemp[1]);
 					}else{
 						htTemp[aSubTemp[0]] = aSubTemp[1]+"="+aSubTemp[2];
 					}	    			
@@ -486,12 +486,13 @@
  	 * jindo에 파일 업로드 사용.(iframe에 Form을 Submit하여 리프레시없이 파일을 업로드하는 컴포넌트)
  	 */
  	function callFileUploader (){
-		var ajax_url			= "../../../../../../../../wp-admin/admin-ajax.php";				//mangboard wp edit		
+		var ajax_url			= mb_admin_url+"admin-ajax.php";		//mangboard wp edit		
 		if(opener.parent.mb_urls["ajax_url"]) ajax_url			= opener.parent.mb_urls["ajax_url"];			//mangboard wp edit		
  		oFileUploader = new jindo.FileUploader(jindo.$("uploadInputBox"),{
  			//sUrl  : location.href.replace(/\/[^\/]*$/, '') + '/file_uploader.php',	//샘플 URL입니다.
 			sUrl  : ajax_url+"?mode=basic&action=mb_uploader",			//mangboard wp edit
- 	        sCallback : location.href.replace(/\/[^\/]*$/, '') + '/callback.html',	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
+ 	        //sCallback : location.href.replace(/\/[^\/]*$/, '') + '/callback.html',	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
+			sCallback : "../?mb_ext=seditor_callback",	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
  	    	sFiletype : "*.jpg;*.jpeg;*.png;*.bmp;*.gif",						//허용할 파일의 형식. ex) "*", "*.*", "*.jpg", 구분자(;)	
  	    	sMsgNotAllowedExt : 'JPG, GIF, PNG, BMP 확장자만 가능합니다',	//허용할 파일의 형식이 아닌경우에 띄워주는 경고창의 문구
  	    	bAutoUpload : false,									 	//파일이 선택됨과 동시에 자동으로 업로드를 수행할지 여부 (upload 메소드 수행)

@@ -91,7 +91,7 @@ if(!function_exists('mbw_get_input_template')){
 						$index1			= strpos($file_name,"_")+1;
 						$file_name		= substr($file_name,$index1,strlen($file_name)-$index1);
 					}
-					$img_link	= mbw_get_image_url("path",$data["value"]);
+					$img_link	= mbw_get_image_url("url",$data["value"]);
 					//$img_url		= mbw_get_image_url("path",$data["value"]).$data["size"];
 					if(!empty($img_size)) $img_url		= mbw_get_image_url("url_".$img_size,$data["value"]);
 					else $img_url		= mbw_get_image_url("url",$data["value"]);					

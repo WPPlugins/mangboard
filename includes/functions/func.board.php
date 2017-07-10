@@ -132,7 +132,7 @@ if(!function_exists('mbw_get_file_name')){
 if(!function_exists('mbw_get_image_url')){
 	function mbw_get_image_url($type="",$data=""){
 		$param		= "";		
-		$image_url		= MBW_PLUGIN_URL."includes/mb-file.php";
+		$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file";
 
 		if(strpos($type, 'url')===0){
 			if(strpos($data, 'http') === 0) return $data;
@@ -151,11 +151,11 @@ if(!function_exists('mbw_get_image_url')){
 			$file_path			= str_replace($file_name, rawurlencode($file_name2), $file_path);
 			$image_url			= $upload_url.$file_path;
 		}else if($type=="download"){
-			$param			= "?type=download&pid=".$data;
-			$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
+			$param			= "&type=download&pid=".$data;
+			$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file".$param;
 		}else if($type!=""){
-			$param			= "?".$type."=".rawurlencode($data);
-			$image_url		= MBW_PLUGIN_URL."includes/mb-file.php".$param;
+			$param			= "&".$type."=".rawurlencode($data);
+			$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file".$param;
 		}		
 
 		if(has_filter('mf_board_image_url')) $image_url			= apply_filters("mf_board_image_url",$image_url, $type, $data);
@@ -164,10 +164,28 @@ if(!function_exists('mbw_get_image_url')){
 }
 
 if(!function_exists('mbw_replace_image_url')){
-	function mbw_replace_image_url($content){
-		$index1			= 0;
+	function mbw_replace_image_url($content){		
 		$url_data1		= array();
 		$url_data2		= array();
+
+		$index1			= 0;
+		$file_url			= MBW_HOME_URL."/?mb_ext=file&amp;path=";
+		$file_url			= str_replace(array("http://","https://"), "", $file_url);
+
+		while(($index1= strpos($content,$file_url,$index1))!==false){
+			$start_index		= $index1;		
+			$end_index			= strpos($content,'"',$index1);
+			if(empty($end_index)) break;
+
+			$image_url			= substr($content,$start_index,$end_index-$start_index);
+			$url					= mbw_get_image_url("url",urldecode(str_replace($file_url, "", $image_url)));
+			$url_data1[]		= $image_url;			
+			$url_data2[]		= str_replace(array("http://","https://"), "", $url);
+			$index1				= $end_index;
+		}
+
+		//차후에 삭제
+		$index1			= 0;
 		$file_url			= MBW_PLUGIN_URL."includes/mb-file.php?path=";
 		$file_url			= str_replace(array("http://","https://"), "", $file_url);
 
@@ -177,15 +195,13 @@ if(!function_exists('mbw_replace_image_url')){
 			if(empty($end_index)) break;
 
 			$image_url			= substr($content,$start_index,$end_index-$start_index);
-			$url_data1[]		= $image_url;
+			$url					= mbw_get_image_url("url",urldecode(str_replace($file_url, "", $image_url)));
+			$url_data1[]		= $image_url;			
+			$url_data2[]		= str_replace(array("http://","https://"), "", $url);
 			$index1				= $end_index;
-		}
+		} //end
 
 		if(!empty($url_data1)){
-			foreach($url_data1 as $value){
-				$url				= mbw_get_image_url("url",urldecode(str_replace($file_url, "", $value)));
-				$url_data2[]	= str_replace(array("http://","https://"), "", $url);
-			}
 			$content		= str_replace($url_data1, $url_data2, $content);
 		}
 		return $content;
@@ -206,8 +222,8 @@ if(!function_exists('mbw_set_params')){
 				if(!empty($_GET["vid"])){
 					$mstore->set_params(array('mode'=>'view','board_pid'=>intval($_GET["vid"])));
 				}
-				if(!empty($_GET["p"])){
-					$mstore->set_params(mbw_get_decryption($_GET["p"]));
+				if(!empty($_GET["mp"])){
+					$mstore->set_params(mbw_get_decryption($_GET["mp"]));
 				}
 				if(!empty($_GET)){
 					$mstore->set_params($_GET);					
@@ -961,7 +977,7 @@ if(!function_exists('mbw_get_move_script')){
 		$mstore->set_result_data(array("state"=>"error"));
 		if($type=="login"){			
 			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
-			$move_script	= 'alert("'.__MM('MSG_REQUIRE_LOGIN')." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
+			$move_script	= 'alert("'.__MM('MSG_REQUIRE_LOGIN')." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'");';
 		}else if($type=="login_redirect"){
 			if(mbw_is_login() && has_filter('mf_user_login_redirect_to')){
 				 $site_url		= apply_filters("mf_user_login_redirect_to",$site_url);
@@ -970,19 +986,21 @@ if(!function_exists('mbw_get_move_script')){
 		}else if($type=="permission_login"){			
 			$login_url		= mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"");
 			if(mbw_is_login()){
-				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back")';
+				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_PREV').')");moveURL("back");';
 			}else{
-				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'")';
+				$move_script	= 'alert("'.__MM('MSG_PERMISSION_ERROR',__MW("W_ACCESS"))." (".__MM('MSG_MOVE_LOGIN').')");moveURL("'.$login_url.'");';
 			}
 
 		}else if($type=="logout"){
 			$logout_redirect_to		= $site_url;
 			if(has_filter('mf_user_logout_redirect_to')) $logout_redirect_to		= apply_filters("mf_user_logout_redirect_to",$logout_redirect_to);
-			$move_script	= "sendLogoutData({'board_action':'logout','redirect_to':'".$logout_redirect_to."'})";
+			$move_script	= "sendLogoutData({'board_action':'logout','redirect_to':'".$logout_redirect_to."'});";
 		}else if($type=="home"){
-			$move_script	= 'movePage("'.$site_url.'")';
+			$move_script	= 'movePage("'.$site_url.'");';
+		}else if($type=="back"){
+			$move_script	= 'movePage("back");';
 		}else{
-			$move_script	= 'movePage("'.$site_url.'")';
+			$move_script	= 'movePage("'.$site_url.'");';
 		}
 		return '<script type="text/javascript">'.$move_script.'</script>';
 	}

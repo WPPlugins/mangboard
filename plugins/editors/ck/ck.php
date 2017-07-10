@@ -44,9 +44,14 @@ if(!function_exists('mbw_editor_ck_template')){
 		$config_name		= "standard_config";
 		//if(mbw_get_vars("device_type")=="mobile") $config_name		= "basic_config";		
 
+		$editor_css		= '';
+		$editor_css		.= 'ckeditor.addContentsCss( "'.MBW_PLUGIN_URL.'assets/css/bootstrap3-grid.css" );';
+		$editor_css		.= 'ckeditor.addContentsCss( "'.MBW_PLUGIN_URL.'assets/css/style.css" );';
+		if(is_dir(MBW_PLUGIN_PATH."plugins/editor_composer/")) $editor_css	.= 'ckeditor.addContentsCss( "'.MBW_PLUGIN_URL.'plugins/editor_composer/css/style.css" );';		
+
 		$admin_ajax_url		= mbw_check_url(admin_url( 'admin-ajax.php' ));
 		if(!mbw_is_ssl() && strpos($admin_ajax_url, 'https://') !== false) $admin_ajax_url		= mbw_get_http_url($admin_ajax_url);
-		$item_html		.= '<script>jQuery(document).ready(function(){ckeditor = CKEDITOR.replace( "ce_content",{"customConfig": "'.MBW_PLUGIN_URL.'plugins/editors/ck/'.$config_name.'.js","filebrowserUploadUrl":"'.$admin_ajax_url.'?mode=basic&action=mb_uploader"} );});</script>';
+		$item_html		.= '<script>jQuery(document).ready(function(){ckeditor = CKEDITOR.replace( "ce_content",{"bodyClass":"mb-desktop mb-editor mb-editor-ck","customConfig": "'.MBW_PLUGIN_URL.'plugins/editors/ck/'.$config_name.'.js","filebrowserUploadUrl":"'.$admin_ajax_url.'?mode=basic&action=mb_uploader"} ); '.$editor_css.' });</script>';
 		echo $item_html;	
 	}
 }

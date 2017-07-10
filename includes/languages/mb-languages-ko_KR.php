@@ -100,7 +100,7 @@ $mb_languages["MSG_POINT_WRITING"]	= "글작성시 지급할 포인트를 입력
 $mb_languages["MSG_POINT_REPLY"]	= "답변 작성시 지급할 포인트를 입력합니다";
 $mb_languages["MSG_POINT_COMMENT"]	= "댓글 작성시 지급할 포인트를 입력합니다";
 $mb_languages["MSG_ENTER_SSL_PORT_NUM"]	= "SSL 포트번호를 입력합니다 (443 포트는 생략 가능)";
-$mb_languages["MSG_ENTER_SSL_DOMAIN"]	= "SSL 도메인 주소를 입력합니다";
+$mb_languages["MSG_ENTER_SSL_DOMAIN"]	= "SSL 도메인 주소를 입력합니다 (동일하면 생략 가능)";
 $mb_languages["MSG_ADDRESS_CERTIFICATE"]	= "SSL 인증서가 설치되어 있을 경우 회원 관련 주소에 인증서를 적용합니다";
 
 $mb_languages["MSG_LOG_SAVE_SHOW"]	= "로그인 로그를 저장하여  Log 관리 메뉴를 통해 확인 할 수 있습니다";
@@ -363,6 +363,7 @@ $mb_languages["W_ADMIN_LEVEL"]	= "관리자 레벨";
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "회원 레벨 표시";
 
 $mb_languages["W_USER_THUMBNAILS"]	= "회원 썸네일 표시";
+$mb_languages["W_THUMBNAIL"]			= "썸네일";
 $mb_languages["W_SHOW_USER_POP"]	= "회원 팝업창 표시";
 $mb_languages["W_LOGIN_POINT"]	= "회원 로그인 포인트";
 
@@ -392,6 +393,7 @@ $mb_languages["W_LAST_ACCESS_DATE"]	= "최종 접속일";
 $mb_languages["W_MODIFICATION"]	= "수정";
 
 $mb_languages["W_STATUS_MESSAGE"]	= "상태 메시지";
+$mb_languages["W_STATUS"]	= "W_STATUS";
 
 $mb_languages["W_COIN"]	= "코인";
 

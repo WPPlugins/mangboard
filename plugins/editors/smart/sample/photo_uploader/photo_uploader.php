@@ -6,6 +6,8 @@
 <meta http-equiv="Content-Script-Type" content="text/javascript">
 <meta http-equiv="Content-Style-Type" content="text/css">
 <title>사진 첨부하기 :: SmartEditor2</title>
+<script type="text/javascript">var mb_editor_url="<?php echo MBW_PLUGIN_URL;?>plugins/editors/smart/";var mb_admin_url="<?php echo mbw_check_url(admin_url());?>";</script>
+
 <style type="text/css">
 /* NHN Web Standard 1Team JJS 120106 */ 
 /* Common */
@@ -25,8 +27,9 @@ a:hover,a:active,a:focus{text-decoration:underline}
 #pop_footer{margin:21px 20px 0;padding:10px 0 16px;border-top:1px solid #e5e5e5;text-align:center}
 h1{color:#333;font-size:14px;letter-spacing:-1px}
 .btn_area{word-spacing:2px}
+
 .pop_container .drag_area{overflow:hidden;overflow-y:auto;position:relative;height:129px;margin-top:4px;border:1px solid #eceff2}
-.pop_container .drag_area .bg{display:block;position:absolute;top:0;left:0;height:129px;background:#fdfdfd url(./img/bg_drag_image.png) 0 0 no-repeat}
+.pop_container .drag_area .bg{display:block;position:absolute;top:0;left:0;width:100%;height:129px;background:#fdfdfd url(<?php echo MBW_PLUGIN_URL."plugins/editors/smart/sample/photo_uploader/";?>img/bg_drag_image.png) 0 0 no-repeat}
 .pop_container .nobg{background:none}
 .pop_container .bar{color:#e0e0e0}
 .pop_container .lst_type li{overflow:hidden;position:relative;padding:7px 0 6px 8px;border-bottom:1px solid #f4f4f4;vertical-align:top}
@@ -41,7 +44,9 @@ h1{color:#333;font-size:14px;letter-spacing:-1px}
 .pop_container2 .dsc{margin-top:6px;color:#666;line-height:18px}
 .pop_container2 .dsc strong{color:#13b72a}
 .upload{margin:0 4px 0 0;_margin:0;padding:6px 0 4px 6px;border:solid 1px #d5d5d5;color:#a1a1a1;font-size:12px;border-right-color:#efefef;border-bottom-color:#efefef;length:300px;}
+.mb-btn-default{margin:0;padding:6px 10px 5px;cursor:pointer !important;border: 1px solid #ccc;-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;background-color:#FAFAFA !important;} 
 :root  .upload{padding:6px 0 2px 6px;}
+
 </style>
 </head>
 <body>
@@ -87,15 +92,21 @@ h1{color:#333;font-size:14px;letter-spacing:-1px}
     <!-- footer -->
     <div id="pop_footer">
 	    <div class="btn_area">
-            <a href="#"><img src="./img/btn_confirm.png" width="49" height="28" alt="확인" id="btn_confirm"></a>
-            <a href="#"><img src="./img/btn_cancel.png" width="48" height="28" alt="취소" id="btn_cancel"></a>
+            <span class="mb-btn-default" id="btn_confirm">확인</span>
+			<span class="mb-btn-default" id="btn_cancel">취소</span>
         </div>
     </div>
     <!-- //footer -->
 </div>
-<script type="text/javascript" src="jindo.min.js" charset="utf-8"></script>
-<script type="text/javascript" src="jindo.fileuploader.js" charset="utf-8"></script>
-<script type="text/javascript" src="attach_photo.js" charset="utf-8"></script>
+
+
+
+
+
+<script type="text/javascript" src="<?php echo MBW_PLUGIN_URL."plugins/editors/smart/sample/photo_uploader/";?>jindo.min.js?ver=1.4.8" charset="utf-8"></script>
+<script type="text/javascript" src="<?php echo MBW_PLUGIN_URL."plugins/editors/smart/sample/photo_uploader/";?>jindo.fileuploader.js?ver=1.4.8" charset="utf-8"></script>
+<script type="text/javascript" src="<?php echo MBW_PLUGIN_URL."plugins/editors/smart/sample/photo_uploader/";?>attach_photo.js?ver=1.4.8" charset="utf-8"></script>
+
 
 </body>
 </html>

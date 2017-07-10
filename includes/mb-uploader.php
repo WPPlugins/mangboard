@@ -29,8 +29,8 @@ if($mode=="html5"){
 
 		if(!empty($upload_data["path"])){
 			$sFileInfo .= "&bNewLine=true";
-			$sFileInfo .= "&sFileName=".$file_name;
-			$sFileInfo .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
+			$sFileInfo .= "&sFileName=".rawurlencode($file_name);
+			$sFileInfo .= "&sFileURL=".rawurlencode(mbw_get_image_url("path",$upload_data["path"]));
 			echo $sFileInfo;
 		}else{
 			echo "NOTALLOW_".$file_name;
@@ -67,10 +67,10 @@ if($mode=="html5"){
 				$message		= '';
 				echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction($funcNum, '$url', '$message');</script>";
 			}else{
-				$url = $_REQUEST["callback"].'?callback_func='.$_REQUEST["callback_func"];			
+				$url = $_REQUEST["callback"].'&callback_func='.$_REQUEST["callback_func"];			
 				$url .= "&bNewLine=true";
-				$url .= "&sFileName=".rawurlencode(rawurlencode($file_name));
-				$url .= "&sFileURL=".mbw_get_image_url("path",$upload_data["path"]);
+				$url .= "&sFileName=".rawurlencode($file_name);
+				$url .= "&sFileURL=".rawurlencode(mbw_get_image_url("path",$upload_data["path"]));
 				header('Location: '. $url);
 			}
 		}else echo $mstore->get_result_data("message");

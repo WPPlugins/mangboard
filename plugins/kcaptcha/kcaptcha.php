@@ -1,5 +1,6 @@
 <?php
 mbw_set_option("kcaptcha_image_url", MBW_PLUGIN_URL.'plugins/kcaptcha/kcaptcha_image.php');
+mbw_set_option("kcaptcha_image_path", MBW_PLUGIN_PATH.'plugins/kcaptcha/kcaptcha_image.php');
 
 if(!function_exists('mbw_api_header_kcaptcha')){	
 	function mbw_api_header_kcaptcha(){	

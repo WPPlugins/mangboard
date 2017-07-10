@@ -83,9 +83,10 @@ if(mbw_get_param("mode")=="user"){
 
 }else{	
 	$board_pid			= intval(mbw_get_param("board_pid"));
+	$board_type		= mbw_get_board_option("fn_board_type");
 
 	global $mb_board_table_name;
-	if(mbw_is_admin_table($mb_board_table_name) && !mbw_is_admin_page()){
+	if((mbw_is_admin_table($mb_board_table_name) || $board_type=="user" || $board_type=="commerce") && !mbw_is_admin_page()){
 		mbw_error_message("MSG_NONCE_MATCH_ERROR", "","1401");
 		echo mbw_data_encode($mstore->result_data);	
 		exit;

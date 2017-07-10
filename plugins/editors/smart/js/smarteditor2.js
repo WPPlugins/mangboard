@@ -4541,8 +4541,8 @@ nhn.husky.SE_EditingArea_WYSIWYG = jindo.$Class({
 	
 		// IE8 : 찾기/바꾸기에서 글자 일부에 스타일이 적용된 경우 찾기가 안되는 브라우저 버그로 인해 EmulateIE7 파일을 사용
 		// <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7">
-		this.sBlankPageURL = "smart_editor2_inputarea.html";
-		this.sBlankPageURL_EmulateIE7 = "smart_editor2_inputarea_ie8.html";
+		this.sBlankPageURL = "./?mb_ext=seditor&se_skin=smart_editor2_inputarea";
+		this.sBlankPageURL_EmulateIE7 = "./?mb_ext=seditor&se_skin=smart_editor2_inputarea_ie8";
 		this.aAddtionalEmulateIE7 = [];
 
 		this.htOptions = nhn.husky.SE2M_Configuration.SE_EditingAreaManager;	
@@ -5715,11 +5715,8 @@ nhn.husky.SE_EditingArea_WYSIWYG = jindo.$Class({
 			// add link tag
 			if (sCSSBaseURI){
 				var sCssUrl = sCSSBaseURI;
-				var sLocale = this.oApp && this.oApp.htOptions.I18N_LOCALE;
-				if(sLocale){
-					sCssUrl += "/" + sLocale;
-				}
-				sCssUrl += "/smart_editor2_in.css";
+				var sLocale = this.oApp && this.oApp.htOptions.I18N_LOCALE;				
+				sCssUrl = mb_editor_url+"css/"+sLocale+"/smart_editor2_in.css";
 
 				var doc = this.getDocument();
 				var headNode = doc.getElementsByTagName("head")[0];
@@ -15873,10 +15870,7 @@ nhn.husky.SE2B_CSSLoader = jindo.$Class({
 		//nhn.husky.SE2M_Utils.loadCSS("css/smart_editor2.css");
 		var sCssUrl = this.htOptions.sCSSBaseURI;
 		var sLocale = this.oApp && this.oApp.htOptions.I18N_LOCALE;
-		if(sLocale){
-			sCssUrl += "/" + sLocale;
-		}
-		sCssUrl += "/smart_editor2_items.css";
+		sCssUrl = mb_editor_url+"css/"+sLocale+"/smart_editor2_items.css";		
 		nhn.husky.SE2M_Utils.loadCSS(sCssUrl, fnCallback);
 
 		return false;

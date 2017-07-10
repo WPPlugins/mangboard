@@ -398,6 +398,7 @@ $mb_languages["W_COPY_PREVENTION"]	= "Contents Copy Prevention";
 $mb_languages["W_ADMIN_LEVEL"]	= "Administrator’s Level";
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "User’s level display";
 $mb_languages["W_USER_THUMBNAILS"]	= "Show thumbnails of users";
+$mb_languages["W_THUMBNAIL"]		= "Thumbnail";
 $mb_languages["W_SHOW_USER_POP"]	= "Show user’s pop-up window";
 $mb_languages["W_LOGIN_POINT"]	= "User log-in point";
 $mb_languages["W_SING_UP_POINT"]	= "Points for usership sign-up";
@@ -429,6 +430,7 @@ $mb_languages["W_LAST_ACCESS_DATE"]	= "Last access date";
 $mb_languages["W_MODIFICATION"]	= "Modify";
 
 $mb_languages["W_STATUS_MESSAGE"]	= "Status Message";
+$mb_languages["W_STATUS"]	= "Status";
 
 $mb_languages["W_COIN"]	= "Coin";
 

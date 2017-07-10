@@ -25,7 +25,7 @@ if(!function_exists('mbw_get_admin_template')){
 			$board_rss			= "";
 
 			if($board_type=="board" && intval(mbw_get_board_item("fn_list_level"))==0){
-				$board_rss		.= '<a href="'.MBW_SITE_URL.'/?mb_trigger=rss&board_name='.mbw_get_board_item("fn_board_name2").'" target="_blank"> [RSS]</a>';
+				$board_rss		.= '<a href="'.MBW_HOME_URL.'/?mb_trigger=rss&board_name='.mbw_get_board_item("fn_board_name2").'" target="_blank"> [RSS]</a>';
 			}
 			if(intval(mbw_get_board_item("fn_post_id"))!=0){
 				$board_rss		.= ' <a href="'.get_permalink(mbw_get_board_item("fn_post_id")).'" target="_blank"> [PAGE]</a>';				
@@ -205,10 +205,10 @@ if(!function_exists('mbw_get_admin_template')){
 
 		}else if($item_type=='admin_file_name_size'){			
 			if(mbw_is_image_file($data["value"])){
-				$file_url			= mbw_get_image_url("path",mbw_get_board_item("fn_file_path"));
+				$file_url			= mbw_get_image_url("url",mbw_get_board_item("fn_file_path"));
 			}else{
 				$file_url			= mbw_get_image_url("path",base64_encode(mbw_get_board_item("fn_file_path")));
-				$file_url			.= "&type=download&name=".$data["value"];
+				$file_url			.= "&type=download&file_name=".$data["value"];
 			}
 			$template_start	.= '<p><a href="'.($file_url).'" target="_blank">'.$data["value"].'</a></p>';
 			$file_size			= mbw_set_format(mbw_get_board_item("fn_file_size"),"file_size");
