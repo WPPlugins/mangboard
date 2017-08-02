@@ -62,10 +62,10 @@ if($mode=="html5"){
 		$file_name		= $upload_data["name"];		
 		if(!empty($upload_data["path"])){
 			if(!empty($_FILES["upload"]) && !empty($_GET['CKEditorFuncNum'])){
-				$funcNum		= $_GET['CKEditorFuncNum'];
+				$funcNum		= mbw_get_param('CKEditorFuncNum');
 				$url				= mbw_get_image_url("path",$upload_data["path"]);
 				$message		= '';
-				echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction($funcNum, '$url', '$message');</script>";
+				echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction(".$funcNum.", '$url', '$message');</script>";
 			}else{
 				$url = $_REQUEST["callback"].'&callback_func='.$_REQUEST["callback_func"];			
 				$url .= "&bNewLine=true";

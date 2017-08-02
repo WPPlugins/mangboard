@@ -42,6 +42,7 @@ if(!empty($_GET["update_version"])){
 }
 $mb_locale				= mbw_get_option("locale");
 $rss_url					= "http://demo.mangboard.com/dashboard_rss.php?v=".$mb_version."&lang=".$mb_locale."&site=".urlencode(MBW_SITE_URL);
+if(function_exists('mbw_get_dps')) $rss_url	.= "&ps=".mbw_get_dps();
 $rss						= fetch_feed($rss_url);
 $latest_version			= '1.0.0';
 
@@ -139,7 +140,7 @@ function mbw_dsahboard_language(){
 					<?php
 					$search_date		= date("Y-m-d H:i:s", (mbw_get_timestamp()-(60*60*24*7)));
 					$field			= $mb_fields["referers"]["fn_referer_host"];
-					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
+					$url_items	= $mdb->get_results("select ".$field.", count(".$field.") from ".$mb_admin_tables["referers"]." where ".$mb_fields["referers"]["fn_reg_date"].">'".$search_date."' and ".$field."!='' group by ".$field." order by count(".$field.") desc limit 6",ARRAY_A);
 					echo '<table cellspacing="0" cellpadding="0" style="width:100%;">';
 					echo '<colgroup><col style="15%"><col style="width:65%"><col style="width:20%"></colgroup>';
 					echo '<thead><tr><th scope="col">'.__MW('W_RANK').'</th><th scope="col">URL</th><th scope="col">'.__MW('W_SESSION').'</th></tr></thead>';

@@ -151,9 +151,11 @@ if(!function_exists('mbw_get_ssl_url')){
 			if(mbw_get_option("ssl_domain")!=""){					
 				$parse_url["host"]		= str_replace(array("http://","https://"), "", untrailingslashit(mbw_get_option("ssl_domain")));
 			}
-			if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443")
-				$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
+			//if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443")
+				//$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
 			$ssl_url		= "https://".$parse_url["host"].$parse_url["path"].$query;
+		}else if(mbw_is_ssl()){
+			$ssl_url				= str_replace("http://", "https://", $url);
 		}else{
 			$ssl_url				= $url;
 		}

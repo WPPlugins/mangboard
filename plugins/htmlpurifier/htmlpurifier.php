@@ -64,6 +64,8 @@ if(!function_exists('mbw_get_htmlpurify')){
 			'www\\.youtube(?:-nocookie)?\\.com/',
 			'maps\\.google\\.com/',
 			'player\\.vimeo\\.com/video/',
+			'www\\.dailymotion\\.com/embed/video/',
+			'tv\\.kakao\\.com/embed/player/cliplink/',
 			'www\\.microsoft\\.com/showcase/video\\.aspx',
 			'(?:serviceapi\\.nmv|player\\.music)\\.naver\\.com/',
 			'(?:api\\.v|flvs|tvpot|videofarm)\\.daum\\.net/',

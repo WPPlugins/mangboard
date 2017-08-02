@@ -14,13 +14,24 @@ if(!function_exists('mbw_get_kcaptcha_template')){
 			$index				= 1;
 			if(mbw_get_vars('kcaptcha_index')!="") $index	= intval(mbw_get_vars('kcaptcha_index'))+1;
 
-			$kcaptcha_url		= MBW_HOME_URL."/?mb_ext=captcha";
-
-			if(function_exists("imagejpeg") || function_exists("imagepng") || function_exists("imagegif")){
-				if($index==1){
-					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'&mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.'" class="border-ccc-1"/>';				
+			$kcaptcha_mode		= intval(mbw_get_option("kcaptcha_mode"));
+			if($kcaptcha_mode==0){ //사용안함
+				return "";
+			}else if($kcaptcha_mode!=1){
+				$kcaptcha_cookie		= mbw_get_cookie("mb_security_mode");
+				if(!empty($kcaptcha_cookie)) $kcaptcha_mode		= $kcaptcha_cookie;
+				if($kcaptcha_mode==3){	
+					$kcaptcha_url		= MBW_HOME_URL.'/?mb_ext=captcha&mode='.$mode.'&board_action='.mbw_get_param("board_action");
 				}else{
-					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage_class()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'&mode='.$mode.'&board_action='.mbw_get_param("board_action").'" id="'.$item_id.$index.'" class="border-ccc-1"/>';				
+					$kcaptcha_url		= mbw_get_option("kcaptcha_image_url").'?mode='.$mode.'&board_action='.mbw_get_param("board_action");
+				}
+			}
+
+			if($kcaptcha_mode!=1 && (function_exists("imagejpeg") || function_exists("imagepng") || function_exists("imagegif"))){
+				if($index==1){
+					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'" id="'.$item_id.'" class="border-ccc-1"/>';				
+				}else{
+					$template_start	= '<img'.__STYLE("width:80px;height:32px;vertical-align:top;").' onclick="mb_reloadImage_class()" class="mb_kcaptcha cursor_pointer" src="'.$kcaptcha_url.'" id="'.$item_id.$index.'" class="border-ccc-1"/>';				
 				}		
 				mbw_set_vars('kcaptcha_index',$index);
 			}else{
@@ -36,7 +47,7 @@ if(!function_exists('mbw_get_kcaptcha_template')){
 				$_SESSION[$mode.'_captcha_keystring']		= $keystring;
 				$_SESSION[$mode.'_captcha_time']				= time();
 
-				$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;border:1px solid #ccc;margin:0 !important;".$data["style"]).' maxlength="6" value="'.$keystring.'"  readonly />';
+				$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;border:1px solid #ccc;vertical-align:middle;margin:0 !important;".$data["style"]).' maxlength="6" value="'.$keystring.'"  readonly />';
 			}
 			$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"]." !important;".$data["style"]).' name="'.mbw_set_form_name($data["type"]).'" maxlength="6" id="'.$data["item_id"].'" value="'.$data["value"].'" type="text" />';
 		}		

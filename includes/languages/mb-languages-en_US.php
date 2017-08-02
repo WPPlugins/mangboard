@@ -518,6 +518,7 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "Set attribute of option input typ
 $mb_languages["W_ON"]							= "On";
 $mb_languages["W_OFF"]							= "Off";
 $mb_languages["W_ON_OFF"]					= "On,Off";
+$mb_languages["W_CAPTCHA_ON_OFF"]		= "Off,On(Text),On(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "Access Interruption,Allowing Access";
 $mb_languages["W_DESCRIPTION"]			= "Description";
 $mb_languages["W_REGDATE"]					= "Registration Date";

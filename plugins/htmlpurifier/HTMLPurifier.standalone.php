@@ -357,20 +357,22 @@ class HTMLPurifier_Arborize
         do {
             while (!$nodes[$level]->isEmpty()) {
                 $node = $nodes[$level]->shift(); // FIFO
-                list($start, $end) = $node->toTokenPair();
-                if ($level > 0) {
-                    $tokens[] = $start;
-                }
-                if ($end !== NULL) {
-                    $closingTokens[$level][] = $end;
-                }
-                if ($node instanceof HTMLPurifier_Node_Element) {
-                    $level++;
-                    $nodes[$level] = new HTMLPurifier_Queue();
-                    foreach ($node->children as $childNode) {
-                        $nodes[$level]->push($childNode);
-                    }
-                }
+				if(isset($node)){
+					list($start, $end) = $node->toTokenPair();
+					if ($level > 0) {
+						$tokens[] = $start;
+					}
+					if ($end !== NULL) {
+						$closingTokens[$level][] = $end;
+					}
+					if ($node instanceof HTMLPurifier_Node_Element) {
+						$level++;
+						$nodes[$level] = new HTMLPurifier_Queue();
+						foreach ($node->children as $childNode) {
+							$nodes[$level]->push($childNode);
+						}
+					}
+				}
             }
             $level--;
             if ($level && isset($closingTokens[$level])) {
@@ -1826,7 +1828,7 @@ class HTMLPurifier_Config
      * and exceptions.
      * @type bool
      */
-    public $chatty = true;
+    public $chatty = false;
 
     /**
      * Current lock; only gets to this namespace are allowed.
@@ -2621,20 +2623,7 @@ class HTMLPurifier_Config
     protected function triggerError($msg, $no)
     {
         // determine previous stack frame
-        $extra = '';
-        if ($this->chatty) {
-            $trace = debug_backtrace();
-            // zip(tail(trace), trace) -- but PHP is not Haskell har har
-            for ($i = 0, $c = count($trace); $i < $c - 1; $i++) {
-                // XXX this is not correct on some versions of HTML Purifier
-                if ($trace[$i + 1]['class'] === 'HTMLPurifier_Config') {
-                    continue;
-                }
-                $frame = $trace[$i];
-                $extra = " invoked on line {$frame['line']} in file {$frame['file']}";
-                break;
-            }
-        }
+        $extra = '';        
         trigger_error($msg . $extra, $no);
     }
 

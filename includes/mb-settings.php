@@ -86,8 +86,8 @@ if(is_admin() && !empty($_REQUEST["action"])){
 		}
 		return;
 	}else if($_REQUEST["action"]=="deactivate"){
-		@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "");
-		@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "");		
+		@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
+		@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
 	}else if($_REQUEST["action"]=="delete-selected"){
 	}
 }
@@ -134,6 +134,31 @@ if(mbw_get_option("widget_mode"))
 if(!empty($require_files)){
 	foreach($require_files  as $value){
 		require_once($value);
+	}
+}
+
+//PHP 안티웹셸 환경인지 체크하기
+if(empty($_COOKIE["mb_security_mode"])){	
+	if(!empty($_REQUEST["mode"]) && $_REQUEST["mode"]!="check"){
+		$kcaptcha_url		= mbw_get_option("kcaptcha_image_url").'?mode=check&board_action=img';
+		$curl_handle = curl_init();   
+		curl_setopt($curl_handle, CURLOPT_URL, $kcaptcha_url); 
+		curl_setopt($curl_handle, CURLOPT_HEADER, 0);
+		curl_setopt($curl_handle, CURLOPT_RETURNTRANSFER, 1);
+		$response = trim(curl_exec($curl_handle)); 	
+		if($response==="success") $security_mode		= 2;
+		else{		
+			$kcaptcha_url		= MBW_HOME_URL.'/?mb_ext=captcha&mode=check&board_action=img';
+			$curl_handle		= curl_init();   
+			curl_setopt($curl_handle, CURLOPT_URL, $kcaptcha_url);
+			curl_setopt($curl_handle, CURLOPT_HEADER, 0);
+			curl_setopt($curl_handle, CURLOPT_RETURNTRANSFER, 1);
+			$response = (curl_exec($curl_handle)); 
+			if($response!==trim($response)) $security_mode	= 1;
+			else $security_mode	= 3;
+		}
+		curl_close($curl_handle);
+		mbw_set_cookie("mb_security_mode", $security_mode);
 	}
 }
 

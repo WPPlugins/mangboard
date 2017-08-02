@@ -7,9 +7,9 @@ $desktop_model['version']		= "1.0.0";
 // Board Model
 $desktop_model['list']		= '
 {"type":"list_check","width":"30px","level":"10","class":"list_check"},
-{"field":"fn_pid","name":"W_PID","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
+{"field":"fn_pid","name":"W_PID","width":"50px","type":"pid","class":"mb-pid","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_title","name":"W_TITLE","width":"","type":"title","maxlength":"60","maxtext":"..","td_class":"text-left"},
-{"field":"fn_user_name","name":"W_WRITER","width":"115px","class":"user_name"},
+{"field":"fn_user_name","name":"W_WRITER","width":"115px","class":"mb-user-name"},
 {"field":"fn_content","name":"W_CONTENT","type":"search"},
 {"field":"fn_reg_date","name":"W_DATE","width":"90px","type":"date","class":"date","responsive":"mb-hide-mobile"},
 {"field":"fn_hit","name":"W_HIT","width":"60px","search":"false","class":"hit","responsive":"mb-hide-mobile mb-hide-tablet"},
@@ -34,7 +34,7 @@ $desktop_model['view']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_VIEW_MSG","width":"20%,*","mobile_width":"80px,*","class":"table table-view"},
 {"field":"fn_title","name":"W_TITLE","width":"100px","type":"title","class":"text-left"},
 {"field":"fn_category1","name":"W_CATEGORY","width":"100px","display_check":"empty:none","type":"category1","class":"category"},
-{"field":"fn_user_name","name":"W_WRITER","width":"100px","class":"user_name"},
+{"field":"fn_user_name","name":"W_WRITER","width":"100px","class":"mb-user-name"},
 {"field":"file_download","name":"W_ATTACHMENT","width":"100px","type":"file_download","class":"file-download"},
 {"field":"fn_content","name":"W_CONTENT","width":"100%","type":"content","td_class":"content-box text-left","colspan":"2"},
 {"field":"fn_tag","name":"W_TAG","width":"100px","class":"tag","display":"hide"},
@@ -45,13 +45,13 @@ $desktop_model['view']		= '
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_WRITE","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
 {"field":"fn_category1","name":"W_CATEGORY","width":"100px","type":"category1","class":"category"},
-{"field":"fn_user_name","name":"W_WRITER","width":"150px","mobile_width":"100px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
-{"field":"fn_passwd","name":"W_PASSWORD","width":"150px","mobile_width":"100px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
+{"field":"fn_user_name","name":"W_WRITER","width":"150px","mobile_width":"100px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"mb-user-name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
+{"field":"fn_passwd","name":"W_PASSWORD","width":"150px","mobile_width":"100px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"mb-passwd"},
 {"field":"fn_title","name":"W_TITLE","width":"99%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
-{"field":"fn_content","name":"W_CONTENT","width":"100%","height":"360px","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
+{"field":"fn_content","name":"W_CONTENT","width":"100%","height":"360px","type":"content","class":"mb-content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
 {"field":"fn_tag","name":"W_TAG","width":"99%","class":"tag","description":"<br>(MSG_TAG_INPUT)"},
-{"field":"fn_file1","name":"W_FILE1","width":"300px","type":"file","class":"file"},
-{"field":"fn_file2","name":"W_FILE2","width":"300px","type":"file","class":"file"},
+{"field":"fn_file1","name":"W_FILE1","width":"300px","type":"file","class":"mb-file-upload"},
+{"field":"fn_file2","name":"W_FILE2","width":"300px","type":"file","class":"mb-file-upload"},
 {"type":"kcaptcha_img","name":"W_KCAPTCHA","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(MSG_CAPTCHA_INPUT)"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
@@ -65,10 +65,10 @@ $desktop_model['comment_list']		= '
 
 $desktop_model['comment_write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_COMMENT","width":"20%,*","mobile_width":"80px,*","class":"table table-comment"},
-{"field":"fn_user_name","name":"W_WRITER","width":"100px","login":"cw_name","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
-{"field":"fn_passwd","name":"W_PASSWORD","width":"100px","login":"none","type":"password","required":"(*)","class":"passwd"},
+{"field":"fn_user_name","name":"W_WRITER","width":"100px","login":"cw_name","required":"(*)","class":"mb-user-name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
+{"field":"fn_passwd","name":"W_PASSWORD","width":"100px","login":"none","type":"password","required":"(*)","class":"mb-passwd"},
 {"type":"kcaptcha_img","name":"W_KCAPTCHA","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(MSG_CAPTCHA_INPUT)"},
-{"field":"fn_content","name":"W_CONTENT","width":"100%","type":"cw_content","required":"(*)","class":"comment","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
+{"field":"fn_content","name":"W_CONTENT","width":"100%","type":"cw_content","required":"(*)","class":"mb-comment-content","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 $desktop_model['comment_reply']	= $desktop_model['comment_write'];

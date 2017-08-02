@@ -93,12 +93,14 @@ if(!function_exists('mbw_get_admin_template')){
 				if(mbw_get_board_option("fn_board_type")=="board"){
 					$board_list		= mbw_get_table_list("board");
 					if(empty($board_list)) return "";
+					sort($board_list);
 					$data["data"]		= implode(",",$board_list);
 					$data["label"]		= $data["data"];
 				}else return "";
 			}else if($item_type=='admin_select_table_list'){
 				$table_list		= mbw_get_table_list();
 				if(empty($table_list)) return "";
+				sort($table_list);
 				$data["data"]		= implode(",",$table_list);
 				$data["label"]		= $data["data"];
 			}else if($item_type=='admin_select_board_link'){
@@ -107,6 +109,7 @@ if(!function_exists('mbw_get_admin_template')){
 					$data["data"]		= ',custom';
 					$data["label"]		= __MW("W_BOARD_LINK_NONE").','.__MW("W_BOARD_LINK_INPUT");
 				}else{
+					sort($table_list);
 					$data["data"]		= implode(',',$table_list);
 					$data["label"]		= $data["data"];
 

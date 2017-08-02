@@ -414,15 +414,11 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "在选项INPUT类型中设定Attr
 
 
 
-
-
-
-
-
 //추가된 단어
 $mb_languages["W_ON"]						= "使用";
 $mb_languages["W_OFF"]						= "禁用";
 $mb_languages["W_ON_OFF"]					= "使用,禁用";
+$mb_languages["W_CAPTCHA_ON_OFF"]		= "禁用,使用(Text),使用(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "截击,允许";
 $mb_languages["W_DESCRIPTION"]			= "说明";
 $mb_languages["W_REGDATE"]				= "登记日";

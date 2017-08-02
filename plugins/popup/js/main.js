@@ -226,9 +226,10 @@ function sendUserMenu(uid,option,event){
 		eventY		= event.clientY;
 	}
 	if(option=="*") option	= "search,info,email,homepage,blog";
-		
-	var param	= "mode=user&board_action=menu&board_name="+mb_options["board_name"]+"&pid="+uid+"&option="+option+"&list_type="+mb_options["list_type"]+"&page="+mb_options["page"];	
-	if(jQuery('#'+mb_options["board_name"]+'_form_board_search')) param		= param+"&"+jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
+
+	var param	= "board_name="+mb_options["board_name"]+"&option="+option+"&list_type="+mb_options["list_type"]+"&page="+mb_options["page"];	
+	if(jQuery('#'+mb_options["board_name"]+'_form_board_search')) param		+= "&"+jQuery('#'+mb_options["board_name"]+'_form_board_search').serialize();
+	param	+= "&mode=user&board_action=menu"+"&pid="+uid;		
 
 	sendDataRequest(mb_urls["template_api"], param, sendUserMenuHandler);
 }

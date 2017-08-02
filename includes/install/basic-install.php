@@ -69,6 +69,7 @@ function mbw_basic_install(){
 	$options_rows['google_analytics_id']		= "('setup', 'board', 'W_GOOGLE_ANALYTICS_ID', 'google_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
 	$options_rows['naver_analytics_id']			= "('setup', 'board', 'W_NAVER_ANALYTICS_ID', 'naver_analytics_id', '', '', '', '', 'width:300px;', '', '', 'text', '')";
 	$options_rows['prevent_content_copy']	= "('setup', 'board', 'W_COPY_PREVENTION', 'prevent_content_copy', '0', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_COPY_MOUSE_PREVENT')";
+	$options_rows['kcaptcha_mode']				= "('setup', 'board', 'W_KCAPTCHA', 'kcaptcha_mode', '2', '0,1,2', 'W_CAPTCHA_ON_OFF', '', '', '', '', 'radio', '')";
 	$options_rows['admin_level']					= "('setup', 'user', 'W_ADMIN_LEVEL', 'admin_level', '10', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"3\"', 'text', '<br>MSG_ADMIN_LEVEL_SET')";
 	$options_rows['show_user_level']				= "('setup', 'user', 'W_USER_LEVEL_DISPLAY', 'show_user_level', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_USER_NAME_LEVEL_SET')";
 	$options_rows['show_user_picture']			= "('setup', 'user', 'W_USER_THUMBNAILS', 'show_user_picture', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_USER_NAME_PHOTO_SET')";
@@ -81,7 +82,7 @@ function mbw_basic_install(){
 	$options_rows['use_seo']						= "('setup', 'board', 'W_SEO', 'use_seo', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '')";
 
 	$options_rows['upload_file_size']				= "('setup', 'file', 'W_UPLOAD_SIZE', 'upload_file_size', '2', '', '', '', 'width:100px;', '', 'maxlength=\"5\"', 'text', '<br>MSG_FILE_UPLOAD_SIZE')";
-	$options_rows['make_img_small_size']		= "('setup', 'file', 'W_IMAGE_SIZE_SMALL', 'make_img_small_size', '350', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_MAKE_IMAGE_SMALL_DESC')";
+	$options_rows['make_img_small_size']		= "('setup', 'file', 'W_IMAGE_SIZE_SMALL', 'make_img_small_size', '480', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_MAKE_IMAGE_SMALL_DESC')";
 	$options_rows['make_img_middle_size']	= "('setup', 'file', 'W_IMAGE_SIZE_MIDDLE', 'make_img_middle_size', '0', '', '', '', 'width:100px;', 'onkeydown=\"return inputOnlyNumber(event)\"', 'maxlength=\"5\"', 'text', '<br>MSG_MAKE_IMAGE_MIDDLE_DESC')";
 	$options_rows['login_log']						= "('setup', 'log', 'W_LOGIN_LOG', 'login_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_LOG_SAVE_SHOW')";
 	$options_rows['point_log']						= "('setup', 'log', 'W_POINT_LOG', 'point_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_POINT_LOG_SAVE_SHOW')";

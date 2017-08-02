@@ -109,9 +109,11 @@ function sendBoardListDataHandler(response, state)
 		echo '</div>';	
 		?>
 	
+		<?php if(intval(mbw_get_board_option("fn_use_list_search"))==1){ ?>
 		<div class="list-search">
 			<select id="search_field" name="search_field" class="search-field margin-right-5"><?php echo $list_data["search"];?></select><input type="text" id="search_text" class="search-text" name="search_text" accesskey="s" value="<?php echo mbw_htmlspecialchars(mbw_get_param("search_text"));?>" onkeypress="checkEnterKey(sendSearchData);"/><input style="display:none !important;" type="text"/><?php echo mbw_get_btn_template(array("name"=>"Search","onclick"=>"sendSearchData()","class"=>"btn btn-default btn-search margin-left-5")); ?>
 		</div>
+		<?php } ?>
 		<div class="clear"></div>
 	</div>
 	</form>
@@ -143,7 +145,7 @@ function sendBoardListDataHandler(response, state)
 			if($list_data["total_count"] > 0){
 				$list_index		= (intval(mbw_get_board_option("fn_page_size"))*(intval(mbw_get_param("board_page")-1)))+1;
 				$contentbox	= false;
-				if(strpos($model_data,'"onclick":"openContents(')!==false){
+				if(strpos($model_data,'"onclick":"openContents(this,\'\',')!==false){
 					$contentbox			= true;
 				}
 				if(!empty($board_items)){

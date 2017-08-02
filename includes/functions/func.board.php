@@ -129,10 +129,21 @@ if(!function_exists('mbw_get_file_name')){
 	}
 }
 
+if(!function_exists('mbw_get_file_url')){
+	function mbw_get_file_url(){
+		$security_mode		= intval(mbw_get_cookie("mb_security_mode"));
+		if($security_mode==2){
+			$file_url		= MBW_PLUGIN_URL."includes/mb-file.php";
+		}else{
+			$file_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file";
+		}
+		return $file_url;
+	}
+}
 if(!function_exists('mbw_get_image_url')){
 	function mbw_get_image_url($type="",$data=""){
-		$param		= "";		
-		$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file";
+		$param			= "";		
+		$image_url		= mbw_get_file_url();
 
 		if(strpos($type, 'url')===0){
 			if(strpos($data, 'http') === 0) return $data;
@@ -150,12 +161,16 @@ if(!function_exists('mbw_get_image_url')){
 			}
 			$file_path			= str_replace($file_name, rawurlencode($file_name2), $file_path);
 			$image_url			= $upload_url.$file_path;
-		}else if($type=="download"){
-			$param			= "&type=download&pid=".$data;
-			$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file".$param;
-		}else if($type!=""){
-			$param			= "&".$type."=".rawurlencode($data);
-			$image_url		= mbw_check_url(MBW_HOME_URL)."/?mb_ext=file".$param;
+		}else{
+			if($type=="download"){
+				if(strpos($image_url, '?') === false)	$image_url		.= "?";
+				else $image_url		.= "&";
+				$image_url		.= "type=download&pid=".$data;
+			}else if($type!=""){
+				if(strpos($image_url, '?') === false)	$image_url		.= "?";
+				else $image_url		.= "&";
+				$image_url		.= $type."=".rawurlencode($data);
+			}
 		}		
 
 		if(has_filter('mf_board_image_url')) $image_url			= apply_filters("mf_board_image_url",$image_url, $type, $data);
@@ -202,6 +217,11 @@ if(!function_exists('mbw_replace_image_url')){
 		} //end
 
 		if(!empty($url_data1)){
+			if(mbw_is_ssl()){
+				$site_url			= str_replace(array("http://","https://"), "", MBW_SITE_URL);
+				$url_data1[]	= 'http://'.$site_url;
+				$url_data2[]	= 'https://'.$site_url;
+			}
 			$content		= str_replace($url_data1, $url_data2, $content);
 		}
 		return $content;
@@ -1123,10 +1143,10 @@ if(!function_exists('mbw_clear_auth_cookie')){
 			$auth_cookie_name = $name;			
 		}else{
 			$mstore->clear_cookie();
-			@setcookie("mb_access_token", "", 0, "/", "");
+			mbw_set_cookie("mb_access_token", "");
 			$auth_cookie_name = $mstore->get_auth_cookie_name();
 		}
-		@setcookie($auth_cookie_name, "", 0, "/", "");		
+		mbw_set_cookie($auth_cookie_name, "");
 	}
 }
 

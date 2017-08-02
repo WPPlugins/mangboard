@@ -916,7 +916,7 @@ if(!function_exists('mbw_file_check')){
 
 			$file_sequence		= intval($mdb->get_var($mdb->prepare("select ".$mb_fields["files"]["fn_file_sequence"]." from `".$mb_admin_tables["files"]."` WHERE ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_table_name"]."=%s ORDER BY ".$mb_fields["files"]["fn_file_sequence"]." DESC limit 1", $board_pid,$mb_board_table_name)))+1;
 
-			$image_url		= MBW_HOME_URL."/?mb_ext=file";
+			$image_url		= mbw_get_file_url();
 			$image_url		= str_replace(array("http://","https://"), "", $image_url);
 
 			while(($index1= strpos($content,$image_url,$index1))!==false){

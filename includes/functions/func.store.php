@@ -443,6 +443,7 @@ if(!function_exists('mbw_get_item_index')){
 if(!function_exists('mbw_set_cookie')){
 	function mbw_set_cookie($name,$value,$expire=0,$path="/",$domain="",$secure=false,$httponly=true){		
 		global $mstore;
+		if(mbw_get_option("ssl_mode")) $secure		= is_ssl();
 		$mstore->set_cookie($name,$value);
 		@setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
 	}

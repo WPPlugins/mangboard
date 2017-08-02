@@ -42,6 +42,7 @@ if(!empty($_REQUEST['path'])){
 	if($type=="download") $path				= base64_decode($path);
 	$path				= trim($path);
 	$path				= strip_tags($path);
+	$path				= str_replace("..","",$path);
 	$path				= str_replace("\\","",$path);	
 	$path				= str_replace("#","＃",$path);
 	$path				= str_replace("%","％",$path);
@@ -58,8 +59,8 @@ if(!empty($_REQUEST['path'])){
 	global $mb_image_upload_files,$mb_board_upload_files;
 
 	if(is_file($file_path)){		
-		if($type=="download"){
-			if(!defined('_MB_')) exit();
+		if(empty($mb_board_upload_files)) 	require("mb-config.php");
+		if($type=="download"){			
 			$check_ext		= $mb_board_upload_files;
 		}else{
 			$check_ext		= $mb_image_upload_files;			

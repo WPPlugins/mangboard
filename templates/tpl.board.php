@@ -650,7 +650,9 @@ if(!function_exists('mbw_get_comment_template')){
 						$send_action				= "'".$action."'";
 						if($action=="reply") $send_action		= "\'".$action."\'";
 					}else{
-						$template_start	.= mbw_get_item_template("comment",$data);
+						$item_template	= mbw_get_item_template("comment",$data);
+						if($item_template=="") return;
+						$template_start	.= $item_template;
 					}
 				}				
 			}else{

@@ -18,7 +18,7 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"cookie_expire"=>(60*60*24),
 										"date_format"=>"Y-m-d",	// 날짜 년-월-일 포맷 (수정 금지)
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
-										"mb_version"=>"1.4.8",	
+										"mb_version"=>"1.4.9",	
 										"db_version"=>"1.0.3",
 										"encoding"=>"UTF-8",
 
@@ -38,6 +38,7 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"user_mode"=>"WP",
 										"use_seo"=>1,		// 검색 엔진 최적화(SEO)
 										"kcaptcha_image_url"=>"",
+										"kcaptcha_mode"=>"2",	// 자동등록방지 기능 사용안함 0, 텍스트 1, 이미지 2, 모듈방식 이미지 3
 										"prev_next_size"=>1,		// 이전,다음글 리스트 표시 개수
 
 										"editor_mode"=>1,			// 에디터 기능 사용 1, 사용안함 0 (mangboard/plugins/editors 폴더)
@@ -68,7 +69,7 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"ssl_port"=>"443",					//ssl 포트
 										
 
-										"make_img_small_size"=>"320",			//지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 ("field":"fn_image_path","size":"small") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴
+										"make_img_small_size"=>"480",			//지정된 크기로 업로드 이미지의 축소된 비율의 이미지를 생성 : 모델에서 ("field":"fn_image_path","size":"small") 사이즈 지정 가능, small 이미지가 없으면 원본 이미지를 불러옴
 										"make_img_middle_size"=>0,			// 0 또는 "" 설정될 경우 이미지를 생성하지 않음
 
 										"manager_level"=>7,

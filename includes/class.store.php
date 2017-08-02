@@ -364,7 +364,20 @@ Class MStore
 
 		if(!empty($wData)){
 			if (is_array($wData) ){
-				$where_data		= $wData;
+				$where_data		= $wData;				
+				if(!empty($this->where_data) && !empty($this->board_name) && $this->board_name!='commerce_order_result' && strpos($this->board_name, 'commerce_product')!==0){
+					if(!empty($sData["table"]) && $mb_board_table_name==$sData["table"]){
+						$temp_data		= array_merge($where_data,$this->where_data);
+						$where_data	= array();
+						$field_array		= array();
+						foreach($temp_data as $item){
+							if(!in_array($item['field'], $field_array)){
+								$field_array[]		= $item['field'];
+								$where_data[]		= $item;
+							}
+						}
+					}
+				}
 			}else if($wData=="where"){
 				$where_data	= $this->where_data;
 			}else if($wData=="where_join"){
@@ -807,7 +820,8 @@ Class MStore
 		$this->user				= $this->db->get_row($this->db->prepare("select * from ".$mb_admin_tables["users"]." where `".$this->user_fields["fn_user_id"]."`=%s limit 1",$user_id),ARRAY_A);		
 	}
 	public function is_user_pid($mode="equal"){		  
-		global $mb_admin_tables,$mb_table_prefix;
+		global $mdb,$mb_board_table_name;
+		global $mb_admin_tables,$mb_table_prefix,$mb_fields;
 		$mb_user_pid		= $this->get_user("fn_pid");
 		
 		if($mb_table_prefix.$this->get_param("board_name")==$mb_admin_tables["users"] || $mb_table_prefix.mbw_get_board_option("fn_table_link")==$mb_admin_tables["users"]){
@@ -825,8 +839,9 @@ Class MStore
 		
 		}else if($mode=="permission" && !empty($mb_fields["select_board"]["fn_user_pid"])){
 			if($this->is_login() && $item_user_pid==-1){
-				global $mdb;
-				global $mb_fields,$mb_board_table_name;
+				if(empty($mb_board_table_name)){
+					$mb_board_table_name				= mbw_get_board_table_name($this->board_name);
+				}
 				$item_user_pid		= intval($mdb->get_var("select ".$mb_fields["select_board"]["fn_user_pid"]." from `".$mb_board_table_name."` where ".$mb_fields["select_board"]["fn_pid"]."=".$this->get_param("board_pid")));
 			}			
 		}

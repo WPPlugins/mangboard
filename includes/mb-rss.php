@@ -33,8 +33,8 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 			<author><![CDATA[<?php echo mbw_get_board_item('fn_user_name',false);?>]]></author>
 			<category><![CDATA[<?php echo mbw_get_board_item('fn_category1',false);?>]]></category>
 			<title><![CDATA[<?php echo mbw_htmlspecialchars_decode(mbw_get_board_item('fn_title',false));?>]]></title>
-			<link><![CDATA[<?php echo mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></link>
-			<guid><![CDATA[<?php echo mbw_get_url(array('board_pid'=>mbw_get_board_item('fn_pid'),'mode'=>'view'),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></guid>
+			<link><![CDATA[<?php echo mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></link>
+			<guid><![CDATA[<?php echo mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></guid>
 
 			<description><![CDATA[<?php echo $content;?>]]></description>			
 

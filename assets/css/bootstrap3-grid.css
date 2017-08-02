@@ -25,10 +25,12 @@ col-sm : mobile 에서만 width 100%로 설정됨
 .mb-tablet .col-md-1, .mb-tablet .col-md-2, .mb-tablet .col-md-3, .mb-tablet .col-md-3-1, .mb-tablet .col-md-4, .mb-tablet .col-md-5, .mb-tablet .col-md-6, .mb-tablet .col-md-7, .mb-tablet .col-md-8, .mb-tablet .col-md-9, .mb-tablet .col-md-10, .mb-tablet .col-md-11, .mb-tablet .col-md-12 {
   -webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;
   width: 100%;
+  float: none !important;
 }
 .mb-mobile .col-md-1, .mb-mobile .col-md-2, .mb-mobile .col-md-3, .mb-mobile .col-md-3-1, .mb-mobile .col-md-4, .mb-mobile .col-md-5, .mb-mobile .col-md-6, .mb-mobile .col-md-7, .mb-mobile .col-md-8, .mb-mobile .col-md-9, .mb-mobile .col-md-10, .mb-mobile .col-md-11, .mb-mobile .col-md-12 {
   -webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;
   width: 100%;
+  float: none !important;
 }
 
 .mb-desktop .col-md-12, .mb-desktop-large .col-md-12 {
@@ -238,6 +240,7 @@ col-sm : mobile 에서만 width 100%로 설정됨
 .mb-mobile .col-sm-1, .mb-mobile .col-sm-2, .mb-mobile .col-sm-3, .mb-mobile .col-sm-4, .mb-mobile .col-sm-3-1, .mb-mobile .col-sm-5, .mb-mobile .col-sm-6, .mb-mobile .col-sm-7, .mb-mobile .col-sm-8, .mb-mobile .col-sm-9, .mb-mobile .col-sm-10, .mb-mobile .col-sm-11, .mb-mobile .col-sm-12 {
   -webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;
   width: 100%;
+  float: none !important;
 }
 
 .mb-desktop .col-sm-12,.mb-desktop-large .col-sm-12,.mb-tablet .col-sm-12 {

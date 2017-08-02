@@ -419,6 +419,7 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "オプションINPUTタイプに�
 $mb_languages["W_ON"]						= "使用できる";
 $mb_languages["W_OFF"]						= "を無効にする";
 $mb_languages["W_ON_OFF"]					= "使用できる,を無効にする";
+$mb_languages["W_CAPTCHA_ON_OFF"]		= "を無効にする,使用できる(Text),使用できる(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "アクセスブロック,アクセス許可";
 $mb_languages["W_DESCRIPTION"]			= "説明";
 $mb_languages["W_REGDATE"]				= "登録日";

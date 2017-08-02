@@ -393,7 +393,7 @@ $mb_languages["W_LAST_ACCESS_DATE"]	= "최종 접속일";
 $mb_languages["W_MODIFICATION"]	= "수정";
 
 $mb_languages["W_STATUS_MESSAGE"]	= "상태 메시지";
-$mb_languages["W_STATUS"]	= "W_STATUS";
+$mb_languages["W_STATUS"]	= "상태";
 
 $mb_languages["W_COIN"]	= "코인";
 
@@ -480,6 +480,11 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "옵션 INPUT 타입에 Attribute 
 $mb_languages["W_ON"]						= "사용";
 $mb_languages["W_OFF"]						= "사용안함";
 $mb_languages["W_ON_OFF"]					= "사용,사용안함";
+$mb_languages["W_CAPTCHA_ON_OFF"]		= "사용안함,사용(Text),사용(Image),";
+
+$mb_languages["W_USE_SECRET_LABEL"]	= "사용(선택),사용(필수),사용안함";
+
+
 $mb_languages["W_DENY_ALLOW"]			= "접근 차단,접근 허용";
 $mb_languages["W_DESCRIPTION"]			= "설명";
 $mb_languages["W_REGDATE"]				= "등록일";

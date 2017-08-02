@@ -229,6 +229,7 @@ class KCAPTCHA{
 			header("Content-Type: image/x-png");
 			imagepng($img2);
 		}
+		imagedestroy($img2);
 	}
 
 	// returns keystring

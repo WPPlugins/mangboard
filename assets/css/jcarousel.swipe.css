@@ -16,8 +16,13 @@
 .mb-board .jcarousel {
     position: relative;
     width: 100%;
+	max-width:1000px;
+	overflow: hidden;	
+	margin:0 auto;	
 }
-
+.mb-mobile .mb-board .jcarousel {
+	max-width:745px;
+}
 .mb-board .jcarousel ul {
     width: 20000em;
     position: relative;
