@@ -53,7 +53,7 @@ $desktop_model['write']		= '
 // Comment Model
 $desktop_model['comment_list']		= '
 {"field":"fn_user_name","name":"W_NAME","width":"100px","class":"cmt-name","type":"cl_name_date"},
-{"field":"fn_content","name":"W_CONTENT","width":"60px","type":"content","class":"cmt-content","type":"cl_content"}
+{"field":"fn_content","name":"W_CONTENT","width":"60px","class":"cmt-content","type":"cl_content"}
 ';
 
 $desktop_model['comment_write']		= '

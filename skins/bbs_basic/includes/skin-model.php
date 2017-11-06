@@ -31,7 +31,7 @@ $desktop_model['list_calendar']		= '
 
 //글보기 스킨 수정
 $desktop_model['view']		= '
-{"tpl":"tag","tag_name":"table","type":"start","name":"W_VIEW_MSG","width":"20%,*","mobile_width":"80px,*","class":"table table-view"},
+{"tpl":"tag","tag_name":"table","type":"start","name":"","width":"20%,*","mobile_width":"80px,*","class":"table table-view"},
 {"field":"fn_title","name":"W_TITLE","width":"100px","type":"title","class":"text-left"},
 {"field":"fn_category1","name":"W_CATEGORY","width":"100px","display_check":"empty:none","type":"category1","class":"category"},
 {"field":"fn_user_name","name":"W_WRITER","width":"100px","class":"mb-user-name"},
@@ -60,7 +60,7 @@ $desktop_model['write']		= '
 // Comment Model
 $desktop_model['comment_list']		= '
 {"field":"fn_user_name","name":"W_WRITER","width":"100px","class":"cmt-name","type":"cl_name_date"},
-{"field":"fn_content","name":"W_CONTENT","width":"60px","type":"content","class":"cmt-content","type":"cl_content"}
+{"field":"fn_content","name":"W_CONTENT","width":"60px","class":"cmt-content","type":"cl_content"}
 ';
 
 $desktop_model['comment_write']		= '

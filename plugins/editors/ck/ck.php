@@ -16,9 +16,9 @@ add_action('mbw_load_editor_'.$editor_type, 'mbw_load_editor_c',5);
 if(!function_exists('mbw_editor_ck_init')){
 	function mbw_editor_ck_init(){
 		if(mbw_get_vars("device_type")=="mobile"){
-			wp_register_script('ck-editor-js', '//cdn.ckeditor.com/4.6.2/basic/ckeditor.js');	
+			wp_register_script('ck-editor-js', '//cdn.ckeditor.com/4.7.2/basic/ckeditor.js');	
 		}else{
-			wp_register_script('ck-editor-js', '//cdn.ckeditor.com/4.6.2/standard/ckeditor.js');	
+			wp_register_script('ck-editor-js', '//cdn.ckeditor.com/4.7.2/standard/ckeditor.js');	
 		}
 		if(mbw_get_board_option("fn_editor_type")=="C" && mbw_get_param("mode")=="write"){
 			mbw_load_editor_c();

@@ -6,8 +6,13 @@
  * 
  * Copyright (c) hometory.com All Rights Reserved.
  */
+global $wpdb;
+if(defined('DB_CHARSET') && DB_CHARSET=="utf8"){
+	$db_charset	= "DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci";
+}else{
+	$db_charset	= $wpdb->get_charset_collate();
+}
 
- 
 $mb_schema					= array();
 //회원 스키마 설정
 $mb_schema["users"]		= "(
@@ -74,7 +79,7 @@ $mb_schema["users"]		= "(
   `ext10` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`pid`),
   UNIQUE KEY `user_id` (`user_id`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 
 //파일 관리 스키마
@@ -110,7 +115,7 @@ $mb_schema["files"]			= "(
   KEY `file_sequence` (`file_sequence`),
   KEY `board_name` (`board_name`),
   KEY `table_name` (`table_name`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 
 //옵션 스키마 설정
@@ -137,7 +142,7 @@ $mb_schema["options"]		= "(
   INDEX `option_load` (`option_load`),
   INDEX `option_category` (`option_category`),
   INDEX `is_show` (`is_show`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 //Meta 스키마 설정
 $mb_schema["meta"]		= "(
@@ -149,7 +154,7 @@ $mb_schema["meta"]		= "(
   PRIMARY KEY (`pid`),
   KEY `meta_table` (`meta_table`),
   KEY `meta_pid` (`meta_pid`)  
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 
 //게시판 관리 옵션 스키마
@@ -197,6 +202,11 @@ $mb_schema["board_options"]	= "(
   `board_type` varchar(20) NOT NULL DEFAULT 'board',
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `is_show` tinyint(3) unsigned NOT NULL DEFAULT '1',
+  `ext1` varchar(255) NOT NULL DEFAULT '',
+  `ext2` varchar(255) NOT NULL DEFAULT '',
+  `ext3` varchar(255) NOT NULL DEFAULT '',
+  `ext4` varchar(255) NOT NULL DEFAULT '',
+  `ext5` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`pid`),
   KEY `board_name` (`board_name`),
   KEY `skin_name` (`skin_name`),
@@ -206,7 +216,7 @@ $mb_schema["board_options"]	= "(
   KEY `reg_date` (`reg_date`),
   KEY `board_type` (`board_type`),
   KEY `table_link` (`table_link`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 //게시판 스키마 설정
 $mb_schema["board"]		= "(
@@ -229,7 +239,7 @@ $mb_schema["board"]		= "(
   `user_pid` int(10) unsigned NOT NULL DEFAULT '0',
   `parent_pid` int(10) unsigned NOT NULL DEFAULT '0',
   `parent_user_pid` int(10) unsigned NOT NULL DEFAULT '0',
-  `level` tinyint(3) unsigned NOT NULL DEFAULT '1',
+  `level` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `file_count` int(10) unsigned NOT NULL DEFAULT '0',
   `comment_count` int(10) unsigned NOT NULL DEFAULT '0',
   `vote_good_count` int(10) unsigned NOT NULL DEFAULT '0',
@@ -282,8 +292,8 @@ $mb_schema["board"]		= "(
   KEY `user_pid` (`user_pid`),
   KEY `parent_pid` (`parent_pid`),
   KEY `parent_user_pid` (`parent_user_pid`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='board table';";
-									
+) ".$db_charset." COMMENT='board table';";
+
 //댓글 스키마 설정
 $mb_schema["comment"]= "(
   `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -311,7 +321,7 @@ $mb_schema["comment"]= "(
   KEY `parent_pid` (`parent_pid`),
   KEY `user_pid` (`user_pid`),
   KEY `parent_user_pid` (`parent_user_pid`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='comment table';";
+) ".$db_charset." COMMENT='comment table';";
 
 //에디터 스키마 설정
 $mb_schema["h_editors"]		= "(
@@ -330,7 +340,7 @@ $mb_schema["h_editors"]		= "(
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`pid`),
   KEY `reg_date` (`reg_date`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci' COMMENT='h-editor table';";
+) ".$db_charset." COMMENT='h-editor table';";
 
 //cookie 스키마 설정
 $mb_schema["cookies"]		= "(
@@ -349,7 +359,7 @@ $mb_schema["cookies"]		= "(
   KEY `user_pid` (`user_pid`,`board_name`),
   KEY `cookie_type` (`cookie_type`),
   KEY `reg_date` (`reg_date`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 
 //logs 스키마 설정
@@ -369,7 +379,7 @@ $mb_schema["logs"]		= "(
   KEY `board_name` (`board_name`),
   KEY `user_name` (`user_name`),
   KEY `reg_date` (`reg_date`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";				
+) ".$db_charset.";";				
 
 //analytics 스키마 설정
 $mb_schema["analytics"]		= "(
@@ -390,7 +400,7 @@ $mb_schema["analytics"]		= "(
   `ext3` int(10) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`pid`),
   KEY `date` (`date`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 									
 //referer 스키마 설정
@@ -407,7 +417,7 @@ $mb_schema["referers"]		= "(
   KEY `reg_date` (`reg_date`),
   KEY `referer_host` (`referer_host`),
   KEY `referer_url` (`referer_url`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 $mb_schema["access_ip"]		= "(
   `pid` int(10) unsigned NOT NULL AUTO_INCREMENT,
@@ -417,6 +427,6 @@ $mb_schema["access_ip"]		= "(
   `reg_date` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`pid`),
   KEY `type` (`type`)
-) DEFAULT CHARACTER SET='utf8' COLLATE='utf8_general_ci';";
+) ".$db_charset.";";
 
 ?>

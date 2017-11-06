@@ -239,7 +239,7 @@ function category_select(index){
 }
 var mb_selectFileName		= "";
 function sendBoardFileData(file_pid,file_name){
-	var data				= "mode=file&board_action=file_download&board_name="+mb_options["board_name"]+"&file_pid="+file_pid;
+	var data				= "mode=file&board_action=file_download&board_name="+mb_options["board_name"]+"&file_pid="+file_pid+"&file_name="+encodeURIComponent(file_name);
 	mb_selectFileName		= file_name;
 	sendDataRequest(mb_urls["board_api"], data, sendBoardFileDataHandler);
 }
@@ -603,8 +603,26 @@ function imgResize(objImage,nWidth,nHeight)
 	objImage.height		= imgHeight;
 }
 
+
 jQuery(document).ready(function() {
 	if(jQuery.isFunction(jQuery(".tooltip").tipTip)){
 		jQuery(".tooltip").tipTip();
 	}
+	//숫자만 입력받고 최대 자릿수가 되면 다음 포커스로 이동
+	jQuery(".mbi-next-focus-num").keyup (function () {
+		var maxLength = jQuery(this).attr("maxlength");
+		jQuery(this).val(jQuery(this).val().replace(/[^0-9]/g,""));
+        if (this.value.length >= maxLength) {
+            jQuery(this).next('.mbi-next-focus-num').focus();
+            return false;
+        }
+    });
+	//텍스트를 입력받고 최대 자릿수가 되면 다음 포커스로 이동
+	jQuery(".mbi-next-focus").keyup (function () {
+		var maxLength = jQuery(this).attr("maxlength");
+        if (this.value.length >= maxLength) {
+            jQuery(this).next('.mbi-next-focus').focus();
+            return false;
+        }
+    });
 });

@@ -86,6 +86,7 @@ if(is_admin() && !empty($_REQUEST["action"])){
 		}
 		return;
 	}else if($_REQUEST["action"]=="deactivate"){
+		delete_option('mb_user_synchronize_index');
 		@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
 		@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
 	}else if($_REQUEST["action"]=="delete-selected"){
@@ -126,10 +127,12 @@ if(!empty($_REQUEST["mb_ext"])) { error_reporting(0); @ini_set('display_errors',
 
 
 $require_files		= array();
-if(mbw_get_option("editor_mode")&& $mb_request_mode=="Frontend")
+if(mbw_get_option("editor_mode") && $mb_request_mode=="Frontend"){
 	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/editors/"));
-if(mbw_get_option("widget_mode"))
+}
+if(mbw_get_option("widget_mode") && ($mb_request_mode=="Frontend" || mbw_get_param("widget-id")!="")){
 	$require_files		= array_merge($require_files,mbw_get_require_path("plugins/widgets/"));
+}
 
 if(!empty($require_files)){
 	foreach($require_files  as $value){
@@ -139,7 +142,7 @@ if(!empty($require_files)){
 
 //PHP 안티웹셸 환경인지 체크하기
 if(empty($_COOKIE["mb_security_mode"])){	
-	if(!empty($_REQUEST["mode"]) && $_REQUEST["mode"]!="check"){
+	if(mbw_get_param("mode")!="check"){
 		$kcaptcha_url		= mbw_get_option("kcaptcha_image_url").'?mode=check&board_action=img';
 		$curl_handle = curl_init();   
 		curl_setopt($curl_handle, CURLOPT_URL, $kcaptcha_url); 
@@ -161,6 +164,5 @@ if(empty($_COOKIE["mb_security_mode"])){
 		mbw_set_cookie("mb_security_mode", $security_mode);
 	}
 }
-
 if(MBW_PARAM_LOG) log_trace("ALL_REQUEST");
 ?>

@@ -73,6 +73,7 @@ if(!function_exists('mbw_get_admin_template')){
 					$t_label[]				= "skin-model";
 				}
 				$select_data		= mbw_get_file_entry($model_path);
+				sort($select_data);
 				
 				foreach($select_data as $value){
 					$t_data[]			= $dir_name.$value;

@@ -85,7 +85,7 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 		if(!empty($category1)) $latest_permalink		= $latest_permalink."category1=".$category1."&";			
 		if(!empty($category2)) $latest_permalink		= $latest_permalink."category2=".$category2."&";			
 		if(!empty($category3)) $latest_permalink		= $latest_permalink."category3=".$category3."&";			
-		$latest_permalink		= $latest_permalink."mode=view&board_pid=";
+		$latest_permalink		= $latest_permalink."vid=";
 		
 		$table_name				= mbw_get_table_name($name);
 

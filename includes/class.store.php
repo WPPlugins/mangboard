@@ -775,10 +775,11 @@ Class MStore
 	//워드프레스 is_admin 함수가 ajax 모드에서 항상 true 를 리턴하기 때문에 별도로 구현
 	public function is_admin_page(){	
 		//Front-end
-		if(is_admin() && mbw_get_request_mode()=="Frontend") return true;
-		//back-end (admin-ajax)
-		if($this->is_admin() && mbw_get_param("action")!="" && mbw_get_param("admin_page")=="true") return true; 
-
+		if($this->is_admin()){
+			if(is_admin() && mbw_get_request_mode()=="Frontend") return true;
+			//back-end (admin-ajax)
+			if(mbw_get_param("action")!="" && mbw_get_param("admin_page")=="true") return true; 
+		}
 		return false;
 	}
 

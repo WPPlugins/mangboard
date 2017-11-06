@@ -3,7 +3,7 @@
 if(!function_exists('mbw_set_user_point')){
 	function mbw_set_user_point($target,$action,$add_point=0,$user_pid="0",$user_name=""){
 		global $mstore,$mdb;
-		global $mb_admin_tables,$mb_fields;
+		global $mb_admin_tables,$mb_fields,$mb_board_table_name,$mb_comment_table_name;
 		$point		= 0;
 		$sign			= "";
 		
@@ -15,7 +15,13 @@ if(!function_exists('mbw_set_user_point')){
 					$point		= intval(mbw_get_board_option("fn_point_comment_write"));
 				}
 
-				if($action=="delete")	$point		= $point*(-1);
+				if($action=="delete"){
+					$point		= $point*(-1);
+					$comment_pid	= mbw_get_param("comment_pid");
+					if(!empty($comment_pid)){						
+						$user_pid		= $mdb->get_var($mdb->prepare("select ".$mb_fields["select_comment"]["fn_user_pid"]." from `".$mb_comment_table_name."` where `".$mb_fields["select_comment"]["fn_pid"]."`=%d limit 1", $comment_pid));
+					}
+				}
 				if($point<0){
 					$sign			= "-";
 					$point		= $point*(-1);
@@ -25,7 +31,11 @@ if(!function_exists('mbw_set_user_point')){
 				if($action=="write")	$point		= intval(mbw_get_board_option("fn_point_board_write"));
 				else if($action=="reply")	$point		= intval(mbw_get_board_option("fn_point_board_reply"));
 				else if($action=="delete"){
-					$point		= intval(mbw_get_board_option("fn_point_board_write"))*(-1);
+					$point			= intval(mbw_get_board_option("fn_point_board_write"))*(-1);
+					$board_pid		= mbw_get_param("board_pid");
+					if(!empty($board_pid)){						
+						$user_pid		= $mdb->get_var($mdb->prepare("select ".$mb_fields["select_board"]["fn_user_pid"]." from `".$mb_board_table_name."` where `".$mb_fields["select_board"]["fn_pid"]."`=%d limit 1", $board_pid));
+					}
 				}
 				if($point<0){
 					$sign			= "-";

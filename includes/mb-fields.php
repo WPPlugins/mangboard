@@ -157,7 +157,12 @@ $mb_fields["board_options"]		= array("fn_pid"=>"pid",
 											"fn_point_comment_write"=>"point_comment_write",		
 											"fn_board_type"=>"board_type",
 											"fn_is_show"=>"is_show",
-											"fn_reg_date"=>"reg_date");
+											"fn_reg_date"=>"reg_date",
+											"fn_ext1"=>"ext1",
+											"fn_ext2"=>"ext2",
+											"fn_ext3"=>"ext3",
+											"fn_ext4"=>"ext4",
+											"fn_ext5"=>"ext5");
 
 
 //게시판 필드 설정
@@ -167,6 +172,7 @@ $mb_fields["board"]				= array("fn_pid"=>"pid",
 											"fn_reply_depth"=>"depth",
 											"fn_parent_pid"=>"parent_pid",
 											"fn_parent_user_pid"=>"parent_user_pid",
+											"fn_level"=>"level",
 											"fn_user_pid"=>"user_pid",											
 											"fn_user_id"=>"user_id",
 											"fn_user_name"=>"user_name",
@@ -240,7 +246,6 @@ $mb_fields["comment"]			= array("fn_pid"=>"pid",
 											"fn_ext3"=>"ext3",
 											"fn_ext4"=>"ext4",
 											"fn_ext5"=>"ext5",
-
 											"fn_agent"=>"agent",
 											"fn_ip"=>"ip",												
 											"fn_reg_date"=>"reg_date");
@@ -354,6 +359,7 @@ $mb_fields["users_not_allow"]		= array("fn_pid"=>"pid",
 //게시판 필드 설정
 $mb_fields["board_not_allow"]	= array("fn_pid"=>"pid",
 											"fn_hit"=>"hit",
+											"fn_level"=>"level",
 											"fn_file_count"=>"file_count",											
 											"fn_comment_count"=>"comment_count",											
 											"fn_vote_good_count"=>"vote_good_count",

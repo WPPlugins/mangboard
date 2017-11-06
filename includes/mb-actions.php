@@ -68,6 +68,7 @@ if(!function_exists('mbw_head_meta')){
 				$keywords		= $seo["mb_seo_keyword"];
 
 				if(empty($title)) $title				= wp_title('', false);
+				if(empty($title)) $title				= $site_name;
 				if(empty($description)) {
 					if(is_front_page()) $description		= get_bloginfo( 'description' );
 					else if(is_singular() && !empty($post_content)) $description		= $post_content;
@@ -115,7 +116,11 @@ if(!function_exists('mbw_head_meta')){
 				echo '<!-- Mangboard SEO Start -->'.PHP_EOL;
 				echo '<link rel="canonical" href="'.($page_url).'" />'.PHP_EOL;
 				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
-				echo '<meta property="og:type" content="article" />'.PHP_EOL;
+				if(is_front_page()){
+					echo '<meta property="og:type" content="website" />'.PHP_EOL;
+				}else{
+					echo '<meta property="og:type" content="article" />'.PHP_EOL;
+				}
 				echo '<meta property="og:url" content="'.($page_url).'" />'.PHP_EOL;
 				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />'.PHP_EOL;
 
@@ -288,6 +293,10 @@ if(!function_exists('mbw_plugin_trigger_check')){
 			$skin_name		= mbw_value_filter(mbw_get_param("se_skin"));
 			include(MBW_PLUGIN_PATH."plugins/editors/smart/".$skin_name.".php");
 			exit;
+		}else if($mb_ext == "heditor" && mbw_get_param("se_skin")!="") {
+			$skin_name		= mbw_value_filter(mbw_get_param("se_skin"));
+			include(MBW_PLUGIN_PATH."plugins/editors/hometory_smart/".$skin_name.".php");
+			exit;
 		}else if($mb_ext == "seditor_uploader") {
 			include(MBW_PLUGIN_PATH."plugins/editors/smart/sample/photo_uploader/photo_uploader.php");
 			exit;
@@ -410,14 +419,8 @@ add_action('mbw_board_skin_footer', 'mbw_set_form_session',5);
 add_action('mbw_board_api_body', 'mbw_latest_api_body',5);
 add_action('mbw_comment_api_body', 'mbw_latest_api_body',5); 
 //Shortcode Action 등록
-if(!function_exists('mbw_shortcode_image')){	
-	function mbw_shortcode_image($content){
-		$mb_shortcode		= "mb_image";
-		if(strpos($content, '['.$mb_shortcode) !== false){		
-			add_shortcode($mb_shortcode, 'mbw_create_image_panel');
-		}
-	}
-}
+
+add_shortcode("mb_image", 'mbw_create_image_panel');
 if(!function_exists('mbw_create_image_panel')){
 	function mbw_create_image_panel($args, $content=""){
 		if(!empty($content)) $args["content"]		= $content;
@@ -433,17 +436,7 @@ if(!function_exists('mbw_create_image_panel')){
 		return $image_html;		
 	}
 }
-add_action('mbw_shortcode', 'mbw_shortcode_image',5); 
-
-
-if(!function_exists('mbw_shortcode_extension')){
-	function mbw_shortcode_extension($content){
-		$mb_shortcode		= "mb_extension";
-		if(strpos($content, '['.$mb_shortcode) !== false){		
-			add_shortcode($mb_shortcode, 'mbw_create_extension_panel');
-		}
-	}
-}
+add_shortcode("mb_extension", 'mbw_create_extension_panel');
 if(!function_exists('mbw_create_extension_panel')){
 	function mbw_create_extension_panel($args, $content=""){
 		if(!empty($content)) $args["content"]		= $content;
@@ -453,7 +446,6 @@ if(!function_exists('mbw_create_extension_panel')){
 		} else return "";
 	}
 }
-add_action('mbw_shortcode', 'mbw_shortcode_extension',5);
 
 
 /*

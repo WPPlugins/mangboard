@@ -170,7 +170,8 @@ if(!function_exists('mbw_set_api_params')){
 			}
 
 			if(!$is_admin_table && $mb_user_pid==$board_user_pid){
-				if(isset($api_fields["fn_user_pid"]))		$send_data[$api_fields["fn_user_pid"]]							= mbw_get_user("fn_pid");
+				if(isset($api_fields["fn_level"]))		$send_data[$api_fields["fn_level"]]				= mbw_get_user("fn_user_level");
+				if(isset($api_fields["fn_user_pid"]))		$send_data[$api_fields["fn_user_pid"]]		= mbw_get_user("fn_pid");
 				if(mbw_get_param("user_name")=="" && isset($api_fields["fn_user_name"]))		$send_data[$api_fields["fn_user_name"]]					= mbw_get_user("fn_user_name");
 			}
 			
@@ -303,7 +304,9 @@ if(!function_exists('mbw_check_api_required')){
 						//회원 정보 수정시 비밀번호가 없으면 예외처리
 						if($data["field"]=="fn_passwd" && mbw_get_param("board_action")=="modify" && $mb_board_table_name==$mb_admin_tables["users"]){
 							$mb_user_pid							= mbw_get_user("fn_pid");
-							if($mb_user_pid==mbw_get_param("board_pid") || $mb_user_level>=mbw_get_option("admin_level")){	//본인의 회원정보 수정 or 관리자에 의한 회원정보 수정 허용
+							$modify_level		= intval(mbw_get_board_option("fn_modify_level"));
+							if(empty($modify_level)) $modify_level	= mbw_get_option("admin_level");
+							if($mb_user_pid==mbw_get_param("board_pid") || $mb_user_level>=$modify_level){	//본인의 회원정보 수정 or 관리자에 의한 회원정보 수정 허용
 								$check_required		= false;
 							}
 						}

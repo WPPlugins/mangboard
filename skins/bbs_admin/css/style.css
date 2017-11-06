@@ -209,6 +209,7 @@
 .mb-board button:hover{background-color:#F3F3F3 !important;}
 
 .mb-board .btn {display:inline-block;min-width:42px;*height:28px !important;text-decoration:none !important; font-weight:bold;font-size:14px;line-height:18px !important;vertical-align: middle !important;}
+.mb-board .btn>span{padding:0 !important;}
 .mb-board .btn-default{margin:0;padding:4px 8px 4px;border: 1px solid #ccc;-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;background-color:#F0F0F0 !important;height:28px !important;} 
 .mb-board .btn-search {margin:0;padding:4px 8px 4px !important;height:28px !important;}
 .mb-board .btn-more {margin:5px 0 10px !important;padding:4px 0px !important;width:100%;text-align:center;height:28px !important;}

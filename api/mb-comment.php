@@ -4,7 +4,7 @@ if(!defined('_MB_')) exit();
 
 do_action('mbw_comment_api_init');
 
-if(!mbw_verify_nonce()){
+if(!mbw_verify_nonce() && mbw_get_param("board_action")!="list"){
 	mbw_error_message("MSG_NONCE_MATCH_ERROR", "","1401");
 }
 

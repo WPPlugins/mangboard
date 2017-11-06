@@ -52,7 +52,7 @@
 		comment_page		= 0;
 	}
 	
-	function sendCommentList(){
+	function sendCommentList(mode){
 		if(comment_page<comment_page_total){
 			var data			= "board_name="+mb_options["board_name"]+"&parent_pid="+mb_options["pid"]+"&mode=comment";
 			data				= data+"&board_action=list&comment_page="+comment_page;
@@ -60,7 +60,11 @@
 			if(mb_options["search_field"]!="" && mb_options["search_text"]!=""){
 			data		= data+"&search_field="+mb_options["search_field"]+"&search_text="+mb_options["search_text"];
 			}			
-			sendDataRequest(mb_urls["comment_api"], data, sendCommentDataHandler);
+			if(mode=="init"){
+				sendDataRequest2(mb_urls["comment_api"], data, sendCommentDataHandler);
+			}else{
+				sendDataRequest(mb_urls["comment_api"], data, sendCommentDataHandler);
+			}			
 		}		
 	}
 	function modifyCommentForm(response, state){
@@ -278,5 +282,5 @@
 <?php
 	echo '<div id="comment_add_list" class="cmt-add-list" style="display:none;">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendCommentList()","class"=>"btn btn-default btn-more"))."</div>";
 	if($comment_total_count>0)
-		echo '<script type="text/javascript">sendCommentList();</script>';
+		echo '<script type="text/javascript"> jQuery( document ).ready(function(){ sendCommentList("init"); });</script>';
 ?>

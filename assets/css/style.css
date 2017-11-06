@@ -80,6 +80,7 @@
 .mb-mobile .border-left-ccc-1-mobile {border-left: 1px solid #CCC !important;}
 .mb-mobile .border-right-ccc-1-mobile {border-right: 1px solid #CCC !important;}
 
+.mb-board .radius-0 {-webkit-border-radius:0px;-moz-border-radius:0px;-khtml-border-radius:0px;border-radius:0px;}
 .mb-board .radius-2 {-webkit-border-radius:2px;-moz-border-radius:2px;-khtml-border-radius:2px;border-radius:2px;}
 .mb-board .radius-3 {-webkit-border-radius:3px;-moz-border-radius:3px;-khtml-border-radius:3px;border-radius:3px;}
 .mb-board .radius-4 {-webkit-border-radius:4px;-moz-border-radius:4px;-khtml-border-radius:4px;border-radius:4px;}

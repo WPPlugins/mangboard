@@ -4,7 +4,7 @@ if(!defined('_MB_')) exit();
 
 do_action('mbw_template_api_init');
 
-if(!mbw_verify_nonce()){
+if(!mbw_verify_nonce() && mbw_get_param("mode")=="comment"){
 	mbw_error_message("MSG_NONCE_MATCH_ERROR", "","1401");
 }
 
@@ -19,7 +19,7 @@ if($mstore->get_result_data("state")=="error"){
 	echo mbw_data_encode($mstore->result_data);	
 	exit;
 }
-$mb_user_level			= mbw_get_user("fn_user_level");
+$mb_user_level			= intval(mbw_get_user("fn_user_level"));
 
 if(mbw_get_param("mode")=="user"){
 	if(mbw_get_param("board_action")=="menu"){
@@ -51,9 +51,10 @@ if(mbw_get_param("mode")=="user"){
 	$comment_pid				= intval(mbw_get_param("comment_pid"));	
 	$select_query					= mbw_get_add_query(array("column"=>"*","join"=>"none","table"=>$mb_comment_table_name), array(array("field"=>$mb_fields["select_comment"]["fn_pid"],"value"=>$comment_pid)));
 	mbw_set_comment_item_query($select_query);
-	if(mbw_get_param("board_action")=="modify"){
 
-		$mb_user_pid							= intval(mbw_get_user("fn_pid"));		
+	if(mbw_get_param("board_action")=="modify" && intval(mbw_get_board_option("fn_view_level"))<=$mb_user_level && intval(mbw_get_board_option("fn_comment_level"))<=$mb_user_level){
+
+		$mb_user_pid							= intval(mbw_get_user("fn_pid"));
 
 		//자신이 쓴 댓글이거나 수정 권한이 있을 경우에만 댓글 수정폼을 출력하고 아니면 에러 메시지 출력
 		if($mb_user_pid==mbw_get_comment_item("fn_user_pid") || intval(mbw_get_board_option("fn_modify_level")) <= $mb_user_level){

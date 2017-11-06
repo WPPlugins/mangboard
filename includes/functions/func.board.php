@@ -493,7 +493,15 @@ if(!function_exists('mbw_init_options')){
 			
 			//검색 키워드 설정
 			if(!empty($select_fields[mbw_get_param("search_field")]) && mbw_get_param("search_text")!=""){
-				mbw_set_board_where(array("field"=>mbw_get_param("search_field"), "value"=>"%".mbw_htmlspecialchars(mbw_get_param("search_text"))."%", "sign"=>"like"));
+				$sign					= "like";
+				$search_field		= mbw_get_param("search_field");
+				$search_text		= mbw_htmlspecialchars(mbw_get_param("search_text"));
+				if($search_field=="pid" || strpos($search_field,'_pid')!==false){
+					$sign		= "=";
+				}else{
+					$search_text		= "%".$search_text."%";
+				}
+				mbw_set_board_where(array("field"=>$search_field, "value"=>$search_text, "sign"=>$sign));
 			}
 			if(!empty($select_fields[mbw_get_param("search_add_field1")]) && mbw_get_param("search_add_text1")!=""){
 				mbw_set_board_where(array("field"=>mbw_get_param("search_add_field1"), "value"=>"%".mbw_htmlspecialchars(mbw_get_param("search_add_text1"))."%", "sign"=>"like"));
@@ -793,7 +801,6 @@ if(!function_exists('mbw_init_javascript')){
 		$admin_ajax_url		= mbw_check_url(admin_url( 'admin-ajax.php' ));
 		if(!mbw_is_ssl() && strpos($admin_ajax_url, 'https://') !== false) $admin_ajax_url		= mbw_get_http_url($admin_ajax_url);
 		wp_localize_script( 'assets-js-common-js', 'mb_ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));
-		wp_localize_script( 'assets-js-common-js', 'ajax_object', array( 'ajax_url' => $admin_ajax_url,'admin_page' => (is_admin()? "true":"false")));		//차후 삭제 예정
 		
 		if(mbw_get_option("commerce_version")!="" && mbw_get_option("commerce_version")<"1.0.5") echo '<script type="text/javascript">var mb_urls = []; </script>';
 		$script		= "";
@@ -1062,8 +1069,10 @@ if(!function_exists('mbw_check_cookie')){
 				$cookie_value	= mbw_get_cookie($data["type"]);
 			}
 			$check_value		= mbw_get_param("board_name").":".$data["value"]."";
-			if(strpos($cookie_value,$check_value)===false){			
-				mbw_set_cookie($data["type"], $cookie_value.$check_value.",");
+			if(strpos($cookie_value,$check_value)===false){
+				if(!empty($data["expire"])) $expire		= $data["expire"];
+				else $expire		= 0;
+				mbw_set_cookie($data["type"], $cookie_value.$check_value.",",$expire);
 				return "success";
 			}			
 		}

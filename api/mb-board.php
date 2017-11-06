@@ -273,8 +273,9 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 	$mstore->set_result_data(array("data"=>array("pid"=>$board_pid)));
 }else if(mbw_get_param("board_action")=="file_download"){	
 	$file_pid		= intval(mbw_get_param("file_pid"));
-	if(!empty($file_pid)){
-		$file_data			= $mdb->get_row("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_pid"]."='".$file_pid."' limit 1",ARRAY_A);
+	$file_name	= mbw_get_param("file_name");
+	if(!empty($file_pid) && !empty($file_name)){
+		$file_data			= $mdb->get_row($mdb->prepare("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_pid"]."=%d and ".$mb_fields["files"]["fn_file_name"]."=%s limit 1", $file_pid, $file_name),ARRAY_A);
 		if(!empty($file_data)){
 			$mdb->query($mdb->prepare("update ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_download_count"]."=".$mb_fields["files"]["fn_download_count"]."+1 where ".$mb_fields["files"]["fn_pid"]."=%d", $file_pid));
 			$file_data["file_path"]		= urlencode(base64_encode($file_data["file_path"]));

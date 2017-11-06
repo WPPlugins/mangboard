@@ -31,10 +31,10 @@
 <script type="text/javascript">
 
 var view_action			= "";
-function showDeleteConfirm(data){
-	showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM');if(!mbw_is_login()) echo '<br>'.__MM('MSG_PASSWD_INPUT');?>", data, sendBoardDeleteData);	
+function showBoardViewDeleteConfirm(data){
+	showConfirmPopup("<?php echo __MM('MSG_DELETE_CONFIRM');if(!mbw_is_login()) echo '<br>'.__MM('MSG_PASSWD_INPUT');?>", data, sendBoardViewDeleteData);	
 }
-function sendBoardDeleteData(){	
+function sendBoardViewDeleteData(){	
 	sendBoardViewData("delete");
 }
 
@@ -116,9 +116,9 @@ function sendBoardViewDataHandler(response, state)
 				}
 				
 				if(mbw_is_user_pid("guest"))
-					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showDeleteConfirm({'type':'passwd'})","class"=>"btn btn-default btn-delete"));
+					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showBoardViewDeleteConfirm({'type':'passwd'})","class"=>"btn btn-default btn-delete"));
 				else if(intval(mbw_get_board_option("fn_delete_level")) <= $mb_user_level || mbw_is_user_pid())
-					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showDeleteConfirm()","class"=>"btn btn-default btn-delete"));
+					echo mbw_get_btn_template(array("name"=>"Delete","onclick"=>"showBoardViewDeleteConfirm()","class"=>"btn btn-default btn-delete"));
 				
 				if(intval(mbw_get_board_option("fn_reply_level")) <= $mb_user_level && intval(mbw_get_board_item("fn_is_notice"))==0)
 					echo mbw_get_btn_template(array("name"=>"Reply","href"=>mbw_get_url(array("mode"=>"write","board_gid"=>mbw_get_board_item("fn_gid"),"board_action"=>"reply")),"class"=>"btn btn-default btn-reply"));

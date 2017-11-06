@@ -16,7 +16,7 @@ if(!function_exists('mbw_get_input_template')){
 				if(!empty($file_data)){
 					foreach($file_data as $file){
 						$file_size		= mbw_set_format($file[$mb_fields["files"]["fn_file_size"]],"file_size");							
-						$template_start	.= '<a href="javascript:;"'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].',\''.$file[$mb_fields["files"]["fn_file_name"]].'\');return false;"><span >'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
+						$template_start	.= '<a href="javascript:;"'.$data["ext"].__STYLE($data["style"]).' title="Download : '.$file[$mb_fields["files"]["fn_download_count"]].'" onclick="sendBoardFileData('.$file[$mb_fields["files"]["fn_pid"]].',\''.$file[$mb_fields["files"]["fn_file_name"]].'\');return false;"><span>'.$file[$mb_fields["files"]["fn_file_name"]].' <span class="file-size">('.$file_size.')</span></span></a>';
 					}
 				}
 			}else if(strpos($item_type,'file_singular')===0){
@@ -116,7 +116,8 @@ if(!function_exists('mbw_get_input_template')){
 					}else if($item_type=='img_bg'){
 						if(empty($data["background-size"])) $data["background-size"] = "cover";
 						if(empty($data["background-position"])) $data["background-position"] = "center center";
-						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";margin:0 auto;background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";".$data["style"]).' ></div>';					
+						if(empty($data["background-repeat"])) $data["background-repeat"] = "no-repeat";
+						$template_start	= '<div'.$data["ext"].__STYLE("max-width:".$data["width"].";width:".$data["width"].";height:".$data["height"].";margin:0 auto;background-image:url(".$img_url.");background-position:".$data["background-position"].";background-size:".$data["background-size"].";background-repeat:".$data["background-repeat"].";".$data["style"]).' ></div>';
 					}
 				}
 			}else{
@@ -251,6 +252,16 @@ if(!function_exists('mbw_get_input_template')){
 			if($data["value"]!="" && !$item_check)
 				$template_start	.= '<option value="'.$data["value"].'" selected>'.$data["value"].'</option>';
 			$template_start	.= '</select>';
+
+		}else if(strpos($item_type,'scheme_link')===0){
+			if($item_type=="scheme_link_tel"){
+				$template_start	.= '<a href="tel:'.$data["value"].'"><span>'.$data["value"].'</span></a>';
+			}else if($item_type=="scheme_link_mail"){
+				$template_start	.= '<a href="mailto:'.$data["value"].'"><span>'.$data["value"].'</span></a>';
+			}else{
+				$scheme		= str_replace("scheme_link_", "", $item_type);
+				$template_start	.= '<a href="'.$scheme.':'.$data["value"].'"><span>'.$data["value"].'</span></a>';
+			}
 
 		}else if($item_type=='url_link'){
 			$template_start	= make_clickable($data["value"]);

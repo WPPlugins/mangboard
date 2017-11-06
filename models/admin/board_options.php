@@ -71,6 +71,10 @@ $desktop_model['view']		= '
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
+$mb_locale			= mbw_get_option("locale");
+$default_editor	= "S";
+if($mb_locale!="ko_KR") $default_editor		= "C";
+
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"div","text":"■ '.__MW('W_BOARD_SETTING').'","style":"font-weight:600;font-size:14px;padding:5px 2px;"},
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_BOARD_SETTING","width":"20%,*","mobile_width":"90px,*","class":"table table-write"},
@@ -79,7 +83,7 @@ $desktop_model['write']		= '
 {"field":"fn_board_type","name":"W_BOARD_TYPE","type":"hidden","default":"board","display":"hide"},
 {"field":"fn_skin_name","name":"W_SKIN_NAME","width":"250px","type":"admin_select_skin_list","default":"bbs_basic"},
 {"field":"fn_model_name","name":"W_MODEL_NAME","width":"250px","type":"admin_select_model_list","description":"<br>(MSG_BOARD_MODEL_SET)"},
-{"field":"fn_editor_type","name":"W_EDITOR_SETTING","width":"250px","type":"admin_select_editor_list","default":"S","description":"<br>(MSG_EDITOR_SELECT)"},
+{"field":"fn_editor_type","name":"W_EDITOR_SETTING","width":"250px","type":"admin_select_editor_list","default":"'.$default_editor.'","description":"<br>(MSG_EDITOR_SELECT)"},
 
 {"field":"fn_page_size","name":"W_LIST_COUNT","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30,50,100","default":"20","description":"<br>(MSG_NUM_POST_ONE_PAGE)"},
 {"field":"fn_comment_size","name":"W_COMMENT_COUNT","width":"100px","type":"select","data":"1,2,3,4,5,6,7,8,9,10,15,20,25,30,35,40,45,50","default":"50","description":"<br>(MSG_NUM_COMMENT_ONE_PAGE)"},
@@ -135,7 +139,9 @@ mbw_set_fields("select_board",$mb_fields["board_options"]);
 if(mbw_get_param("show")=="all"){
 	mbw_set_param("page_size",100);	
 }else{
-	mbw_set_board_where(array("field"=>"fn_is_show", "value"=>"1"));
+	if(mbw_get_param("mode")=="" || mbw_get_param("mode")=="list"){
+		mbw_set_board_where(array("field"=>"fn_is_show", "value"=>"1"));
+	}
 }
 
 mbw_set_pattern("pattern_en_num_4ge","/^[a-z]+[a-z0-9_]{3,29}$/i");
@@ -188,7 +194,6 @@ function mbw_board_options_api_body(){
 	}
 }
 add_action('mbw_board_api_body', 'mbw_board_options_api_body',5); 
-
 
 function mbw_board_options_api_init(){	
 	//게시판 연결 기능시 table_link2 데이타를 table_link에 설정

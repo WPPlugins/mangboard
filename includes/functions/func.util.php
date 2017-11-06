@@ -74,19 +74,26 @@ if(!function_exists('mbw_sms')){
 	}
 }
 
-
 if(!function_exists('mbw_get_url')){
 	function mbw_get_url($data=NULL,$url="",$type="full"){
 		global $mb_basic_params;
 		$get_params		= array();		
 		$param_data		= array();
+		$mode_check		= false;
+		$vid_check			= false;
+		if(!empty($data) && !empty($data["vid"])){
+			$mode_check			= true;
+			if(strpos($url,'vid=')!==false) $vid_check			= true;
+		}
 
 		if($type=="full"){
-			foreach($mb_basic_params as $key => $value){
+			foreach($mb_basic_params as $key => $value){				
+				if($mode_check && ($key=="mode" || $key=="board_pid")) continue;
 				if(mbw_get_param($key)!="") $param_data[$key]		= mbw_get_param($key);
 			}
 		}
 		if(!empty($data)){
+			if($mode_check && $vid_check) unset($data['vid']);
 			$param_data = array_merge( $param_data, $data);
 		}
 		
@@ -140,8 +147,10 @@ if(!function_exists('mbw_get_ssl_url')){
 	function mbw_get_ssl_url($url){
 		$ssl_url			= "";
 		$query			= "";
-		
-		if(mbw_get_option("ssl_mode")){
+
+		if(strpos($url, 'https://') === 0){
+			return $url;
+		}else if(mbw_get_option("ssl_mode")){
 			if(strpos($url, 'http') === false)	$url	= "http://".$url;
 			$parse_url					= parse_url($url);
 			
@@ -151,8 +160,9 @@ if(!function_exists('mbw_get_ssl_url')){
 			if(mbw_get_option("ssl_domain")!=""){					
 				$parse_url["host"]		= str_replace(array("http://","https://"), "", untrailingslashit(mbw_get_option("ssl_domain")));
 			}
-			//if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443")
-				//$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
+			if(mbw_get_option("ssl_port")!="" && mbw_get_option("ssl_port")!="443"){
+				$parse_url["host"]	= $parse_url["host"].":".mbw_get_option("ssl_port");
+			}
 			$ssl_url		= "https://".$parse_url["host"].$parse_url["path"].$query;
 		}else if(mbw_is_ssl()){
 			$ssl_url				= str_replace("http://", "https://", $url);
@@ -270,7 +280,7 @@ if(!function_exists('log_trace')){
 
 		if(is_array($message)){
 			@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : ".print_r($message,true).$_SERVER["REMOTE_ADDR"]."\n");
-		}else if($message!="ALL_REQUEST")
+		}else if($message!=="ALL_REQUEST")
 		{
 			@fwrite($file,date('y/m/d H:i:s',mbw_get_timestamp())." : ".$message." [".$_SERVER["REMOTE_ADDR"]."]\n");
 		} else
@@ -366,29 +376,35 @@ if(!function_exists('mbw_is_access_ip')){
 
 if(!function_exists('mbw_get_prevent_content_copy')){
 	function mbw_get_prevent_content_copy(){
-		$prevent_script	= 'function disable_ctrlkey(e){var k;	if(window.event){k=window.event.keyCode;if(window.event.ctrlKey){if(window.event.srcElement.nodeName=="INPUT"||window.event.srcElement.nodeName=="SELECT"||window.event.srcElement.nodeName=="TEXTAREA") return true;else if((k==65||k==67||k== 83||k==88)) return false;}}else{k=e.which;if(e.ctrlKey){if((e.target.nodeName=="INPUT"||e.target.nodeName=="SELECT"||e.target.nodeName=="TEXTAREA")) return true;else if((k==65||k==67||k== 83||k==88)) return false;}}return true;}';
-		$prevent_script	= $prevent_script.'function disable_select(e){if(e.target.nodeName!="INPUT"&&e.target.nodeName!="SELECT"&&e.target.nodeName!="TEXTAREA"&&e.target.nodeName!="HTML") return false;}';
-		$prevent_script	= $prevent_script.'function disable_select_ie(){if(window.event.srcElement.nodeName !="INPUT" && window.event.srcElement.nodeName!="SELECT" && window.event.srcElement.nodeName!="TEXTAREA") return false;}';
-		$prevent_script	= $prevent_script.'function disable_context(e){alert("Context Menu disabled");return false;}';
-		$prevent_script	= $prevent_script.'document.onkeydown			= disable_ctrlkey;';
-		$prevent_script	= $prevent_script.'document.oncontextmenu		= disable_context;';
-		$prevent_script	= $prevent_script.'if(navigator.userAgent.indexOf("MSIE")==-1){document.onmousedown	= disable_select;}else{document.onselectstart=disable_select_ie;}';			
-		return $prevent_script;
+		if(mbw_get_trace("mbw_get_prevent_content_copy")==""){
+			mbw_add_trace("mbw_get_prevent_content_copy");
+			$prevent_script	= 'function disable_ctrlkey(e){var k;	if(window.event){k=window.event.keyCode;if(window.event.ctrlKey){if(window.event.srcElement.nodeName=="INPUT"||window.event.srcElement.nodeName=="SELECT"||window.event.srcElement.nodeName=="TEXTAREA") return true;else if((k==65||k==67||k== 83||k==88)) return false;}}else{k=e.which;if(e.ctrlKey){if((e.target.nodeName=="INPUT"||e.target.nodeName=="SELECT"||e.target.nodeName=="TEXTAREA")) return true;else if((k==65||k==67||k== 83||k==88)) return false;}}return true;}';
+			$prevent_script	= $prevent_script.'function disable_select(e){if(e.target.nodeName!="INPUT"&&e.target.nodeName!="SELECT"&&e.target.nodeName!="TEXTAREA"&&e.target.nodeName!="HTML") return false;}';
+			$prevent_script	= $prevent_script.'function disable_select_ie(){if(window.event.srcElement.nodeName !="INPUT" && window.event.srcElement.nodeName!="SELECT" && window.event.srcElement.nodeName!="TEXTAREA") return false;}';
+			$prevent_script	= $prevent_script.'function disable_context(e){alert("Context Menu disabled");return false;}';
+			$prevent_script	= $prevent_script.'document.onkeydown			= disable_ctrlkey;';
+			$prevent_script	= $prevent_script.'document.oncontextmenu		= disable_context;';
+			$prevent_script	= $prevent_script.'if(navigator.userAgent.indexOf("MSIE")==-1){document.onmousedown	= disable_select;}else{document.onselectstart=disable_select_ie;}';			
+			return $prevent_script;
+		}
 	}
 }
 
 if(!function_exists('mbw_get_resize_responsive')){
 	function mbw_get_resize_responsive($device_type){		
 		if(defined("HT_THEME")) return "";
-		$responsive_script		= 'function resizeResponsive(){';
-		$responsive_script		= $responsive_script.'var nWidth		= jQuery(window).width();';	
-		$responsive_script		= $responsive_script.'if(nWidth>=1200){jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-desktop-large");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-desktop-large");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-desktop-large");';
-		$responsive_script		= $responsive_script.'}else if(nWidth>=992){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-desktop");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-desktop");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-desktop");';
-		$responsive_script		= $responsive_script.'}else if(nWidth>=768){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-tablet");jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-tablet");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-tablet");';		
-		$responsive_script		= $responsive_script.'}else if(nWidth<768){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-mobile");jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-mobile");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-mobile");}';
-		$responsive_script		= $responsive_script.'}';
-		$responsive_script		= $responsive_script.'jQuery(window).resize(resizeResponsive);resizeResponsive();';
-		return $responsive_script;
+		if(mbw_get_trace("mbw_get_resize_responsive")==""){
+			mbw_add_trace("mbw_get_resize_responsive");
+			$responsive_script		= 'function resizeResponsive(){';
+			$responsive_script		= $responsive_script.'var nWidth		= jQuery(window).width();';	
+			$responsive_script		= $responsive_script.'if(nWidth>=1200){jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-desktop-large");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-desktop-large");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-desktop-large");';
+			$responsive_script		= $responsive_script.'}else if(nWidth>=992){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-desktop");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-desktop");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-desktop");';
+			$responsive_script		= $responsive_script.'}else if(nWidth>=768){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-tablet");jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-tablet");jQuery(".mb-mobile").removeClass("mb-mobile").addClass("mb-tablet");';		
+			$responsive_script		= $responsive_script.'}else if(nWidth<768){jQuery(".mb-desktop-large").removeClass("mb-desktop-large").addClass("mb-mobile");jQuery(".mb-desktop").removeClass("mb-desktop").addClass("mb-mobile");jQuery(".mb-tablet").removeClass("mb-tablet").addClass("mb-mobile");}';
+			$responsive_script		= $responsive_script.'}';
+			$responsive_script		= $responsive_script.'jQuery(window).resize(resizeResponsive);resizeResponsive();';
+			return $responsive_script;
+		}
 	}
 }
 
@@ -444,6 +460,8 @@ if(!function_exists('mbw_set_format')){
 			$value				= '<span class="mb-count">'.number_format($value).'</span><span class="mb-number-suffix">'.__MW("W_NUMBER_SUFFIX")."</span>";
 		}else if($type=="point"){
 			$value				= '<span class="mb-point">'.number_format($value).'</span><span>P</span>';
+		}else if($type=="number"){
+			$value				= '<span class="mb-point">'.number_format($value).'</span>';
 		}else if($type=="file_size"){
 			$value		= floatval($value)/1024;
 			if($value<(1024)){

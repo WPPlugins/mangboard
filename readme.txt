@@ -3,14 +3,17 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com/donate/
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
 Requires at least: 4.0.0
-Tested up to: 4.8
-Stable tag: 1.4.9
+Tested up to: 4.8.3
+Requires PHP: 5.4
+Stable tag: 1.5.0
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능을 제공하는 한국형 게시판 플러그인입니다)
 
 == Description ==
+
+The plugin is available in English, Japanese(日本語), Chinese(中国語) and Korean(한국어).
 
 **Mang Board WP란??**
 
@@ -35,11 +38,10 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 **Mang Board Support**
 
-* Homepage: [http://www.mangboard.com](http://www.mangboard.com)
+* Homepage: [https://www.mangboard.com](https://www.mangboard.com)
+* Store: [https://www.mangboard.com/store/](https://www.mangboard.com/store/)
 * Demo: [http://demo.mangboard.com](http://demo.mangboard.com)
-* Manual: [http://www.mangboard.com/manual](http://www.mangboard.com/manual)
-
-
+* Manual: [http://www.mangboard.com/manual/](http://www.mangboard.com/manual/)
 
 == Installation ==
 
@@ -59,16 +61,15 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 
 == Frequently Asked Questions ==
 
-= Mang Board 라이센스는 어떻게 되나요? =
+= Mang Board License =
 
-* 상업적, 비상업적 용도에 상관없이 무료 사용 가능
-* 기타 문제 발생시 GPL2 라이센스 내용 준수(http://www.gnu.org/licenses/gpl-2.0.html)
+* Licensed under the GPLv2 license (http://www.gnu.org/licenses/gpl-2.0.html)
 
-= Mang Board 설치에 필요한 서버 환경은 어떻게 되나요? =
+= Mang Board Minimum Requirements =
 
+* PHP version 5.4.0 or greater (PHP 7.0 or greater is recommended)
+* MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended, UTF-8)
 * WordPress 4.0 or greater
-* PHP version 5.4.0 or greater
-* MySQL version 5.0.7 or greater
 
 = Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
 
@@ -79,12 +80,11 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 *  페이지 제목을 입력하고 복사한 Shortcode를 에디터 텍스트 영역에 복사한 다음 “공개하기” 버튼을 클릭하면 망보드 게시판이 워드프레스 페이지에 등록됩니다
 *  등록된 페이지를 홈페이지 메뉴에 추가합니다
 
-= Mang Board 회원 권한 설정은 어떻게 되나요? =
+= Mang Board User Level =
 
-* 비회원 : Level 0
-* 회원 : Level 1~10
-* 관리자 : Level 10
-
+* Nonmember : Level 0
+* Member : Level 1~10
+* Admin : Level 10
 
 
 == Screenshots == 
@@ -96,7 +96,21 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 5. Mang Board > Frequently Asked Questions
 6. Mang Board > Form
 
+== Upgrade Notice ==
+
+= 1.6.0 =
+안정화 작업 및 업데이트 버전 분리
+
 == Changelog ==
+
+= 1.6.1 =
+* 일부환경에서 utf8mb4 호환성 문제 때문에 디비 테이블 생성되지 않는 버그 수정
+
+= 1.6.0 =
+* 언어설정이 한국어(ko_KR)가 아니면 CK 에디터를 기본 에디터로 설정
+* 모바일 이모티콘 지원을 위한 디비 설정 수정(utf8->utf8mb4 : 새로 추가하는 게시판부터 적용)
+* CK 에디터 4.6.2 => 4.7.2 버전 업데이트
+* minor bug 수정
 
 = 1.4.9 =
 * 일부 계정에서 자동등록방지 이미지 나타나지 않는 버그 수정
@@ -114,15 +128,3 @@ Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능�
 * 다국어 기능 개선 및 언어 추가 (영어,중국어,일본어)
 * 망보드 대시보드에서 언어(영어,중국어,일본어,한국어) 변경 기능 추가
 * 파일 업로드 버그 수정 (에디터 이미지 업로드 플러그인만 해당)
-
-= 1.4.5 =
-* 템플릿 확장 기능 수정
-* 파일 업로드 보안 기능 추가
-* 파일이름 중간에 ".php"가 있을 경우 업로드 안되도록 수정
-* minor bug 수정
-
-= 1.4.4 =
-* 일부 플러그인과의 충돌문제 수정
-* 기본스킨(bbs_basic) 폰트 13px로 수정
-* 스마트에디터 기본 폰트 크기 10pt로 수정
-* 이미지 로딩 방식 및 회원 필드 수정
