@@ -8,6 +8,8 @@ if(!function_exists('mbw_get_input_template')){
 		if(!isset($data["item_id"])) $data["item_id"]	= "";
 		if(!isset($data["item_name"])) $data["item_name"]	= "";
 		if(!isset($data["value"])) $data["value"]	= "";
+		if(!empty($data["item_id"])) $t_id	= ' id="'.$data["item_id"].'"';
+		else $t_id		= "";
 
 		if(strpos($item_type,'file')===0){
 			if($item_type=='file_download'){
@@ -28,11 +30,13 @@ if(!function_exists('mbw_get_input_template')){
 
 				if(empty($data["img_width"])) $data["img_width"]			= "50px";
 				if(empty($data["img_height"])) $data["img_height"]		= $data["img_width"];
-				if(!empty($img_path)) $template_start	= '<img'.$data["ext"].__STYLE("max-width:".$data["img_width"].";max-height:".$data["img_height"].";margin-right:10px !important;").' src="'.$img_path.'" />';
+				if(!empty($img_path)){
+					$template_start	= '<a href="'.$img_path.'" target="_blank"><img'.$data["ext"].__STYLE("max-width:".$data["img_width"].";max-height:".$data["img_height"].";margin-right:10px !important;").' src="'.$img_path.'" /></a>';
+				}
 
 				if($item_type=='file_singular_upload'){
 					$upload_type		= ' accept="image/*"';
-					$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" '.$upload_type.' type="file"/>';
+					$template_start	.= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' '.$upload_type.' type="file"/>';
 					if(!empty($data["value"])) $template_start	.= '<input type="hidden" name="'.$data["item_name"].'" value="'.$data["value"].'" />';
 				}
 			}else{
@@ -49,7 +53,7 @@ if(!function_exists('mbw_get_input_template')){
 					}	
 
 					if(!empty($file)){
-						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name("file_delete_pid[]").'" id="'.$data["item_id"].'" value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';
+						$template_start	= '<input'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name("file_delete_pid[]").'"'.$t_id.' value="'.$file[$mb_fields["files"]["fn_pid"]].'" title="'.$file[$mb_fields["files"]["fn_file_name"]].'" type="checkbox"/>';
 						$template_start	.= '<label>['.$mb_languages["W_DELETE"].'] <span>'.$file[$mb_fields["files"]["fn_file_name"]].'</span></label>';
 						$template_start	.= '<input name="'.mbw_set_form_name("file_list_pid[]").'" id="'.$data["item_id"].'_pid" value="'.($file[$mb_fields["files"]["fn_pid"]]).'" type="hidden" />';
 
@@ -63,7 +67,7 @@ if(!function_exists('mbw_get_input_template')){
 					$file_type		= '';
 					if($item_type=='file_image') $file_type		= ' accept="image/*"';
 					else if($item_type=='file_camera') $file_type		= ' capture="camera"';
-					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'"'.$file_type.' type="file"/>';
+					$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.$data["value"].'"'.$file_type.' type="file"/>';
 				}
 			}
 		}else if(strpos($item_type,'img')===0){
@@ -130,15 +134,19 @@ if(!function_exists('mbw_get_input_template')){
 			if($item_type!='textarea'){
 				if($data["value"]!="" && (strpos($data["value"],"'")!==false || strpos($data["value"],'"')!==false))
 					$data["value"]			= mbw_htmlspecialchars($data["value"]);
-			}		
+			}
+			$add_attribute		= "";
 
 			if($item_type=='textarea'){
 				if(empty($data["width"])) $data["width"]	= "100%";
 				if(empty($data["height"])) $data["height"]	= "60px";
 
-				$template_start	= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'">'.$data["value"].'</textarea>';
+				if(!empty($data["maxlength"])) 
+					$add_attribute	.= ' maxlength="'.intval($data["maxlength"]).'"';
+
+				$template_start	= '<textarea'.$data["ext"].__STYLE("width:".$data["width"].";height:".$data["height"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.$add_attribute.'>'.$data["value"].'</textarea>';
 			}else if($item_type=='text_static'){
-				$template_start	= '<span>'.$data["value"].'</span><input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="hidden" />';
+				$template_start	= '<span>'.$data["value"].'</span><input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.($data["value"]).'" type="hidden" />';
 			}else{
 				$add_attribute		= "";
 				if($item_type=='text_readonly') $add_attribute		= $add_attribute." readonly";				
@@ -154,32 +162,32 @@ if(!function_exists('mbw_get_input_template')){
 
 				$data["value"]				= str_replace("'",'"',$data["value"]);
 				if(empty($data["width"])) $data["width"]			= "90%";
-				$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="text"'.$add_attribute.' />';
+				$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.($data["value"]).'" type="text"'.$add_attribute.' />';
 			}				
 
 		}else if($item_type=='button'){
 			$template_start	= mbw_get_btn_template($data);
 		}else if($item_type=='password'){
 			if(empty($data["width"])) $data["width"]			= "90%";
-			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="" type="password" />';
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="" autocomplete="off" type="password" />';
 
 		}else if($item_type=='hidden'){
 			if($data["value"]!="" && (strpos($data["value"],"'")!==false || strpos($data["value"],'"')!==false))
 					$data["value"]			= mbw_htmlspecialchars($data["value"]);
 
-			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.($data["value"]).'" type="hidden" />';		
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.($data["value"]).'" type="hidden" />';		
 		
 		//html5
 		}else if($item_type=='url' || $item_type=='tel' || $item_type=='search' || $item_type=='email' || $item_type=='color'){
-			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'" />';
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.$data["value"].'" type="'.$item_type.'" />';
 		}else if($item_type=='datetime-local' || $item_type=='time' || $item_type=='week' || $item_type=='date' || $item_type=='month'){
-			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'" />';
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.$data["value"].'" type="'.$item_type.'" />';
 
 		}else if($item_type=='number' || $item_type=='range'){
 			if(empty($data["min"])) $data["min"]			= "0";
 			if(empty($data["max"])) $data["max"]			= "100";
 			if(empty($data["step"])) $data["step"]			= "1";				
-			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'" value="'.$data["value"].'" type="'.$item_type.'"  min="'.$data["min"].'" max="'.$data["max"].'" step="'.$data["step"].'" />';
+			$template_start	= '<input'.$data["ext"].__STYLE("width:".$data["width"].";".$data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.' value="'.$data["value"].'" type="'.$item_type.'"  min="'.$data["min"].'" max="'.$data["max"].'" step="'.$data["step"].'" />';
 
 		}else if(strpos($item_type,'checkbox')===0){
 			$delimiter			= ",";
@@ -228,9 +236,9 @@ if(!function_exists('mbw_get_input_template')){
 			$delimiter			= ",";
 			if(isset($data["delimiter"])) $delimiter		= $data["delimiter"];
 			$t_data				= explode($delimiter,$data["data"]);
-			$t_label				= explode($delimiter,$data["label"]);
-			
-			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'" id="'.$data["item_id"].'">';			
+			$t_label				= explode($delimiter,$data["label"]);			
+			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.'>';
+			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.'>';			
 			$item_check		= false;
 			$count				= count($t_data);
 

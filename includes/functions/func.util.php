@@ -96,11 +96,22 @@ if(!function_exists('mbw_get_url')){
 			if($mode_check && $vid_check) unset($data['vid']);
 			$param_data = array_merge( $param_data, $data);
 		}
+		if(!isset($param_data["search_text"])){
+			if(isset($param_data["search_field"])) unset($param_data["search_field"]);
+		}else if($param_data["search_text"]==""){
+			unset($param_data["search_text"]);
+			if(isset($param_data["search_field"])) unset($param_data["search_field"]);
+		}
+		if(isset($param_data["board_page"]) && $param_data["board_page"]=="1"){
+			unset($param_data["board_page"]);
+		}
 		
 		foreach ( (array) $param_data as $key => $value ) {
 			if(!empty($value)) $get_params[] = $key."=".rawurlencode($value);
 		}
+		
 		$result_param		= (implode( '&', $get_params ));
+
 		if($url==""){
 			if(mbw_is_admin_page()){
 				$result_url			= admin_url('admin.php?page='.$_GET["page"]);
@@ -461,7 +472,7 @@ if(!function_exists('mbw_set_format')){
 		}else if($type=="point"){
 			$value				= '<span class="mb-point">'.number_format($value).'</span><span>P</span>';
 		}else if($type=="number"){
-			$value				= '<span class="mb-point">'.number_format($value).'</span>';
+			$value				= '<span class="mb-number">'.number_format($value).'</span>';
 		}else if($type=="file_size"){
 			$value		= floatval($value)/1024;
 			if($value<(1024)){

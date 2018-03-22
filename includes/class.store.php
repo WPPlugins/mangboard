@@ -442,9 +442,23 @@ Class MStore
 		}
 		return $add_query1.$add_query2.$add_query3;
 	}
-
-	public function set_board_where($data){
-		$this->where_data[]			= $data;
+	public function init_board_where(){
+		$this->where_data			= array();
+	}
+	public function set_board_where($data){		
+		if(isset($data["field"]) && isset($data["value"])){
+			$exist		= false;
+			if(!empty($this->where_data)){
+				foreach ( $this->where_data as $key=>$item ) {
+					if($item["field"]==$data["field"]){
+						$this->where_data[$key]			= $data;
+						$exist		= true;
+						break;
+					}
+				}
+			}
+			if(!$exist) $this->where_data[]			= $data;
+		}
 	}
 	public function set_board_order($data){
 		$this->order_data			= array_merge($this->order_data,$data);
@@ -454,7 +468,8 @@ Class MStore
 		$this->result_data			= array_merge($this->result_data,$data);
 	}
 	public function get_result_data($key){
-		return $this->result_data[$key];
+		if(isset($this->result_data[$key])) return $this->result_data[$key];
+		else return '';
 	}
 	public function get_result_datas($data=NULL){
 		if(isset($data)) $this->result_data			= array_merge($this->result_data,$data);
@@ -758,7 +773,8 @@ Class MStore
 	}
 
 	public function is_login(){
-		if($this->user_login) return true;
+		if(mbw_get_user("fn_pid")==0) return false;			
+		else if($this->user_login) return true;
 		return $this->is_login_cookie();
 	}
 
@@ -931,6 +947,12 @@ Class MStore
 	public function get_board_select_fields($data,$board_name=""){
 		global $mb_table_prefix,$mb_vars;
 		global $mb_admin_tables,$mb_fields;
+		if(empty($board_name)){
+			$table_name		= mbw_get_board_table_name(mbw_get_board_name());
+			if(!empty($table_name)){
+				$board_name		= substr($table_name,strlen($mb_table_prefix));
+			}
+		}
 		if(!empty($board_name) && $this->board_name!=$board_name){
 			if($this->is_admin_table($board_name)){
 				$fields		= $mb_fields[$board_name];
@@ -940,7 +962,6 @@ Class MStore
 		}else{
 			$fields		= $this->board_fields;
 		}		
-
 		$select_fields		= array();
 		foreach($data as $key){
 			if(!empty($fields[$key])){
@@ -952,7 +973,12 @@ Class MStore
 	public function get_comment_select_fields($data,$board_name=""){
 		global $mb_table_prefix,$mb_vars,$mb_admin_tables;
 		global $mb_fields;
-
+		if(empty($board_name)){
+			$table_name		= mbw_get_board_table_name(mbw_get_board_name());
+			if(!empty($table_name)){
+				$board_name		= substr($table_name,strlen($mb_table_prefix));
+			}
+		}
 		if(!empty($board_name) && $this->board_name!=$board_name){
 			$fields		= mbw_get_model_field($board_name,"comment");
 		}else{

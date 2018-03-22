@@ -32,19 +32,25 @@ if(!function_exists('mbw_head_meta')){
 
 			if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view"){
 				$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));
-				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_name","fn_tag","fn_reg_date","fn_modify_date"))));
+				$select_field		= implode(",",array_values($mstore->get_board_select_fields(array("fn_title","fn_content","fn_image_path","fn_user_picture","fn_user_name","fn_tag","fn_reg_date","fn_modify_date"))));
 				$board_item		= mbw_get_board_item_query("select ".$select_field." from ".$mb_board_table_name.$where_query." limit 1");
 				
 				if(!empty($board_item)){
 					$title					= mbw_get_board_item("fn_title",false);
 					$author				= mbw_get_board_item("fn_user_name",false);
+					if(empty($title)) $title		= $author;
 					$keywords			= mbw_get_board_item("fn_tag",false);
 					$reg_date			= mbw_get_board_item("fn_reg_date",false);
 					$modify_date		= mbw_get_board_item("fn_modify_date",false);
 					$reg_time			= strtotime($reg_date);
-					$modify_time		= strtotime($modify_date);
 					$published_time	= gmdate(DATE_ATOM, $reg_time);
-					$updated_time	= gmdate(DATE_ATOM, $modify_time);
+					if(!empty($modify_date)){
+						$modify_time		= strtotime($modify_date);					
+						$updated_time	= gmdate(DATE_ATOM, $modify_time);
+					}else{
+						$modify_time		= "";
+						$updated_time	= "";
+					}
 
 					if(mbw_get_board_item("fn_content",false)!=""){
 						$description	= mbw_get_board_item("fn_content",false);
@@ -52,6 +58,8 @@ if(!function_exists('mbw_head_meta')){
 					}
 					if(mbw_get_board_item("fn_image_path")!="") 
 						$image_path	= mbw_get_image_url("url",mbw_get_board_item("fn_image_path"));
+					else if(mbw_get_board_item("fn_user_picture")!="") 
+						$image_path	= mbw_get_image_url("url",mbw_get_board_item("fn_user_picture"));
 				}
 			}else{				
 				$post_id			= 0;
@@ -115,22 +123,30 @@ if(!function_exists('mbw_head_meta')){
 			if(mbw_get_option("use_seo")){
 				echo '<!-- Mangboard SEO Start -->'.PHP_EOL;
 				echo '<link rel="canonical" href="'.($page_url).'" />'.PHP_EOL;
-				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
+				echo '<meta property="og:url" content="'.($page_url).'" />'.PHP_EOL;
 				if(is_front_page()){
 					echo '<meta property="og:type" content="website" />'.PHP_EOL;
 				}else{
 					echo '<meta property="og:type" content="article" />'.PHP_EOL;
 				}
-				echo '<meta property="og:url" content="'.($page_url).'" />'.PHP_EOL;
-				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />'.PHP_EOL;
-
 				if(!empty($title)){
 					echo '<meta property="og:title" content="'.esc_attr($title).'" />'.PHP_EOL;
-					echo '<meta property="title" content="'.esc_attr($title).'" />'.PHP_EOL;
+					echo '<meta name="title" content="'.esc_attr($title).'" />'.PHP_EOL;
 					echo '<meta name="twitter:title" content="'.esc_attr($title).'" />'.PHP_EOL;
 				}				
+				if(!empty($description)){
+					echo '<meta property="og:description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta property="description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta name="description" content="'.esc_attr($description).'" />'.PHP_EOL;
+					echo '<meta name="twitter:card" content="summary" />'.PHP_EOL;
+					echo '<meta name="twitter:description" content="'.esc_attr($description).'" />'.PHP_EOL;
+				}
+				if(!empty($image_path)){
+					echo '<meta property="og:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
+					echo '<meta name="twitter:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
+				}
 				if(!empty($keywords)){
-					echo '<meta property="keywords" content="'.esc_attr($keywords).'" />'.PHP_EOL;
+					echo '<meta name="keywords" content="'.esc_attr($keywords).'" />'.PHP_EOL;
 					if(!is_front_page()){ 
 						$tags		= explode(',',$keywords);
 						foreach ( $tags as $tag ) {
@@ -142,24 +158,14 @@ if(!function_exists('mbw_head_meta')){
 					echo '<meta name="author" content="'.esc_attr($author).'" />'.PHP_EOL;
 				}
 				if(!empty($published_time)){
-					echo '<meta name="article:published_time" content="'.esc_attr($published_time).'" />'.PHP_EOL;
+					echo '<meta property="article:published_time" content="'.esc_attr($published_time).'" />'.PHP_EOL;
 				}
-
 				if(!empty($updated_time) && $published_time!=$updated_time){
-					echo '<meta name="article:modified_time" content="'.esc_attr($updated_time).'" />'.PHP_EOL;
-					echo '<meta name="og:updated_time" content="'.esc_attr($updated_time).'" />'.PHP_EOL;
-				}
-				if(!empty($image_path)){
-					echo '<meta property="og:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
-					echo '<meta property="twitter:image" content="'.esc_attr($image_path).'" />'.PHP_EOL;
-				}
-				if(!empty($description)){
-					echo '<meta property="og:description" content="'.esc_attr($description).'" />'.PHP_EOL;
-					echo '<meta property="description" content="'.esc_attr($description).'" />'.PHP_EOL;
-					echo '<meta name="description" content="'.esc_attr($description).'" />'.PHP_EOL;
-					echo '<meta name="twitter:card" content="summary" />'.PHP_EOL;
-					echo '<meta name="twitter:description" content="'.esc_attr($description).'" />'.PHP_EOL;
-				}
+					echo '<meta property="article:modified_time" content="'.esc_attr($updated_time).'" />'.PHP_EOL;
+					echo '<meta property="og:updated_time" content="'.esc_attr($updated_time).'" />'.PHP_EOL;
+				}				
+				echo '<meta property="og:locale" content="'.mbw_get_option("locale").'" />'.PHP_EOL;
+				echo '<meta property="og:site_name" content="'.esc_attr($site_name).'" />'.PHP_EOL;
 				echo '<!-- Mangboard SEO End -->'.PHP_EOL;
 			}
 
@@ -210,7 +216,7 @@ if(!function_exists('mbw_filter_header_title')){
 		if(!empty($mb_fields["select_board"]) && mbw_get_param("mode")=="view" && mbw_get_param("board_pid")!=""){
 			$where_query		= $mdb->prepare(" WHERE ".$mb_fields["select_board"]["fn_pid"]."=%d", mbw_get_param("board_pid"));		
 
-			if(!empty($mb_fields["select_board"]["fn_title"])){
+			if(!mbw_is_admin_table($mb_board_table_name) && !empty($mb_fields["select_board"]["fn_title"])){
 				$title			= $mdb->get_var("select ".$mb_fields["select_board"]["fn_title"]." from ".$mb_board_table_name.$where_query." limit 1");
 				$title			= str_replace("\"", "'", strip_tags(html_entity_decode($title)));
 				$title			= trim(str_replace("&nbsp;", " ", $title));

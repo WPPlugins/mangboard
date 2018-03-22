@@ -13,6 +13,7 @@ $desktop_model['list']		= '
 {"field":"fn_action","name":"Action","width":"80px","type":"admin_action_type"},
 {"field":"fn_content","name":"W_CONTENT","width":"","td_class":"text-left"},
 {"field":"fn_user_name","name":"W_USER_REGDATE","width":"160px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"},
+{"field":"fn_ip","name":"IP","width":"90px","level":"10"},
 ';
 
 //글보기 스킨 수정

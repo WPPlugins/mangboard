@@ -297,6 +297,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 			$query_data[]		= $mdb->prepare( "update ".$mb_board_table_name." set ".$api_fields["fn_vote_good_count"]."=".$api_fields["fn_vote_good_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$board_pid);
 			$vote_count		= intval($mdb->get_var($mdb->prepare( "select ".$api_fields["fn_vote_good_count"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."=%d limit 1",$board_pid)))+1;
 			$mstore->set_result_data(array("count"=>$vote_count));
+			do_action( 'mbw_board_vote_good');
 		}else if($cookie_check=="exist"){
 			mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR","","1000");
 		}else if($cookie_check=="login"){
@@ -310,6 +311,7 @@ if(mbw_get_param("mode")=="write" && mbw_get_param("board_action")=="modify"){
 			$query_data[]		= $mdb->prepare( "update ".$mb_board_table_name." set ".$api_fields["fn_vote_bad_count"]."=".$api_fields["fn_vote_bad_count"]."+1 where ".$api_fields["fn_pid"]."=%d",$board_pid);
 			$vote_count		= intval($mdb->get_var($mdb->prepare( "select ".$api_fields["fn_vote_bad_count"]." from `".$mb_board_table_name."` where ".$api_fields["fn_pid"]."=%d limit 1",$board_pid)))+1;
 			$mstore->set_result_data(array("count"=>$vote_count));
+			do_action( 'mbw_board_vote_bad');
 		}else if($cookie_check=="exist"){
 			mbw_error_message("MSG_VOTE_PARTICIPATE_ERROR","","1000");
 		}else if($cookie_check=="login"){
@@ -399,8 +401,10 @@ if(!empty($query_command)){
 					if(!empty($api_fields["fn_".$key])){
 						$file_name		= mbw_check_upload_filename($_FILES[$key]["name"]);
 						$image_path	= $mdb->get_var($mdb->prepare("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_table_name"]."=%s and ".$mb_fields["files"]["fn_file_name"]."=%s", $board_pid,$mb_board_table_name,$file_name)." order by ".$mb_fields["files"]["fn_file_sequence"]." desc limit 1", ARRAY_A);
-						if(!empty($image_path))
+						if(!empty($image_path)){
+							mbw_set_param("image_path",$image_path);
 							$query_data[]		= $mdb->prepare("UPDATE ".$mb_board_table_name." set ".$api_fields["fn_".$key]."=%s where ".$api_fields["fn_pid"]."=%d", $image_path, $board_pid);
+						}
 					}
 				}
 			}
@@ -412,8 +416,10 @@ if(!empty($query_command)){
 						//$mdb->query($mdb->prepare("update ".$mb_admin_tables["files"]." set ".$mb_fields["files"]["fn_board_pid"]."=%d, ".$mb_fields["files"]["fn_file_sequence"]."=0, ".$mb_fields["files"]["fn_table_name"]."=%s where ".$mb_fields["files"]["fn_pid"]."=%d", $board_pid, $mb_board_table_name,$file_pid));
 				}else{
 					$image_path	= $mdb->get_var($mdb->prepare("select ".$mb_fields["files"]["fn_file_path"]." from `".$mb_admin_tables["files"]."` where ".$mb_fields["files"]["fn_board_pid"]."=%d and ".$mb_fields["files"]["fn_table_name"]."=%s", $board_pid,$mb_board_table_name)." and ".$mb_fields["files"]["fn_file_type"]." like 'image%' order by ".$mb_fields["files"]["fn_is_download"]." desc,".$mb_fields["files"]["fn_file_sequence"]." asc limit 1", ARRAY_A);
-					if(!empty($image_path))
+					if(!empty($image_path)){
+						mbw_set_param("image_path",$image_path);
 						$query_data[]		= $mdb->prepare("UPDATE ".$mb_board_table_name." set ".$api_fields["fn_image_path"]."=%s where ".$api_fields["fn_pid"]."=%d", $image_path, $board_pid);
+					}
 				}
 			}
 		}

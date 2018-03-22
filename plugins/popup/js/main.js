@@ -176,7 +176,7 @@ function initLoadingBox(){
 }
 
 function showLoadingBox(){
-	showPopupBox("Html",'<img src="'+mb_urls["plugin"]+'assets/images/loader.gif">','<span style="color:#fff;font-size:12px;">Loading</span>');
+	showPopupBox("Html",'<img src="'+mb_urls["plugin"]+'assets/images/loader.gif" width="50px" height="50px" style="opacity: 0.7;filter: alpha(opacity=0.7);">','<span style="color:#fff;font-size:12px;">Loading</span>');
 }
 function hideLoadingBox(){
 	initLoadingBox();

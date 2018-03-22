@@ -1,8 +1,8 @@
 function sendFormDataRequest(form, action, successCallback, errorCallback, type, dataType){
 	if(typeof(type)==='undefined') type = "POST";
 	if(typeof(dataType)==='undefined') dataType = "json";
-	if(typeof(successCallback)==='undefined') successCallback	= function s(){};
-	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
+	if(typeof(successCallback)==='undefined') successCallback	= function s(a,b){};
+	if(typeof(errorCallback)==='undefined') errorCallback	= function e(a){};
 
 	if(action.indexOf('http')==-1) {
 		action	= mb_ajax_object.ajax_url+"?action="+action+"&admin_page="+mb_ajax_object.admin_page+"&hybrid_app="+mb_hybrid_app;
@@ -34,8 +34,8 @@ function sendFormDataRequest(form, action, successCallback, errorCallback, type,
 function sendDataRequest(action, param, successCallback, errorCallback, type, dataType){
 	if(typeof(type)==='undefined') type = "POST";
 	if(typeof(dataType)==='undefined') dataType = "json";
-	if(typeof(successCallback)==='undefined') successCallback	= function s(){};
-	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
+	if(typeof(successCallback)==='undefined') successCallback	= function s(a,b){};
+	if(typeof(errorCallback)==='undefined') errorCallback	= function e(a){};
 
 	if(param=="") param	= mb_options["nonce"];
 	else param	= param+"&"+mb_options["nonce"];
@@ -70,8 +70,8 @@ function sendDataRequest(action, param, successCallback, errorCallback, type, da
 function sendDataRequest2(action, param, successCallback, errorCallback, type, dataType){
 	if(typeof(type)==='undefined') type = "POST";
 	if(typeof(dataType)==='undefined') dataType = "json";
-	if(typeof(successCallback)==='undefined') successCallback	= function s(){};
-	if(typeof(errorCallback)==='undefined') errorCallback	= function e(){};
+	if(typeof(successCallback)==='undefined') successCallback	= function s(a,b){};
+	if(typeof(errorCallback)==='undefined') errorCallback	= function e(a){};
 
 	if(param=="") param	= mb_options["nonce"];
 	else param	= param+"&"+mb_options["nonce"];
@@ -609,8 +609,11 @@ jQuery(document).ready(function() {
 		jQuery(".tooltip").tipTip();
 	}
 	//숫자만 입력받기
-	jQuery(".mbi-only-num").keyup (function () {
+	jQuery(".mbi-only-int").keyup (function () {
 		jQuery(this).val(jQuery(this).val().replace(/[^0-9]/g,""));
+    });
+	jQuery(".mbi-only-num").keyup (function () {
+		jQuery(this).val(jQuery(this).val().replace(/[^0-9,.]/g,""));
     });
 	//숫자만 입력받고 최대 자릿수가 되면 다음 포커스로 이동
 	jQuery(".mbi-next-focus-num").keyup (function () {

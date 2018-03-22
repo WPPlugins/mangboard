@@ -100,13 +100,13 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 
 
 		$latest_html	= '<div class="mb-widget">';
-		$latest_html	= $latest_html.'<div'.$div_style.' class="mb-latest-basic mb-widget-'.$mode.$div_class.'">';
+		$latest_html	.= '<div'.$div_style.' class="mb-latest-basic mb-widget-'.$mode.$div_class.'">';
 		if($mode!="sidebar" && !empty($title)) 
-			$latest_html	= $latest_html.'<div class="mb-latest-title"><a href="'.get_permalink($post_id).'" title="'.esc_attr($title).'">'.$title.'</a></div>';
+			$latest_html	.= '<div class="mb-latest-title"><a href="'.get_permalink($post_id).'" title="'.esc_attr($title).'">'.$title.'</a></div>';
 
-		$latest_html	= $latest_html.'<div class="mb-latest-box"><table  cellspacing="0" cellpadding="0" border="0" class="table table-latest">';
-		$latest_html	= $latest_html.'<colgroup><col style="width:100%" /></colgroup>';
-		$latest_html	= $latest_html.'<tbody>';
+		$latest_html	.= '<div class="mb-latest-box"><table  cellspacing="0" cellpadding="0" border="0" class="table table-latest">';
+		$latest_html	.= '<colgroup><col style="width:100%" /></colgroup>';
+		$latest_html	.= '<tbody>';
 
 		if(!empty($latest_list)){
 			foreach($latest_list as $latest_item){
@@ -114,16 +114,23 @@ if(!function_exists('mbw_get_latest_mb_basic')){
 				if(mb_strlen($post_title)>$title_max_length){
 					$post_title		= mb_substr($post_title, 0, $title_max_length)."...";
 				}
-				$latest_html	= $latest_html.'<tr><td class="mb-latest-item-title">';
-				$latest_html	= $latest_html.'<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.esc_attr($latest_item[$board_field["fn_title"]]).'"><span>'.mbw_htmlspecialchars($post_title).'</span></a>';
-				$latest_html	= $latest_html.'</td></tr>';
+				$latest_html	.= '<tr><td class="mb-latest-item-title">';
+				$latest_html	.= '<a href="'.$latest_permalink.$latest_item[$board_field["fn_pid"]].'" title="'.esc_attr($latest_item[$board_field["fn_title"]]).'"><span>'.mbw_htmlspecialchars($post_title).'</span>';
+				
+				//최신글 아이콘 표시
+				$write_date			= strtotime( $latest_item[$board_field["fn_reg_date"]] );
+				if(mbw_get_timestamp()-(60*60*48)<$write_date)
+					$latest_html	.= ' <img class="list-i-new" alt="new" style="vertical-align:middle;" src="'.MBW_PLUGIN_URL.'skins/bbs_basic/images/icon_new.gif" />';
+				$latest_html	.= '</a>';
+
+				$latest_html	.= '</td></tr>';
 			}
 		}else{
-			$latest_html	= $latest_html.'<tr><td align="center" style="text-align:center;">'.__MM("MSG_LIST_ITEM_EMPTY").'</td></tr>';
+			$latest_html	.= '<tr><td align="center" style="text-align:center;">'.__MM("MSG_LIST_ITEM_EMPTY").'</td></tr>';
 		}
 
-		$latest_html	= $latest_html."</tbody></table></div>";
-		$latest_html	= $latest_html."</div></div>";
+		$latest_html	.= "</tbody></table></div>";
+		$latest_html	.= "</div></div>";
 		return $latest_html;
 	}
 }

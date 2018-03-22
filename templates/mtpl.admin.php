@@ -37,15 +37,15 @@ if(!function_exists('mbw_get_admin_template')){
 			$template_start		.= '</div>';			
 	
 			//게시판 타입에 맞게 ShortCode 표시
-			if($board_type=="admin"){			
+			if($board_type=="admin" || $data["value"]=="user_messages" || $data["value"]=="user_activity"){
 				$template_start	.= '<div>[mb_board name="'.$data["value"].'" style=""]</div>';
-			}else if($board_type=="board"){
+			}else if($board_type=="board" || $board_type=="link"){
 				$template_start	.= '<div>'.__MW("W_BOARD_DATA").': [mb_board name="'.$data["value"].'" style=""]</div>';
 				$template_start	.= '<div>'.__MW("W_BOARD_GALLERY").': [mb_board name="'.$data["value"].'" list_type="gallery" style=""]</div>';
 				$template_start	.= '<div>'.__MW("W_BOARD_CALENDAR").': [mb_board name="'.$data["value"].'" list_type="calendar" style=""]</div>';
 				$template_start	.= '<div>'.__MW("W_BOARD_LATESET").': [mb_latest name="'.$data["value"].'" title="'.$data["value"].'" list_size="5" style=""] </div>';
 			}else{
-				if($board_type=="link" || $board_type=="custom") $board_type		= "board";
+				if($board_type=="custom") $board_type		= "board";
 				$template_start	.= '<div>[mb_'.$board_type.' name="'.$data["value"].'" style=""]</div>';
 			}
 

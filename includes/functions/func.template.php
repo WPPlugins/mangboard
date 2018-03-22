@@ -52,6 +52,7 @@ if(!function_exists('mbw_init_item_data')){
 		if(mbw_is_login() && !empty($data["login"])) $data["type"]	= $data["login"];
 
 		if(!empty($data["name"]))	$data["name"]		= __MW($data["name"]);
+		if(!empty($data["add_name"])) $data["name"]		.= __MW($data["add_name"]);
 
 		if(!empty($data["description_".mbw_get_param("board_action")])) $data["description"]		= __MM($data["description_".mbw_get_param("board_action")]);
 		else if(!empty($data["description"]))	$data["description"]		= __MM($data["description"]);
@@ -84,8 +85,10 @@ if(!function_exists('mbw_init_item_data')){
 			if($data["value"]!="" && ($data["type"]=="" || $data["type"]=="static" || $data["type"]=="view") && (!empty($data["label"]) || !empty($data["data"]))){
 				if(!isset($data["label"]) && isset($data["data"])) $data["label"]		= $data["data"];
 				if(!isset($data["data"]) && isset($data["label"])) $data["data"]		= $data["label"];
-				$t_data				= explode(",",$data["data"]);
-				$t_label				= explode(",",$data["label"]);
+				$delimiter			= ",";
+				if(isset($data["delimiter"])) $delimiter		= $data["delimiter"];
+				$t_data				= explode($delimiter,$data["data"]);
+				$t_label				= explode($delimiter,$data["label"]);
 				$count				= count($t_data);
 				for($i=0;$i<$count;$i++){
 					if($data["value"]==$t_data[$i]){
@@ -107,6 +110,28 @@ if(!function_exists('mbw_init_item_data')){
 				}else{
 					$data["attribute"]			= $data["attribute"]." maxlength='".$data["maxlength"]."'";
 				}
+			}else if(isset($data["substr"]) && !empty($data["value"])){
+				$value				= mbw_htmlspecialchars_decode($data["value"]);
+				if(function_exists('mb_strlen')) $value_length		= mb_strlen($value,mbw_get_option("encoding"));
+				else $value_length		= strlen($value);
+				if(strpos($data["substr"],',')===false){
+					$start			= 0;
+					$length		= intval($data["substr"]);
+				}else{
+					$pos_array	= explode(",",$data["substr"]);
+					$start			= intval($pos_array[0]);
+					$length		= intval($pos_array[1]);
+				}
+				if($length<$value_length){
+					if(function_exists('mb_substr')) $data["value"]				= mbw_htmlspecialchars(mb_substr($value, $start, $length, mbw_get_option("encoding")));
+					else $data["value"]				= mbw_htmlspecialchars(substr($value, $start, $length));
+				}
+			}
+			if(isset($data["prepend_text"]) && isset($data["value"])){
+				$data["value"]			= $data["prepend_text"].$data["value"];
+			}
+			if(isset($data["append_text"]) && isset($data["value"])){
+				$data["value"]			= $data["value"].$data["append_text"];
 			}
 			$data					= apply_filters("mf_template_item",$data);
 		}else{
@@ -582,7 +607,7 @@ if(!function_exists('mbw_get_default_editor')){
 
 
 if(!function_exists('mbw_get_list_setup_data')){
-	function mbw_get_list_setup_data($model){
+	function mbw_get_list_setup_data($model,$table_name=""){
 		global $mstore,$mdb;
 
 		$template_list_width		= "";
@@ -667,8 +692,12 @@ if(!function_exists('mbw_get_list_setup_data')){
 		}else{
 			$page_size			= intval(mbw_get_board_option("fn_page_size"));
 		}		
-
-		$total_count		= $mdb->get_var(mbw_get_add_query(array("column"=>"count(*)"), "where"));
+		
+		if(empty($table_name)){
+			$total_count		= $mdb->get_var(mbw_get_add_query(array("column"=>"count(*)"), "where"));
+		}else{
+			$total_count		= $mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$table_name), "where"));
+		}
 		$total_page			= ceil($total_count / $page_size);
 		$board_page		= intval(mbw_get_param("board_page"));
 

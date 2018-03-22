@@ -3,7 +3,7 @@
  * Plugin Name: MangBoard WP
  * Plugin URI: http://www.mangboard.com/
  * Description: MangBoard WP는 Wordpress에서 게시판을 생성/관리 할 수 있는 기능을 제공합니다
- * Version: 1.5.2
+ * Version: 1.5.3
  * Author: Hometory
  * Author URI: http://www.hometory.com/
  */
@@ -50,7 +50,7 @@ function mbw_init(){
 			load_plugin_textdomain ('mangboard', false, MBW_PLUGIN_PATH . '/includes/languages/');
 	}
 	mbw_set_params();
-	if(mbw_get_access_token()!=""){
+	if(mbw_get_access_token()==""){
 		mbw_generate_access_token();
 		if($mstore->is_login_cookie()) mbw_refresh_auth_cookie();
 	}
@@ -148,13 +148,15 @@ function mbw_check_shortcode($posts){
 	global $mb_board_name;
 
 	foreach($posts as $post){	
-		if(strpos($post->post_content, '['.MBW_SHORTCODE_BOARD) !== false){
+		if(strpos($post->post_content, '['.MBW_SHORTCODE_BOARD." name=") !== false){
 			$post_content			= $post->post_content;
 			$index1					= strpos($post_content,'['.MBW_SHORTCODE_BOARD." name=")+16;
 			$index2					= strpos($post_content,"\"",$index1);
-			$mb_board_name	= trim(substr($post_content,$index1,$index2-$index1));
-			if(!empty($mb_board_name))
-				mbw_init_board($mb_board_name);			
+			$board_name			= trim(substr($post_content,$index1,$index2-$index1));
+			if(!empty($board_name) && empty($mb_board_name)){
+				$mb_board_name		= $board_name;
+				mbw_init_board($mb_board_name);
+			}
 		}
 		do_action('mbw_shortcode', $post->post_content);
 	}

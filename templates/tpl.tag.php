@@ -1,5 +1,4 @@
 <?php
-
 if(!function_exists('mbw_get_tag_template')){
 	function mbw_get_tag_template($data){
 		global $mb_tags;
@@ -24,9 +23,13 @@ if(!function_exists('mbw_get_tag_template')){
 				}
 				$template_start	.= '</colgroup>';
 			}
-
 			$template_start	.= '<tbody>';
-			$template_end	= '</tbody></table>';			
+			$template_end	= '</tbody></table>';
+		}else if($data["tag_name"]=="script"){
+			$template_html			= $data["text"];
+			if(!empty($data["load"]) && $data["load"]=="ready") $template_html		= 'jQuery(document).ready(function(){'.$template_html.'});';
+			$template_start	= '<script type="text/javascript">';
+			$template_end		= '</script>';
 		}else{
 			if(empty($data["mode_type"]) && !empty($data["type"])){			
 				$template_html		= mbw_get_item_template("tag",$data);
@@ -55,6 +58,4 @@ if(!function_exists('mbw_get_tag_template')){
 		return $template_tag;
 	}
 }
-
-
 ?>

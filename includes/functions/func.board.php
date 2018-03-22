@@ -52,7 +52,7 @@ if(!function_exists('mbw_get_hash_key')){
 		if($tag=="nonce" && mbw_get_board_name()!=""){
 			global $mb_table_prefix;
 			$table_name		= mbw_get_board_table_name(mbw_get_board_name());			
-			$table_name		= str_replace($mb_table_prefix, "", $table_name);
+			$table_name		= substr($table_name,strlen($mb_table_prefix));
 			$name_array		= explode('_', $table_name);
 			if(count($name_array)>2) $table_name		= $name_array[0]."_".$name_array[1];
 			$tmp_tag			= $tag.'_'.$table_name;
@@ -94,9 +94,10 @@ if(!function_exists('mbw_verify_nonce')){
 	function mbw_verify_nonce(){
 		global $mstore;		
 		if(mbw_get_param("mb_nonce_value")!="" && mbw_get_param("mb_nonce_time")!=""){
+			if(mbw_is_admin()) return true;
 			$hash				= mbw_get_hash_key("nonce",mbw_get_param("mb_nonce_time"));
-			if(mbw_get_param("mb_nonce_value")==$hash) return true;		
-			else if(mbw_is_admin_page()) return true;
+			if(mbw_get_param("mb_nonce_value")==$hash) return true;
+			else if(mbw_get_param('wp_nonce_value')!="" && wp_verify_nonce(mbw_get_param('wp_nonce_value'), 'mbw_api_nonce')) return true;
 		}
 		return false;	
 	}
@@ -111,15 +112,14 @@ if(!function_exists('mbw_create_nonce')){
 
 		if($type=="form"){
 			$result			= '<input type="hidden" name="mb_nonce_value" value="' . $nonce . '" />';
-			$result			= $result.'<input type="hidden" name="mb_nonce_time" value="' . $time . '" />';
+			$result			.= '<input type="hidden" name="mb_nonce_time" value="' . $time . '" />';
+			$result			.= wp_nonce_field("mbw_api_nonce","wp_nonce_value",true,false);
 		}else if($type=="param"){
-			$result			= "mb_nonce_value=".$nonce."&mb_nonce_time=".$time;
+			$result			= "mb_nonce_value=".$nonce."&mb_nonce_time=".$time."&wp_nonce_value=".wp_create_nonce("mbw_api_nonce");
 		}		
 		return $result;
 	}
 }
-
-
 
 if(!function_exists('mbw_get_file_name')){
 	function mbw_get_file_name($pid,$name){
@@ -242,6 +242,9 @@ if(!function_exists('mbw_set_params')){
 				if(!empty($_GET["vid"])){
 					$mstore->set_params(array('mode'=>'view','board_pid'=>intval($_GET["vid"])));
 				}
+				if(!empty($_GET["stag"])){
+					$mstore->set_params(array('search_field'=>'fn_tag','search_text'=>$_GET["stag"]));
+				}
 				if(!empty($_GET["mp"])){
 					$mstore->set_params(mbw_get_decryption($_GET["mp"]));
 				}
@@ -308,13 +311,14 @@ if(!function_exists('mbw_set_board_params')){
 if(!function_exists('mbw_get_board_table_name')){
 	function mbw_get_board_table_name($board_name,$mode="board",$type=""){
 		$name			= $board_name;
-		if(mbw_get_board_option("fn_table_link")!="") $name	= mbw_get_board_option("fn_table_link");
+		if($name == mbw_get_board_option("fn_board_name2") && mbw_get_board_option("fn_table_link")!="") $name	= mbw_get_board_option("fn_table_link");
 		return mbw_get_table_name($name,$mode,$type);
 	}
 }
 if(!function_exists('mbw_get_table_name')){
 	function mbw_get_table_name($board_name,$mode="board",$type=""){
-		global $mstore,$mb_admin_tables;
+		if(empty($board_name)) return "";
+		global $mdb,$mstore,$mb_admin_tables,$mb_fields;
 		global $mb_table_prefix,$mb_table_board_suffix,$mb_table_comment_suffix;			
 
 		if(!empty($type)) $board_type		= $type;
@@ -326,19 +330,24 @@ if(!function_exists('mbw_get_table_name')){
 		if($mode=="comment"){
 			if($board_type=="custom"){
 				return $board_name.$mb_table_comment_suffix;
+			}else if($board_type=="link"){
+				$name		= $mdb->get_var("SELECT ".$mb_fields["board_options"]["fn_table_link"]." FROM ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_name2"]."='".$board_name."' limit 1");
+				return $mb_table_prefix.$name.$mb_table_comment_suffix;
 			}else{
 				return $mb_table_prefix.$board_name.$mb_table_comment_suffix;
 			}			
 		}else{
 			if($board_type=="custom"){
 				return $board_name;
+			}else if($board_type=="link"){
+				$name		= $mdb->get_var("SELECT ".$mb_fields["board_options"]["fn_table_link"]." FROM ".$mb_admin_tables["board_options"]." where ".$mb_fields["board_options"]["fn_board_name2"]."='".$board_name."' limit 1");
+				return $mb_table_prefix.$name;
 			}else {
 				return $mb_table_prefix.$board_name;
 			}
 		}
 	}
 }
-
 if(!function_exists('mbw_get_editors')){
 	function mbw_get_editors(){
 		global $mb_editors;
@@ -443,9 +452,11 @@ if(!function_exists('mbw_init_options')){
 			$select_fields		= $mb_fields["select_board"];
 			
 			//공지사항 검색 설정
+			/*
 			if(!empty($select_fields["fn_is_notice"]) && intval(mbw_get_board_option("fn_use_notice")) == 0){
 				mbw_set_board_where(array("field"=>"fn_is_notice", "value"=>"0", "sign"=>"="));	
 			}
+			*/
 
 			mbw_set_category_params();
 			
@@ -531,16 +542,19 @@ if(!function_exists('mbw_init_options')){
 
 if(!function_exists('mbw_set_category_params')){
 	function mbw_set_category_params(){		
-		global $mb_fields;
-		//카테고리 검색 설정
-		$category_fields		= mbw_get_category_fields();
-		$category_index		= 1;
-		$select_fields			= $mb_fields["select_board"];
-		foreach($category_fields as $field){
-			if(!empty($select_fields[$field]) && mbw_get_param("category".$category_index)!=""){
-				mbw_set_board_where(array("field"=>$field, "value"=>mbw_htmlspecialchars(mbw_get_param("category".$category_index)), "sign"=>"="));
+		if(mbw_get_trace("mbw_set_category_params")==""){
+			mbw_add_trace("mbw_set_category_params");
+			global $mb_fields;
+			//카테고리 검색 설정
+			$category_fields		= mbw_get_category_fields();
+			$category_index		= 1;
+			$select_fields			= $mb_fields["select_board"];
+			foreach($category_fields as $field){
+				if(!empty($select_fields[$field]) && mbw_get_param("category".$category_index)!=""){
+					mbw_set_board_where(array("field"=>$field, "value"=>mbw_htmlspecialchars(mbw_get_param("category".$category_index)), "sign"=>"="));
+				}
+				$category_index++;
 			}
-			$category_index++;
 		}
 	}
 }
@@ -1108,12 +1122,12 @@ if(!function_exists('mbw_refresh_auth_cookie')){
 			return false;
 		
 		list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
-
-		$user_access_token	= $mdb->get_var($mdb->prepare("select ".$mb_fields["users"]["fn_user_access_token"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=%s",$user_id));
-
-		$hash					= mbw_get_hash_key("cookie",$expiration,$user_id,$user_access_token);
+		if(!empty($user_id)) $user_access_token	= $mdb->get_var($mdb->prepare("select ".$mb_fields["users"]["fn_user_access_token"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=%s",$user_id));
+		else $user_access_token	= '';
+		$hash			= mbw_get_hash_key("cookie",$expiration,$user_id,$user_access_token);
+		$hash2			= mbw_get_hash_key("cookie",$expiration,$user_id);
 		
-		if($hmac==$hash){
+		if($hmac==$hash || $hmac==$hash2){
 			$expire		= mbw_get_timestamp() + 7776000;			
 			mbw_generate_auth_cookie($user_id,$user_mode,$expire);
 			$mdb->query($mdb->prepare("update ".$mb_admin_tables["users"]." set ".$mb_fields["users"]["fn_user_access_token"]."='".mbw_generate_access_token()."' where ".$mb_fields["users"]["fn_user_id"]."=%s",$user_id));
@@ -1139,10 +1153,16 @@ if(!function_exists('mbw_validate_auth_cookie')){
 			return false;
 
 		list($user_id, $expiration, $hmac, $user_mode) = $cookie_elements;
-		$hash		= mbw_get_hash_key("cookie",$expiration);
-						
+		if(!empty($user_id)) $user_access_token	= $mdb->get_var($mdb->prepare("select ".$mb_fields["users"]["fn_user_access_token"]." from `".$mb_admin_tables["users"]."` where `".$mb_fields["users"]["fn_user_id"]."`=%s",$user_id));
+		else $user_access_token	= '';
+		$hash		= mbw_get_hash_key("cookie",$expiration,$user_id,$user_access_token);
+
 		if($hmac==$hash) return true;
-		else return false;
+		else{
+			$hash2		= mbw_get_hash_key("cookie",$expiration,$user_id);
+			if($hmac==$hash2) return true;
+			else return false;
+		}
 	}
 }
 if(!function_exists('mbw_clear_auth_cookie')){
@@ -1210,12 +1230,12 @@ if(!function_exists('mbw_analytics')){
 		global $mdb, $mstore, $mb_admin_tables,$mb_fields,$mb_vars;
 		$today					= date('Y-m-d',mbw_get_timestamp());	
 		$counter_check		= intval($mdb->get_var($mdb->prepare("SELECT count(*) FROM ".$mb_admin_tables["analytics"]." WHERE ".$mb_fields["analytics"]["fn_date"]."=%s",$today)));
-		if($counter_check==0)
-		{
+		if($counter_check==0){
 			$total_visit		= intval($mdb->get_var("SELECT total_visit FROM ".$mb_admin_tables["analytics"]." ORDER BY ".$mb_fields["analytics"]["fn_pid"]." DESC limit 1"));
 			if($total_visit==0)  $total_visit = 1;
 			$analytics_field		= $mstore->get_board_select_fields(array("fn_today_visit","fn_today_join","fn_today_write","fn_today_reply","fn_today_comment","fn_today_upload","fn_total_visit","fn_today_page_view","fn_date"),"analytics");
 			$mdb->query("INSERT INTO ".$mb_admin_tables["analytics"]." (".implode( ",", $analytics_field).") VALUES (0,0,0,0,0,0,".$total_visit.",0,'".$today."')");
+			do_action("mbw_today_analytics_init");
 		}
 		
 		if($mode=="today_visit"){	

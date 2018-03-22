@@ -141,7 +141,7 @@ if(mbw_get_param("board_action") == "modify"){ ?>
 	<input type="hidden" name="calendar_date" id="calendar_date" value="<?php echo $calendar_date;?>" />
 <?php }
 
-if(mbw_is_login()) echo '<input type="password" style="display:none !important;">'; //로그인 상태에서 자동완성 기능 방지를 위해 추가 
+if(mbw_is_login()) echo '<input type="password" autocomplete="off" style="display:none !important;">'; //로그인 상태에서 자동완성 기능 방지를 위해 추가 
 ?>
 
 <div class="mb-style1">	

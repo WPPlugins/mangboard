@@ -1,5 +1,4 @@
 <?php
-
 $mb_board_upload_files			= array("jpg","jpeg","png","gif","bmp","zip","ppt","xls","doc","pptx","xlsx","docx","pdf","hwp","psd","ai","mp3");
 $mb_image_upload_files			= array("jpg","jpeg","png","gif","bmp");
 $mb_words								= array();
@@ -58,6 +57,5 @@ $mb_send_names						= array();
 $mb_user_level						= 0;
 $mb_request_mode					= "Frontend";
 
-$mb_basic_params			= array("board_name"=>"","skin_name"=>"","mode"=>"","board_action"=>"","page"=>"","board_pid"=>"","parent_pid"=>"","parent_user_pid"=>"","comment_pid"=>"","search_field"=>"fn_title","search_text"=>"","search_add_field1"=>"","search_add_text1"=>"","search_add_field2"=>"","search_add_text2"=>"","search_add_field3"=>"","search_add_text3"=>"","order_by"=>"fn_pid","order_type"=>"desc","category1"=>"","category2"=>"","category3"=>"","board_gid"=>"","board_page"=>1,"page_size"=>"","access"=>"","page_id"=>"","search_name"=>"","search_date"=>"","start_date"=>"","end_date"=>"","search_year"=>"","search_month"=>"","search_day"=>"","date_field"=>"","list_type"=>"","view_type"=>"","write_type"=>"","comment_type"=>"","calendar_date"=>"","template"=>"","mb_locale"=>"","lang"=>"");
-
+$mb_basic_params			= array("board_name"=>"","skin_name"=>"","mode"=>"","board_action"=>"","page"=>"","board_pid"=>"","parent_pid"=>"","parent_user_pid"=>"","comment_pid"=>"","search_field"=>"fn_title","search_text"=>"","search_add_field1"=>"","search_add_text1"=>"","search_add_field2"=>"","search_add_text2"=>"","search_add_field3"=>"","search_add_text3"=>"","order_by"=>"fn_pid","order_type"=>"desc","category1"=>"","category2"=>"","category3"=>"","board_gid"=>"","board_page"=>1,"page_size"=>"","access"=>"","page_id"=>"","search_name"=>"","search_date"=>"","start_date"=>"","end_date"=>"","search_year"=>"","search_month"=>"","search_day"=>"","date_field"=>"","list_type"=>"","view_type"=>"","write_type"=>"","comment_type"=>"","calendar_date"=>"","template"=>"","mb_locale"=>"","lang"=>"","idx"=>"","step"=>"");
 ?>

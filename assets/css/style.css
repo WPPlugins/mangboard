@@ -5,8 +5,8 @@
 .mb-board .text-right {text-align:right !important;} 
 .mb-board .text-center {text-align:center !important;}
 
-.mb-board .pull-left {float:left;overflow:hidden;}
-.mb-board .pull-right {float:right;overflow:hidden;}
+.mb-board .pull-left {float:left !important;overflow:hidden;}
+.mb-board .pull-right {float:right !important;overflow:hidden;}
 .mb-board .clear {clear:both  !important;}
 
 
@@ -39,15 +39,59 @@
 .mb-board .padding-top-10 {padding-top:10px !important;}
 .mb-board .padding-bottom-10 {padding-bottom:10px !important;}
 
+
+.mb-desktop-large .margin-dtop-5,
+.mb-desktop .margin-dtop-5 {margin-top:5px !important;}
+.mb-desktop-large .margin-dbottom-5,
+.mb-desktop .margin-dbottom-5 {margin-bottom:5px !important;}
+.mb-desktop-large .margin-dleft-5,
+.mb-desktop .margin-dleft-5 {margin-left:5px !important;}
+.mb-desktop-large .margin-dright-5,
+.mb-desktop .margin-dright-5 {margin-right:5px !important;}
+.mb-desktop-large .margin-dtop-10,
+.mb-desktop .margin-dtop-10 {margin-top:10px !important;}
+.mb-desktop-large .margin-dbottom-10,
+.mb-desktop .margin-dbottom-10 {margin-bottom:10px !important;}
+.mb-desktop-large .margin-dleft-10,
+.mb-desktop .margin-dleft-10 {margin-left:10px !important;}
+.mb-desktop-large .margin-dright-10,
+.mb-desktop .margin-dright-10 {margin-right:10px !important;}
+
+.mb-desktop-large .padding-dtop-5,
+.mb-desktop .padding-dtop-5 {padding-top:5px !important;}
+.mb-desktop-large .padding-dbottom-5,
+.mb-desktop .padding-dbottom-5 {padding-bottom:5px !important;}
+.mb-desktop-large .padding-dleft-5,
+.mb-desktop .padding-dleft-5 {padding-left:5px !important;}
+.mb-desktop-large .padding-dright-5,
+.mb-desktop .padding-dright-5 {padding-right:5px !important;}
+.mb-desktop-large .padding-dtop-10,
+.mb-desktop .padding-dtop-10 {padding-top:10px !important;}
+.mb-desktop-large .padding-dbottom-10,
+.mb-desktop .padding-dbottom-10 {padding-bottom:10px !important;}
+.mb-desktop-large .padding-dleft-10,
+.mb-desktop .padding-dleft-10 {padding-left:10px !important;}
+.mb-desktop-large .padding-dright-10,
+.mb-desktop .padding-dright-10 {padding-right:10px !important;}
+
 .mb-mobile .margin-mtop-5 {margin-top:5px !important;}
 .mb-mobile .margin-mbottom-5 {margin-bottom:5px !important;}
+.mb-mobile .margin-mleft-5 {margin-left:5px !important;}
+.mb-mobile .margin-mright-5 {margin-right:5px !important;}
 .mb-mobile .margin-mtop-10 {margin-top:10px !important;}
 .mb-mobile .margin-mbottom-10 {margin-bottom:10px !important;}
+.mb-mobile .margin-mleft-10 {margin-left:10px !important;}
+.mb-mobile .margin-mright-10 {margin-right:10px !important;}
 
 .mb-mobile .padding-mtop-5 {padding-top:5px !important;}
 .mb-mobile .padding-mbottom-5 {padding-bottom:5px !important;}
+.mb-mobile .padding-mleft-5 {padding-left:5px !important;}
+.mb-mobile .padding-mright-5 {padding-right:5px !important;}
 .mb-mobile .padding-mtop-10 {padding-top:10px !important;}
 .mb-mobile .padding-mbottom-10 {padding-bottom:10px !important;}
+.mb-mobile .padding-mleft-10 {padding-left:10px !important;}
+.mb-mobile .padding-mright-10 {padding-right:10px !important;}
+
 
 .mb-board .cursor_pointer{cursor:pointer !important;}
 .mb-board .cursor_default{cursor:default !important;}
@@ -56,7 +100,8 @@
 
 .mb-board .height-0 {height:0px !important;}
 
-.mb-board .btn {vertical-align:top !important;}
+.mb-board .board-list .search-text,.mb-board .board-list .search-field,
+.mb-board .btn, .mb-board button {vertical-align:top !important;}
 .mb-board .bold {font-weight:bold !important;}
 .mb-board .underline {text-decoration:underline !important;}
 .mb-board .border-ccc-1 {border: 1px solid #CCC !important;}

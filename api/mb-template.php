@@ -133,7 +133,7 @@ if(mbw_get_param("mode")=="user"){
 				}
 				$content			= '<div class="mb-open-qa-box">'.$content.'</div>';
 			}else{
-				$content		= mbw_get_board_item("fn_content");
+				$content		= '<div class="mb-open-qa-question"><div class="mb-open-qa-text mb-open-qa-text-q">Q</div><div class="mb-open-qa-item">'.mbw_get_board_item("fn_content").'</div></div>';
 			}
 			mbw_analytics("today_page_view");
 		}

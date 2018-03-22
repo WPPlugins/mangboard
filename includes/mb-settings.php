@@ -86,10 +86,11 @@ if(is_admin() && !empty($_REQUEST["action"])){
 		}
 		return;
 	}else if($_REQUEST["action"]=="deactivate"){
-		delete_option('mb_user_synchronize_index');
-		@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
-		@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
-	}else if($_REQUEST["action"]=="delete-selected"){
+		if(!empty($_REQUEST["plugin"]) && strpos($_REQUEST["plugin"], 'mangboard')!==false){
+			delete_option('mb_user_synchronize_index');
+			@setcookie(MBW_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
+			@setcookie(MBW_SECURE_AUTH_COOKIE, "", 0, "/", "",is_ssl(),true);
+		}
 	}
 }
 
@@ -148,6 +149,7 @@ if(empty($_COOKIE["mb_security_mode"])){
 		$mode		= $_REQUEST["mode"];
 	}	
 	if($mode!="check"){
+		mbw_set_cookie("mb_security_mode", 1);
 		$kcaptcha_url		= mbw_get_option("kcaptcha_image_url").'?mode=check&board_action=img';
 		$curl_handle = curl_init();   
 		curl_setopt($curl_handle, CURLOPT_URL, $kcaptcha_url); 

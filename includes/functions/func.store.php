@@ -437,9 +437,6 @@ if(!function_exists('mbw_get_item_index')){
 	}	
 }
 
-
-
-
 if(!function_exists('mbw_set_cookie')){
 	function mbw_set_cookie($name,$value,$expire=0,$path="/",$domain="",$secure=false,$httponly=true){		
 		global $mstore;
@@ -448,7 +445,12 @@ if(!function_exists('mbw_set_cookie')){
 		@setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
 	}
 }
-
+if(!function_exists('mbw_init_board_where')){
+	function mbw_init_board_where(){
+		global $mstore;
+		$mstore->init_board_where();
+	}	
+}
 if(!function_exists('mbw_set_board_where')){
 	function mbw_set_board_where($data){
 		global $mstore;

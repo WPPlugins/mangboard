@@ -310,6 +310,13 @@ if(!function_exists('mbw_check_api_required')){
 							if(empty($modify_level)) $modify_level	= mbw_get_option("admin_level");
 							if($mb_user_pid==mbw_get_param("board_pid") || $mb_user_level>=$modify_level){	//본인의 회원정보 수정 or 관리자에 의한 회원정보 수정 허용
 								$check_required		= false;
+							}						
+						//게시판 정보 수정시 이름 데이타 예외 처리
+						}else if($data["field"]=="fn_user_name" && mbw_get_param("board_action")=="modify"){
+							$modify_level							= intval(mbw_get_board_option("fn_modify_level"));
+							if(empty($modify_level)) $modify_level	= mbw_get_option("admin_level");
+							if($mb_user_level>=$modify_level){		//관리자에 의한 게시물 수정 허용
+								$check_required		= false;
 							}
 						}
 						if($check_required){
@@ -679,7 +686,9 @@ if(!function_exists('mbw_file_upload')){
 								mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 							}else{
 								$upload_data["path"]		= $datePath.mbw_get_file_name($file_pid,$upload_data["name"]);
-
+								if($key=="image_path" || $key=="image_view"){
+									if(isset($api_fields["fn_is_download"]))		$send_data[$api_fields["fn_is_download"]]				= "0";
+								}
 								if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]								= $file_pid;
 								if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];
 								if(isset($api_fields["fn_file_sequence"]))			$send_data[$api_fields["fn_file_sequence"]]			= $file_sequence;
@@ -723,6 +732,9 @@ if(!function_exists('mbw_file_upload')){
 							mbw_error_message("MSG_UPLOAD_SIZE_ERROR", mbw_get_option("upload_file_size"),"1503");
 						}else{
 							$upload_data["path"]		= $datePath.mbw_get_file_name($file_pid,$upload_data["name"]);
+							if($key=="image_path" || $key=="image_view"){
+								if(isset($api_fields["fn_is_download"]))		$send_data[$api_fields["fn_is_download"]]				= "0";
+							}
 
 							if(isset($api_fields["fn_pid"]))						$send_data[$api_fields["fn_pid"]]								= $file_pid;
 							if(isset($api_fields["fn_file_name"]))				$send_data[$api_fields["fn_file_name"]]					= $upload_data["name"];

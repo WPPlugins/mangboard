@@ -268,7 +268,6 @@ if(!function_exists('mbw_is_user_join')){
 	}
 }
 
-
 if(!function_exists('mbw_get_user_url')){
 	function mbw_get_user_url($type="",$mode=""){
 		global $mstore;
@@ -280,42 +279,54 @@ if(!function_exists('mbw_get_user_url')){
 		}else{
 			$user_mode		= strtoupper(mbw_get_option("user_mode"));
 		}
-		$user_url			= array();
-		$site_url				= mbw_get_ssl_url(MBW_SITE_URL);		
+		$user_url			= array("register"=>"","lost_password"=>"","login"=>"","logout"=>"","user_info"=>"","modify_password"=>"","privacy_policy"=>"","terms_service"=>"");
+		$site_url				= mbw_get_ssl_url(MBW_HOME_URL);		
 		if($user_mode=="MB"){			
-			$user_url["login"]						= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
-			$user_url["register"]					= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
-			$user_url["lost_password"]			= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
-			$user_url["user_info"]				= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
-			//$user_url["logout"]					= mbw_check_permalink(mbw_get_option("post_user_logout"), $site_url);
-			$user_url["logout"]					= $site_url.'/?mb_user=logout';
-
-			$user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
-			$user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
-			$user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
-		}else{
-
-			if(mbw_get_option("user_form_mode")=="" || !function_exists('mbw_login_url_filter')){
-				$user_url["register"]					= wp_registration_url();
-				$user_url["lost_password"]			= wp_lostpassword_url();
-				$user_url["login"]						= wp_login_url();
-				$user_url["logout"]					= wp_logout_url();
-				$user_url["user_info"]				= get_edit_profile_url();
+			if($type=="login"){
+				$user_url["login"]						= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
 			}else{
-				//이전 버젼 때문에 임시적으로 유지하는 코드, 차후 삭제 예정
-				$user_url["register"]					= $site_url.'/wp-login.php?action=register';
-				$user_url["lost_password"]			= $site_url.'/wp-login.php?action=lostpassword';
-				$user_url["login"]						= $site_url.'/wp-login.php';			
-				$user_url["logout"]					= $site_url.'/wp-login.php?action=logout';
-				$user_url["user_info"]				= "";
-			}
+				$user_url["login"]						= mbw_check_permalink(mbw_get_option("post_user_login"), $site_url);
+				$user_url["register"]					= mbw_check_permalink(mbw_get_option("post_user_register"), $site_url);
+				$user_url["lost_password"]			= mbw_check_permalink(mbw_get_option("post_user_lost_password"), $site_url);
+				$user_url["user_info"]				= mbw_check_permalink(mbw_get_option("post_user_info"), $site_url);
+				//$user_url["logout"]					= mbw_check_permalink(mbw_get_option("post_user_logout"), $site_url);
+				$user_url["logout"]					= $site_url.'/?mb_user=logout';
 
-			$user_url["modify_password"]		= "";
-			$user_url["privacy_policy"]			= "";
-			$user_url["terms_service"]			= "";
-			if(mbw_get_option("post_user_modify_password")!="") $user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
-			if(mbw_get_option("post_user_privacy_policy")!="") $user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
-			if(mbw_get_option("post_user_terms_service")!="") $user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
+				$user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
+				$user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
+				$user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
+				}
+		}else{
+			if($type=="login"){
+				if(mbw_get_option("user_form_mode")=="" || !function_exists('mbw_login_url_filter')){
+					$user_url["login"]						= wp_login_url();
+				}else{
+					//이전 버젼 때문에 임시적으로 유지하는 코드, 차후 삭제 예정
+					$user_url["login"]						= $site_url.'/wp-login.php';
+				}
+			}else{
+				if(mbw_get_option("user_form_mode")=="" || !function_exists('mbw_login_url_filter')){
+					if(function_exists('wp_registration_url')) $user_url["register"]					= wp_registration_url();
+					if(function_exists('wp_lostpassword_url')) $user_url["lost_password"]			= wp_lostpassword_url();
+					if(function_exists('wp_login_url')) $user_url["login"]			= wp_login_url();
+					if(function_exists('wp_logout_url') && function_exists('wp_create_nonce')) $user_url["logout"]	= wp_logout_url();
+					if(function_exists('get_edit_profile_url')) $user_url["user_info"]				= get_edit_profile_url();
+				}else{
+					//이전 버젼 때문에 임시적으로 유지하는 코드, 차후 삭제 예정
+					$user_url["register"]					= $site_url.'/wp-login.php?action=register';
+					$user_url["lost_password"]			= $site_url.'/wp-login.php?action=lostpassword';
+					$user_url["login"]						= $site_url.'/wp-login.php';			
+					$user_url["logout"]					= $site_url.'/wp-login.php?action=logout';
+					$user_url["user_info"]				= "";
+				}
+
+				$user_url["modify_password"]		= "";
+				$user_url["privacy_policy"]			= "";
+				$user_url["terms_service"]			= "";
+				if(mbw_get_option("post_user_modify_password")!="") $user_url["modify_password"]		= mbw_check_permalink(mbw_get_option("post_user_modify_password"), $site_url);
+				if(mbw_get_option("post_user_privacy_policy")!="") $user_url["privacy_policy"]			= mbw_check_permalink(mbw_get_option("post_user_privacy_policy"), $site_url);
+				if(mbw_get_option("post_user_terms_service")!="") $user_url["terms_service"]			= mbw_check_permalink(mbw_get_option("post_user_terms_service"), $site_url);
+			}
 		}
 
 		if(empty($type)) {

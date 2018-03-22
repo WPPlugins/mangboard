@@ -3,9 +3,9 @@ Contributors: kitae-park
 Donate link: http://www.mangboard.com/donate/
 Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
 Requires at least: 4.0.0
-Tested up to: 4.9
+Tested up to: 4.9.4
 Requires PHP: 5.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,21 @@ The plugin is available in English, Japanese(日本語), Chinese(中国語) and 
 안정화 작업 및 업데이트 버전 분리
 
 == Changelog ==
+
+= 1.6.5 =
+* 검색 엔진 최적화(SEO) 기능 수정
+* 일부 설치환경에서 AJAX 통신 안되는 버그 수정
+* 로그인 쿠키시간 갱신 버그 수정 (비즈니스 MB-USER 모드만 해당)
+* 모델링 및 템플릿 확장 기능 수정 (substr 속성 추가:모델링 매뉴얼 참조)
+* minor bug 수정
+
+= 1.6.4 =
+* LOG 관리 기능에 IP 표시 기능 추가
+* 최근 게시물 위젯 new 표시 기능 추가
+* 게시판 연결 기능 숏코드 표시 기능 추가
+* 데이타 로딩 아이콘 수정 (GIF 배경 삭제)
+* 금지어 단어 삭제 (18년)
+* minor bug 수정
 
 = 1.6.3 =
 * 일부환경에서 게시판 테이블 생성되지 않는 버그 수정
