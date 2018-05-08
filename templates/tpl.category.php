@@ -66,12 +66,21 @@ if(!function_exists('mbw_get_category_template')){
 			}
 			$tab_menu_class								= "tab-menu-off";
 			foreach($tab_menu as $value){
-				if($value==mbw_get_param("category1")) $tab_menu_class			= "tab-menu-on";
-				else $tab_menu_class			= "tab-menu-off";						
+				if(strpos($value, "=>")!==false){
+					$value_array	= explode("=>",$value);
+					$data				= $value_array[0];
+					$label			= $value_array[1];
+				}else{
+					$data				= $value;
+					$label			= $value;
+				}				
+				if($data==mbw_get_param("category1")) $tab_menu_class			= "tab-menu-on";
+				else $tab_menu_class			= "tab-menu-off";
+				
 				if($type=="TAB_RELOAD"){
-					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"sendTabReload('".rawurlencode($value)."')","class"=>$tab_menu_class));
+					$template_category	.= mbw_get_btn_template(array("name"=>$label,"onclick"=>"sendTabReload('".rawurlencode($data)."')","class"=>$tab_menu_class));
 				}else if($type=="TAB_AJAX"){
-					$template_category	.= mbw_get_btn_template(array("name"=>$value,"onclick"=>"selectTabMenu(this,'".($value)."')","class"=>$tab_menu_class));
+					$template_category	.= mbw_get_btn_template(array("name"=>$label,"onclick"=>"selectTabMenu(this,'".($data)."')","class"=>$tab_menu_class));
 				}
 			}
 			$template_category	.= '<input type="hidden" name="'.mbw_set_form_name("category1").'" value="' . (htmlspecialchars(mbw_get_param("category1"))) . '" />';

@@ -343,7 +343,6 @@ $mb_fields["access_ip"]				= array("fn_pid"=>"pid",
 
 $mb_fields["users_not_allow"]		= array("fn_pid"=>"pid",
 											"fn_wp_user_pid"=>"wp_user_pid",
-											"fn_user_state"=>"user_state",
 											"fn_user_level"=>"user_level",
 											"fn_user_platform"=>"user_platform",
 											"fn_user_point"=>"user_point",

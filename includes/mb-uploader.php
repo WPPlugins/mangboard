@@ -61,7 +61,7 @@ if($mode=="html5"){
 		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
 		$file_name		= $upload_data["name"];		
 		if(!empty($upload_data["path"])){
-			if(!empty($_FILES["upload"]) && !empty($_GET['CKEditorFuncNum'])){
+			if(!empty($_FILES["upload"]) && !empty($_REQUEST['CKEditorFuncNum'])){
 				$funcNum		= mbw_get_param('CKEditorFuncNum');
 				$url				= mbw_get_image_url("path",$upload_data["path"]);
 				$message		= '';

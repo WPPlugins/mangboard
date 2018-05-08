@@ -11,23 +11,23 @@ if(empty($_GET["list_type"])){
 
 
 // 게시판 아이템 필터 적용 (모든 아이템에 적용)
-function mbw_board_skin_init(){
+if(!function_exists('mbw_board_skin_init')){
+	function mbw_board_skin_init(){
+		if(mbw_get_param("mode")=="list"){
+			$list_type		= mbw_get_param("list_type");
+			if($list_type=="list"){
 
-	if(mbw_get_param("mode")=="list"){
-		$list_type		= mbw_get_param("list_type");
-		if($list_type=="list"){
+			}else if($list_type=="gallery"){
+				mbw_set_board_where(array("field"=>"fn_image_path", "value"=>"", "sign"=>"!="));		//이미지가 없는 글 제외
+				mbw_set_board_where(array("field"=>"fn_is_secret", "value"=>"0", "sign"=>"="));			//비밀글 제외
+			}else if($list_type=="calendar"){
 
-		}else if($list_type=="gallery"){
-			mbw_set_board_where(array("field"=>"fn_image_path", "value"=>"", "sign"=>"!="));		//이미지가 없는 글 제외
-			mbw_set_board_where(array("field"=>"fn_is_secret", "value"=>"0", "sign"=>"="));			//비밀글 제외
-		}else if($list_type=="calendar"){
-
+			}
+		}else if(mbw_get_param("mode")=="view"){
+		}else if(mbw_get_param("mode")=="write"){
 		}
-	}else if(mbw_get_param("mode")=="view"){
-	}else if(mbw_get_param("mode")=="write"){
 	}
 }
-
 add_action('mbw_board_header', 'mbw_board_skin_init');
 
 

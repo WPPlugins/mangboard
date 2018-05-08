@@ -18,7 +18,7 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"cookie_expire"=>(60*60*24),
 										"date_format"=>"Y-m-d",	// 날짜 년-월-일 포맷 (수정 금지)
 										"time_format"=>"H:i:s",		// 시간 시간:분:초 포맷 (수정 금지)
-										"mb_version"=>"1.6.5",	
+										"mb_version"=>"1.6.7",	
 										"db_version"=>"1.0.4",
 										"encoding"=>"UTF-8",
 
@@ -54,7 +54,8 @@ $mb_options				= array("locale"=>$mb_locale,		//ko_KR, en_US   (DB에서 설정 
 										"show_name_popup"=>1,										
 										
 										"upload_file_size"=>2,		// 파일 업로드 용량 MB
-																	
+
+										"referer_log"=>1,				// Referer 로그 사용 1, 사용안함 0																	
 										"login_log"=>1,				// 로그인 로그 사용 1, 사용안함 0
 										"point_log"=>1,				// 포인트 로그 사용 1, 사용안함 0
 										"error_log"=>0,				// 에러 로그 사용 1, 사용안함 0 

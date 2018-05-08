@@ -18,6 +18,7 @@ $desktop_model['list']		= '
 {"field":"fn_comment_count","name":"W_COMMENT","width":"40px","responsive":"mb-hide-mobile"},
 {"field":"fn_user_point","name":"W_POINT","width":"70px","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_last_login","name":"W_JOIN_LAST_DATE","width":"130px","type":"admin_reg_date_last_login","responsive":"mb-hide-mobile mb-hide-tablet","search":"false"},
+{"field":"fn_user_phone","name":"W_MOBILE","type":"search"},
 {"field":"admin_btn","name":"","name_btn":"W_MODIFICATION","width":"60px","type":"admin_option_modify"}
 ';
 

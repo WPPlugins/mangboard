@@ -36,6 +36,7 @@ if(!function_exists('mbw_get_list_template')){
 			}else{
 				$link_url		= $data["link"];
 			}
+			if(strpos($link_url, '//') === false && strpos($link_url, '?') === false && strpos($link_url, 'http') !== 0) $link_url	= "http://".$link_url;
 			if(!empty($data["link_target"])){
 				$template_start	.= '<a href="'.$link_url.'"'.$link_attr.' target="'.$data["link_target"].'" title="'.esc_attr(strip_tags(mbw_get_board_item('fn_title',false))).'">';
 			}else{
@@ -358,6 +359,7 @@ if(!function_exists('mbw_get_view_template')){
 				}else{
 					$link_url		= $data["link"];
 				}
+				if(strpos($link_url, '//') === false && strpos($link_url, '?') === false && strpos($link_url, 'http') !== 0) $link_url	= "http://".$link_url;
 				if(!empty($data["link_target"])){
 					$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
 				}else{
@@ -484,6 +486,7 @@ if(!function_exists('mbw_get_write_template')){
 				}else{
 					$link_url		= $data["link"];
 				}
+				if(strpos($link_url, '//') === false && strpos($link_url, '?') === false && strpos($link_url, 'http') !== 0) $link_url	= "http://".$link_url;
 				if(!empty($data["link_target"])){
 					$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
 				}else{
@@ -625,6 +628,7 @@ if(!function_exists('mbw_get_comment_template')){
 				}else{
 					$link_url		= $data["link"];
 				}
+				if(strpos($link_url, '//') === false && strpos($link_url, '?') === false && strpos($link_url, 'http') !== 0) $link_url	= "http://".$link_url;
 				if(!empty($data["link_target"])){
 					$template_start	.= '<a href="'.$link_url.'" target="'.$data["link_target"].'" title="'.$data["name"].'">';
 				}else{

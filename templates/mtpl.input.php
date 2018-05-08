@@ -238,7 +238,6 @@ if(!function_exists('mbw_get_input_template')){
 			$t_data				= explode($delimiter,$data["data"]);
 			$t_label				= explode($delimiter,$data["label"]);			
 			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.'>';
-			$template_start	= '<select'.$data["ext"].__STYLE($data["style"]).' name="'.mbw_set_form_name($data["item_name"]).'"'.$t_id.'>';			
 			$item_check		= false;
 			$count				= count($t_data);
 
@@ -272,8 +271,22 @@ if(!function_exists('mbw_get_input_template')){
 			}
 
 		}else if($item_type=='url_link'){
-			$template_start	= make_clickable($data["value"]);
+			$link_url		= $data["value"];
+			if(strpos($link_url, '//') === false && strpos($link_url, '?') === false && strpos($link_url, 'http') !== 0) $link_url	= "http://".$link_url;
+			$template_start	= make_clickable($link_url);
 			if(!empty($data["link_target"])) $template_start	= str_replace('<a','<a target="'.$data["link_target"].'"',$template_start);			
+		}else if($item_type=='tag_link'){
+			if(!empty($data["value"])){
+				$tag_html	= '';
+				$tag			= explode(',',$data["value"]);				
+				$link_url		= get_permalink();
+				if(strpos($link_url, '?') === false)	$link_url		.= "?";
+				else $link_url		.= "&";
+				foreach($tag as $value){
+					$tag_html	.= '<a href="'.$link_url.'stag='.urlencode($value).'" title="'.$value.'" class="mb-tag-item"><span>#'.$value.'</span></a>';
+				}
+				$template_start	= $tag_html;
+			}			
 		}else if($item_type=='empty'){
 			$template_start	= "";
 		}else if($item_type=='static' || $item_type=='view'){

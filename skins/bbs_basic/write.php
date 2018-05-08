@@ -64,7 +64,7 @@ function checkWriteData(){
 }
 function sendBoardWriteData(content){
 	if(typeof(content)!=='undefined') 
-		document.forms[mb_options["board_name"]+'_form_board_write'].content.value			= content;	
+		jQuery('#'+mb_options["board_name"]+'_form_board_write textarea[name=content]').val(content);	
 	
 	sendFormDataRequest(jQuery('#'+mb_options["board_name"]+'_form_board_write'), mb_urls["board_api"], sendBoardWriteDataHandler, sendBoardWriteDataErrorHandler);	
 }

@@ -84,7 +84,11 @@ $mb_schema["users"]		= "(
   `ext9` varchar(255) NOT NULL DEFAULT '',
   `ext10` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`pid`),
-  UNIQUE KEY `user_id` (`user_id`)
+  UNIQUE KEY `user_id` (`user_id`),
+  KEY `user_group` (`user_group`),
+  KEY `reg_date` (`reg_date`),
+  KEY `last_login` (`last_login`),  
+  KEY `allow_mailing` (`allow_mailing`)
 ) ".$db_charset.";";
 
 

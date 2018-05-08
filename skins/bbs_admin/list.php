@@ -74,10 +74,10 @@ function showMoveConfirm(type){
 
 function sendBoardListData(args){	
 	if(args.board_action=="multi_modify"){
-		document.forms[mb_options["board_name"]+'_form_board_list'].board_pid.value = args.board_pid;
+		jQuery('#'+mb_options["board_name"]+'_form_board_list input[name=board_pid]').val(args.board_pid);
 	}
 
-	document.forms[mb_options["board_name"]+'_form_board_list'].board_action.value = args.board_action;
+	jQuery('#'+mb_options["board_name"]+'_form_board_list input[name=board_action]').val(args.board_action);
 	sendFormDataRequest(jQuery('#'+mb_options["board_name"]+'_form_board_list'), mb_urls["board_api"], sendBoardListDataHandler);
 }
 

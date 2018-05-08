@@ -172,7 +172,7 @@ if(!function_exists('mbw_set_wp_user_data')){
 								$send_data[$field["fn_user_email"]]					= $user->data->user_email;
 								$send_data[$field["fn_reg_mail"]]					= 1;
 							}
-							if(!empty($user->data->display_name)) $send_data[$field["fn_user_name"]]					= $user->data->display_name;
+							//if(!empty($user->data->display_name)) $send_data[$field["fn_user_name"]]					= $user->data->display_name;
 							if(!empty($user->data->user_pass)) $send_data[$field["fn_passwd"]]								= $user->data->user_pass;
 						}
 

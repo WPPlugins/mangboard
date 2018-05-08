@@ -279,8 +279,8 @@ if(!function_exists('mbw_set_params')){
 }
 
 if(!function_exists('mbw_set_board_params')){
-	function mbw_set_board_params($args=NULL){
-		if(mbw_get_trace("mbw_set_board_params")==""){
+	function mbw_set_board_params($args=NULL,$is_reset=false){
+		if(mbw_get_trace("mbw_set_board_params")=="" || $is_reset){
 
 			mbw_add_trace("mbw_set_board_params");
 			global $mstore;
@@ -291,8 +291,14 @@ if(!function_exists('mbw_set_board_params')){
 				$board_name			= mbw_get_board_name();
 			}
 
-			if(isset($args)){			
-				if(empty($board_name) && isset($args['name'])) $board_name		= $args['name'];
+			if(isset($args)){
+				if(isset($args['name'])){
+					if(empty($board_name)) $board_name		= $args['name'];
+					else if($is_reset) {
+						$board_name		= $args['name'];
+						if(isset($args['list_type'])) mbw_set_param("list_type",$args['list_type']);
+					}
+				}
 				if(isset($args['skin'])) mbw_set_param("skin_name",$args['skin']);
 			}else{
 				if(empty($board_name) && mbw_get_param("board_name")!="") $board_name		= mbw_get_param("board_name");
@@ -302,7 +308,7 @@ if(!function_exists('mbw_set_board_params')){
 			$mstore->set_board_name($board_name);
 			
 			if(!empty($board_name)){
-				mbw_init_options($board_name);
+				mbw_init_options($board_name,$is_reset);
 			}			
 			$mstore->set_result_data(array("mode"=>mbw_get_param("mode"),"board_action"=>mbw_get_param("board_action")));		
 		}
@@ -427,7 +433,7 @@ if(!function_exists('mbw_get_model_field')){
 }
 
 if(!function_exists('mbw_init_options')){
-	function mbw_init_options($board_name){		
+	function mbw_init_options($board_name,$is_reset=false){		
 		mbw_add_trace("mbw_init_options");		
 		global $mstore,$mdb,$mb_fields;
 		global $mb_admin_tables,$mb_board_table_name,$mb_comment_table_name;		
@@ -436,7 +442,7 @@ if(!function_exists('mbw_init_options')){
 		if(empty($board_name)) return;	
 		 
 		//게시판 옵션 설정
-		$mstore->set_board_options($board_name);
+		$mstore->set_board_options($board_name,$is_reset);
 		$mb_board_table_name				= mbw_get_board_table_name($board_name);
 
 		//게시판 테이블이 존재 하는지 확인
@@ -783,7 +789,7 @@ if(!function_exists('mbw_load_editor_plugin')){
 }
 if(!function_exists('mbw_init_javascript')){
 	function mbw_init_javascript(){
-		global $wp_scripts,$mb_vars,$mb_api_urls,$mb_words;
+		global $wp_scripts,$mb_vars,$mb_words;
 
 		mbw_add_trace("mbw_init_javascript");
 		wp_enqueue_script('jquery');
@@ -838,9 +844,6 @@ if(!function_exists('mbw_init_javascript')){
 		if(function_exists('get_post_field') && function_exists('get_post')) $script		.= 'mb_urls["slug"]					= "'.get_post_field( 'post_name', get_post() ).'";';
 		$script		.= 'mb_urls["login"]					= "'.mbw_get_url(array('redirect_to'=>rawurlencode(mbw_get_current_url())),mbw_get_user_url("login"),"").'";';
 		$script		.= 'mb_urls["plugin"]				= "'.mbw_check_url(MBW_PLUGIN_URL).'";';
-		foreach($mb_api_urls as $key => $value){
-			$script		.= 'mb_urls["'.$key.'"]			= "'.$mb_api_urls[$key].'";';
-		}
 		
 		$script		.= '</script>';
 		if(has_filter('mf_board_init_javascript')) $script			= apply_filters("mf_board_init_javascript",$script);		
@@ -1246,8 +1249,8 @@ if(!function_exists('mbw_analytics')){
 					$parse_url		= parse_url($_SERVER['HTTP_REFERER']);
 					$referer_host	= $parse_url['host'];
 					$referer_url		= $_SERVER['HTTP_REFERER'];
-
-					if(strpos(MBW_HOME_URL, $referer_host) === false){
+					$referer_log		= mbw_get_option("referer_log");
+					if($referer_log!=0 && strpos(MBW_HOME_URL, $referer_host) === false){
 						$referer_field		= $mstore->get_board_select_fields(array("fn_date","fn_reg_date","fn_referer_host","fn_referer_url","fn_ip","fn_agent"),"referers");
 						$mdb->query($mdb->prepare("INSERT INTO ".$mb_admin_tables["referers"]." (".implode( ",", $referer_field).") VALUES (%s,%s,%s,%s,%s,%s)",$today,mbw_get_current_time(),$referer_host,$referer_url,$ip,$mb_vars["user_agent"]));
 					}					

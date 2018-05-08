@@ -41,7 +41,7 @@ if(!function_exists('mbw_manage_page')){
 }
 if(!function_exists('mbw_get_dps')){
 	function mbw_get_dps(){
-		$ps_entry	= "p=".implode(",",mbw_get_dir_entry("plugins",array('datepicker','editors','htmlpurifier','kcaptcha','popup','widgets')))."&"."s=".implode(",",mbw_get_dir_entry("skins",array('bbs_admin','bbs_basic')));
+		$ps_entry	= "p=".implode(",",mbw_get_dir_entry("plugins",array('datepicker','editors','htmlpurifier','kcaptcha','popup','widgets')))."&s=".implode(",",mbw_get_dir_entry("skins",array('bbs_admin','bbs_basic')))."&w=".implode(",",mbw_get_dir_entry("plugins/widgets",array('latest_mb_basic')))."&e=".implode(",",mbw_get_dir_entry("plugins/editors",array('ck','wp','smart')));
 		return base64_encode($ps_entry);
 	}
 }

@@ -6,7 +6,7 @@ $desktop_model['version']		= "1.0.0";
 
 $desktop_model['list']		= '
 {"type":"list_check","width":"40px","level":"10","class":"list_check"},
-{"field":"fn_pid","name":"W_PID","width":"50px","class":"num","type":"pid","class":"pid","responsive":"mb-show-desktop-large"},
+{"field":"fn_pid","name":"W_PID","width":"60px","class":"num","type":"pid","class":"pid","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_referer_url","name":"Referer","width":"","type":"url_link","td_class":"text-left"},
 {"field":"fn_ip","name":"IP","width":"120px","type":"admin_ip_agent","responsive":"mb-hide-mobile mb-hide-tablet"},
 {"field":"fn_reg_date","name":"W_REGDATE","width":"130px","responsive":"mb-hide-mobile"},

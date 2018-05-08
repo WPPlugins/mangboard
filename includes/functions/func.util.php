@@ -116,7 +116,8 @@ if(!function_exists('mbw_get_url')){
 			if(mbw_is_admin_page()){
 				$result_url			= admin_url('admin.php?page='.$_GET["page"]);
 			}else{
-				$wp_post_id		= mbw_get_option("wp_post_id");
+				if(mbw_get_param('wp_post_id')!="") $wp_post_id		= mbw_get_param('wp_post_id');
+				else $wp_post_id		= mbw_get_option('wp_post_id');
 				if(!empty($wp_post_id)){
 					$result_url			= get_permalink($wp_post_id);
 				}else{

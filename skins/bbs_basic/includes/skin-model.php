@@ -37,7 +37,7 @@ $desktop_model['view']		= '
 {"field":"fn_user_name","name":"W_WRITER","width":"100px","class":"mb-user-name"},
 {"field":"file_download","name":"W_ATTACHMENT","width":"100px","type":"file_download","class":"file-download"},
 {"field":"fn_content","name":"W_CONTENT","width":"100%","type":"content","td_class":"content-box text-left","colspan":"2"},
-{"field":"fn_tag","name":"W_TAG","width":"100px","class":"tag","display":"hide"},
+{"field":"fn_tag","name":"W_TAG","width":"99%","class":"tag","colspan":"2","type":"tag_link"},
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 

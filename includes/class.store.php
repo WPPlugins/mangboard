@@ -72,9 +72,9 @@ Class MStore
 		return $this->board_name;
 	}
 
-	public function init_board($name){
+	public function init_board($name,$is_reset=false){
 		$this->set_board_name($name);
-		$this->set_board_options($name);
+		$this->set_board_options($name,$is_reset);
 	}
 
 	public function set_list_type($type){
@@ -585,12 +585,12 @@ Class MStore
 		}
 	}
 
-	public function set_board_options($board_name){		
+	public function set_board_options($board_name,$is_reset=false){		
 		global $mb_admin_tables,$mb_fields,$mb_api_urls;
 		global $mb_vars,$mb_request_mode,$mdb;
 		global $mb_languages,$mb_words;
 
-		if(empty($this->board_options)){
+		if(empty($this->board_options) || $is_reset){
 			mbw_add_trace("mstore->set_board_options");
 			$this->board_options		= $this->db->get_row($this->db->prepare("select * from ".$mb_admin_tables["board_options"]." where `".$mb_fields["board_options"]["fn_board_name2"]."`=%s limit 1", $board_name),ARRAY_A);
 
@@ -618,13 +618,14 @@ Class MStore
 				$skin_path		= get_stylesheet_directory()."/".MBW_PLUGIN_DIR."/";
 				$skin_url			= get_stylesheet_directory_uri()."/".MBW_PLUGIN_DIR."/";
 			}
-			define("MBW_SKIN_PATH", $skin_path."skins/".$skin_name."/");
-			define("MBW_SKIN_URL", $skin_url."skins/".$skin_name."/");
+			$skin_path		= $skin_path."skins/".$skin_name."/";
+			if(!defined("MBW_SKIN_PATH")) define("MBW_SKIN_PATH", $skin_path);
+			if(!defined("MBW_SKIN_URL")) define("MBW_SKIN_URL", $skin_url."skins/".$skin_name."/");
 
 			$this->set_board_languages();
 
 			//스킨 템플릿 파일 읽어오기
-			if(is_file(MBW_SKIN_PATH."includes/skin-template.php")) require_once(MBW_SKIN_PATH."includes/skin-template.php");
+			if(is_file($skin_path."includes/skin-template.php")) require_once($skin_path."includes/skin-template.php");
 
 			$require_files		= array();
 			//테마 템플릿 폴더의 파일 읽어오기
@@ -636,7 +637,7 @@ Class MStore
 					require_once($value);
 				}
 			}
-			if(is_file(MBW_SKIN_PATH."includes/skin-filters.php")) require_once(MBW_SKIN_PATH."includes/skin-filters.php");
+			if(is_file($skin_path."includes/skin-filters.php")) require_once($skin_path."includes/skin-filters.php");
 			else require_once(MBW_PLUGIN_PATH."includes/skin-filters.php");
 			
 			$mb_fields["select_board"]			= $mb_fields["board"];
@@ -647,7 +648,7 @@ Class MStore
 			if(has_filter('mf_board_model_name')) $model_name			= apply_filters("mf_board_model_name",$model_name);
 
 			if(!empty($model_name)) $model_path		= MBW_PLUGIN_PATH."models/".$model_name.".php";
-			else $model_path		= MBW_SKIN_PATH."includes/skin-model.php";
+			else $model_path		= $skin_path."includes/skin-model.php";
 			if(has_filter('mf_model_path')) $model_path	= apply_filters("mf_model_path",$model_path);
 
 			if(is_file($model_path)){  //모델 파일이 존재하는지 체크
@@ -674,8 +675,8 @@ Class MStore
 			$this->set_comment_fields($mb_fields["select_comment"]);
 
 			if(mbw_get_request_mode()=="Frontend"){
-				if(is_dir(MBW_SKIN_PATH)){  //스킨 존재하는지 체크		
-					$skin_settings_path		= MBW_SKIN_PATH."includes/skin-settings.php";
+				if(is_dir($skin_path)){  //스킨 존재하는지 체크		
+					$skin_settings_path		= $skin_path."includes/skin-settings.php";
 					if(has_filter('mf_skin_settings_path')) $skin_settings_path	= apply_filters("mf_skin_settings_path",$skin_settings_path);
 					if(is_file($skin_settings_path)) require_once($skin_settings_path);	//스킨 설정 파일
 					$api_type		= $this->get_board_option("fn_api_type");
@@ -683,7 +684,7 @@ Class MStore
 						$file_name					= str_replace("_api", ".php", $key);
 						$api_url						= MBW_PLUGIN_URL;
 						$mb_api_urls[$key]		= $api_type."_".str_replace("_api", "", $key);
-						if(is_file(MBW_SKIN_PATH."api/".$api_type."-".$file_name)){
+						if(is_file($skin_path."api/".$api_type."-".$file_name)){
 							$mb_api_urls[$key]	= "skin_".$mb_api_urls[$key];
 						}
 					}
@@ -953,7 +954,7 @@ Class MStore
 				$board_name		= substr($table_name,strlen($mb_table_prefix));
 			}
 		}
-		if(!empty($board_name) && $this->board_name!=$board_name){
+		if(!empty($board_name) && ($this->board_name!=$board_name && $board_name!=mbw_get_board_option("fn_table_link"))){
 			if($this->is_admin_table($board_name)){
 				$fields		= $mb_fields[$board_name];
 			}else{				
@@ -979,7 +980,7 @@ Class MStore
 				$board_name		= substr($table_name,strlen($mb_table_prefix));
 			}
 		}
-		if(!empty($board_name) && $this->board_name!=$board_name){
+		if(!empty($board_name) && ($this->board_name!=$board_name && $board_name!=mbw_get_board_option("fn_table_link"))){
 			$fields		= mbw_get_model_field($board_name,"comment");
 		}else{
 			$fields		= $this->comment_fields;

@@ -595,6 +595,8 @@ if(!function_exists('mbw_check_api_file')){
 					}
 				}
 			}		
+		}else if(!empty($_POST["img64"])){			
+			$upload_check		= true;
 		}
 		return $upload_check;
 	}
@@ -821,16 +823,20 @@ if(!function_exists('mbw_file_upload')){
 			}else{				
 				$upload_data["name"]			= $file_prefix.$args["board_pid"].".".$file_ext;
 			}
-			if(mbw_get_param("file_type")!=""){
-				$file_type	= mbw_get_param("file_type");
-			}
-
 			$name_array	= explode('.',$upload_data["name"]);
 			if(count($name_array)==1) return $upload_data;
 			$file_ext			= strtolower(array_pop($name_array));
-			
+			if(mbw_get_param("file_type")!=""){
+				$file_type	= mbw_get_param("file_type");
+			}else{
+				if($file_ext=="png") $file_type	= "image/png";
+			}
 			$file_name			= mbw_get_file_name($file_pid,$upload_data["name"]);
 			$file_path			= "";
+			if(strpos($_POST["img64"], ',')!==false){
+				$img_data				= explode(",",$_POST["img64"]);
+				$_POST["img64"]		= str_replace(' ', '+', $img_data[1]);
+			}
 			$file_size			= strlen($_POST["img64"]);
 			if(!in_array($file_ext, $mb_image_upload_files)){
 				mbw_error_message("MSG_UPLOAD_EXT_ERROR", $file_ext,"1502");

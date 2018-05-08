@@ -399,7 +399,7 @@ $mb_languages["W_COIN"]	= "코인";
 
 $mb_languages["W_DATE_OF_BIRTH"]	= "생년월일";
 
-$mb_languages["W_MOBILE"]	= "휴대폰";
+$mb_languages["W_MOBILE"]	= "핸드폰";
 $mb_languages["W_PHOTO"]	= "사진";
 
 $mb_languages["W_MESSENGER"]	= "메신져";

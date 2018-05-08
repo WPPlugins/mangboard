@@ -87,6 +87,7 @@ function mbw_basic_install(){
 	$options_rows['login_log']						= "('setup', 'log', 'W_LOGIN_LOG', 'login_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_LOG_SAVE_SHOW')";
 	$options_rows['point_log']						= "('setup', 'log', 'W_POINT_LOG', 'point_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_POINT_LOG_SAVE_SHOW')";
 	$options_rows['error_log']						= "('setup', 'log', 'W_ERROR_LOG', 'error_log', '0', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '<br>MSG_ERROR_LOG_SHOW')";
+	$options_rows['referer_log']					= "('setup', 'board', 'W_MENU_REFERER', 'referer_log', '1', '1,0', 'W_ON_OFF', '', '', '', '', 'radio', '')";
 	mbw_install_add_options($options_rows,$mb_admin_tables["options"]);
 }
 
