@@ -3,8 +3,8 @@
 	var htImageInfo = [];		//image file정보 저장
 	var aResult = [];
 	
-	var rFilter = /^(image\/bmp|image\/gif|image\/jpg|image\/jpeg|image\/png)$/i;  
-	var rFilter2 = /^(bmp|gif|jpg|jpeg|png)$/i; 
+	var rFilter = /^(image\/bmp|image\/gif|image\/jpg|image\/jpeg|image\/webp|image\/png)$/i;  
+	var rFilter2 = /^(bmp|gif|jpg|jpeg|png|webp)$/i; 
 	var nTotalSize = 0;
 	var nMaxImageSize = 10*1024*1024;
 	var nMaxTotalImageSize = 50*1024*1024;
@@ -254,7 +254,7 @@
 			
 			for (var i = 0, j = nImageFileCount ; i < nCount ; i++){
 				if (!rFilter.test(files[i].type)) {
-					alert("이미지파일 (jpg,gif,png,bmp)만 업로드 가능합니다.");
+					alert("이미지파일 (jpg,gif,png,bmp,webp)만 업로드 가능합니다.");
 				} else if(files[i].size > nMaxImageSize){
 					alert("이미지 용량이 10MB를 초과하여 등록할 수 없습니다.");
 				} else {
@@ -317,7 +317,7 @@
     		//List 마크업 생성하기
 			aFileList.push('	<li id="img'+nImageInfoCnt+'" class="imgLi"><span>'+ sFileName +'</span>');
 			aFileList.push('	<em>'+ sFileSize +'</em>');
-	        aFileList.push('	<a onclick="delImage(\'img'+nImageInfoCnt+'\')"><img class="del_button" src="'+mb_editor_url+'sample/photo_uploader/img/btn_del.png"  width="14" height="13" alt="첨부 사진 삭제"></a>');
+	        aFileList.push('	<a onclick="delImage(\'img'+nImageInfoCnt+'\')"><img class="del_button" src="'+mb_uploader_url+'img/btn_del.png"  width="14" height="13" alt="첨부 사진 삭제"></a>');
 			aFileList.push('	</li> ');   
 			
 			sLiTag = aFileList.join(" ");
@@ -335,10 +335,16 @@
     		sUploadURL;
     	
 		//sUploadURL= 'file_uploader_html5.php'; 	//upload URL
-
 		var ajax_url			= mb_admin_url+"admin-ajax.php";		//mangboard wp edit		
-		if(opener.parent.mb_urls["ajax_url"]) ajax_url			= opener.parent.mb_urls["ajax_url"];	//mangboard wp edit		
-		sUploadURL= ajax_url+"?mode=html5&action=mb_uploader";		//mangboard wp edit		
+		if(typeof(opener) != "undefined"){
+			if(opener.parent.mb_urls["ajax_url"]){
+				ajax_url			= opener.parent.mb_urls["ajax_url"];	//mangboard wp edit
+			}
+			if(board_name=="" && opener.parent.mb_options["board_name"]){
+				board_name		= opener.parent.mb_options["board_name"];			//mangboard wp edit
+			}
+		}
+		sUploadURL= ajax_url+"?mode=html5&action=mb_uploader&board_name="+board_name+"&"+mb_editor_nonce;		//mangboard wp edit		
     	
     	//파일을 하나씩 보내고, 결과를 받음.
     	for(var j=0, k=0; j < nImageInfoCnt; j++) {
@@ -363,7 +369,7 @@
 				if (res.readyState() == 4) {
 					if(sResString.indexOf("NOTALLOW_") > -1){
 						var sFileName = sResString.replace("NOTALLOW_", "");
-						alert("이미지 파일(jpg,gif,png,bmp)만 업로드 하실 수 있습니다. ("+sFileName+")");
+						alert("이미지 파일(jpg,gif,png,bmp,webp)만 업로드 하실 수 있습니다. ("+sFileName+")");
 					}else{
 						//성공 시에  responseText를 가지고 array로 만드는 부분.
 						makeArrayFromString(res._response.responseText);
@@ -487,14 +493,25 @@
  	 */
  	function callFileUploader (){
 		var ajax_url			= mb_admin_url+"admin-ajax.php";		//mangboard wp edit		
-		if(opener.parent.mb_urls["ajax_url"]) ajax_url			= opener.parent.mb_urls["ajax_url"];			//mangboard wp edit		
+		var home_url			= location.href.replace(/\/[^\/]*$/, '');
+		if(typeof opener != "undefined"){
+			if(opener.parent.mb_urls["ajax_url"]){
+				ajax_url			= opener.parent.mb_urls["ajax_url"];			//mangboard wp edit
+			}
+			if(opener.parent.mb_urls["home"]){
+				home_url			= opener.parent.mb_urls["home"];			//mangboard wp edit
+			}
+			if(board_name=="" && opener.parent.mb_options["board_name"]){
+				board_name		= opener.parent.mb_options["board_name"];			//mangboard wp edit
+			}
+		}
  		oFileUploader = new jindo.FileUploader(jindo.$("uploadInputBox"),{
  			//sUrl  : location.href.replace(/\/[^\/]*$/, '') + '/file_uploader.php',	//샘플 URL입니다.
-			sUrl  : ajax_url+"?mode=basic&action=mb_uploader",			//mangboard wp edit
+			sUrl  : ajax_url+"?mode=basic&action=mb_uploader&board_name="+board_name+"&"+mb_editor_nonce,			//mangboard wp edit
  	        //sCallback : location.href.replace(/\/[^\/]*$/, '') + '/callback.html',	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
-			sCallback : "../?mb_ext=seditor_callback",	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
- 	    	sFiletype : "*.jpg;*.jpeg;*.png;*.bmp;*.gif",						//허용할 파일의 형식. ex) "*", "*.*", "*.jpg", 구분자(;)	
- 	    	sMsgNotAllowedExt : 'JPG, GIF, PNG, BMP 확장자만 가능합니다',	//허용할 파일의 형식이 아닌경우에 띄워주는 경고창의 문구
+			sCallback : home_url+"/?mb_ext=seditor_callback",	//업로드 이후에 iframe이 redirect될 콜백페이지의 주소
+ 	    	sFiletype : "*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp",						//허용할 파일의 형식. ex) "*", "*.*", "*.jpg", 구분자(;)	
+ 	    	sMsgNotAllowedExt : 'JPG, GIF, PNG, BMP, WEBP 확장자만 가능합니다',	//허용할 파일의 형식이 아닌경우에 띄워주는 경고창의 문구
  	    	bAutoUpload : false,									 	//파일이 선택됨과 동시에 자동으로 업로드를 수행할지 여부 (upload 메소드 수행)
  	    	bAutoReset : true 											// 업로드한 직후에 파일폼을 리셋 시킬지 여부 (reset 메소드 수행)
  	    }).attach({

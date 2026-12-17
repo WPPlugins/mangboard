@@ -1,11 +1,11 @@
 <?php
-
 if(!function_exists('mbw_init_htmlpurifier')){
 	function mbw_init_htmlpurifier(){
 		if(mbw_get_trace("mbw_init_htmlpurifier")==""){
 			mbw_add_trace("mbw_init_htmlpurifier");
 			if(!class_exists('HTMLPurifier')){
-				require_once(MBW_PLUGIN_PATH."plugins/htmlpurifier/HTMLPurifier.standalone.php");
+				$plugin_path	= plugin_dir_path(__FILE__);		
+				require_once($plugin_path."HTMLPurifier.standalone.php");
 			}
 
 			if(!class_exists('HTMLPurifier_Filter_EscapeTextContent')){
@@ -23,7 +23,7 @@ if(!function_exists('mbw_init_htmlpurifier')){
 					 * @param HTMLPurifier_Context $context
 					 * @return string
 					 */
-					public function postFilter($html, HTMLPurifier_Config $config, HTMLPurifier_Context $context)
+					public function postFilter($html, $config, $context)
 					{
 						return preg_replace_callback('#(?<=^|>)[^><]+?(?=<|$)#', array($this, 'postFilterCallback'), $html);
 					}
@@ -59,31 +59,58 @@ if(!function_exists('mbw_get_htmlpurify')){
 		//$config->set('HTML.Allowed', 'p[style],p,br,hr,h1,h2,h3,h4,h5,h6,center,em,u,ul,li,font,ol,div[class|style],span[style],table,thead,tbody,tfoot,tr,td,th,blockquote,strike,b,strong,img[src|alt|style|class|title|height|width],a[href|rel|target],iframe[src|width|height|frameborder]');
 		//$config->set('HTML.AllowedAttributes','style,id,class,dir,title,lang,colspan,rowspan,a.href,a.target,img.src,img.style,img.width,img.height,img.alt,xml:lang');
 		$config->set('Core.RemoveInvalidImg', true);
-		//$config->set('Cache.DefinitionImpl', null);		//캐시 사용안함
-		$config->set('URI.SafeIframeRegexp', '#^(?:https?:)?//(?:'.implode('|', array(
-			'www\\.youtube(?:-nocookie)?\\.com/',
-			'maps\\.google\\.com/',
-			'player\\.vimeo\\.com/video/',
-			'www\\.dailymotion\\.com/embed/video/',
-			'tv\\.kakao\\.com/embed/player/cliplink/',
-			'www\\.microsoft\\.com/showcase/video\\.aspx',
-			'(?:serviceapi\\.nmv|player\\.music)\\.naver\\.com/',
-			'(?:api\\.v|flvs|tvpot|videofarm)\\.daum\\.net/',
-			'v\\.nate\\.com/',
-			'play\\.mgoon\\.com/',
-			'channel\\.pandora\\.tv/',
-			'www\\.afreeca\\.com/player/Player\\.swf',
-			'player\\.mnet\\.com/',
-			'sbsplayer\\.sbs\\.co\\.kr/',
-			'img\\.lifestyler\\.co\\.kr/',
-			'www\\.slideshare\\.net/',
-		)).')#');
+		$config->set('URI.AllowedSchemes', array('http' => true, 'https' => true, 'mailto' => true, 'tel' => true, 'data' => true));
+		//$config->set('Cache.DefinitionImpl', null);		//캐시 사용안함				
+		//https://youtu.be/oaEkgX7AQ_0?si=jFGj6yYj0B3VYOD3
+		$config->set('URI.SafeIframeRegexp', '%^(?:https?:)?\/\/(?:'.implode('|', array(
+			'www\.youtube(?:-nocookie)?\.com\/',
+			'www\.youtube\.com\/',
+			'youtube\.com\/',
+			'maps\.google\.com\/',
+			'docs\.google\.com\/',
+			'calendar\.google\.com\/',
+			'drive\.google\.com\/',
+			'player\.vimeo\.com\/video\/',
+			'www\.dailymotion\.com\/embed\/video\/',
+			'tv\.kakao\.com\/embed\/player\/cliplink\/',
+			'www\.microsoft\.com\/showcase\/video\.aspx',
+			'(?:serviceapi\.nmv|player\.music)\.naver\.com\/',
+			'(?:api\.v|flvs|tvpot|videofarm)\.daum\.net\/',
+			'v\.nate\.com\/',
+			'play\.mgoon\.com\/',
+			'channel\.pandora\.tv\/',
+			'play\.afreecatv\.com\/afmlb01\/',
+			'www\.afreeca\.com\/player\/Player\.swf',
+			'static\.afreecatv\.com\/',
+			'player\.mnet\.com\/',
+			'sbsplayer\.sbs\.co\.kr\/',
+			'img\.lifestyler\.co\.kr\/',
+			'www\.slideshare\.net\/',
+			'm\.afreecatv\.com\/#\/player',
+            'serviceapi\.rmcnmv\.naver\.com\/flash\/',
+			'play-tv\.kakao\.com\/embed\/player\/cliplink\/',
+			'www\.tving\.com\/ifm\/pick\/outPlayer\/S\/',
+			'play\.afreecatv\.com\/',
+			'live-stream-manager\.afreecatv\.com\/',
+			'www\.twitch\.tv\/',
+			'player\.twitch\.tv\/',
+			'www\.twitch\.tv\/embed\/',
+			'www\.twitch\.tv\/videos\/',
+			'res\.afreecatv\.com\/',
+			'clips\.twitch.tv\/embed\/'
+		)).')%');
 
 		$config->set('Attr.AllowedFrameTargets', array('_blank'));
 		$config->set('HTML.MaxImgLength', null);
 		$config->set('CSS.MaxImgLength', null);
 		$config->set('Core.Encoding', mbw_get_option("encoding"));
-		$config->set('Cache.SerializerPath', MBW_UPLOAD_PATH);
+		$config->set('Cache.SerializerPath', rtrim(MBW_UPLOAD_PATH,'/'));
+
+		$def = $config->getHTMLDefinition(true);
+		$def->addElement('video','Block','Flow','Common', array('src'=>'URI','width'=>'Length','height'=>'Length', 'type'=>'Text','poster'=>'URI','style'=>'Text','id'=>'Text','controls' =>'Bool','autoplay' =>'Bool','muted' =>'Bool','playsinline'=>'Bool','loop'=>'Bool'));
+		$def->addElement('input', 'Block', 'Flow', 'Common', array('type'=>'Text', 'id'=>'Text', 'name'=>'Text', 'value'=>'Text', 'checked'=>'Bool'));
+		$def->addAttribute('iframe', 'allowfullscreen', 'Bool');
+
 		$purifier			= new HTMLPurifier($config);
 		$html			= $purifier->purify($value);
 		return $html;

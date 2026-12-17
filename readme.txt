@@ -1,62 +1,69 @@
-﻿=== Mang Board WP===
+﻿=== Mang Board===
 Contributors: kitae-park
-Donate link: http://www.mangboard.com/donate/
-Tags: board,mangboard,bbs,bulletin,gallery,image,calendar,seo,plugin,shortcode,social,korea,korean,kingkong,kboard,망보드,워드프레스게시판,한국형게시판,게시판
-Requires at least: 4.0.0
-Tested up to: 4.9.5
-Requires PHP: 5.4
-Stable tag: 1.5.4
+Tags: board,gallery,calendar,mangboard,망보드
+Requires at least: 5.5.0
+Tested up to: 7.2
+Requires PHP: 5.5.1
+Stable tag: 2.5.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Mang Board is bulletin board (홈페이지 제작에 필요한 다양한 기능을 제공하는 한국형 게시판 플러그인입니다)
+MangBoard is bulletin board for your community website. (Gallery,Calendar,Forum, Form,FAQ)
 
 == Description ==
 
 The plugin is available in English, Japanese(日本語), Chinese(中国語) and Korean(한국어).
 
-**Mang Board WP란??**
+**Mang Board**
 
-* Mang Board WP는 워드프레스 게시판 형태로 제공되는 플러그인으로
-자료실 게시판, 갤러리(Gallery) 게시판, 캘린더(Calendar) 게시판, 회원관리, 통계관리, 쇼핑몰, 
-소셜로그인, 소셜공유, 검색엔진최적화(SEO) 등의 다양한 기능을 제공합니다.
+* Mang Board is a plugin formed of Wordpress BBS providing a variety of features such as storage BBS, Gallery BBS, Calendar BBS, membership management, analytics, ecommerce, social login, social sharing, and SEO (Search Engine Optimization)  
 
-**Mang Board 특징**
+**Mang Board Features**
 
-* 빠르게 변화하는 기술, 플랫폼에 보다 쉽게 대응할 수 있다
-* 커스터마이징을 위한 게시판으로 구조를 쉽게 변형할 수 있다
-* 데스크탑, 태블릿, 모바일 등 다양한 디바이스에 맞는 반응형웹 구축이 가능하다
-* 플러그인 기능을 통해 다양한 기능을 추가할 수 있다
-* 다국어 기능 및 보안 인증서(SSL) 기능을 지원한다
-* 다른 한국형 게시판(kboard,kingkong board)과 혼합해서 사용이 가능하다
+* Allow you to easily keep up with rapidly changing technology and platforms 
+* Allow you to easily customize architecture you want to build 
+* Allow you to build the responsive web design for various devices such as desktop, mobile and tablets. 
+* Allow you to add much functionality with plugins
 
-**Mang Board 기능**
+**Mang Board Functionalities** 
+
+* MB-BASIC: PDS (Personal Data Storage), Gallery, Calendar, Q&A, Webzine (Web Magazine), FAQ
+* MB-BUSINESS: Registration, Social login, membership management, Social sharing, SEO (Search Engine Optimization)
+* MB-COMMERCE: ecommerce sites built using responsive design, open market features, points/rewards and coupon features.
+
+**Mang Board 특징 (Korean)**
+
+* 빠르게 변화하는 기술, 플랫폼에 보다 쉽게 대응
+* 커스터마이징을 위한 게시판으로 구조를 쉽게 변형이 가능
+* 데스크탑, 태블릿, 모바일 등 다양한 디바이스에 맞는 반응형웹 구축 가능
+* 플러그인 기능을 통해 다양한 기능을 손쉽게 추가 가능
+* 다른 한국형 게시판(kboard,kingkong board)과 혼합해서 사용 가능
+
+**Mang Board 기능 (Korean)**
 
 * MB-BASIC: 자료실, 갤러리, 캘린더, 문의하기, 웹진, 자주묻는질문 게시판
-* MB-BUSINESS: 회원가입, 소셜 로그인, 회원정보, 회원관리, 소셜 공유, 검색 최적화 
+* MB-BUSINESS: 회원가입, 소셜 로그인, 회원정보, 회원관리, 소셜 공유, 검색엔진 최적화(SEO)
 * MB-COMMERCE: 반응형 쇼핑몰, 오픈마켓, 포인트, 쿠폰, 상품관리, 카트, 주문, 결제
 
 **Mang Board Support**
 
-* Homepage: [https://www.mangboard.com](https://www.mangboard.com)
-* Store: [https://www.mangboard.com/store/](https://www.mangboard.com/store/)
-* Demo: [http://demo.mangboard.com](http://demo.mangboard.com)
-* Manual: [http://www.mangboard.com/manual/](http://www.mangboard.com/manual/)
+* Homepage: [https://mangboard.com](https://mangboard.com)
+* Store: [https://mangboard.com/store/](https://mangboard.com/store/)
+* Demo1: [https://demo.mangboard.com](https://demo.mangboard.com)
+* Demo2: [https://demo2.mangboard.com](https://demo2.mangboard.com)
+* Manual: [https://mangboard.com/manual/](https://mangboard.com/manual/)
 
 == Installation ==
 
 **Mang Board Installation (English)**
 
-* Upload the entire "mangboard" folder to the "/wp-content/plugins/" directory.
-* Activate the plugin through the 'Plugins' menu in WordPress.
-
+* Go to WordPress Admin > Plugins > Add New, and search for "mangboard".
+* In the search results, click "Install Now" on the MangBoard plugin, and then click "Activate" to enable the plugin.
 
 **Mang Board Installation (Korean)**
 
-* 플러그인 압축파일을 다운로드 받아 워드프레스 “/wp-content/plugins” 폴더에 업로드 합니다
-* “/wp-content/plugins/mangboard” 폴더가 보이시면 워드프레스 설치된 플러그인 목록에 나타납니다
-* 워드프레스 관리자 화면에서 “플러그인>설치된 플러그인” 목록에서 “Mang Board WP” 플러그인을 찾아 활성화 버튼을 클릭합니다
-* 왼쪽에 있는 워드프레스 관리자 메뉴에서 “Mang Board” 메뉴가 보이시면 설치가 정상적으로 완료 되었습니다
+* 워드프레스 관리자 > 플러그인 > 플러그인 추가 메뉴에서 mangboard 를 검색합니다.
+* 검색결과에서 MangBoard 플러그인 "설치하기" 버튼을 클릭하여 플러그인을 설치한 후 "활성화" 버튼을 클릭하여 플러그인을 활성화합니다.
 
 
 == Frequently Asked Questions ==
@@ -67,14 +74,23 @@ The plugin is available in English, Japanese(日本語), Chinese(中国語) and 
 
 = Mang Board Minimum Requirements =
 
-* PHP version 5.4.0 or greater (PHP 7.0 or greater is recommended)
-* MySQL version 5.0 or greater (MySQL 5.6 or greater is recommended, UTF-8)
-* WordPress 4.0 or greater
+* PHP version 5.4.0 or greater (PHP 8.3 or greater is recommended)
+* MySQL version 5.0 or greater / MariaDB version 10.0 or greater (UTF-8)
+* WordPress 5.5 or greater
 
-= Mang Board 게시판을 추가하려면 어떻게 해야 하나요? =
+= How to Add a MangBoard Bulletin Board (English) =
+
+*  Access the Menu: Go to "MangBoard > Board Setting" and click the "Add Board" button.
+*  Configure Settings: Enter the Board Name and configure other options as needed, then click the "Submit" button to create the board. (Note: The Board Name is the only mandatory field.)
+*  Copy Shortcode: Once created, you will see the board name in the list along with various Shortcodes that can be added to WordPress pages.
+*  Create a New Page: Copy your preferred Shortcode, then navigate to the "Pages > Add New Page" menu in your WordPress admin dashboard.
+*  Publish the Board: Enter a page title, paste the copied Shortcode into the editor's text area, and click the "Publish" button. Your MangBoard is now registered to that WordPress page.
+*  Final Step: Add the newly registered page to your website's navigation menu.
+
+= MangBoard 게시판을 추가하려면 어떻게 해야 하나요? (Korean) =
 
 *  “Mangboard>게시판 관리” 메뉴를 클릭하고 “게시판 추가” 버튼을 클릭합니다
-*  게시판 이름을 입력하고 기타 게시판 옵션들을 설정하고 “확인” 버튼을 클릭해서 게시판을 추가 합니다 ( 게시판 이름만 필수 입력 )
+*  게시판 이름을 입력하고 기타 게시판 옵션들을 설정하고 “확인” 버튼을 클릭해서 게시판을 추가합니다 (게시판 이름만 필수 입력)
 *  게시판 목록에 추가된 게시판의 이름과 워드프레스 페이지에 추가할 수 있는 Shortcode 가 나타납니다
 *  원하는 형태의 Shortcode를 복사한 다음 관리자 메뉴 “페이지>새 페이지 추가” 메뉴를 클릭합니다
 *  페이지 제목을 입력하고 복사한 Shortcode를 에디터 텍스트 영역에 복사한 다음 “공개하기” 버튼을 클릭하면 망보드 게시판이 워드프레스 페이지에 등록됩니다
@@ -98,65 +114,149 @@ The plugin is available in English, Japanese(日本語), Chinese(中国語) and 
 
 == Upgrade Notice ==
 
-= 1.6.0 =
-안정화 작업 및 업데이트 버전 분리
+= 2.5.0 =
+안정화 작업 및 보안 기능 수정
 
 == Changelog ==
 
-= 1.6.7 =
-* 일부환경에서 글작성 버튼 안눌러지는 버그 수정
-* 최적화 및 안정성 개선을 위한 코드 추가
-
-= 1.6.6 =
-* 글보기 화면에 태그 링크 기능 추가
-* CK에디터에서 파일 업로드 안되는 버그 수정
-* 옵션설정에 Referer 사용/사용안함 설정 기능 추가
-* 게시판 연결 기능 사용시 SEO 출력 버그 수정
+= 2.6.4 (2.5.2) =
+* 보안 취약점 수정 [한국인터넷진흥원(KISA)에서 보안점검을 통해 알려주신 취약점 수정]
+ => 게시물의 내용을 수정해가면서 정렬 기능을 이용하여 다른 사용자의 비밀글 내용을 한글자씩 추적할 수 있는 취약점 (숫자/영문으로 작성된 게시물만 해당)
+ => 비회원이 작성한 공개 게시물의 암호 해시를 추적할 수 있는 취약점 (비밀글 제외)
+ => 게시판의 1번 글을 비회원이 작성했을 경우 다른 비회원이 삭제할 수 있는 취약점 (글번호가 1번 게시물만 해당)
+ => 저장형 XSS 취약점
+* 에러 로그 저장 기능 활성화시 에러 로그 메시지에 일부 비밀번호가 포함되어 저장되는 문제 수정
+* 이미지 에디터(홈토리 에디터) 호환성 문제 수정
 * minor bug 수정
 
-= 1.6.5 =
-* 검색 엔진 최적화(SEO) 기능 수정
-* 일부 설치환경에서 AJAX 통신 안되는 버그 수정
-* 로그인 쿠키시간 갱신 버그 수정 (비즈니스 MB-USER 모드만 해당)
-* 모델링 및 템플릿 확장 기능 수정 (substr 속성 추가:모델링 매뉴얼 참조)
+= 2.6.3 (2.5.1) =
+* 보안 취약점 수정 [한국인터넷진흥원(KISA)에서 보안점검을 통해 알려주신 취약점 수정]
+  => 비로그인 사용자가 공개 게시물에 달린 비밀 답변 게시물 내용, 비밀글에 달린 댓글 내용을 조회할 수 있는 취약점 수정 (글보기 등급이 0레벨로 설정된 공개 게시판)
+  => 댓글을 작성한 사용자의 IP 주소가 노출되는 취약점 수정
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 XSS 취약점 수정]
+* 팝업 관리 플러그인에서 대표 이미지가 등록되지 않는 버그 수정
+
+= 2.6.2 (2.5.0) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 XSS 취약점 수정]
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 접근 권한 취약점 수정]
 * minor bug 수정
 
-= 1.6.4 =
-* LOG 관리 기능에 IP 표시 기능 추가
-* 최근 게시물 위젯 new 표시 기능 추가
-* 게시판 연결 기능 숏코드 표시 기능 추가
-* 데이타 로딩 아이콘 수정 (GIF 배경 삭제)
-* 금지어 단어 삭제 (18년)
+= 2.6.1 (2.4.9) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+  => 관리자>MangBoard>회원관리 페이지에서 레벨10 회원등록 + 로그인 0회 + 아이디 외부 노출(임의 대입) 3가지 조건을 모두 만족할 경우에 업로드 파일 삭제 취약점으로 이용 가능
+* 셀렉트 박스 옵션으로 설정하는 텍스트에 앞뒤 공백이 있을 경우 제거하는 코드 추가
+
+= 2.6.0 (2.4.8) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정 - 게시물 삭제 권한]
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 취약점 수정 - XSS]
+* 게시판 설정 페이지에서 수정,삭제,관리 권한에 대해 설정 가능한 레벨을 5~10레벨로 수정
 * minor bug 수정
 
-= 1.6.3 =
-* 일부환경에서 게시판 테이블 생성되지 않는 버그 수정
-
-= 1.6.2 =
-* Cafe24 - PHP 안티웹셸 보안 환경에서 업데이트 이후에 로딩 길어지는 버그 수정
-
-= 1.6.1 =
-* 일부환경에서 utf8mb4 호환성 문제 때문에 디비 테이블 생성되지 않는 버그 수정
-
-= 1.6.0 =
-* 언어설정이 한국어(ko_KR)가 아니면 CK 에디터를 기본 에디터로 설정
-* 모바일 이모티콘 지원을 위한 디비 설정 수정(utf8->utf8mb4 : 새로 추가하는 게시판부터 적용)
-* CK 에디터 4.6.2 => 4.7.2 버전 업데이트
+= 2.5.9 =
+* 카메라를 이용하여 찍은 사진의 회전 정보가 초기화되어 업로드된 사진의 회전 방향이 일치하지 않는 문제 수정
+  => 에디터 이미지 업로드 플러그인이 설치된 홈페이지만 해당 (망보드 2.5.8 버전에서만 문제 발생)
+* 일부 환경에서 "게시물 멀티 수정 플러그인" 기능이 정상적으로 동작하지 않는 문제 수정
+  => 게시물 멀티 수정 플러그인이 설치된 홈페이지만 해당 (망보드 2.5.8 버전에서만 문제 발생)
 * minor bug 수정
 
-= 1.4.9 =
-* 일부 계정에서 자동등록방지 이미지 나타나지 않는 버그 수정
-* 보안 기능 및 SSL 설정 기능 수정
+= 2.5.8 (2.4.7) =
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 취약점 수정]
+  => 카테고리 파라미터에 보안함수 추가 및 큰따옴표 제거 함수 적용
+* 관리자가 수동으로 발송하는 카카오 알림톡 기능이 발송되지 않는 문제 수정
+  => 카카오 알림톡 플러그인이 설치된 홈페이지만 해당
+* 비회원이 전송하는 요청에 대한 보안 필터 기능 강화
 
-= 1.4.8 =
-* PHP안티웹셸(카페24) 환경 지원을 위한 플러그인 구조 변경(스마트에디터,자동등록방지,파일)
+= 2.5.7 (2.4.6) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* minor bug 수정
 
-= 1.4.7 =
-* 게시물 바로가기 파라미터(vid) 추가 (http://홈페이지/board/?vid=글번호)
-* PHP GD 라이브러리를 지원하지 않는 계정에서 썸네일을 생성하지 못해 업로드(이미지) 안되는 버그 수정
-* 다국어 기능 수정
+= 2.5.6 (2.4.5) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 취약점 수정]
 
-= 1.4.6 =
-* 다국어 기능 개선 및 언어 추가 (영어,중국어,일본어)
-* 망보드 대시보드에서 언어(영어,중국어,일본어,한국어) 변경 기능 추가
-* 파일 업로드 버그 수정 (에디터 이미지 업로드 플러그인만 해당)
+= 2.5.5 (2.4.4) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* 일부 환경(윈도우 서버)에서 스토어 연결기능을 통해 설치한 상품을 불러오지 못하는 문제 수정
+* 데이터 보안 필터 기능 수정
+
+= 2.5.4 (2.4.3) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+  => 2.5.2 보안 패치에서 보안 검증을 통과하지 못한 부분 수정
+* minor bug 수정
+
+= 2.5.3 (2.4.2) =
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 취약점 수정]
+* 워드프레스 보안 코드 적용 및 워드프레스 자동 업데이트를 막는 기능 삭제 (워드프레스 지적 사항)
+* 워드프레스 업데이트 진행시 추가로 설치한 상품이 삭제되지 않도록 스토어 설치 폴더 경로 수정
+  => /wp-content/plugins/mangboard => /wp-content/plugins/mangboard-store
+  (스토어 상품들은 2개 폴더 어디에 올려도 동작하도록 업데이트 진행완료, 신규 설치 상품부터는 mangboard-store 폴더에 저장)
+* 일부 환경에서 지도 스킨이 정상적으로 동작하지 않는 문제 수정 
+
+= 2.5.2 (2.4.1) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* 파일 업로드 허용 확장자 목록에 heic 확장자 추가
+
+= 2.5.1 (2.4.0) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* minor bug 수정
+
+= 2.5.0 (2.3.9) =
+* 보안 취약점 수정 [Patchstack에서 보안점검을 통해 알려주신 취약점 수정]
+
+= 2.4.9 (2.3.8) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 취약점 수정]
+* 워드프레스 7.1 버전에서 팝업 캘린더 호환성 문제 수정
+* minor bug 수정
+
+= 2.4.8 =
+* 게시판 테이블 이름에 워드프레스 테이블 접두사(wp_) 추가 (새로 설치하는 사이트에만 적용)
+* minor bug 수정
+
+= 2.4.7 =
+* 망보드 홈페이지 서버 이전 후 스토어 연결 기능이 정상적으로 동작하지 않는 문제 수정
+* 워드프레스닷컴(wordpress.com) 호스팅 지원을 위한 최적화 코드 추가
+* minor bug 수정
+
+= 2.4.6 =
+* 비밀글로 설정한 게시물의 요약 텍스트가 소스보기 모드에서 노출되는 문제 수정
+
+= 2.4.5 (2.3.5) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 Reflected XSS 취약점 수정]
+* 망보드 호환성 향상을 위한 CSS 코드 수정
+
+= 2.4.4 =
+* 파일 업로드 허용 확장자 목록에 mov 확장자 추가
+* 망보드 호환성 향상을 위한 CSS 코드 수정
+* minor bug 수정
+
+= 2.4.3 =
+* 캔버스 모션 에디터(홈토리 에디터) 연동 기능 수정 
+* 우편번호 서비스 CDN 변경 (t1.daumcdn.net => t1.kakaocdn.net)
+* 파일 업로드 허용 확장자에 webp 확장자 추가
+* 워드프레스 7.0 관리자 모드에서 발생하는 호환성 문제 수정 (CSS 코드 수정)
+* 페이지네이션 버튼 클릭시 게시판 상단으로 페이지 스크롤 이동기능 삭제
+  (일부 테마 및 플러그인에서 URL 주소에 앵커가 있을 경우 새로고침을 차단하는 문제 발생)
+
+= 2.4.2 =
+* 최적화 및 안정성 개선을 위한 코드 수정
+* minor bug 수정
+
+= 2.4.1 =
+* 이미지 에디터(홈토리 에디터) 연동 기능 수정 
+  => 이미지 에디터 상품 설치시 망보드 및 워드프레스에 업로드된 이미지 파일을 온라인에서 바로 편집 가능하도록 수정
+* 최적화 및 안정성 개선을 위한 코드 수정
+* 망보드 업데이트 기능 수정
+
+= 2.4.0 (2.3.2) =
+* 보안 취약점 수정 [Wordfence에서 보안점검을 통해 알려주신 Reflected XSS 취약점 수정]
+* 망보드 호환성 향상을 위한 CSS 코드 수정
+
+= 2.3.9 =
+* 카테고리 및 페이지네이션 버튼 클릭시 게시판 상단으로 페이지 스크롤 이동기능 추가
+* 모델링 및 템플릿 확장 기능 수정
+* minor bug 수정
+
+= 2.3.8 (2.3.1) =
+* 페이지네이션 페이지 블럭 이전/다음 버튼 기능 개선
+  => 페이지 개수가 설정된 페이지 블럭 개수보다 작을 경우에는 이전/다음 페이지로 이동하고, 블럭 개수보다 클 경우에는 블럭 크기 단위로 이동하도록 수정
+* 망보드 호환성 향상을 위한 CSS 코드 수정

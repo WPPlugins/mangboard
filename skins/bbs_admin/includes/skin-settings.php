@@ -1,6 +1,5 @@
 <?php
 //스킨 설정 파일
-
 //default list type (list,gallery,calendar) : 처음에 불러올 리스트 파일명과 동일
 if(empty($_GET["list_type"])){
 	$list_type					= "list";
@@ -8,8 +7,6 @@ if(empty($_GET["list_type"])){
 }else{
 	$list_type					= $_GET["list_type"];
 }
-
-
 // 게시판 아이템 필터 적용 (모든 아이템에 적용)
 if(!function_exists('mbw_board_skin_init')){
 	function mbw_board_skin_init(){
@@ -29,10 +26,6 @@ if(!function_exists('mbw_board_skin_init')){
 	}
 }
 add_action('mbw_board_header', 'mbw_board_skin_init');
-
-
 loadScript(MBW_SKIN_URL."js/common.js");
 loadStyle(MBW_SKIN_URL."css/style.css");
-
-
 ?>

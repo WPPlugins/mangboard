@@ -6,8 +6,8 @@ $desktop_model['version']		= "1.0.0";
 
 // Board Model
 $desktop_model['list']		= '
-{"name":"icon","width":"26px","type":"title_faq_icon","search":"false","onclick":"openContents(this,\'\',1)"},
-{"field":"fn_title","name":"W_TITLE","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","onclick":"openContents(this,\'\',1)"},
+{"name":"icon","width":"30px","type":"title_faq_icon","search":"false","onclick":"openContents(this,\'\',1)"},
+{"field":"fn_title","name":"W_TITLE","width":"","type":"title_faq","maxlength":"70","maxtext":"..","td_class":"text-left","td_style":"font-size:15px;padding:17px 3px 17px 5px !important","onclick":"openContents(this,\'\',1)"},
 {"field":"fn_content","name":"W_CONTENT","type":"search"},
 {"field":"fn_tag","name":"W_TAG","type":"search"}
 ';
@@ -21,15 +21,17 @@ $desktop_model['list_admin']		= '
 ';
 
 $desktop_model['list_gallery']		= '
-{"field":"fn_image_path","name":"W_IMAGE","width":"100%","height":"90px","type":"img_ratio","class":"img","link":"view","td_class":"gallery-item-img","search":"false"},
-{"field":"fn_title","name":"W_TITLE","width":"","type":"title_checkbox","maxlength":"10","maxtext":"..","td_class":"gallery-title"},
+{"field":"fn_image_path","name":"W_IMAGE","width":"100%","height":"220px","tablet_height":"200px","mobile_height":"180px","type":"img_bg","class":"img","link":"view","td_class":"gallery-item-img","search":"false","size":"small"},
+{"field":"fn_title","name":"W_TITLE","width":"","type":"title_checkbox","maxlength":"32","maxtext":"..","td_class":"gallery-title"},
 {"field":"fn_content","name":"W_CONTENT","type":"search"},
 {"field":"fn_reg_date","name":"W_DATE","width":"115px","type":"gallery_date","td_class":"gallery-date"},
-{"field":"fn_user_name","name":"W_WRITER","width":"115px","td_class":"gallery-name"}
+{"field":"fn_user_name","name":"W_WRITER","width":"115px","td_class":"gallery-name"},
+{"field":"fn_tag","name":"W_TAG","type":"search"}
 ';
 $desktop_model['list_calendar']		= '
-{"field":"fn_title","name":"W_TITLE","width":"","type":"title_checkbox","maxlength":"8","maxtext":"..","td_class":"text-left"},
-{"field":"fn_content","name":"W_CONTENT","type":"search"}
+{"field":"fn_title","name":"W_TITLE","width":"","type":"title_checkbox","maxlength":"19","maxtext":"..","td_class":"text-left"},
+{"field":"fn_content","name":"W_CONTENT","type":"search"},
+{"field":"fn_tag","name":"W_TAG","type":"search"}
 ';
 
 
@@ -49,8 +51,8 @@ $desktop_model['view']		= '
 $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_WRITE","width":"20%,*","mobile_width":"80px,*","class":"table table-write"},
 {"field":"fn_category1","name":"W_CATEGORY","width":"100px","type":"category1","class":"category"},
-{"field":"fn_user_name","name":"W_WRITER","width":"150px","mobile_width":"100px","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
-{"field":"fn_passwd","name":"W_PASSWORD","width":"150px","mobile_width":"100px","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
+{"field":"fn_user_name","name":"W_WRITER","width":"150px","mobile_width":"99%","modify":"text_static","maxlength":"20","display_check":"login:none","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
+{"field":"fn_passwd","name":"W_PASSWORD","width":"150px","mobile_width":"99%","display_check":"login:hide","maxlength":"16","type":"password","required":"(*)","class":"passwd"},
 {"field":"fn_title","name":"W_TITLE","width":"99%","required":"(*)","class":"text-left","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
 {"field":"fn_content","name":"W_CONTENT","width":"100%","height":"360px","type":"content","class":"content","colspan":"2","td_class":"content-box","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
 {"field":"fn_tag","name":"W_TAG","width":"99%","class":"tag","description":"<br>(MSG_TAG_INPUT)"},
@@ -69,8 +71,8 @@ $desktop_model['comment_list']		= '
 
 $desktop_model['comment_write']		= '
 {"tpl":"tag","tag_name":"table","type":"start","name":"W_COMMENT","width":"20%,*","mobile_width":"80px,*","class":"table table-comment"},
-{"field":"fn_user_name","name":"W_WRITER","width":"100px","login":"cw_name","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
-{"field":"fn_passwd","name":"W_PASSWORD","width":"100px","login":"none","type":"password","required":"(*)","class":"passwd"},
+{"field":"fn_user_name","name":"W_WRITER","width":"157px","login":"cw_name","required":"(*)","class":"user_name","filter":"filter_admin","filter_error":"MSG_NAME_UNUSABLE"},
+{"field":"fn_passwd","name":"W_PASSWORD","width":"157px","login":"none","type":"password","required":"(*)","class":"passwd"},
 {"type":"kcaptcha_img","name":"W_KCAPTCHA","width":"70px","height":"30px","class":"kcaptcha","level":{"sign":"<","grade":"1"},"modify":"none","description":"<br>(MSG_CAPTCHA_INPUT)"},
 {"field":"fn_content","name":"W_CONTENT","width":"100%","type":"cw_content","required":"(*)","class":"comment","required_error":"MSG_FIELD_EMPTY_ERROR2","filter":"filter_swear","filter_error":"MSG_WORD_UNUSABLE"},
 {"tpl":"tag","tag_name":"table","type":"end"}
@@ -98,7 +100,7 @@ mbw_set_filter("filter_admin","admin,administrator,관리자,운영자");
 
 //Pattern 사용방법 : 입력된 데이타가 요구 패턴에 맞지 않으면 에러 출력 
 //{"field":"fn_user_email","name":"W_EMAIL","width":"100px","required":"(*)","pattern":"email","pattern_error":"MSG_EMAIL_FILTER_ERROR"}
-mbw_set_pattern("email","/^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i");
+mbw_set_pattern("email","/^[a-zA-Z0-9._-]*@[a-zA-Z0-9.-]*\.[a-zA-Z]{2,4}$/i");
 
 
 

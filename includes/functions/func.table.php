@@ -1,15 +1,16 @@
 <?php
 if(!function_exists('mbw_create_query')){
 	function mbw_create_query($name, $schema){
-		global $wpdb;
-		$query		= sprintf('CREATE TABLE IF NOT EXISTS %s %s ;', $name, $schema);
-		@$wpdb->query($query);
+		global $wpdb;		
+		$query	= $wpdb->prepare('CREATE TABLE IF NOT EXISTS %1s '.$schema.';' ,$name);
+		$check	= $wpdb->query($query);
+		if(!$check){ $wpdb->query($query); }
 	}
 }
 if(!function_exists('mbw_drop_query')){
 	function mbw_drop_query($name){
 		global $wpdb;
-		$query		= sprintf('DROP TABLE %s;', $name);
+		$query	= $wpdb->prepare('DROP TABLE %1s;',$name);
 		@$wpdb->query($query);
 	}
 }
@@ -27,7 +28,6 @@ if(!function_exists('mbw_create_board_table')){
 		}
 	}
 }
-
 if(!function_exists('mbw_create_plugin_table')){
 	function mbw_create_plugin_table($name,$schema=null){
 		if(!empty($name)){
@@ -36,5 +36,4 @@ if(!function_exists('mbw_create_plugin_table')){
 		}
 	}
 }
-
 ?>

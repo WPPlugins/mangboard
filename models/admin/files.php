@@ -1,7 +1,7 @@
 <?php
 $desktop_model					= array();
 $tablet_model					= array();
-$mobile_model				= array();
+$mobile_model					= array();
 $desktop_model['version']		= "1.0.0";
 
 $desktop_model['list']		= '
@@ -10,10 +10,12 @@ $desktop_model['list']		= '
 {"field":"fn_file_path","name":"W_IMAGE","width":"50px","height":"50px","search":"false","type":"img_ratio_link","size":"small"},
 {"field":"fn_board_name","name":"W_BOARD_NAME_PID","width":"150px","type":"admin_board_name_pid","responsive":"mb-hide-mobile"},
 {"field":"fn_file_name","name":"File Name","width":"","type":"admin_file_name_size","td_class":"text-left"},
+{"field":"fn_file_size","name":"Size","width":"80px","type":"admin_file_size","responsive":"mb-hide-mobile"},
 {"field":"fn_download_count","name":"Download","width":"70px"},
 {"field":"fn_link_count","name":"Link","width":"50px","responsive":"mb-hide-mobile"},
 {"field":"fn_user_name","name":"W_USER_REGDATE","width":"160px","type":"admin_user_name_pid_date","responsive":"mb-hide-mobile"},
-{"field":"fn_ip","name":"IP","width":"140px","type":"admin_ip_agent","responsive":"mb-show-desktop-large"}
+{"field":"fn_user_pid","name":"W_USER_PID","type":"search"},
+{"field":"fn_ip","name":"IP","width":"120px","type":"admin_ip_agent","level":"10","responsive":"mb-hide-mobile mb-hide-tablet"},
 ';
 
 //글보기 스킨 수정
@@ -48,51 +50,56 @@ $desktop_model['write']		= '
 {"tpl":"tag","tag_name":"table","type":"end"}
 ';
 
-$tablet_model									= $desktop_model;
+$tablet_model								= $desktop_model;
 $mobile_model								= $desktop_model;
 mbw_set_fields("select_board",$mb_fields["files"]);
 
 
+if(!function_exists('mbw_board_files_api_body')){
+	function mbw_board_files_api_body(){	
+		global $mdb,$mb_fields,$mb_admin_tables,$mstore;
+		$where_query			= "";
+		$query_command		= "";
+		$field						= $mb_fields["files"];
 
-function mbw_board_files_api_body(){	
-	global $mdb,$mb_fields,$mb_admin_tables,$mstore;
-	$where_query			= "";
-	$query_command	= "";
-	$field						= $mb_fields["files"];
-	
-	if(mbw_is_admin()){
-				
-		if(mbw_get_param("board_action")=="delete"){			
-			$query_command		= "DELETE";	
-			$where_query				= $mdb->prepare(" WHERE ".$field["fn_pid"]."=%d", mbw_get_param("board_pid") );
+		if ( mbw_is_admin() && current_user_can('administrator') ) {
+			if ( mbw_get_param("board_action") == "delete" ) {
+				if(mbw_get_param("board_pid")!=""){
+					$query_command		= "DELETE";
+					$where_query			= $mdb->prepare(" WHERE ".$field["fn_pid"]."=%d", mbw_get_param("board_pid") );
+				}
 
-		}else if(mbw_get_param("board_action")=="multi_delete"){			
-			$query_command		= "DELETE";	
-			$pid_array					= mbw_get_param("check_array");		
-			$pid_format				= array();
-			foreach($pid_array as $key){
-				$pid_format[]			= "%d";
+			} else if ( mbw_get_param("board_action") == "multi_delete" ) {
+				$pid_array				= mbw_get_param("check_array");
+				if(!empty($pid_array)){
+					$query_command		= "DELETE";					
+					$pid_format				= array();
+					foreach($pid_array as $key){
+						$pid_format[]			= "%d";
+					}
+					$where_query			= $mdb->prepare(" WHERE ".$field["fn_pid"]." in (".implode(",",$pid_format).")", $pid_array );	
+				}
 			}
-			$where_query				= $mdb->prepare(" WHERE ".$field["fn_pid"]." in (".implode(",",$pid_format).")", $pid_array );	
-		}
-		
-		if($query_command=="DELETE"){
-			$select_query				= "SELECT * FROM ".$mb_admin_tables["files"].$where_query;
-			$items						= $mdb->get_results($select_query,ARRAY_A);
 			
-			foreach($items as $item){
-				if($item[$field["fn_link_count"]]=="0"){
-					$file_path		= MBW_UPLOAD_PATH.$item[$field["fn_file_path"]];
+			if ( $query_command == "DELETE" ) {
+				$select_query			= "SELECT * FROM ".$mb_admin_tables["files"].$where_query;
+				$items						= $mdb->get_results($select_query,ARRAY_A);
+				
+				if ( !empty($items) ) {
+					foreach($items as $item){
+						if ( $item[$field["fn_link_count"]] == "0" && !empty($item[$field["fn_file_path"]]) ) {
+							$file_path		= str_replace('..', '.', $item[$field["fn_file_path"]]);
+							$file_path		= MBW_UPLOAD_PATH.$file_path;
+							if ( strpos(wp_normalize_path(realpath($file_path)), MBW_UPLOAD_PATH)===0 && is_file($file_path) ) {
+								@unlink($file_path);
 
-					if(is_file($file_path)){
-						@unlink($file_path);
+								$file_path_small		= substr($file_path,0,strrpos($file_path, "."))."_small".substr($file_path,strrpos($file_path, "."),strlen($file_path));
+								if(is_file($file_path_small)) @unlink($file_path_small);
 
-						$file_path_small		= substr($file_path,0,strrpos($file_path, "."))."_small".substr($file_path,strrpos($file_path, "."),strlen($file_path));
-						if(is_file($file_path_small)) @unlink($file_path_small);
-
-						$file_path_middle		= substr($file_path,0,strrpos($file_path, "."))."_middle".substr($file_path,strrpos($file_path, "."),strlen($file_path));						
-						if(is_file($file_path_middle)) @unlink($file_path_middle);
-
+								$file_path_middle		= substr($file_path,0,strrpos($file_path, "."))."_middle".substr($file_path,strrpos($file_path, "."),strlen($file_path));
+								if(is_file($file_path_middle)) @unlink($file_path_middle);
+							}
+						}
 					}
 				}
 			}
@@ -107,5 +114,4 @@ if(mbw_is_admin_page()){		//어드민 페이지에서만 실행
 		add_action('mbw_board_skin_search', 'mbw_get_date_search_template');		// 기간 설정 템플릿 추가		
 	}
 }
-
 ?>

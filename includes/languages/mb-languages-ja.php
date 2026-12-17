@@ -25,7 +25,7 @@ $mb_languages["MSG_UPLOAD_EXT"]	= "%sファイルのみアップロードでき�
 $mb_languages["MSG_UPLOAD_EXT_ERROR"]	= "%sファイルはアップロードできません。";	
 $mb_languages["MSG_MATCH_ERROR"]	= "%sが一致しません。";	
 $mb_languages["MSG_NONCE_MATCH_ERROR"]	= "一時的な障害が発生しました。<br>新たに更新後やり直してください。";	
-		
+$mb_languages["MSG_ERROR_FILE_NAME_LENGTH"]		= "ファイル名が最大許容文字数（200文字）を超えています。";
 		
 $mb_languages["MSG_SEARCH_ERROR1"]	= "%sが見つかりません。";	
 $mb_languages["MSG_SEARCH_ERROR2"]	= "%sが見つかりません。";	
@@ -63,7 +63,7 @@ $mb_languages["MSG_WORD_FILTER_ERROR"]	= "使用できない単語です。";
 $mb_languages["MSG_CAPTCHA_INPUT"]	= "自動登録防止数字を入力してください。";	
 $mb_languages["MSG_TAG_INPUT"]	= "タグはコンマで区分して入力してください。";	
 		
-$mb_languages["MSG_UPDATE_PERMISSION_ERROR"]	= "アップデート権限がありません。";	
+$mb_languages["MSG_UPDATE_PERMISSION_ERROR"]	= "アップデートに必要な権限がありません。";	
 $mb_languages["MSG_UPDATE_CONFIRM"]	= "アップデートの前に追加及び修正されたファイルに対するバックアップをご確認ください。アップデートを進行しますか？";	
 		
 $mb_languages["MSG_SELECTBOX"]	= "全体";	
@@ -76,7 +76,7 @@ $mb_languages["MSG_EDITOR_SELECT"]	= "投稿を書き込む画面で内容を入
 $mb_languages["MSG_NUM_POST_ONE_PAGE"]	= "一ページで表示する投稿数を設定します。";
 $mb_languages["MSG_NUM_COMMENT_ONE_PAGE"]	= "一ページで表示するコメント数を設定します。";
 $mb_languages["MSG_PAGE_BLOCK_NUM_SET"]	= "ページブロック数を設定します。100で設定時「もっと見る」ボタン方式に変更されます。";
-$mb_languages["MSG_TITLE_BAR_LIST"]	= "投稿リストで件名バーを表示するかどうかを設定します。";
+$mb_languages["MSG_TITLE_BAR_LIST"]  = "投稿掲示板のリストにタイトルバーを表示するかどうかを設定します。";
 $mb_languages["MSG_POST_ID_ENTER"]	= "Mangboard Shortcodeの入っているワードプレスのポストIDを入力します。";
 $mb_languages["MSG_BOARD_SET_CHANGE"]	= "掲示板連結は既存に生成した掲示板の内容を設定のみ変えて読み取る機能です。「連結しない」を選択する場合、掲示板テーブルを新たに生成します。";
 $mb_languages["MSG_SHOW_CATEGORY"]	= "カテゴリーデータを表示する方式を選択します。";
@@ -87,14 +87,14 @@ $mb_languages["MSG_DEFAULT_FORM_ENTER"]	= "投稿を書き込む時に基本で�
 $mb_languages["MSG_LIST_VIEW_AUTHORITY"]	= "投稿リストが見られる権限を設定します。";
 $mb_languages["MSG_SET_WRITE"]	= "投稿を書き込む権限を設定します。";
 $mb_languages["MSG_SET_VIEW"]	= "投稿を読み取る権限を設定します。";
-$mb_languages["MSG_SET_REPLY"]	= "リプライ権限を設定します。";
+$mb_languages["MSG_SET_REPLY"]	= "返事権限を設定します。";
 $mb_languages["MSG_SET_COMMENT"]	= "コメント権限を設定します。";
 $mb_languages["MSG_AUTHORITY_MODIFY"]	= "他のユーザーが作成した投稿を修正できる権限を設定します。";
 $mb_languages["MSG_AUTHORITY_SECRET_MSG"]	= "他のユーザーの秘密投稿が見られる権限を設定します。";
 $mb_languages["MSG_AUTHORITY_DELETE"]	= "他のユーザーの投稿を削除できる権限を設定します。";
 $mb_languages["MSG_AUTHORITY_BOARD_ADMIN"]	= "投稿コピー、移動など掲示板を管理できる権限を設定します。";
 $mb_languages["MSG_POINT_WRITING"]	= "投稿を作成時に与えるポイントを入力します。";
-$mb_languages["MSG_POINT_REPLY"]	= "リプライを作成時に与えるポイントを入力します。";
+$mb_languages["MSG_POINT_REPLY"]	= "返事を作成時に与えるポイントを入力します。";
 $mb_languages["MSG_POINT_COMMENT"]	= "コメントを作成時に与えるポイントを入力します。";
 $mb_languages["MSG_ENTER_SSL_PORT_NUM"]	= "SSLポート番号を入力します(443ポートは省略可能)";
 $mb_languages["MSG_ENTER_SSL_DOMAIN"]	= "SSLドメインアドレスを入力します";
@@ -139,6 +139,7 @@ $mb_languages["W_TOTAL"]	= "全体";
 $mb_languages["W_ALL"]	= "全体";	
 $mb_languages["W_YEAR"]	= "年";	
 $mb_languages["W_MONTH"]	= "月";	
+$mb_languages["W_DAY"]		= "日";
 		
 		
 $mb_languages["W_MANGBOARD"]	= "Mangboard";	
@@ -151,12 +152,12 @@ $mb_languages["W_COMMUNITY"]	= "コミュニティー";
 $mb_languages["W_PID"]	= "番号";	
 $mb_languages["W_HIT"]	= "ヒット";	
 $mb_languages["W_DATE"]	= "日付";	
-$mb_languages["W_EMAIL"]	= "電子メール";	
+$mb_languages["W_EMAIL"]	= "メール";	
 $mb_languages["W_IMAGE"]	= "イメージ";	
-$mb_languages["W_TITLE"]	= "件名";	
-$mb_languages["W_USER_NAME"]	= "作成者";	
-$mb_languages["W_USER_NAME_PID"]	= "作成者[Pid]";
-$mb_languages["W_WRITER"]	= "作成者";
+$mb_languages["W_TITLE"]	= "タイトル";	
+$mb_languages["W_USER_NAME"]	= "名前";	
+$mb_languages["W_USER_NAME_PID"]	= "名前[Pid]";
+$mb_languages["W_WRITER"]	= "名前";
 $mb_languages["W_CONTENT"]	= "内容";	
 $mb_languages["W_TAG"]	= "タグ";	
 $mb_languages["W_LEVEL"]	= "レベル";	
@@ -188,8 +189,8 @@ $mb_languages["W_LIST"]	= "リスト";
 $mb_languages["W_VIEW"]	= "投稿表示";	
 $mb_languages["W_WRITE"]	= "投稿作成";	
 $mb_languages["W_MODIFY"]	= "修正";	
-$mb_languages["W_REPLY"]	= "リプライ";	
-$mb_languages["W_REPLY_WRITE"]	= "リプライ作成";	
+$mb_languages["W_REPLY"]		= "返事";	
+$mb_languages["W_REPLY_WRITE"]	= "返事を書く";
 $mb_languages["W_COMMENT_WRITE"]	= "コメント作成";	
 $mb_languages["W_MOVE"]	= "移動";	
 $mb_languages["W_COPY"]	= "コピー";	
@@ -216,12 +217,18 @@ $mb_languages["W_BOARD_VOTE_GOOD"]	= "投稿文推薦";
 $mb_languages["W_BOARD_VOTE_BAD"]	= "投稿文非推薦";	
 $mb_languages["W_COMMENT_VOTE_GOOD"]	= "コメント推薦";	
 $mb_languages["W_COMMENT_VOTE_BAD"]	= "コメント非推薦";	
+$mb_languages["W_VOTE_GOOD"]		= "推薦";
+$mb_languages["W_VOTE_BAD"]			= "非推薦";
 		
 $mb_languages["W_START_DATE"]	= "開始日";	
 $mb_languages["W_END_DATE"]	= "終了日";	
 		
 $mb_languages["W_BOARD_LINK_NONE"]	= "連結しない";	
 $mb_languages["W_BOARD_LINK_INPUT"]	= "直接入力";	
+
+$mb_languages["W_CHANGE_PASSWORD"]			= "パスワードを変更";
+$mb_languages["W_NEW_PASSWORD"]				= "新しいパスワード";
+$mb_languages["W_SAVE"]							= "保存";
 		
 		
 		
@@ -294,11 +301,13 @@ $mb_languages["W_EDITOR_SETTING"]	= "エディター設定";
 $mb_languages["W_LIST_COUNT"]	= "リスト数";
 $mb_languages["W_COMMENT_COUNT"]	= "コメント数";
 $mb_languages["W_PAGE_BLOCK_COUNT"]	= "ページブロック数";
-$mb_languages["W_SHOW_TITLE_BAR"]	= "リスト件名バー表示";
+$mb_languages["W_SHOW_TITLE_BAR"]  = "リストのタイトルバー表示";
+$mb_languages["W_SHOW_LIST_SEARCH"]	= "リスト検索機能";
 $mb_languages["W_COMMENT_FUNCTION"]	= "コメント機能";
 $mb_languages["W_NOTIFI_FUNCTION"]	= "公知機能";
 $mb_languages["W_SECRET_FUNCTION"]	= "秘密投稿機能";
 $mb_languages["W_USE_SECRET_LABEL"]	= "使用(選択),使用(必須),使用しない";
+$mb_languages["W_LIST_TITLE_LABEL"]	= "使用(選択),使用(全て),使用しない";
 $mb_languages["W_WORDPRESS_POSTID"]	= "ワードプレスポストID";
 $mb_languages["W_CONNECT_BOARD"]	= "掲示板連結";
 $mb_languages["W_CATEGORY_FUNCTION"]	= "カテゴリー機能";
@@ -320,7 +329,7 @@ $mb_languages["W_BOARD_AUTHORITY_SET"]	= "掲示板権限設定(0:非会員、1~
 $mb_languages["W_AUTHORITY_LIST"]	= "リスト権限";
 $mb_languages["W_AUTHORITY_WRITE"]	= "投稿権限";
 $mb_languages["W_AUTHORITY_VIEW"]	= "投稿を読む権限";
-$mb_languages["W_AUTHORITY_REPLAY"]	= "リプライ権限";
+$mb_languages["W_AUTHORITY_REPLAY"]	= "返事権限";
 $mb_languages["W_AUTHORITY_COMMENT"]	= "コメント権限";
 $mb_languages["W_AUTHORITY_MODIFY"]	= "修正権限";
 $mb_languages["W_AUTHORITY_SECRET"]	= "秘密投稿権限";
@@ -329,7 +338,7 @@ $mb_languages["W_AUTHORITY_ADMIN"]	= "管理権限";
 $mb_languages["W_POINT_SET"]	= "ポイント設定";
 $mb_languages["W_READ_POINT"]	= "読み取りポイント";
 $mb_languages["W_WRITE_POINT"]	= "書き込みポイント";
-$mb_languages["W_REPLY_POINT"]	= "リプライポイント";
+$mb_languages["W_REPLY_POINT"]	= "返事ポイント";
 $mb_languages["W_COMMENT_POINT"]	= "コメントポイント";
 $mb_languages["W_BOARD_TYPE"]	= "掲示板タイプ";
 $mb_languages["W_CATEGORY1_DISTING_COMMA"]	= "1段(コンマで区分)";
@@ -338,9 +347,14 @@ $mb_languages["W_CATEGORY2_JSON_TYPE"]	= "2~3段(JSONタイプ)";
 $mb_languages["W_MANGBOARD_VERSION"]	= "Mangboardバージョン";
 $mb_languages["W_DB_VERSION"]	= "DBバージョン";
 $mb_languages["W_ADMIN_EMAIL"]	= "管理者メール";
-$mb_languages["W_GOOGLE_ANALYTICS_ID"]	= "Google Analytics ID";
-$mb_languages["W_NAVER_ANALYTICS_ID"]	= "Naver Analytics ID";
+$mb_languages["W_GOOGLE_ANALYTICS_ID"]			= "Google Analytics ID";
+$mb_languages["W_NAVER_ANALYTICS_ID"]			= "Naver Analytics ID";
+$mb_languages["W_FACEBOOK_PIXEL_ID"]				= "Facebook Pixel ID";
+$mb_languages["W_NAVER_SITE_VERIFICATION"]		= "Naver Site Verification";
+$mb_languages["W_GOOGLE_SITE_VERIFICATION"]	= "Google Site Verification";
+
 $mb_languages["W_COPY_PREVENTION"]	= "コンテンツコピー防止";
+$mb_languages["W_ANTI_SPAM"]	= "Anti-Spam";
 $mb_languages["W_ADMIN_LEVEL"]	= "管理者レベル";
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "会員レベル表示";
 $mb_languages["W_USER_THUMBNAILS"]	= "会員サムネール表示";
@@ -380,16 +394,16 @@ $mb_languages["W_HOMEPAGE"]	= "ホームページ";
 $mb_languages["W_BLOG"]	= "ブログ";
 $mb_languages["W_HOME_ADDRESS"]	= "自宅住所";
 $mb_languages["W_HOME_NUMBER"]	= "自宅電話";
-$mb_languages["W_ACCEPT_EMAIL"]	= "電子メール許容";
+$mb_languages["W_ACCEPT_EMAIL"]	= "メール許容";
 $mb_languages["W_ACCEPT_MESSAGE"]	= "メモ送信許容";
 $mb_languages["W_LOGIN_COUNT"]	= "ログイン数";
 $mb_languages["W_WRITE_COUNT"]	= "投稿作成数";
-$mb_languages["W_REPLY_COUNT"]	= "リプライ数";
+$mb_languages["W_REPLY_COUNT"]	= "返事数";
 $mb_languages["W_MAIL_AUTHENTICATION"]	= "メール認証";
 $mb_languages["W_SING_TIME"]	= "登録時間";
 $mb_languages["W_USER_MEMO"]	= "会員メモ";
 $mb_languages["W_ADMIN_MEMO"]	= "管理者メモ";
-$mb_languages["W_ADIT_USER_INFO"]	= "会員情報編集";
+$mb_languages["W_EDIT_USER_INFO"]	= "会員情報編集";
 
 
 $mb_languages["W_WP_USER_SYNC"]	= "ワードプレス会員同期化";
@@ -419,7 +433,12 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "オプションINPUTタイプに�
 $mb_languages["W_ON"]						= "使用できる";
 $mb_languages["W_OFF"]						= "を無効にする";
 $mb_languages["W_ON_OFF"]					= "使用できる,を無効にする";
-$mb_languages["W_CAPTCHA_ON_OFF"]		= "を無効にする,使用できる(Text),使用できる(Image),";
+$mb_languages["W_ON_OFF2"]				= "使用できる,を無効にする";
+$mb_languages["W_ON_OFF3"]				= "使用できる,を無効にする";
+$mb_languages["W_OFF_ON"]					= "を無効にする,使用できる";
+$mb_languages["W_OFF_ON2"]				= "を無効にする,使用できる";
+$mb_languages["W_OFF_ON3"]				= "を無効にする,使用できる";
+$mb_languages["W_CAPTCHA_ON_OFF"]	= "を無効にする,使用できる(Text),使用できる(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "アクセスブロック,アクセス許可";
 $mb_languages["W_DESCRIPTION"]			= "説明";
 $mb_languages["W_REGDATE"]				= "登録日";
@@ -453,14 +472,14 @@ $mb_words["List"]	= "リスト";
 $mb_words["Write"]	= "投稿作成";	
 $mb_words["View"]	= "投稿表示";	
 $mb_words["Modify"]	= "修正";	
-$mb_words["Send_Write"]	= "Submit";	//作成画面送信ボタン
-$mb_words["Send_Modify"]	= "Submit";	//修正画面送信ボタン
-$mb_words["Send_Reply"]	= "Submit";	//リプライ画面送信ボタン
+$mb_words["Send_Write"]	= "登録";	//作成画面送信ボタン
+$mb_words["Send_Modify"]	= "登録";	//修正画面送信ボタン
+$mb_words["Send_Reply"]	= "登録";	//返事画面送信ボタン
 		
 $mb_words["Comment_Reply"]	= "リプライ";	
 $mb_words["Send_Comment_Write"]	= "コメント登録";	
 $mb_words["Send_Comment_Modify"]	= "コメント修正";	
-$mb_words["Send_Comment_Reply"]	= "リプライ登録";	
+$mb_words["Send_Comment_Reply"]	= "リプライ登録";
 		
 $mb_words["Move"]	= "移動";	
 $mb_words["Copy"]	= "コピー";	
@@ -472,14 +491,14 @@ $mb_words["Month"]	= "1ヶ月";
 $mb_words["Last_Month"]	= "先月";	
 		
 		
-$mb_words["Reply"]	= "リプライ";	
+$mb_words["Reply"]	= "返事";	
 $mb_words["Delete"]	= "削除";	
 $mb_words["Search"]	= "検索";	
 $mb_words["Comment"]	= "コメント";	
 $mb_words["Vote_Good"]	= "推薦";	
 $mb_words["Vote_Bad"]	= "非推薦";	
 $mb_words["Input"]	= "入力";	
-$mb_words["OK"]	= "OK";	
+$mb_words["OK"]	= "確認";	
 $mb_words["Cancel"]	= "キャンセル";	
 $mb_words["Setup"]	= "設定";	
 $mb_words["More"]	= "もっと見る";	
@@ -494,6 +513,83 @@ $mb_words["Prev"]	= "前へ";
 $mb_words["Next"]	= "次へ";	
 $mb_words["Last"]	= "最後へ";	
 
-		
 
+$mb_languages["W_SEARCH_FIELD"]									= "Search Field";
+$mb_languages["W_SEARCH_TEXT"]									= "Search Text";		
+$mb_languages["W_SEO_DEFAULT_IMAGE"]							= "SEO Default Image";
+$mb_languages["MSG_SEO_DEFAULT_IMAGE_DESC"]				= "";
+
+$mb_languages["MSG_INSTALL_PERMISSION_ERROR"]			= "設置に必要な権限がありません。";	
+$mb_languages["MSG_INSTALL_VERSION_ERROR"]				= "インストールを続行するには、網ボードダッシュボードでの更新を進めてください";	
+$mb_languages["MSG_INSTALL_SELECT_PRODUCT"]				= "選択された商品をインストールしますか?";
+$mb_languages["MSG_DELETE_SELECT_PRODUCT"]				= "削除しますか？";
+$mb_languages["MSG_DELETE_TEXT1"]								= "削除されました";
+$mb_languages["MSG_REQUIRED_WORDPRESS_IMPORTER"]	= "wordpress-importerのプラグインの設置が必要です。";
+$mb_languages["MSG_STORE_MOVE"]									= "ストアページ";
+$mb_languages["MSG_FACEBOOK_PIXEL_ID_DESC"]				= "";
+$mb_languages["MSG_NAVER_ANALYTICS_ID_DESC"]			= "";
+$mb_languages["MSG_GOOGLE_ANALYTICS_ID_DESC"]			= "";
+$mb_languages["MSG_NAVER_SITE_VERIFICATION_DESC"]		= "";
+$mb_languages["MSG_GOOGLE_SITE_VERIFICATION_DESC"]		= "";
+
+//Editor Composer
+$mb_languages["W_ECOMPOSER_EXCEPT_BOARD"]				= "Editor Composer Except Board";
+$mb_languages["W_ECOMPOSER_USE_BOARD"]					= "Editor Composer Use Board";
+$mb_languages["W_ECOMPOSER_USE_LEVEL"]						= "Editor Composer Use Level";
+$mb_languages["MSG_ECOMPOSER_EXCEPT_BOARD_DESC"]	= "";
+$mb_languages["MSG_ECOMPOSER_USE_BOARD_DESC"]		= "";
+$mb_languages["MSG_ECOMPOSER_USE_LEVEL_DESC"]			= "";
+$mb_languages["W_MAX_WIDTH"]									= "最大幅";
+$mb_languages["W_ROW_COUNT"]									= "行";
+$mb_languages["W_ALIGN"]											= "整列";
+$mb_languages["W_FORM_SUBMIT"]									= "登録する";
+$mb_languages["MSG_ECOMPOSER_MAX_WIDTH_TITLE"]	= "最大幅";
+$mb_languages["MSG_ECOMPOSER_ROW_COUNT_TITLE"]	= "行数";
+$mb_languages["MSG_ECOMPOSER_ALIGN_TITLE"]			= "テキスト整列";
+
+$mb_languages["MSG_ECOMPOSER_INSERT_LAYOUT"]		= "レスポンシブレイアウトをエディターに挿入する";
+$mb_languages["MSG_ECOMPOSER_EXPAND_PANELS"]		= "パネルを展開";
+$mb_languages["MSG_ECOMPOSER_COLLAPSE_ICONS"]	= "アイコンに折りたたむ";
+
+$mb_languages["MSG_ECOMPOSER_INNER_BOX_DESC"]	= "テキストボックス";
+$mb_languages["MSG_ECOMPOSER_OUTER_BOX_DESC"]	= "レスポンシブボックス";
+$mb_languages["MSG_ECOMPOSER_WRAP_BOX_DESC"]	= "ラップボックス";
+$mb_languages["MSG_ECOMPOSER_DOTTED_DESC"]		= "点線で表示されるガイドは、投稿ページにのみ表示されます";
+
+//Board Item
+$mb_languages["MSG_SECRET_CONTENT_DISPLAY_ERROR"]	= "秘密の記事は表示できません";
+$mb_languages["MSG_PRIVATE_CONTENT_DISPLAY_ERROR"]	= "非公開コンテンツは表示できません";
+$mb_languages["MSG_BOARD_CONTENT_DISPLAY_ERROR"]	= "一般掲示板のコンテンツのみを表示できます";
+$mb_languages["MSG_BOARD_CONTENT_LEVEL_ERROR"]		= "リストおよび表示権限が0に設定された掲示板のみを表示できます";
+
+$mb_languages["MSG_PASSWD_MODIFY"]		= "パスワードが変更されました";
+$mb_languages["W_SAVE_EXCEL"]				= "Excel保存";
+$mb_languages["MSG_SAVE_EXCEL_DESC"]		= "検索または選択されたメンバーをExcelファイルとして保存します";
+$mb_languages["W_VIDEO"]						= "動画";
+$mb_languages["W_VIDEO_INSERT"]				= "動画を追加";
+$mb_languages["MSG_VIDEO_INSERT_ERROR"]	= "動画のURLアドレスまたはiframeソースを入力してください";
+
+$mb_languages["MSG_UPDATE_LATEST_VERSION"]	= "最新バージョン（%s）のアップデートがあります";
+$mb_languages["MSG_UPDATE_CONFIRM2"]			= "アップデートを続行しますか？";
+
+$mb_languages["W_BG_COLOR"]	= "背景色";
+
+$mb_languages["W_REGION"]					= "地域";
+$mb_languages["W_MAP"]						= "地図";
+$mb_languages["W_MAP_SEARCH"]			= "地図検索";
+$mb_languages["W_CLOSE"]					= "閉め";
+
+$mb_languages["W_COORDINATES"]			= "座標";
+$mb_languages["W_LATITUDE"]				= "緯度(Lat)";
+$mb_languages["W_LONGITUDE"]			= "経度(Lng)";
+
+$mb_languages["MSG_SEARCH_RESULT"]	= "%s個の検索結果があります";
+
+$mb_languages["W_RESERVED_DATE"]				= "予約日時";
+$mb_languages["W_RESERVED_TIME"]				= "予約時間";
+$mb_languages["W_NUMBER_OF_PEOPLE"]			= "人数";
+$mb_languages["W_APPLY"]							= "申し込み";
+
+$mb_languages["MSG_PRIVACY_POLICY_TEXT"]		= "個人情報の収集及び利用内容に同意します";
+$mb_languages["MSG_PRIVACY_POLICY_ERROR"]		= "個人情報の収集および利用内容に同意してください";
 ?>

@@ -1,15 +1,15 @@
 <?php
-if(!function_exists('mbw_init_popup')){	
+if(!function_exists('mbw_init_popup')){
 	function mbw_init_popup(){
-		global $mb_vars;	
-		loadScript(MBW_PLUGIN_URL."plugins/popup/js/main.js");
-
-		if($mb_vars["device_type"]=="desktop"){
-			loadStyle(MBW_PLUGIN_URL."plugins/popup/css/style.css");
-		}else if($mb_vars["device_type"]=="tablet"){
-			loadStyle(MBW_PLUGIN_URL."plugins/popup/css/style.css");
-		}else if($mb_vars["device_type"]=="mobile"){
-			loadStyle(MBW_PLUGIN_URL."plugins/popup/css/style.css");
+		$plugin_url	= plugins_url('', __FILE__)."/";
+		mbw_load_script($plugin_url."js/main.js");
+		$device_type		= mbw_get_vars("device_type");
+		if($device_type=="desktop"){
+			mbw_load_style($plugin_url."css/style.css");
+		}else if($device_type=="tablet"){
+			mbw_load_style($plugin_url."css/style.css");
+		}else if($device_type=="mobile"){
+			mbw_load_style($plugin_url."css/style.css");
 		}	
 	}
 }

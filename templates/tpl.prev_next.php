@@ -1,22 +1,22 @@
 <?php
-
 if(!function_exists('mbw_get_prev_next_html')){
 	function mbw_get_prev_next_html($data){
 		global $mstore,$mdb;
 		global $mb_fields,$mb_board_table_name;
-		$prev_next_html	= '';
+		$prev_next_html	= "";
 		
-		$field_check			= false;		
+		$field_check			= false;
 		if(!empty($data["field"])){
 			if(strpos($data["field"], 'fn_pid') !== false){
 				$data["field"]		= $data["field"].",fn_pid";
 			}
-			$pn_fields				= explode(",",$data["field"]);			
-			$pn_count				= count($pn_fields);
+			$pn_fields			= explode(",",$data["field"]);
+			$pn_count			= count($pn_fields);
 			$field_check			= true;
 			for($i=0;$i<$pn_count;$i++){
-				if(empty($mb_fields["select_board"][$pn_fields[$i]]))
+				if(empty($mb_fields["select_board"][$pn_fields[$i]])){
 					$field_check			= false;
+				}
 			}
 		}
 
@@ -24,7 +24,7 @@ if(!function_exists('mbw_get_prev_next_html')){
 			if(mbw_is_user_join()) $join_query		= "b.";
 			else $join_query					= "";
 
-			$where_query				= mbw_get_add_query("where_join");			
+			$where_query			= mbw_get_add_query("where_join");
 			$order_next_query		= mbw_get_add_query("order_join");
 
 			$order_prev_query		= str_replace( "asc", "d2esc", $order_next_query );
@@ -32,15 +32,20 @@ if(!function_exists('mbw_get_prev_next_html')){
 			$order_prev_query		= str_replace( "d2esc", "desc", $order_prev_query );
 
 			if($where_query==""){
-				$where_query		= " WHERE ";				
+				$where_query		= " WHERE ";
 			}else{
-				$where_query		= $where_query." AND ";				
+				$where_query		= $where_query." AND ";
 			}
 			if(isset($mb_fields["select_board"]["fn_gid"]) && isset($mb_fields["select_board"]["fn_reply"]) && mbw_get_param("order_by")=="fn_pid"){
 				$check_field1		= "fn_gid";
 				$check_field2		= "fn_reply";
 			}else{
-				$check_field1		= mbw_get_param("order_by");
+				$check_field1		= mbw_value_filter(mbw_get_param("order_by"),"name");				
+				if(empty($check_field1)){
+					$check_field1		= "fn_gid";
+				}else if(strpos($check_field1, "fn_")!==0){
+					$check_field1		= "fn_".$check_field1;
+				}
 				$check_field2		= "fn_pid";
 			}
 
@@ -59,25 +64,37 @@ if(!function_exists('mbw_get_prev_next_html')){
 				$check_sign4		= "<";
 			}
 
-			if($check_field1==$check_field2){ //1차 단순 정렬일 경우
-				$prev_add_query	= "((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign1."'".mbw_get_board_item($check_field1,false)."'))";
-				$next_add_query	= "((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign2."'".mbw_get_board_item($check_field1,false)."'))";
-			}else { //2차 정렬일 경우
-				$prev_add_query	= "((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign1."'".mbw_get_board_item($check_field1,false)."') or (".$join_query.$mb_fields["select_board"][$check_field1]."='".mbw_get_board_item($check_field1,false)."' AND ".$join_query.$mb_fields["select_board"][$check_field2].$check_sign3.mbw_get_board_item($check_field2,false)."))";
-				$next_add_query	= "((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign2."'".mbw_get_board_item($check_field1,false)."') or (".$join_query.$mb_fields["select_board"][$check_field1]."='".mbw_get_board_item($check_field1,false)."' AND ".$join_query.$mb_fields["select_board"][$check_field2].$check_sign4.mbw_get_board_item($check_field2,false)."))";
-			}			
+			if(isset($mb_fields["select_board"][$check_field1])){
+				$value1			= mbw_get_board_item($check_field1,false);
+				$value2			= mbw_get_board_item($check_field2,false);
+				if($check_field1==$check_field2){ //1차 단순 정렬일 경우
+					$prev_add_query	= $mdb->prepare("((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign1."%s))", $value1);
+					$next_add_query	= $mdb->prepare("((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign2."%s))", $value1);
+				}else { //2차 정렬일 경우
+					$prev_add_query	= $mdb->prepare("((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign1."%s) or (".$join_query.$mb_fields["select_board"][$check_field1]."=%s AND ".$join_query.$mb_fields["select_board"][$check_field2].$check_sign3."%s))", $value1, $value1, $value2);
+					$next_add_query	= $mdb->prepare("((".$join_query.$mb_fields["select_board"][$check_field1].$check_sign2."%s) or (".$join_query.$mb_fields["select_board"][$check_field1]."=%s AND ".$join_query.$mb_fields["select_board"][$check_field2].$check_sign4."%s))", $value1, $value1, $value2);
+				}
+			}else{
+				$prev_add_query	= "1=1";
+				$next_add_query	= "1=1";
+			}
 
 			$prev_html			= "";
 			$next_html			= "";
 			$current_html		= "";
-			$title_text			= "";
+			$title_text				= "";
 			$prev_size			= intval(mbw_get_option("prev_next_size"));
 			$next_size			= $prev_size;
 			
 			//현재 게시물의 페이지 재설정
+			/*
 			$prev_count		= $mdb->get_var("select count(*) from ".$mb_board_table_name.str_replace( $join_query, "", $where_query).str_replace( $join_query, "", $prev_add_query));
 			$board_page		= ceil(($prev_count+1)/intval(mbw_get_board_option("fn_page_size")));
 			mbw_set_param("board_page", $board_page);
+			*/
+			if(mbw_get_param("board_page")==""){
+				mbw_set_param("prev_pid", mbw_get_param("board_pid"));
+			}
 
 			$select_query		= mbw_get_add_query(array("column"=>"*"));
 			$prev_items		= $mdb->get_results($select_query.$where_query.$prev_add_query.$order_prev_query." limit ".$prev_size, ARRAY_A);
@@ -90,16 +107,18 @@ if(!function_exists('mbw_get_prev_next_html')){
 			foreach($prev_items as $prev_item){
 				$prev_html		= $prev_html.'<tr>';
 				$prev_html		= $prev_html.mbw_get_prev_next_template("prev",$data["field"],$prev_item,false);
-				$prev_html		= $prev_html.'</tr>';				
+				$prev_html		= $prev_html.'</tr>';
 			}
+			/*
 			$current_html		= $current_html.'<tr>';
 			$current_html		= $current_html.mbw_get_prev_next_template("current",$data["field"],mbw_get_board_item(),false);
 			$current_html		= $current_html.'</tr>';
+			*/
 
 			foreach($next_items as $next_item){
 				$next_html		= $next_html.'<tr>';
 				$next_html		= $next_html.mbw_get_prev_next_template("next",$data["field"],$next_item,false);
-				$next_html		= $next_html.'</tr>';				
+				$next_html		= $next_html.'</tr>';
 			}
 			
 			$prev_next_html	= $prev_next_html.'<div class="prev_next_style"><table cellspacing="0" cellpadding="0" border="0" class="table table-prev-next">';
@@ -108,7 +127,7 @@ if(!function_exists('mbw_get_prev_next_html')){
 			$count				= count($cols_width);
 			for($i=0;$i<$count;$i++){
 				if($cols_width[$i]!="" && $cols_width[$i]!="*")
-					$prev_next_html	= $prev_next_html.'<col style="width:'.$cols_width[$i].'"/>';
+					$prev_next_html	= $prev_next_html.'<col style="width:'.esc_attr($cols_width[$i]).'"/>';
 				else
 					$prev_next_html	= $prev_next_html.'<col />';
 			}
@@ -123,45 +142,50 @@ if(!function_exists('mbw_get_prev_next_template')){
 	function mbw_get_prev_next_template($mode,$fields,$data,$echo=true){
 		global $mb_fields,$mb_languages;
 
-		$template_start		= '';
-		$template_end			= '';
-		$pn_fields				= explode(",",$fields);
-		$pn_count				= count($pn_fields);
+		$template_start		= "";
+		$template_end		= "";
+		$pn_fields			= explode(",",$fields);
+		$pn_count			= count($pn_fields);
 		$secret_icon			= ' <img class="list-i-secret" alt="secret" src="'.MBW_SKIN_URL.'images/icon_secret.gif" /> ';
 
 		if($mode=="prev") $name		= $mb_languages["W_PREV"];
 		else if($mode=="next") $name		= $mb_languages["W_NEXT"];
 		else $name		= "-";
 
-		$template_start	.= '<th scope="row"><span>'.$name.'</span></th>';
-		for($i=0;$i<$pn_count;$i++){	
-
-			$item_name	= str_replace('fn_','',$pn_fields[$i]);
-			$template_start	.= '<td class="pn_'.$item_name.'">';
+		$template_start	.= '<th scope="row"><span>'.esc_html($name).'</span></th>';
+		for($i=0;$i<$pn_count;$i++){
+			$item_name	= str_replace('fn_',"",$pn_fields[$i]);
+			$template_start	.= '<td class="pn_'.esc_attr($item_name).'">';
 			
-			$filter_item		= apply_filters("mf_board_item", array("value"=>$data[$mb_fields["select_board"][$pn_fields[$i]]],"field"=>$pn_fields[$i],"type"=>"prev_next"), $data);
-			$item_value	= $filter_item["value"];
-
+			$item_value	= mbw_htmlspecialchars_decode($data[$mb_fields["select_board"][$pn_fields[$i]]]);			
+			if(has_filter('mf_board_sitem')){
+				$filter_item	= apply_filters("mf_board_sitem", array("value"=>$item_value,"field"=>$pn_fields[$i],"type"=>"prev_next"), $data);
+				$item_value	= $filter_item["value"];
+			}			
+			if(has_filter('mf_board_item')){
+				$filter_item	= apply_filters("mf_board_item", array("value"=>$item_value,"field"=>$pn_fields[$i],"type"=>"prev_next"), $data);
+				$item_value	= $filter_item["value"];
+			}
+			$item_value		= strip_tags($item_value);
 			if($pn_fields[$i]=="fn_title"){
 				$add_start_icon	= "";
-				$add_end_icon	= "";	
-				if(!empty($mb_fields["select_board"]["fn_is_secret"]) && intval($data[$mb_fields["select_board"]["fn_is_secret"]])==1)
+				$add_end_icon	= "";
+				if(!empty($mb_fields["select_board"]["fn_is_secret"]) && intval($data[$mb_fields["select_board"]["fn_is_secret"]])==1){
 					$add_start_icon		= $secret_icon;
-
-				$template_start	.= '<a href="'.mbw_get_url(array('board_pid'=>$data[$mb_fields["select_board"]["fn_pid"]],'mode'=>'view')).'"><span>'.$add_start_icon.$item_value.$add_end_icon.'</span></a>';
+				}
+				$template_start	.= '<a href="'.mbw_get_url(array('vid'=>$data[$mb_fields["select_board"]["fn_pid"]])).'" title="'.esc_attr($item_value).'"><span>'.$add_start_icon.esc_html($item_value).$add_end_icon.'</span></a>';
 			}else if($pn_fields[$i]=="fn_reg_date"){
-				$template_start	.= '<span>'.substr($item_value,0,10).'</span>';
+				$template_start	.= '<span>'.esc_html(substr($item_value,0,10)).'</span>';
 			}else{
-				$template_start	.= '<span>'.$item_value.'</span>';
+				$template_start	.= '<span>'.esc_html($item_value).'</span>';
 			}
 			$template_start	.= '</td>';
 		}
 
 		$template_start	.= $template_end;
+		 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if($echo) echo $template_start;
 		else return $template_start;
 	}
 }
-
-
 ?>

@@ -25,7 +25,7 @@ $mb_languages["MSG_UPLOAD_EXT"]	= "%s只能上传文件";
 $mb_languages["MSG_UPLOAD_EXT_ERROR"]	= "%s 无法上传文件";	
 $mb_languages["MSG_MATCH_ERROR"]	= "%s不一致";	
 $mb_languages["MSG_NONCE_MATCH_ERROR"]	= "发生了临时故障<br>请刷新后重试";	
-		
+$mb_languages["MSG_ERROR_FILE_NAME_LENGTH"]		= "文件名超过了最大允许长度（200个字符）。";
 		
 $mb_languages["MSG_SEARCH_ERROR1"]	= "无法找到%s ";	
 $mb_languages["MSG_SEARCH_ERROR2"]	= "无法找到%s ";	
@@ -135,6 +135,7 @@ $mb_languages["W_TOTAL"]	= "全体";
 $mb_languages["W_ALL"]	= "全体";	
 $mb_languages["W_YEAR"]	= "年";	
 $mb_languages["W_MONTH"]	= "月";	
+$mb_languages["W_DAY"]		= "日";
 		
 		
 $mb_languages["W_MANGBOARD"]	= " Mangboard ";	
@@ -212,12 +213,18 @@ $mb_languages["W_BOARD_VOTE_GOOD"]	= "推荐告示";
 $mb_languages["W_BOARD_VOTE_BAD"]	= "不推荐告示";	
 $mb_languages["W_COMMENT_VOTE_GOOD"]	= "推荐帖子";	
 $mb_languages["W_COMMENT_VOTE_BAD"]	= "不推荐帖子";	
+$mb_languages["W_VOTE_GOOD"]		= "推荐";
+$mb_languages["W_VOTE_BAD"]			= "不推荐";
 		
 $mb_languages["W_START_DATE"]	= "开始日";	
 $mb_languages["W_END_DATE"]	= "结束日";	
 		
 $mb_languages["W_BOARD_LINK_NONE"]	= "不链接";	
 $mb_languages["W_BOARD_LINK_INPUT"]	= "直接输入";	
+
+$mb_languages["W_CHANGE_PASSWORD"]			= "更改密码";
+$mb_languages["W_NEW_PASSWORD"]				= "新建密码";
+$mb_languages["W_SAVE"]							= "保存";
 		
 		
 		
@@ -291,10 +298,13 @@ $mb_languages["W_LIST_COUNT"]	= "目录个数";
 $mb_languages["W_COMMENT_COUNT"]	= "帖子个数";
 $mb_languages["W_PAGE_BLOCK_COUNT"]	= "页面区块个数";
 $mb_languages["W_SHOW_TITLE_BAR"]	= "目录标题栏显示";
+$mb_languages["W_SHOW_LIST_SEARCH"]	= "搜索功能";
 $mb_languages["W_COMMENT_FUNCTION"]	= "帖子功能";
 $mb_languages["W_NOTIFI_FUNCTION"]	= "公告功能";
 $mb_languages["W_SECRET_FUNCTION"]	= "加密文功能";
 $mb_languages["W_USE_SECRET_LABEL"]	= "使用（可选）,使用（必需）,不使用";
+$mb_languages["W_LIST_TITLE_LABEL"]	= "使用（可选）,使用（全部）,不使用";
+
 $mb_languages["W_WORDPRESS_POSTID"]	= "WordPress Post ID";
 $mb_languages["W_CONNECT_BOARD"]	= "链接公告板";
 $mb_languages["W_CATEGORY_FUNCTION"]	= "类别功能";
@@ -335,9 +345,14 @@ $mb_languages["W_CATEGORY2_JSON_TYPE"]	= "2~3段（JSON型）";
 $mb_languages["W_MANGBOARD_VERSION"]	= "Mangboard版本";
 $mb_languages["W_DB_VERSION"]	= "DB版本";
 $mb_languages["W_ADMIN_EMAIL"]	= "管理员邮件";
-$mb_languages["W_GOOGLE_ANALYTICS_ID"]	= "谷歌Analytics ID";
-$mb_languages["W_NAVER_ANALYTICS_ID"]	= "Naver Analytics ID";
+$mb_languages["W_GOOGLE_ANALYTICS_ID"]			= "Google Analytics ID";
+$mb_languages["W_NAVER_ANALYTICS_ID"]			= "Naver Analytics ID";
+$mb_languages["W_FACEBOOK_PIXEL_ID"]				= "Facebook Pixel ID";
+$mb_languages["W_NAVER_SITE_VERIFICATION"]		= "Naver Site Verification";
+$mb_languages["W_GOOGLE_SITE_VERIFICATION"]	= "Google Site Verification";
+
 $mb_languages["W_COPY_PREVENTION"]	= "防止复制内容";
+$mb_languages["W_ANTI_SPAM"]	= "Anti-Spam";
 $mb_languages["W_ADMIN_LEVEL"]	= "管理员登记";
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "会员等级显示";
 $mb_languages["W_USER_THUMBNAILS"]	= "会员缩略图显示";
@@ -385,7 +400,7 @@ $mb_languages["W_MAIL_AUTHENTICATION"]	= "邮件认证";
 $mb_languages["W_SING_TIME"]	= "加入时间";
 $mb_languages["W_USER_MEMO"]	= "会员备忘录";
 $mb_languages["W_ADMIN_MEMO"]	= "管理员备忘录";
-$mb_languages["W_ADIT_USER_INFO"]	= "编辑会员信息";
+$mb_languages["W_EDIT_USER_INFO"]	= "编辑会员信息";
 $mb_languages["W_WP_USER_SYNC"]	= "WordPress会员同步化";
 $mb_languages["W_ATTACHMENT"]	= "附件";
 
@@ -418,6 +433,11 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "在选项INPUT类型中设定Attr
 $mb_languages["W_ON"]						= "使用";
 $mb_languages["W_OFF"]						= "禁用";
 $mb_languages["W_ON_OFF"]					= "使用,禁用";
+$mb_languages["W_ON_OFF2"]				= "使用,禁用";
+$mb_languages["W_ON_OFF3"]				= "使用,禁用";
+$mb_languages["W_OFF_ON"]					= "禁用,使用";
+$mb_languages["W_OFF_ON2"]				= "禁用,使用";
+$mb_languages["W_OFF_ON3"]				= "禁用,使用";
 $mb_languages["W_CAPTCHA_ON_OFF"]		= "禁用,使用(Text),使用(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "截击,允许";
 $mb_languages["W_DESCRIPTION"]			= "说明";
@@ -495,6 +515,82 @@ $mb_words["Next"]	= "以后";
 $mb_words["Last"]	= "最后";	
 		
 
+//추가 번역필요
+$mb_languages["W_SEARCH_FIELD"]									= "Search Field";
+$mb_languages["W_SEARCH_TEXT"]									= "Search Text";
+$mb_languages["W_SEO_DEFAULT_IMAGE"]							= "SEO Default Image";
+$mb_languages["MSG_SEO_DEFAULT_IMAGE_DESC"]				= "";
+$mb_languages["MSG_INSTALL_PERMISSION_ERROR"]			= "您無權安裝";	
+$mb_languages["MSG_INSTALL_VERSION_ERROR"]				= "要继续安装，请从网格板仪表板进行更新";	
+$mb_languages["MSG_INSTALL_SELECT_PRODUCT"]				= "要安裝所選項目嗎？";
+$mb_languages["MSG_DELETE_SELECT_PRODUCT"]				= "你想删除吗？";
+$mb_languages["MSG_DELETE_TEXT1"]								= "已被删除";
+$mb_languages["MSG_REQUIRED_WORDPRESS_IMPORTER"]	= "需要Wordpress-Importer插件安裝";
+$mb_languages["MSG_STORE_MOVE"]									= "商店頁面";
+$mb_languages["MSG_FACEBOOK_PIXEL_ID_DESC"]				= "";
+$mb_languages["MSG_NAVER_ANALYTICS_ID_DESC"]			= "";
+$mb_languages["MSG_GOOGLE_ANALYTICS_ID_DESC"]			= "";
+$mb_languages["MSG_NAVER_SITE_VERIFICATION_DESC"]		= "";
+$mb_languages["MSG_GOOGLE_SITE_VERIFICATION_DESC"]		= "";
 
+//Editor Composer
+$mb_languages["W_ECOMPOSER_EXCEPT_BOARD"]				= "Editor Composer Except Board";
+$mb_languages["W_ECOMPOSER_USE_BOARD"]					= "Editor Composer Use Board";
+$mb_languages["W_ECOMPOSER_USE_LEVEL"]						= "Editor Composer Use Level";
+$mb_languages["MSG_ECOMPOSER_EXCEPT_BOARD_DESC"]	= "";
+$mb_languages["MSG_ECOMPOSER_USE_BOARD_DESC"]		= "";
+$mb_languages["MSG_ECOMPOSER_USE_LEVEL_DESC"]			= "";
+$mb_languages["W_MAX_WIDTH"]									= "最大宽度";
+$mb_languages["W_ROW_COUNT"]									= "行";
+$mb_languages["W_ALIGN"]											= "对齐";
+$mb_languages["W_FORM_SUBMIT"]									= "提交";
+$mb_languages["MSG_ECOMPOSER_MAX_WIDTH_TITLE"]	= "最大宽度";
+$mb_languages["MSG_ECOMPOSER_ROW_COUNT_TITLE"]	= "行数";
+$mb_languages["MSG_ECOMPOSER_ALIGN_TITLE"]			= "文字对齐";
 
+$mb_languages["MSG_ECOMPOSER_INSERT_LAYOUT"]		= "将响应式布局插入编辑器";
+$mb_languages["MSG_ECOMPOSER_EXPAND_PANELS"]		= "展开面板";
+$mb_languages["MSG_ECOMPOSER_COLLAPSE_ICONS"]	= "折叠到图标";
+
+$mb_languages["MSG_ECOMPOSER_INNER_BOX_DESC"]	= "文本框";
+$mb_languages["MSG_ECOMPOSER_OUTER_BOX_DESC"]	= "响应盒";
+$mb_languages["MSG_ECOMPOSER_WRAP_BOX_DESC"]	= "包装盒";
+$mb_languages["MSG_ECOMPOSER_DOTTED_DESC"]		= "以虚线显示的指南仅出现在帖子页面上";
+
+//Board Item
+$mb_languages["MSG_SECRET_CONTENT_DISPLAY_ERROR"]	= "机密文章无法显示";
+$mb_languages["MSG_PRIVATE_CONTENT_DISPLAY_ERROR"]	= "私人内容无法显示";
+$mb_languages["MSG_BOARD_CONTENT_DISPLAY_ERROR"]	= "仅显示普通公告板的内容";
+$mb_languages["MSG_BOARD_CONTENT_LEVEL_ERROR"]		= "只能显示列表和查看权限设置为0的公告板";
+
+$mb_languages["MSG_PASSWD_MODIFY"]		= "密码已更正";
+$mb_languages["W_SAVE_EXCEL"]				= "保存 Excel";
+$mb_languages["MSG_SAVE_EXCEL_DESC"]		= "将搜索或选择的成员保存为 Excel 文件";
+$mb_languages["W_VIDEO"]						= "视频";
+$mb_languages["W_VIDEO_INSERT"]				= "添加视频";
+$mb_languages["MSG_VIDEO_INSERT_ERROR"]	= "请输入视频网址或iframe来源";
+
+$mb_languages["MSG_UPDATE_LATEST_VERSION"]	= "有更新到最新版本 (%s).";
+$mb_languages["MSG_UPDATE_CONFIRM2"]			= "您要继续更新吗？";
+
+$mb_languages["W_BG_COLOR"]	= "背景色";
+
+$mb_languages["W_REGION"]					= "地域";
+$mb_languages["W_MAP"]						= "地图";
+$mb_languages["W_MAP_SEARCH"]			= "搜查";
+$mb_languages["W_CLOSE"]					= "关闭";
+
+$mb_languages["W_COORDINATES"]			= "坐标";
+$mb_languages["W_LATITUDE"]				= "纬度(Lat)";
+$mb_languages["W_LONGITUDE"]			= "经度(Lng)";
+
+$mb_languages["MSG_SEARCH_RESULT"]	= "有%s个搜索结果。";
+
+$mb_languages["W_RESERVED_DATE"]				= "预订日期";
+$mb_languages["W_RESERVED_TIME"]				= "预约时间";
+$mb_languages["W_NUMBER_OF_PEOPLE"]			= "人数";
+$mb_languages["W_APPLY"]							= "申请";
+
+$mb_languages["MSG_PRIVACY_POLICY_TEXT"]		= "我同意收集和使用个人信息";
+$mb_languages["MSG_PRIVACY_POLICY_ERROR"]		= "请同意收集和使用个人信息";
 ?>

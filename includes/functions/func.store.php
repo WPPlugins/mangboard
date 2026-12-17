@@ -1,5 +1,4 @@
 <?php
-
 if(!function_exists('mbw_set_board_items_query')){
 	function mbw_set_board_items_query($query){
 		global $mstore,$mdb;
@@ -95,6 +94,12 @@ if(!function_exists('mbw_init_board')){
 		$mstore->init_board($name);
 	}	
 }
+if(!function_exists('mbw_init_board_panel')){
+	function mbw_init_board_panel(){
+		global $mstore;
+		$mstore->init_board_panel();
+	}	
+}
 
 if(!function_exists('mbw_get_model')){
 	function mbw_get_model($key){
@@ -132,19 +137,21 @@ if(!function_exists('mbw_set_vars')){
 if(!function_exists('mbw_get_vars')){
 	function mbw_get_vars($key){
 		global $mb_vars;
-		if(!empty($mb_vars[$key]))
-			return $mb_vars[$key];
+		if(isset($mb_vars[$key])) return $mb_vars[$key];
 		else return "";
 	}	
 }
-
-
-
 
 if(!function_exists('mbw_get_result_data')){
 	function mbw_get_result_data($key){
 		global $mstore;
 		return $mstore->get_result_data($key);
+	}	
+}
+if(!function_exists('mbw_get_result_array')){
+	function mbw_get_result_array($data=NULL){
+		global $mstore;
+		return $mstore->get_result_array($data);
 	}	
 }
 
@@ -165,8 +172,10 @@ if(!function_exists('mbw_add_trace')){
 if(!function_exists('mbw_get_trace')){
 	function mbw_get_trace($name){
 		global $mb_trace;
-		foreach($mb_trace as $key => $value){
-			if($name==$value) return $key;
+		if(!empty($mb_trace)){
+			foreach($mb_trace as $key => $value){
+				if($name==$value) return $key;
+			}
 		}
 		return "";
 	}	
@@ -246,15 +255,16 @@ if(!function_exists('mbw_set_option')){
 	}	
 }
 if(!function_exists('mbw_get_option')){
-	function mbw_get_option($key){
+	function mbw_get_option($key,$filter=true){
 		global $mstore;
-		return $mstore->get_option($key);
-	}	
+		if(empty($mstore)) return "";
+		return $mstore->get_option($key,$filter);
+	}
 }
 if(!function_exists('mbw_update_option')){
 	function mbw_update_option($key,$value){
 		global $mdb,$mb_admin_tables,$mb_fields;
-		$mdb->query($mdb->prepare("update ".$mb_admin_tables["options"]." set ".$mb_fields["options"]["fn_option_value"]."='".$value."' where `".$mb_fields["options"]["fn_option_name"]."`=%s", $key));
+		$mdb->query($mdb->prepare("update ".$mb_admin_tables["options"]." set ".$mb_fields["options"]["fn_option_value"]."=%s where `".$mb_fields["options"]["fn_option_name"]."`=%s;",$value,$key));
 		mbw_options_meta_refresh();
 	}
 }
@@ -262,12 +272,11 @@ if(!function_exists('mbw_options_meta_refresh')){
 	function mbw_options_meta_refresh(){
 		if(mbw_is_admin()){
 			global $mdb,$mb_fields,$mb_admin_tables,$mstore;
-			$where_query			= "";
+			$where_query		= "";
 			$query_command	= "";
-			$field						= $mb_fields["board_options"];
-
-			$option_data			= $mdb->get_results("select ".$mb_fields["options"]["fn_option_name"].",".$mb_fields["options"]["fn_option_value"]." from ".$mb_admin_tables["options"], ARRAY_A);
-			$encode_data			= (serialize($option_data));
+			$field					= $mb_fields["board_options"];
+			$option_data			= $mdb->get_results($mdb->prepare("select %1s,%1s from %1s;",$mb_fields["options"]["fn_option_name"],$mb_fields["options"]["fn_option_value"],$mb_admin_tables["options"]), ARRAY_A);
+			$encode_data		= serialize($option_data);
 
 			$meta_check			= intval($mdb->get_var(mbw_get_add_query(array("column"=>"count(*)","table"=>$mb_admin_tables["meta"]), array(array("field"=>$mb_fields["meta"]["fn_meta_table"],"value"=>'options'),array("field"=>$mb_fields["meta"]["fn_meta_key"],"value"=>'db_options')))));
 			if($meta_check==0){
@@ -280,9 +289,9 @@ if(!function_exists('mbw_options_meta_refresh')){
 }
 
 if(!function_exists('mbw_set_board_languages')){
-	function mbw_set_board_languages(){
+	function mbw_set_board_languages($lang=""){
 		global $mstore;
-		$mstore->set_board_languages();
+		$mstore->set_board_languages($lang);
 	}	
 }
 if(!function_exists('mbw_set_board_meta')){
@@ -315,10 +324,23 @@ if(!function_exists('mbw_set_board_option')){
 if(!function_exists('mbw_get_board_option')){
 	function mbw_get_board_option($field){
 		global $mstore;
-		return mbw_htmlspecialchars_decode($mstore->get_board_option($field));
-	}	
+		$value		= $mstore->get_board_option($field);
+		if(is_string($value) && $value!=""){
+			if($field=="fn_board_header" || $field=="fn_board_footer" || $field=="fn_board_content_form"){
+				$value		= (mbw_htmlspecialchars_decode($value));
+			}else{
+				$value		= strip_tags(mbw_htmlspecialchars_decode($value));
+			}
+		}
+		if($field=="fn_modify_level" || $field=="fn_secret_level" || $field=="fn_delete_level" || $field=="fn_manage_level"){
+			$value			= intval($value);
+			if($value<5){
+				$value			= 5;
+			}
+		}				
+		return $value;
+	}
 }
-
 if(!function_exists('mbw_set_category_field')){
 	function mbw_set_category_field($key,$value){
 		global $mstore;
@@ -326,9 +348,9 @@ if(!function_exists('mbw_set_category_field')){
 	}	
 }
 if(!function_exists('mbw_set_category_fields')){
-	function mbw_set_category_fields($params){
+	function mbw_set_category_fields($data){
 		global $mstore;
-		$mstore->set_category_fields($params);
+		$mstore->set_category_fields($data);
 	}	
 }
 if(!function_exists('mbw_get_category_fields')){
@@ -338,13 +360,61 @@ if(!function_exists('mbw_get_category_fields')){
 	}	
 }
 if(!function_exists('mbw_set_board_fields')){
-	function mbw_set_board_fields($fields){
+	function mbw_set_board_fields($data){
 		global $mstore;
-		$mstore->set_board_fields($fields);
+		$mstore->set_board_fields($data);
+	}
+}
+if(!function_exists('mbw_get_board_fields')){
+	function mbw_get_board_fields(){
+		global $mstore;
+		$mstore->get_board_fields();
+	}
+}
+if(!function_exists('mbw_set_comment_fields')){
+	function mbw_set_comment_fields($data){
+		global $mstore;
+		$mstore->set_comment_fields($data);
+	}
+}
+if(!function_exists('mbw_get_comment_fields')){
+	function mbw_get_comment_fields(){
+		global $mstore;
+		$mstore->get_comment_fields();
 	}
 }
 
+if(!function_exists('mbw_set_user_fields')){
+	function mbw_set_user_fields($data){
+		global $mstore;
+		$mstore->set_user_fields($data);
+	}
+}
 
+if(!function_exists('mbw_set_board_field')){
+	function mbw_set_board_field($key,$value){
+		global $mstore;
+		$mstore->set_board_field($key,$value);
+	}	
+}
+if(!function_exists('mbw_get_board_field')){
+	function mbw_get_board_field($key,$fields=null){
+		global $mstore;
+		return $mstore->get_board_field($key,$fields);
+	}
+}
+if(!function_exists('mbw_set_comment_field')){
+	function mbw_set_comment_field($key,$value){
+		global $mstore;
+		$mstore->set_comment_field($key,$value);
+	}	
+}
+if(!function_exists('mbw_get_comment_field')){
+	function mbw_get_comment_field($key,$fields=null){
+		global $mstore;
+		return $mstore->get_comment_field($key,$fields);
+	}	
+}
 if(!function_exists('mbw_set_filter')){
 	function mbw_set_filter($key,$value){
 		global $mstore;
@@ -391,8 +461,24 @@ if(!function_exists('mbw_get_message')){
 
 if(!function_exists('mbw_get_timestamp')){
 	function mbw_get_timestamp(){
-		return current_time('timestamp');
-	}	
+		if(function_exists('current_datetime')){
+			if(mbw_get_vars("current_timestamp")==""){
+				$datetime		= current_datetime();
+				$temp_array	= get_object_vars($datetime);
+				if(!empty($temp_array['date'])){
+					$timestamp	= strtotime($temp_array['date']);
+				}else{
+					$timestamp	= current_time('timestamp');
+				}				
+				mbw_set_vars("current_timestamp",$timestamp);
+			}else{
+				$timestamp	= mbw_get_vars("current_timestamp");
+			}
+		}else{
+			$timestamp	= current_time('timestamp');
+		}
+		return $timestamp;
+	}
 }
 
 if(!function_exists('mbw_get_current_time')){
@@ -421,28 +507,60 @@ if(!function_exists('mbw_get_login_cookie')){
 		return $mstore->get_login_cookie();
 	}	
 }
-
 if(!function_exists('mbw_get_cookie')){
 	function mbw_get_cookie($key){
 		global $mstore;
 		return $mstore->get_cookie($key);
 	}	
 }
-
-
 if(!function_exists('mbw_get_item_index')){
 	function mbw_get_item_index(){
 		global $mstore;
 		return $mstore->get_item_index();
 	}	
 }
-
-if(!function_exists('mbw_set_cookie')){
-	function mbw_set_cookie($name,$value,$expire=0,$path="/",$domain="",$secure=false,$httponly=true){		
+if(!function_exists('mbw_set_item_index')){
+	function mbw_set_item_index($value){
 		global $mstore;
-		if(mbw_get_option("ssl_mode")) $secure		= is_ssl();
+		return $mstore->set_item_index($value);
+	}	
+}
+if(!function_exists('mbw_get_template_index')){
+	function mbw_get_template_index(){
+		global $mstore;
+		return $mstore->get_template_index();
+	}	
+}
+if(!function_exists('mbw_set_template_index')){
+	function mbw_set_template_index($value){
+		global $mstore;
+		return $mstore->set_template_index($value);
+	}	
+}
+if(!function_exists('mbw_get_model_key')){
+	function mbw_get_model_key(){
+		global $mstore;
+		return $mstore->get_model_key();
+	}	
+}
+if(!function_exists('mbw_set_cookie')){
+	function mbw_set_cookie($name,$value,$expire=0,$path="/",$domain="",$secure=false,$httponly=true){
+		global $mstore;
+		if(mbw_get_option("ssl_mode") || strpos(MBW_HOME_URL,'https')===0) $secure		= is_ssl();
 		$mstore->set_cookie($name,$value);
-		@setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
+		if(version_compare(PHP_VERSION, '7.3.0', '<')){
+			if($secure && function_exists('mbw_init_commerce_panel') && mbw_get_option("use_card_pay")==1){
+				$path	.= "; SameSite=None ";
+			}
+			@setcookie($name, $value, $expire, $path, $domain, $secure, $httponly);
+		}else{
+			$cookie_options		= array("expires"=>$expire,"path"=>$path,"domain"=>$domain,"secure"=>$secure,"httponly"=>$httponly);
+			if($secure && function_exists('mbw_init_commerce_panel') && mbw_get_option("use_card_pay")==1){
+				$cookie_options["samesite"]		= "None";
+			}
+			@setcookie($name, $value, $cookie_options);
+			$_COOKIE[$name] = $value;
+		}
 	}
 }
 if(!function_exists('mbw_init_board_where')){
@@ -457,13 +575,18 @@ if(!function_exists('mbw_set_board_where')){
 		$mstore->set_board_where($data);
 	}	
 }
+if(!function_exists('mbw_init_board_order')){
+	function mbw_init_board_order(){
+		global $mstore;
+		$mstore->init_board_order();
+	}	
+}
 if(!function_exists('mbw_set_board_order')){
 	function mbw_set_board_order($data){
 		global $mstore;
 		$mstore->set_board_order($data);
 	}	
 }
-
 
 if(!function_exists('mbw_add_left_button')){
 	function mbw_add_left_button($key,$value){
@@ -522,6 +645,4 @@ if(!function_exists('mbw_get_add_query')){
 		return $mstore->get_add_query($sData,$wData,$oData);
 	}	
 }
-
-
 ?>

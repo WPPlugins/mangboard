@@ -6,8 +6,8 @@ $mb_language_version	= "1.0.0";
 
 //ERROR MESSAGE		
 $mb_languages["MSG_ERROR"]	= "%s Error";	
-$mb_languages["MSG_FIELD_EMPTY_ERROR1"]	= "Enter %s";  // %s is a specific character
-$mb_languages["MSG_FIELD_EMPTY_ERROR2"]	= "Enter %s";	// Enter the name
+$mb_languages["MSG_FIELD_EMPTY_ERROR1"]	= "Please enter your %s";
+$mb_languages["MSG_FIELD_EMPTY_ERROR2"]	= "Please enter your %s";
 $mb_languages["MSG_FILE_EMPTY_ERROR1"]	= "Upload %s";	
 $mb_languages["MSG_FILE_EMPTY_ERROR2"]	=  "Upload %s";	
 $mb_languages["MSG_PATTERN_ERROR"]	= "The value of '%s' is not valid";	
@@ -25,20 +25,20 @@ $mb_languages["MSG_UPLOAD_EXT"]	= "Only %s file can be uploaded";
 $mb_languages["MSG_UPLOAD_EXT_ERROR"]	= "%s file cannot be uploaded";	
 $mb_languages["MSG_MATCH_ERROR"]	= "%s does not match";	
 $mb_languages["MSG_NONCE_MATCH_ERROR"]	= "A temporary error has occurred<br>Please refresh and try again later";	
-		
+$mb_languages["MSG_ERROR_FILE_NAME_LENGTH"]		= "The file name exceeds the maximum allowed length of 200 characters.";
 		
 $mb_languages["MSG_SEARCH_ERROR1"]	= "%s is not found";	
 $mb_languages["MSG_SEARCH_ERROR2"]	= "%s is not found";	
 		
-$mb_languages["MSG_MOVE_SELECT_EMPTY"]	= "Select the items to move";	
-$mb_languages["MSG_COPY_SELECT_EMPTY"]	= "Select the items to copy";	
-$mb_languages["MSG_DELETE_SELECT_EMPTY"]	= "Select the items to delete";	
-$mb_languages["MSG_DELETE_CONFIRM"]	= "Are you sure to delete?";	
-$mb_languages["MSG_PASSWD_INPUT"]	= "Enter the password";	
+$mb_languages["MSG_MOVE_SELECT_EMPTY"]	= "Please select the item(s) to move.";
+$mb_languages["MSG_COPY_SELECT_EMPTY"]	= "Please select the item(s) to copy.";
+$mb_languages["MSG_DELETE_SELECT_EMPTY"]	= "Please select the item(s) to delete.";
+$mb_languages["MSG_DELETE_CONFIRM"]	= "Are you sure you want to delete this item?";
+$mb_languages["MSG_PASSWD_INPUT"]	= "Please enter your password.";
 		
-$mb_languages["MSG_MULTI_DELETE_CONFIRM"]	= " items, Do you want to delete selected items?";  //three items..... At the beginning a number will be placed (the number will be decided in Java Script)	
-$mb_languages["MSG_MULTI_MOVE_CONFIRM"]	= " items, Do you want to move selected items?";  //three items..... At the beginning a number will be placed (the number will be decided in Java Script)	
-$mb_languages["MSG_MULTI_COPY_CONFIRM"]	= " items, Do you want to copy selected items?";  //three items..... At the beginning a number will be placed (the number will be decided in Java Script)	
+$mb_languages["MSG_MULTI_DELETE_CONFIRM"]	= " item(s), Are you sure you want to delete?";
+$mb_languages["MSG_MULTI_MOVE_CONFIRM"]	= " item(s), Do you want to move selected?";
+$mb_languages["MSG_MULTI_COPY_CONFIRM"]	= " item(s), Do you want to copy selected?";
 		
 $mb_languages["MSG_LIST_ITEM_EMPTY"]	= "No posting exists";	
 $mb_languages["MSG_ITEM_NOT_EXIST"]	= "It has been deleted or does not exist";	
@@ -64,7 +64,7 @@ $mb_languages["MSG_CAPTCHA_INPUT"]	= "Enter the auto register prevention code";
 $mb_languages["MSG_TAG_INPUT"]	= "Enter a comma before tag";	
 		
 $mb_languages["MSG_UPDATE_PERMISSION_ERROR"]	= "You have no authority to update";	
-$mb_languages["MSG_UPDATE_CONFIRM"]	= "Check if you have a back-up file on added or modified files before update. Do you want to continue to update?";	
+$mb_languages["MSG_UPDATE_CONFIRM"]	= "Check if you have a back-up file on added or modified files before update. Do you want to proceed with the update?";	
 		
 $mb_languages["MSG_SELECTBOX"]	= "All";	
 
@@ -140,6 +140,7 @@ $mb_languages["W_TOTAL"]	= "Total";
 $mb_languages["W_ALL"]	= "All";	
 $mb_languages["W_YEAR"]	= "Year";	
 $mb_languages["W_MONTH"]	= "Month";	
+$mb_languages["W_DAY"]		= "Day";
 		
 		
 $mb_languages["W_MANGBOARD"]	= "Mangboard";	
@@ -155,9 +156,9 @@ $mb_languages["W_DATE"]	= "Date";
 $mb_languages["W_EMAIL"]	= "Email";	
 $mb_languages["W_IMAGE"]	= "Image";	
 $mb_languages["W_TITLE"]	= "Title";	
-$mb_languages["W_USER_NAME"]	= "Writer";	
-$mb_languages["W_USER_NAME_PID"]	= "Writer [Pid]";
-$mb_languages["W_WRITER"]	= "Writer";
+$mb_languages["W_USER_NAME"]	= "Name";	
+$mb_languages["W_USER_NAME_PID"]	= "User Name [Pid]";
+$mb_languages["W_WRITER"]	= "Name";
 
 $mb_languages["W_CONTENT"]	= "Content";	
 $mb_languages["W_TAG"]	= "Tag";	
@@ -218,12 +219,18 @@ $mb_languages["W_BOARD_VOTE_GOOD"]	= "Recommend the Posting";
 $mb_languages["W_BOARD_VOTE_BAD"]	= "Not Recommend the Posting";	
 $mb_languages["W_COMMENT_VOTE_GOOD"]	= "Recommend Comment";	
 $mb_languages["W_COMMENT_VOTE_BAD"]	= "Not Recommend Comment";	
+$mb_languages["W_VOTE_GOOD"]		= "Like";	
+$mb_languages["W_VOTE_BAD"]			= "Not Like";	
 		
 $mb_languages["W_START_DATE"]	= "Start Date";	
 $mb_languages["W_END_DATE"]	= "End Date";	
 		
 $mb_languages["W_BOARD_LINK_NONE"]	= "Not Link";	
 $mb_languages["W_BOARD_LINK_INPUT"]	= "Directly Input";	
+
+$mb_languages["W_CHANGE_PASSWORD"]			= "Change your password";
+$mb_languages["W_NEW_PASSWORD"]				= "New password";
+$mb_languages["W_SAVE"]							= "Save";
 		
 		
 		
@@ -308,6 +315,8 @@ $mb_languages["W_PAGE_BLOCK_COUNT"]	= "Number of page blocks";
 
 $mb_languages["W_SHOW_TITLE_BAR"]	= "Show a list title bar";
 
+$mb_languages["W_SHOW_LIST_SEARCH"]	= "Show a list search";
+
 $mb_languages["W_COMMENT_FUNCTION"]	= "Comment Function";
 
 $mb_languages["W_NOTIFI_FUNCTION"]	= "Notification Function";
@@ -315,6 +324,7 @@ $mb_languages["W_NOTIFI_FUNCTION"]	= "Notification Function";
 $mb_languages["W_SECRET_FUNCTION"]	= "Secret message function";
 
 $mb_languages["W_USE_SECRET_LABEL"]	= "Use(selective), Use(essential), Nonuse";
+$mb_languages["W_LIST_TITLE_LABEL"]		= "Use(selective), Use(all), Nonuse";
 
 $mb_languages["W_WORDPRESS_POSTID"]	= "Wordpress Post ID";
 
@@ -355,7 +365,7 @@ $mb_languages["W_AUTHORITY_LIST"]	= "Authority on List";
 
 $mb_languages["W_AUTHORITY_WRITE"]	= "Authority to Write";
 
-$mb_languages["W_AUTHORITY_VIEW"]	= "Authority to view messages";
+$mb_languages["W_AUTHORITY_VIEW"]	= "Authority to View";
 
 $mb_languages["W_AUTHORITY_REPLAY"]	= "Authority to Reply";
 
@@ -390,11 +400,15 @@ $mb_languages["W_DB_VERSION"]	= "DB Version";
 
 $mb_languages["W_ADMIN_EMAIL"]	= "Administrator’s E-mail";
 
-$mb_languages["W_GOOGLE_ANALYTICS_ID"]	= "Google Analytics ID";
+$mb_languages["W_GOOGLE_ANALYTICS_ID"]			= "Google Analytics ID";
+$mb_languages["W_NAVER_ANALYTICS_ID"]			= "Naver Analytics ID";
+$mb_languages["W_FACEBOOK_PIXEL_ID"]				= "Facebook Pixel ID";
+$mb_languages["W_NAVER_SITE_VERIFICATION"]		= "Naver Site Verification";
+$mb_languages["W_GOOGLE_SITE_VERIFICATION"]	= "Google Site Verification";
 
-$mb_languages["W_NAVER_ANALYTICS_ID"]	= "Naver Analytics ID";
 
 $mb_languages["W_COPY_PREVENTION"]	= "Contents Copy Prevention";
+$mb_languages["W_ANTI_SPAM"]	= "Anti-Spam";
 $mb_languages["W_ADMIN_LEVEL"]	= "Administrator’s Level";
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "User’s level display";
 $mb_languages["W_USER_THUMBNAILS"]	= "Show thumbnails of users";
@@ -436,13 +450,13 @@ $mb_languages["W_COIN"]	= "Coin";
 
 $mb_languages["W_DATE_OF_BIRTH"]	= "Date of Birth";
 
-$mb_languages["W_MOBILE"]	= "Mobile Phone";
+$mb_languages["W_MOBILE"]	= "Phone";
 
 $mb_languages["W_PHOTO"]	= "Photo";
 
 $mb_languages["W_MESSENGER"]	= "Messenger";
 
-$mb_languages["W_HOMEPAGE"]	= "Website";
+$mb_languages["W_HOMEPAGE"]	= "Homepage";
 
 $mb_languages["W_BLOG"]	= "Blog";
 
@@ -468,7 +482,7 @@ $mb_languages["W_USER_MEMO"]	= "User’s Memo";
 
 $mb_languages["W_ADMIN_MEMO"]	= "Administrator’s Memo";
 
-$mb_languages["W_ADIT_USER_INFO"]	= "Edit user’s information";
+$mb_languages["W_EDIT_USER_INFO"]	= "Edit user’s information";
 
 $mb_languages["W_WP_USER_SYNC"]	= "Wordpress user sync";
 
@@ -517,7 +531,12 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "Set attribute of option input typ
 
 $mb_languages["W_ON"]							= "On";
 $mb_languages["W_OFF"]							= "Off";
-$mb_languages["W_ON_OFF"]					= "On,Off";
+$mb_languages["W_ON_OFF"]						= "On,Off";
+$mb_languages["W_ON_OFF2"]					= "On,Off";
+$mb_languages["W_ON_OFF3"]					= "On,Off";
+$mb_languages["W_OFF_ON"]						= "Off,On";
+$mb_languages["W_OFF_ON2"]					= "Off,On";
+$mb_languages["W_OFF_ON3"]					= "Off,On";
 $mb_languages["W_CAPTCHA_ON_OFF"]		= "Off,On(Text),On(Image),";
 $mb_languages["W_DENY_ALLOW"]			= "Access Interruption,Allowing Access";
 $mb_languages["W_DESCRIPTION"]			= "Description";
@@ -594,6 +613,83 @@ $mb_words["Prev"]	= "Prev";
 $mb_words["Next"]	= "Next";	
 $mb_words["Last"]	= "Last";	
 
-		
 
+$mb_languages["W_SEARCH_FIELD"]									= "Search Field";
+$mb_languages["W_SEARCH_TEXT"]									= "Search Text";
+$mb_languages["W_SEO_DEFAULT_IMAGE"]							= "SEO Default Image";
+$mb_languages["MSG_SEO_DEFAULT_IMAGE_DESC"]				= "";
+$mb_languages["MSG_INSTALL_PERMISSION_ERROR"]			= "You have no authority to install";
+$mb_languages["MSG_INSTALL_VERSION_ERROR"]				= "To proceed with the installation, please proceed with the update from the mangboard dashboard.";	
+$mb_languages["MSG_INSTALL_SELECT_PRODUCT"]				= "Do you want to install the selected item?";
+$mb_languages["MSG_DELETE_SELECT_PRODUCT"]				= "Do you want to delete the selected item?";
+$mb_languages["MSG_DELETE_TEXT1"]								= "Product has been removed";
+$mb_languages["MSG_REQUIRED_WORDPRESS_IMPORTER"]	= "Wordpress-Importer plugin installation required";
+$mb_languages["MSG_STORE_MOVE"]									= "Store Page";
+$mb_languages["MSG_FACEBOOK_PIXEL_ID_DESC"]				= "";
+$mb_languages["MSG_NAVER_ANALYTICS_ID_DESC"]				= "";
+$mb_languages["MSG_GOOGLE_ANALYTICS_ID_DESC"]			= "";
+$mb_languages["MSG_NAVER_SITE_VERIFICATION_DESC"]		= "";
+$mb_languages["MSG_GOOGLE_SITE_VERIFICATION_DESC"]		= "";
+
+//Editor Composer
+$mb_languages["W_ECOMPOSER_EXCEPT_BOARD"]				= "Editor Composer Except Board";
+$mb_languages["W_ECOMPOSER_USE_BOARD"]					= "Editor Composer Use Board";
+$mb_languages["W_ECOMPOSER_USE_LEVEL"]						= "Editor Composer Use Level";
+$mb_languages["MSG_ECOMPOSER_EXCEPT_BOARD_DESC"]	= "";
+$mb_languages["MSG_ECOMPOSER_USE_BOARD_DESC"]		= "";
+$mb_languages["MSG_ECOMPOSER_USE_LEVEL_DESC"]			= "";
+
+$mb_languages["W_MAX_WIDTH"]									= "Max Width";
+$mb_languages["W_ROW_COUNT"]									= "Row";
+$mb_languages["W_ALIGN"]											= "Align";
+$mb_languages["W_FORM_SUBMIT"]									= "Submit";
+$mb_languages["MSG_ECOMPOSER_MAX_WIDTH_TITLE"]	= "Max Width";
+$mb_languages["MSG_ECOMPOSER_ROW_COUNT_TITLE"]	= "Row Count";
+$mb_languages["MSG_ECOMPOSER_ALIGN_TITLE"]			= "Text Align";
+
+$mb_languages["MSG_ECOMPOSER_INSERT_LAYOUT"]		= "Insert responsive layout into the editor";
+$mb_languages["MSG_ECOMPOSER_EXPAND_PANELS"]		= "Expand Panels";
+$mb_languages["MSG_ECOMPOSER_COLLAPSE_ICONS"]	= "Collapse to Icons";
+
+$mb_languages["MSG_ECOMPOSER_INNER_BOX_DESC"]	= "Text Box";
+$mb_languages["MSG_ECOMPOSER_OUTER_BOX_DESC"]	= "Responsive Box";
+$mb_languages["MSG_ECOMPOSER_WRAP_BOX_DESC"]	= "Wrap Box";
+$mb_languages["MSG_ECOMPOSER_DOTTED_DESC"]		= "Guides shown as dotted lines only appear on the post page";
+
+//Board Item
+$mb_languages["MSG_SECRET_CONTENT_DISPLAY_ERROR"]	= "The secret article cannot be displayed";
+$mb_languages["MSG_PRIVATE_CONTENT_DISPLAY_ERROR"]	= "Private content cannot be displayed";
+$mb_languages["MSG_BOARD_CONTENT_DISPLAY_ERROR"]	= "Only the content of the general bulletin board can be displayed";
+$mb_languages["MSG_BOARD_CONTENT_LEVEL_ERROR"]		= "Only bulletin board with list and view permission set to 0 can be displayed";
+
+$mb_languages["MSG_PASSWD_MODIFY"]		= "Your password has been changed";
+$mb_languages["W_SAVE_EXCEL"]				= "Save Excel";
+$mb_languages["MSG_SAVE_EXCEL_DESC"]		= "Save searched or selected members as Excel file";
+$mb_languages["W_VIDEO"]						= "Video";
+$mb_languages["W_VIDEO_INSERT"]				= "ADD VIDEO";
+$mb_languages["MSG_VIDEO_INSERT_ERROR"]	= "Please enter the video URL address or iframe source";
+
+$mb_languages["MSG_UPDATE_LATEST_VERSION"]	= "There is an update to the latest version(%s).";
+$mb_languages["MSG_UPDATE_CONFIRM2"]			= "Do you want to proceed with the update?";
+
+$mb_languages["W_BG_COLOR"]				= "Background Color";
+
+$mb_languages["W_REGION"]					= "Region";
+$mb_languages["W_MAP"]						= "Map";
+$mb_languages["W_MAP_SEARCH"]			= "Search";
+$mb_languages["W_CLOSE"]					= "Close";
+
+$mb_languages["W_COORDINATES"]			= "Coordinates";
+$mb_languages["W_LATITUDE"]				= "Latitude";
+$mb_languages["W_LONGITUDE"]			= "Longitude";
+
+$mb_languages["MSG_SEARCH_RESULT"]	= "%s Items were found";
+
+$mb_languages["W_RESERVED_DATE"]				= "Date";
+$mb_languages["W_RESERVED_TIME"]				= "Time";
+$mb_languages["W_NUMBER_OF_PEOPLE"]			= "Number of people";
+$mb_languages["W_APPLY"]							= "Apply";
+
+$mb_languages["MSG_PRIVACY_POLICY_TEXT"]		= "I agree to collect and use personal information";
+$mb_languages["MSG_PRIVACY_POLICY_ERROR"]		= "Please agree to collect and use personal information";
 ?>

@@ -25,7 +25,7 @@ $mb_languages["MSG_UPLOAD_EXT"]								= "%s 파일만 업로드 할 수 있습�
 $mb_languages["MSG_UPLOAD_EXT_ERROR"]					= "%s 파일은 업로드 할 수 없습니다";
 $mb_languages["MSG_MATCH_ERROR"]							= "%s가 일치하지 않습니다";
 $mb_languages["MSG_NONCE_MATCH_ERROR"]				= "일시적인 장애가 발생했습니다<br>새로고침 후 다시 시도해 주세요";
-
+$mb_languages["MSG_ERROR_FILE_NAME_LENGTH"]			= "파일이름이 최대 허용 길이(200자)를 초과하였습니다";
 
 $mb_languages["MSG_SEARCH_ERROR1"]						= "%s을 찾을 수 없습니다";
 $mb_languages["MSG_SEARCH_ERROR2"]						= "%s를 찾을 수 없습니다";
@@ -78,8 +78,8 @@ $mb_languages["MSG_BOARD_MODEL_SET"]	= "'models' 폴더에 있는 게시판 모�
 $mb_languages["MSG_EDITOR_SELECT"]	= "글쓰기 화면에서 내용 입력시 사용할 에디터를 선택합니다";
 $mb_languages["MSG_NUM_POST_ONE_PAGE"]	= "한페이지에서 보여줄 게시물 개수를 설정합니다";
 $mb_languages["MSG_NUM_COMMENT_ONE_PAGE"]	= "한페이지에서 보여줄 댓글 개수를 설정합니다";
-$mb_languages["MSG_PAGE_BLOCK_NUM_SET"]	= "페이지 블럭 개수를 설정합니다, 100으로 설정시 \"더보기\" 버튼 방식으로 변경됩니다";
-$mb_languages["MSG_TITLE_BAR_LIST"]	= "게시물 목록에서 제목바 표시여부를 설정합니다";
+$mb_languages["MSG_PAGE_BLOCK_NUM_SET"]	= "페이지 블럭 개수를 설정합니다, 100으로 설정시 \"더보기\" 버튼 방식으로 변경 / \"더보기\" 버튼 기능은 게시판 기능에서만 사용가능";
+$mb_languages["MSG_TITLE_BAR_LIST"]	= "자료실 게시판 목록에서 게시물 상단에 제목바 표시기능에 대한 사용여부를 설정합니다";
 $mb_languages["MSG_POST_ID_ENTER"]	= "망보드 Shortcode가 들어있는 워드프레스 Post ID를 입력합니다";
 $mb_languages["MSG_BOARD_SET_CHANGE"]	= "게시판 연결은 기존에 생성한 게시판의 내용을 설정만 바꿔서 불러올 수 있는 기능입니다. '연결안함'을 선택할 경우 게시판 테이블을 새로 생성합니다";
 $mb_languages["MSG_SHOW_CATEGORY"]	= "카테고리 데이타를 보여줄 방식을 선택합니다";
@@ -123,7 +123,7 @@ $mb_languages["MSG_NAME_UNUSABLE"]	= "사용할 수 없는 이름입니다";
 $mb_languages["MSG_WORD_UNUSABLE"]	= "사용할 수 없는 단어입니다";
 
 $mb_languages["MSG_COPY_MOUSE_PREVENT"]	= "마우스 우클릭 및 드래그 안되도록 설정(관리자 예외)";
-$mb_languages["MSG_ADMIN_LEVEL_SET"]	= "관리자 레벨 설정(공지기능 사용 및 일부 제한 기능 예외됨)";
+$mb_languages["MSG_ADMIN_LEVEL_SET"]	= "관리자 레벨 설정(접근권한 기능 및 일부 제한 기능 예외됨)";
 $mb_languages["MSG_USER_NAME_LEVEL_SET"]	= "회원 이름 옆에 레벨 표시";
 $mb_languages["MSG_USER_NAME_PHOTO_SET"]	= "회원 이름 앞에 사진 표시";
 $mb_languages["MSG_USER_NAME_POPUP_SET"]	= "회원 이름 클릭시 회원정보 팝업창 표시";
@@ -137,19 +137,20 @@ $mb_languages["MSG_ACCESS_IP_ALLOW_DESC"]		= "접근 허용으로 등록된 IP�
 
 //WORD
 $mb_languages["W_ID"]						= "아이디";
-$mb_languages["W_PASSWORD"]			= "비밀번호";
+$mb_languages["W_PASSWORD"]				= "비밀번호";
 $mb_languages["W_SECRET"]					= "비밀글";
 $mb_languages["W_NOTICE"]					= "공지";
-$mb_languages["W_SKIN"]					= "스킨";
+$mb_languages["W_SKIN"]						= "스킨";
 $mb_languages["W_SETUP"]					= "설정";
 $mb_languages["W_DELETE"]					= "삭제";
 $mb_languages["W_TOTAL"]					= "전체";
 $mb_languages["W_ALL"]						= "전체";
 $mb_languages["W_YEAR"]					= "년";
-$mb_languages["W_MONTH"]				= "월";
+$mb_languages["W_MONTH"]					= "월";
+$mb_languages["W_DAY"]						= "일";
 
 
-$mb_languages["W_MANGBOARD"]		= "망보드";
+$mb_languages["W_MANGBOARD"]			= "망보드";
 $mb_languages["W_HOMEPAGE"]			= "홈페이지";
 $mb_languages["W_MANUAL"]				= "매뉴얼";
 $mb_languages["W_TECH_SUPPORT"]		= "기술지원";
@@ -163,7 +164,7 @@ $mb_languages["W_EMAIL"]					= "이메일";
 $mb_languages["W_IMAGE"]					= "이미지";
 $mb_languages["W_TITLE"]					= "제목";
 $mb_languages["W_USER_NAME"]			= "회원 이름";
-$mb_languages["W_USER_NAME_PID"]	= "회원 이름[Pid]";
+$mb_languages["W_USER_NAME_PID"]		= "회원 이름[Pid]";
 $mb_languages["W_WRITER"]					= "작성자";
 $mb_languages["W_CONTENT"]				= "내용";
 $mb_languages["W_TAG"]						= "태그";
@@ -174,11 +175,11 @@ $mb_languages["W_MEMO"]					= "메모";
 $mb_languages["W_FILE"]						= "파일";
 $mb_languages["W_BOARD_FILE"]			= "첨부파일";
 $mb_languages["W_DOWNLOAD"]			= "다운로드";
-$mb_languages["W_UPDATE"]				= "업데이트";
+$mb_languages["W_UPDATE"]					= "업데이트";
 $mb_languages["W_ADDRESS"]				= "주소";
 $mb_languages["W_RANK"]					= "순위";
 $mb_languages["W_COUNT"]					= "개수";
-$mb_languages["W_TYPE"]					= "구분";
+$mb_languages["W_TYPE"]						= "구분";
 $mb_languages["W_VALUE"]					= "내용";
 $mb_languages["W_SITE"]						= "사이트";
 $mb_languages["W_VERSION"]				= "버젼";
@@ -191,13 +192,13 @@ $mb_languages["W_SEARCH"]				= "검색";
 $mb_languages["W_PREV"]					= "이전";
 $mb_languages["W_NEXT"]					= "다음";
 
-$mb_languages["W_ADD"]					= "등록";
+$mb_languages["W_ADD"]						= "등록";
 $mb_languages["W_LIST"]						= "목록";
 $mb_languages["W_VIEW"]					= "글보기";
 $mb_languages["W_WRITE"]					= "글쓰기";
 $mb_languages["W_MODIFY"]				= "수정";
 $mb_languages["W_REPLY"]					= "답변";
-$mb_languages["W_REPLY_WRITE"]			= "답변쓰기";
+$mb_languages["W_REPLY_WRITE"]			= "답변 작성";
 $mb_languages["W_COMMENT_WRITE"]	= "댓글 작성";
 $mb_languages["W_MOVE"]						= "이동";
 $mb_languages["W_COPY"]						= "복사";
@@ -224,6 +225,8 @@ $mb_languages["W_BOARD_VOTE_GOOD"]			= "게시물 추천";
 $mb_languages["W_BOARD_VOTE_BAD"]				= "게시물 비추천";
 $mb_languages["W_COMMENT_VOTE_GOOD"]		= "댓글 추천";
 $mb_languages["W_COMMENT_VOTE_BAD"]		= "댓글 비추천";
+$mb_languages["W_VOTE_GOOD"]					= "추천";
+$mb_languages["W_VOTE_BAD"]						= "비추천";
 
 $mb_languages["W_START_DATE"]						= "시작일";
 $mb_languages["W_END_DATE"]						= "종료일";
@@ -231,11 +234,13 @@ $mb_languages["W_END_DATE"]						= "종료일";
 $mb_languages["W_BOARD_LINK_NONE"]			= "연결안함";
 $mb_languages["W_BOARD_LINK_INPUT"]			= "직접입력";
 
-
+$mb_languages["W_CHANGE_PASSWORD"]			= "비밀번호 변경";
+$mb_languages["W_NEW_PASSWORD"]				= "새 비밀번호";
+$mb_languages["W_SAVE"]							= "저장하기";
 
 $mb_languages["W_LOGIN"]						= "로그인";
 $mb_languages["W_LOGOUT"]					= "로그아웃";
-$mb_languages["W_AUTO_LOGIN"]				= "자동로그인";
+$mb_languages["W_AUTO_LOGIN"]				= "로그인 상태유지";
 $mb_languages["W_USER"]						= "회원";
 $mb_languages["W_USER_PID"]					= "회원 [Pid]";
 $mb_languages["W_USER_INFO"]				= "회원 정보";
@@ -300,10 +305,13 @@ $mb_languages["W_LIST_COUNT"]	= "목록 개수";
 $mb_languages["W_COMMENT_COUNT"]	= "댓글 개수";
 $mb_languages["W_PAGE_BLOCK_COUNT"]	= "페이지 블럭 개수";
 $mb_languages["W_SHOW_TITLE_BAR"]	= "목록 제목바 표시";
+$mb_languages["W_SHOW_LIST_SEARCH"]	= "목록 검색 기능";
 $mb_languages["W_COMMENT_FUNCTION"]	= "댓글 기능";
 $mb_languages["W_NOTIFI_FUNCTION"]	= "공지 기능";
 $mb_languages["W_SECRET_FUNCTION"]	= "비밀글 기능";
 $mb_languages["W_USE_SECRET_LABEL"]	= "사용(선택),사용(필수),사용안함";
+$mb_languages["W_LIST_TITLE_LABEL"]		= "사용(모바일 제외),사용(항상),사용안함";
+
 $mb_languages["W_WORDPRESS_POSTID"]	= "워드프레스 Post ID";
 $mb_languages["W_CONNECT_BOARD"]	= "게시판 연결";
 $mb_languages["W_CATEGORY_FUNCTION"]	= "카테고리 기능";
@@ -348,17 +356,15 @@ $mb_languages["W_DB_VERSION"]	= "디비 버전";
 
 $mb_languages["W_ADMIN_EMAIL"]	= "관리자 이메일";
 
-$mb_languages["W_GOOGLE_ANALYTICS_ID"]	= "구글 Analytics ID";
-
-$mb_languages["W_NAVER_ANALYTICS_ID"]	= "네이버 Analytics ID";
+$mb_languages["W_GOOGLE_ANALYTICS_ID"]			= "Google Analytics ID";
+$mb_languages["W_NAVER_ANALYTICS_ID"]			= "Naver Analytics ID";
+$mb_languages["W_FACEBOOK_PIXEL_ID"]				= "Facebook Pixel ID";
+$mb_languages["W_NAVER_SITE_VERIFICATION"]		= "Naver Site Verification";
+$mb_languages["W_GOOGLE_SITE_VERIFICATION"]	= "Google Site Verification";
 
 $mb_languages["W_COPY_PREVENTION"]	= "콘텐츠 복사 방지";
-
-
-
+$mb_languages["W_ANTI_SPAM"]	= "스팸 방지";
 $mb_languages["W_ADMIN_LEVEL"]	= "관리자 레벨";
-
-
 
 $mb_languages["W_USER_LEVEL_DISPLAY"]	= "회원 레벨 표시";
 
@@ -410,7 +416,7 @@ $mb_languages["W_HOME_ADDRESS"]	= "집 주소";
 
 $mb_languages["W_HOME_NUMBER"]	= "집 전화";
 
-$mb_languages["W_ACCEPT_EMAIL"]	= "이메일 허용";
+$mb_languages["W_ACCEPT_EMAIL"]	= "이메일 수신";
 
 $mb_languages["W_ACCEPT_MESSAGE"]	= "쪽지 허용";
 
@@ -427,7 +433,7 @@ $mb_languages["W_USER_MEMO"]	= "회원 메모";
 
 $mb_languages["W_ADMIN_MEMO"]	= "관리자 메모";
 
-$mb_languages["W_ADIT_USER_INFO"]	= "회원 정보 편집";
+$mb_languages["W_EDIT_USER_INFO"]	= "회원 정보 편집";
 
 $mb_languages["W_WP_USER_SYNC"]	= "워드프레스 회원 동기화";
 
@@ -475,14 +481,15 @@ $mb_languages["W_INPUT_ATTRIBUTE_SET_DESC"]	= "옵션 INPUT 타입에 Attribute 
 
 
 
-
-
 $mb_languages["W_ON"]						= "사용";
 $mb_languages["W_OFF"]						= "사용안함";
 $mb_languages["W_ON_OFF"]					= "사용,사용안함";
-$mb_languages["W_CAPTCHA_ON_OFF"]		= "사용안함,사용(Text),사용(Image),";
-
-$mb_languages["W_USE_SECRET_LABEL"]	= "사용(선택),사용(필수),사용안함";
+$mb_languages["W_ON_OFF2"]				= "허용,허용안함";
+$mb_languages["W_ON_OFF3"]				= "수신,수신안함";
+$mb_languages["W_OFF_ON"]					= "사용안함,사용";
+$mb_languages["W_OFF_ON2"]				= "허용안함,허용";
+$mb_languages["W_OFF_ON3"]				= "수신안함,수신";
+$mb_languages["W_CAPTCHA_ON_OFF"]	= "사용안함,사용(Text),사용(Image),";
 
 
 $mb_languages["W_DENY_ALLOW"]			= "접근 차단,접근 허용";
@@ -506,7 +513,7 @@ $mb_languages["W_TODAY_VISIT"]				= "방문 횟수";
 $mb_languages["W_CUMULATE_VISIT"]		= "누적 방문 횟수";
 
 $mb_languages["W_PHP_VERSION"]			= "PHP 버전";
-$mb_languages["W_SITE_LOCALE"]				= "사용 언어";
+$mb_languages["W_SITE_LOCALE"]				= "언어";
 $mb_languages["W_TOTAL_USER"]				= "전체 회원";
 $mb_languages["W_TOTAL_FILE"]				= "전체 파일";
 $mb_languages["W_TOTAL_VISIT"]				= "전체 방문";
@@ -560,6 +567,88 @@ $mb_words["Prev"]						= "이전";
 $mb_words["Next"]						= "다음";
 $mb_words["Last"]						= "맨끝";
 
+$mb_languages["W_SEARCH_FIELD"]									= "검색 항목";
+$mb_languages["W_SEARCH_TEXT"]									= "검색어 입력";
+$mb_languages["W_SEO_DEFAULT_IMAGE"]							= "SEO 기본 이미지";
+$mb_languages["MSG_SEO_DEFAULT_IMAGE_DESC"]				= "소셜 공유시 대표 이미지가 없을 경우 보여줄 기본 이미지를 선택해 주세요";
+$mb_languages["MSG_INSTALL_PERMISSION_ERROR"]			= "플러그인 설치권한이 없습니다";	
+$mb_languages["MSG_INSTALL_VERSION_ERROR"]				= "설치를 진행하시려면 망보드 대시보드에서 최신버전으로 업데이트를 진행해 주세요";	
+
+$mb_languages["MSG_INSTALL_SELECT_PRODUCT"]				= "선택하신 상품을 설치하시겠습니까?";
+$mb_languages["MSG_DELETE_SELECT_PRODUCT"]				= "선택하신 상품을 삭제하시겠습니까?";
+$mb_languages["MSG_DELETE_TEXT1"]								= "정상적으로 삭제되었습니다";
+$mb_languages["MSG_REQUIRED_WORDPRESS_IMPORTER"]	= "Wordpress Importer 플러그인 설치가 필요합니다";
+$mb_languages["MSG_STORE_MOVE"]									= "스토어 이동하기";
+
+$mb_languages["MSG_FACEBOOK_PIXEL_ID_DESC"]				= "Facebook Pixel 연결 및 망보드 커머스 상품결제에 대한 전환추적 기능, ex) 123456789012345";
+$mb_languages["MSG_NAVER_ANALYTICS_ID_DESC"]				= "Naver Analytics 연결 및 망보드 커머스 상품결제에 대한 프리미엄 로그분석 기능, ex) 123a1234567890";
+$mb_languages["MSG_GOOGLE_ANALYTICS_ID_DESC"]			= "Google Analytics 연결 및 망보드 커머스 상품결제에 대한 전환추적 기능, ex) UA-1234567-8";
+
+$mb_languages["MSG_NAVER_SITE_VERIFICATION_DESC"]		= "Naver 사이트 등록 및 소유확인을 위한 Naver Site Verification 입력, ex) c230c232cjfd9320234addfjahdfkasdf342kd";
+$mb_languages["MSG_GOOGLE_SITE_VERIFICATION_DESC"]		= "Google 사이트 등록 및 소유확인을 위한 Google Site Verification 입력, ex) p0KasdDduAdDgADFG34343H34d3Nd8dHdkuH3aKa";
+
+//Editor Composer
+$mb_languages["W_ECOMPOSER_EXCEPT_BOARD"]				= "에디터 컴포저 예외 게시판";
+$mb_languages["W_ECOMPOSER_USE_BOARD"]					= "에디터 컴포저 허용 게시판";
+$mb_languages["W_ECOMPOSER_USE_LEVEL"]						= "에디터 컴포저 허용 레벨";
+
+$mb_languages["MSG_ECOMPOSER_EXCEPT_BOARD_DESC"]	= "에디터 컴포저(반응형 레이아웃) 기능을 적용하지 않을 게시판 이름을 쉼표로 구분해서 입력";
+$mb_languages["MSG_ECOMPOSER_USE_BOARD_DESC"]		= "에디터 컴포저(반응형 레이아웃) 기능을 특정 게시판에만 적용할 경우 해당하는 게시판 이름을 쉼표로 구분해서 입력 (생략시 전체허용)";
+$mb_languages["MSG_ECOMPOSER_USE_LEVEL_DESC"]			= "에디터 컴포저(반응형 레이아웃) 기능을 사용할 수 있는 회원 레벨 설정 (설정된 레벨 이상의 회원만 사용 가능)";
+
+$mb_languages["W_MAX_WIDTH"]									= "최대넓이";
+$mb_languages["W_ROW_COUNT"]									= "행개수";
+$mb_languages["W_ALIGN"]											= "정렬";
+$mb_languages["W_FORM_SUBMIT"]									= "등록하기";
+
+$mb_languages["MSG_ECOMPOSER_MAX_WIDTH_TITLE"]	= "레이아웃 최대넓이를 선택합니다";
+$mb_languages["MSG_ECOMPOSER_ROW_COUNT_TITLE"]	= "레이아웃 행의 개수를 선택합니다";
+$mb_languages["MSG_ECOMPOSER_ALIGN_TITLE"]			= "텍스트 정렬을 선택합니다";
+
+$mb_languages["MSG_ECOMPOSER_INSERT_LAYOUT"]		= "반응형 레이아웃을 에디터에 추가합니다";
+$mb_languages["MSG_ECOMPOSER_EXPAND_PANELS"]		= "확장패널 열기";
+$mb_languages["MSG_ECOMPOSER_COLLAPSE_ICONS"]	= "확장패널 닫기";
+
+$mb_languages["MSG_ECOMPOSER_INNER_BOX_DESC"]	= "텍스트 박스";
+$mb_languages["MSG_ECOMPOSER_OUTER_BOX_DESC"]	= "텍스트 박스를 감싸는 반응형 박스";
+$mb_languages["MSG_ECOMPOSER_WRAP_BOX_DESC"]	= "반응형 박스를 감싸는 테두리 박스";
+$mb_languages["MSG_ECOMPOSER_DOTTED_DESC"]		= "점선으로 표시되는 안내선은 글작성 페이지에서만 표시됩니다";
+
+//Board Item
+$mb_languages["MSG_SECRET_CONTENT_DISPLAY_ERROR"]	= "비밀글의 내용은 표시할 수 없습니다";
+$mb_languages["MSG_PRIVATE_CONTENT_DISPLAY_ERROR"]	= "비공개된 내용은 표시할 수 없습니다";
+$mb_languages["MSG_BOARD_CONTENT_DISPLAY_ERROR"]	= "일반 게시판의 내용만 표시할 수 있습니다";
+$mb_languages["MSG_BOARD_CONTENT_LEVEL_ERROR"]		= "목록 권한과 글보기 권한이 모두 0으로 설정된 게시판 내용만 표시할 수 있습니다";
+
+$mb_languages["MSG_PASSWD_MODIFY"]				= "비밀번호가 수정되었습니다";
+$mb_languages["W_SAVE_EXCEL"]						= "Excel 저장하기";
+$mb_languages["MSG_SAVE_EXCEL_DESC"]				= "검색 또는 선택된 회원을 Excel 파일로 저장합니다";
+$mb_languages["W_VIDEO"]								= "동영상";
+$mb_languages["W_VIDEO_INSERT"]						= "동영상 추가";
+$mb_languages["MSG_VIDEO_INSERT_ERROR"]		= "동영상 URL 주소 또는 iframe 소스를 입력해주세요";
+
+$mb_languages["MSG_UPDATE_LATEST_VERSION"]	= "최신버전(%s)의 업데이트가 있습니다.";
+$mb_languages["MSG_UPDATE_CONFIRM2"]			= "업데이트를 진행하시겠습니까?";
 
 
+$mb_languages["W_BG_COLOR"]				= "배경색";
+
+$mb_languages["W_REGION"]					= "지역";
+$mb_languages["W_MAP"]						= "지도";
+$mb_languages["W_MAP_SEARCH"]			= "지도검색";
+$mb_languages["W_CLOSE"]					= "닫기";
+
+$mb_languages["W_COORDINATES"]			= "지도 좌표";
+$mb_languages["W_LATITUDE"]				= "위도(Lat)";
+$mb_languages["W_LONGITUDE"]			= "경도(Lng)";
+
+$mb_languages["MSG_SEARCH_RESULT"]	= "총 %s개의 검색 결과가 있습니다";
+
+$mb_languages["W_RESERVED_DATE"]				= "예약일자";
+$mb_languages["W_RESERVED_TIME"]				= "예약시간";
+$mb_languages["W_NUMBER_OF_PEOPLE"]			= "인원";
+$mb_languages["W_APPLY"]							= "신청하기";
+
+$mb_languages["MSG_PRIVACY_POLICY_TEXT"]		= "개인정보 수집 및 이용 내용에 동의합니다";
+$mb_languages["MSG_PRIVACY_POLICY_ERROR"]		= "개인정보 수집 및 이용 내용에 동의해주세요";
 ?>

@@ -2,6 +2,7 @@
 define("MBW_REQUEST_MODE", "API");
 if(!defined('_MB_')) exit();
 
+do_action('mbw_uploader_api_init');
 $mode			= "";
 if(isset($_REQUEST["mode"])) $mode		= $_REQUEST["mode"];
 
@@ -13,9 +14,14 @@ $uploadPath		= MBW_UPLOAD_PATH;
 $error_check		= false;
 $datePath			= date("Y/m/d/",mbw_get_timestamp());
 $file_pid				= "";
+do_action('mbw_uploader_api_header');
+
+if(mbw_get_result_data("state")=="error"){
+	wp_send_json(mbw_get_result_array());
+}
 
 if($mode=="html5"){
-	$sFileInfo = '';
+	$sFileInfo = "";
 	$headers = array();	 
 	foreach($_SERVER as $k => $v) {
 		if(substr($k, 0, 9) == "HTTP_FILE") {
@@ -27,32 +33,16 @@ if($mode=="html5"){
 		$upload_data				= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"),$headers);
 		$file_name					= $upload_data["name"];
 
-		if(!empty($upload_data["path"])){
-			$sFileInfo .= "&bNewLine=true";
+		if(!empty($upload_data["path"])){			
 			$sFileInfo .= "&sFileName=".rawurlencode($file_name);
 			$sFileInfo .= "&sFileURL=".rawurlencode(mbw_get_image_url("path",$upload_data["path"]));
+			$sFileInfo .= "&bNewLine=true";
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $sFileInfo;
 		}else{
-			echo "NOTALLOW_".$file_name;
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo "NOTALLOW_".esc_html($file_name);
 		}
-	}
-}else if($mode=="flash"){
-	if(!empty($_FILES["Filedata"]) && mbw_check_api_file("editor")) {
-		$upload_data	= mbw_file_upload(array("board_name"=>"N","table_name"=>"N","board_pid"=>"0","type"=>"editor"));
-		$file_name		= $upload_data["name"];
-
-		if($mstore->get_result_data("state")=="error"){
-			echo mbw_data_encode($mstore->result_data);
-		}else if(!empty($upload_data["path"])){
-			$file_data					= array();
-			$file_data["name"]		= $file_name;
-			$file_data["url"]			= mbw_get_image_url("url",$upload_data["path"]);
-
-			$mstore->set_result_data(array("data"=>$file_data));
-			echo mbw_data_encode($mstore->get_result_datas(array("state"=>"success")));	
-		}else echo mbw_data_encode($mstore->result_data);
-	}else if($mstore->get_result_data("state")=="error"){
-		echo mbw_data_encode($mstore->result_data);
 	}
 }else if($mode=="plugin"){
 	do_action('mbw_uploader_plugin');
@@ -62,21 +52,30 @@ if($mode=="html5"){
 		$file_name		= $upload_data["name"];		
 		if(!empty($upload_data["path"])){
 			if(!empty($_FILES["upload"]) && !empty($_REQUEST['CKEditorFuncNum'])){
-				$funcNum		= mbw_get_param('CKEditorFuncNum');
-				$url				= mbw_get_image_url("path",$upload_data["path"]);
-				$message		= '';
-				echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction(".$funcNum.", '$url', '$message');</script>";
+				$funcNum	= mbw_value_filter(mbw_get_param('CKEditorFuncNum'));
+				$url			= mbw_get_image_url("path",$upload_data["path"]);
+				if($funcNum=='json'){
+					echo '{"filename":"'.esc_js($file_name).'","uploaded":1,"url":"'.esc_url($url).'"}';
+				}else{
+					$message		= "";
+					echo "<script type='text/javascript'>window.parent.CKEDITOR.tools.callFunction(".esc_js($funcNum).", '".esc_url($url)."', '".esc_js($message)."');</script>";
+				}
 			}else{
-				$url = $_REQUEST["callback"].'&callback_func='.$_REQUEST["callback_func"];			
-				$url .= "&bNewLine=true";
-				$url .= "&sFileName=".rawurlencode($file_name);
-				$url .= "&sFileURL=".rawurlencode(mbw_get_image_url("path",$upload_data["path"]));
-				header('Location: '. $url);
+				if( isset($_REQUEST["callback"]) && isset($_REQUEST["callback_func"]) ){
+					$url = $_REQUEST["callback"].'&callback_func='.mbw_value_filter($_REQUEST["callback_func"]);
+					$url .= "&sFileName=".rawurlencode($file_name);
+					$url .= "&sFileURL=".rawurlencode(mbw_get_image_url("path",$upload_data["path"]));
+					$url .= "&bNewLine=true";
+					header('Location: '. esc_url_raw($url));
+				}
 			}
-		}else echo $mstore->get_result_data("message");
-	}else if($mstore->get_result_data("state")=="error"){
-		echo $mstore->get_result_data("message");
+		}else{
+			echo esc_html(strip_tags(mbw_get_result_data("message")));
+		}
+	}else if(mbw_get_result_data("state")=="error"){
+		echo esc_html(strip_tags(mbw_get_result_data("message")));
 	}	
 }
+do_action('mbw_uploader_api_footer');
 exit;
 ?>

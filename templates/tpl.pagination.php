@@ -1,9 +1,12 @@
 <?php
-
 if(!function_exists('mbw_get_pagination_template')){
 	function mbw_get_pagination_template($data){
-		global $mstore,$mdb;
+		if(has_filter('mf_board_pagination_template')){
+			$template		= apply_filters("mf_board_pagination_template", $data);
+			if(!empty($template)) return $template;
+		}
 
+		global $mstore,$mdb;
 		do_action('mbw_pagination_template_header');
 
 		$total_count		= 0;
@@ -19,10 +22,14 @@ if(!function_exists('mbw_get_pagination_template')){
 			}
 		}
 		
-		if(isset($data["page_type"])) $page_type			= ($data["page_type"]);
-		else if(mbw_get_param("page_type")!="")
-			$page_type			= mbw_get_param("page_type");
-		else $page_type		= "";
+		$page_type		= "";		
+		if(isset($data["page_type"])){
+			$page_type		= ($data["page_type"]);
+		}else if(mbw_get_param("page_type")!=""){
+			$page_type		= mbw_get_param("page_type");
+		}else if(mbw_get_board_option("fn_category_type")=="TAB_AJAX" || mbw_get_board_option("fn_category_type")=="SELECT_AJAX"){
+			$page_type		= "ajax";
+		}
 
 		$link_type			= "href";
 		if($page_type=="ajax") $link_type			= "onclick";
@@ -41,7 +48,14 @@ if(!function_exists('mbw_get_pagination_template')){
 			}
 		}
 		if($block_size==0) return;
-
+		if(strpos(mbw_get_vars("pagination_type"), 'middle')===0 && $block_size>3){
+			if(mbw_get_vars("pagination_type")=="middle3"){
+				$block_size		= ceil($block_size/3);
+			}else if(mbw_get_vars("pagination_type")=="middle2"){
+				$block_size		= round($block_size/2);
+			}
+			if($block_size<3) $block_size = 3;
+		}
 		if(isset($data["board_page"]))
 			$board_page					= intval($data["board_page"]);
 		else{
@@ -74,53 +88,104 @@ if(!function_exists('mbw_get_pagination_template')){
 		if($total_count > 0){
 			do_action('mbw_pagination_template_body');
 
-			if(mbw_get_vars("pagination_type")=="large"){
+			if(mbw_get_vars("pagination_type")=="large" || mbw_get_vars("pagination_type")=="middle2" || mbw_get_vars("pagination_type")=="middle3"){
 				//리스트 페이지 네비게이션
 
-				$page_class		= array("prev"=>"","pprev"=>"","next"=>"","nnext"=>"");
+				//선택된 페이지가 마지막 블럭 페이지이고 추가 페이지가 존재할 경우 페이지 인덱스 조정
+				if($board_page==$block_last && $block_last<$total_page){
+					if(mbw_get_vars("pagination_type")=="large"){
+						$move_index	= 3;
+					}else if(mbw_get_vars("pagination_type")=="middle2"){
+						$move_index	= 2;
+					}else{
+						$move_index	= 1;
+					}
+					
+					if(($block_last+$move_index)>$total_page) $move_index	= 1;
+					if($block_size<=$move_index) $move_index	= 0;
+					$block_first	= $block_first+$move_index;
+					$block_last	= $block_last+$move_index;
+					if($block_last>$total_page) $block_last		= $total_page;
+				}else if($block_first>1 && $board_page==$block_first && $block_first!=$block_last){
+					if(mbw_get_vars("pagination_type")=="large"){
+						$move_index	= 3;
+					}else if(mbw_get_vars("pagination_type")=="middle2"){
+						$move_index	= 2;
+					}else{
+						$move_index	= 1;
+					}					
+					if(($block_first-$move_index)<1) $move_index	= 1;
+					if(($block_first+$block_size-1)!=$block_last) $move_index	= 0;
+					if($block_size<=$move_index) $move_index	= 0;
+					$block_first	= $block_first-$move_index;
+					$block_last	= $block_last-$move_index;
+					if(($block_last-$block_first)<$block_size) $block_first		= $block_last-$block_size+1;
+					if($block_first<1) $block_first		= 1;
+				}else if($board_block==$total_block){
+					if(($block_last-$block_first)<$block_size) $block_first		= $block_last-$block_size+1;
+					if($block_first<1) $block_first		= 1;
+				}
+
+				$page_class		= array("prev"=>"","pprev"=>" mb-mobile-hide","next"=>"","nnext"=>" mb-mobile-hide");
 				$page_link		= array("prev"=>"","pprev"=>"","next"=>"","nnext"=>"");
 
-				if($board_page == 1) $page_link["pprev"] = "";			
+				if($board_page == 1) $page_link["pprev"] = "";
 				else{
 					if($link_type=="href"){
 						$page_link["pprev"] = mbw_get_url(array("board_pid"=>"","board_page"=>"1"));
 					}else if($link_type=="onclick"){
-						$page_link["pprev"] = "sendListTemplateData({'board_name':'".$board_name."','page':'1','page_type':'ajax'})";
+						$page_link["pprev"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'1','page_type':'ajax'})";
 					}
 				}
 				
-				if($board_block == 1) $page_link["prev"] = "";
-				else {
+				if($board_page==1){
+					$page_link["prev"] = "";
+				}else{
+					if($block_first==1){
+						$prev_board_page		= $board_page-1;
+					}else{
+						$prev_board_page		= $board_page-$block_size;
+					}
+					
+					if($prev_board_page<1) $prev_board_page		= 1;
 					if($link_type=="href"){
-						$page_link["prev"] = mbw_get_url(array("board_pid"=>"","board_page"=>$block_first-$block_size));
+						$page_link["prev"] = mbw_get_url(array("board_pid"=>"","board_page"=>$prev_board_page));
 					}else if($link_type=="onclick"){
-						$page_link["prev"] = "sendListTemplateData({'board_name':'".$board_name."','page':'".($block_first-$block_size)."','page_type':'ajax'})";
+						$page_link["prev"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($prev_board_page)."','page_type':'ajax'})";
 					}
 				}
 				$link_page	= "";
-				$first_class	= "";		
+				$first_class	= "";
 
 				for($i = $block_first; $i <= $block_last; $i++){
 					if($i==$block_first) $first_class		= " first";
 					else $first_class		= "";
 
 					if($i == $board_page){
-						$link_page .= '<td class="btn-page active"><a class="btn-page-num'.$first_class.'">'.$i.'</a></td>' ;
+						$link_page .= '<td class="btn-page active"><a class="btn-page-num'.$first_class.'" title="Page '.$i.' - Selected">'.$i.'</a></td>' ;
 					}else{
 						if($link_type=="href"){
-							$link_page .= '<td class="btn-page"><a class="btn-page-num'.$first_class.'" '.$link_type.'="'.mbw_get_url(array("board_pid"=>"","board_page"=>$i)).'">'.$i.'</a></td>';
+							$link_page .= '<td class="btn-page"><a class="btn-page-num'.esc_attr($first_class).'" '.esc_attr($link_type).'="'.mbw_get_url(array("board_pid"=>"","board_page"=>$i)).'" title="Page '.esc_attr($i).'">'.esc_html($i).'</a></td>';
 						}else if($link_type=="onclick"){
-							$link_page .= '<td class="btn-page"><a class="btn-page-num'.$first_class.'" '.$link_type."=\"sendListTemplateData({'board_name':'".$board_name."','page':'".$i."','page_type':'ajax'})\">".$i.'</a></td>';
-						}				
-						//sendListTemplateData({'board_name':$board_name,'page':$i})					
+							$link_page .= '<td class="btn-page"><a class="btn-page-num'.esc_attr($first_class).'" '.esc_attr($link_type)."=\"sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($i)."','page_type':'ajax'})\" title='Page ".esc_attr($i)."'>".esc_html($i).'</a></td>';
+						}
 					}
 				}
-				if($board_block == $total_block) $page_link["next"] = "";
-				else {
+				
+				if($total_page==$board_page){
+					$page_link["next"] = "";
+				}else{
+					if($board_block==$total_block){
+						$next_board_page		= $board_page+1;
+					}else{
+						$next_board_page		= $board_page+$block_size;
+					}
+					
+					if($next_board_page>$total_page) $next_board_page		= $total_page;
 					if($link_type=="href"){
-						$page_link["next"] = mbw_get_url(array("board_pid"=>"","board_page"=>$block_first+$block_size));
+						$page_link["next"] = mbw_get_url(array("board_pid"=>"","board_page"=>$next_board_page));
 					}else if($link_type=="onclick"){
-						$page_link["next"] = "sendListTemplateData({'board_name':'".$board_name."','page':'".($block_first+$block_size)."','page_type':'ajax'})";
+						$page_link["next"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($next_board_page)."','page_type':'ajax'})";
 					}				
 				}
 				
@@ -129,53 +194,51 @@ if(!function_exists('mbw_get_pagination_template')){
 					if($link_type=="href"){
 						$page_link["nnext"] = mbw_get_url(array("board_pid"=>"","board_page"=>$total_page));
 					}else if($link_type=="onclick"){
-						$page_link["nnext"] = "sendListTemplateData({'board_name':'".$board_name."','page':'".$total_page."','page_type':'ajax'})";
-					}				
+						$page_link["nnext"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($total_page)."','page_type':'ajax'})";
+					}
 				}
 
 				foreach($page_link as $key =>$value){
-					if(empty($value)) $page_class[$key]		= ' class="page_arrow disable"';
-					else $page_class[$key]		= ' class="page_arrow"';
+					if(empty($value)) $page_class[$key]		= ' class="page_arrow mb-disabled'.esc_attr($page_class[$key]).'"';
+					else $page_class[$key]		= ' class="page_arrow'.esc_attr($page_class[$key]).'"';
 				}
 							
 				$template_page	.= '<div class="pagination-large"><table cellspacing="0" cellpadding="0" border="0" class="table table-page" align="center"><tbody><tr>';
-				$template_page	.= '<td'.$page_class["pprev"].'>'.mbw_get_btn_template(array("name"=>"First",$link_type=>$page_link["pprev"],"img"=>MBW_SKIN_URL."images/btn_paging_pprev.gif","class"=>"btn-start")).'</td>';
-				$template_page	.= '<td'.$page_class["prev"].'>'.mbw_get_btn_template(array("name"=>"Prev",$link_type=>$page_link["prev"],"img"=>MBW_SKIN_URL."images/btn_paging_prev.gif","class"=>"btn-prev")).'</td>';
+				$template_page	.= '<td'.$page_class["pprev"].'>'.mbw_get_btn_template(array("name"=>"First",$link_type=>$page_link["pprev"],"img"=>MBW_SKIN_URL."images/btn_paging_pprev.gif","class"=>"btn-start","img_style"=>"width:15px;")).'</td>';
+				$template_page	.= '<td'.$page_class["prev"].'>'.mbw_get_btn_template(array("name"=>"Prev",$link_type=>$page_link["prev"],"img"=>MBW_SKIN_URL."images/btn_paging_prev.gif","class"=>"btn-prev","img_style"=>"width:15px;")).'</td>';
 				$template_page	.= $link_page;
-				$template_page	.= '<td'.$page_class["next"].'>'.mbw_get_btn_template(array("name"=>"Next",$link_type=>$page_link["next"],"img"=>MBW_SKIN_URL."images/btn_paging_next.gif","class"=>"btn-next")).'</td>';
-				$template_page	.= '<td'.$page_class["nnext"].'>'.mbw_get_btn_template(array("name"=>"Last",$link_type=>$page_link["nnext"],"img"=>MBW_SKIN_URL."images/btn_paging_nnext.gif","class"=>"btn-end")).'</td>';
-				$template_page	.= '</tr></tbody></table></div>';
-			
+				$template_page	.= '<td'.$page_class["next"].'>'.mbw_get_btn_template(array("name"=>"Next",$link_type=>$page_link["next"],"img"=>MBW_SKIN_URL."images/btn_paging_next.gif","class"=>"btn-next","img_style"=>"width:15px;")).'</td>';
+				$template_page	.= '<td'.$page_class["nnext"].'>'.mbw_get_btn_template(array("name"=>"Last",$link_type=>$page_link["nnext"],"img"=>MBW_SKIN_URL."images/btn_paging_nnext.gif","class"=>"btn-end","img_style"=>"width:15px;")).'</td>';
+				$template_page	.= '</tr></tbody></table></div>';			
 
 			}else if(mbw_get_vars("pagination_type")=="small"){
-
 
 				$page_link		= array("prev"=>"","next"=>"");
 				if($link_type=="href"){
 					$page_link["prev"] = mbw_get_url(array("board_pid"=>"","board_page"=>$board_page-1));
 					$page_link["next"] = mbw_get_url(array("board_pid"=>"","board_page"=>$board_page+1));
 				}else if($link_type=="onclick"){
-					$page_link["prev"] = "sendListTemplateData({'board_name':'".$board_name."','page':'".($board_page-1)."','page_type':'ajax'})";
-					$page_link["next"] = "sendListTemplateData({'board_name':'".$board_name."','page':'".($board_page+1)."','page_type':'ajax'})";
+					$page_link["prev"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($board_page-1)."','page_type':'ajax'})";
+					$page_link["next"] = "sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($board_page+1)."','page_type':'ajax'})";
 				}				
 
-				$template_page	.= '<div class="btn-box-center pagination-small" style="">';
-				if($board_page!=1) $template_page	.= ''.mbw_get_btn_template(array("name"=>"Prev",$link_type=>$page_link["prev"],"class"=>"btn btn-default")).'';
-				$template_page	.= '<span class="page-num" style="">'.((($board_page-1)*$page_size)+1)." - ".((($board_page-1)*$page_size)+$page_size).'</span>';
+				$template_page	.= '<div class="btn-box-center pagination-small">';
+				if($board_page!=1) $template_page	.= mbw_get_btn_template(array("name"=>"Prev",$link_type=>$page_link["prev"],"class"=>"btn btn-default"));
+				$template_page	.= '<span class="page-num">'.esc_html((($board_page-1)*$page_size)+1)." - ".esc_html((($board_page-1)*$page_size)+$page_size).'</span>';
 
-				if($total_page>$board_page) $template_page	.= ''.mbw_get_btn_template(array("name"=>"Next",$link_type=>$page_link["next"],"class"=>"btn btn-default")).'';
+				if($total_page>$board_page) $template_page	.= mbw_get_btn_template(array("name"=>"Next",$link_type=>$page_link["next"],"class"=>"btn btn-default"));
 				$template_page	.= '</div>';
 
 			}else if(mbw_get_vars("pagination_type")=="more"){
 				if($total_page>$board_page){
-					$template_page	.= '<div id="board_add_list" class="board-add-list">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendListTemplateData({'board_name':'".$board_name."','page':'".($board_page+1)."','page_type':'ajax','mode':'append'})","class"=>"btn btn-default btn-more")).'</div>';
+					$template_page	.= '<div id="board_add_list" class="board-add-list">'.mbw_get_btn_template(array("name"=>"More","onclick"=>"sendListTemplateData({'board_name':'".esc_js($board_name)."','page':'".esc_js($board_page+1)."','page_type':'ajax','mode':'append'})","class"=>"btn btn-default btn-more")).'</div>';
 
 				}else{
 					$template_page		= "";
 				}
 			}else if(mbw_get_vars("pagination_type")=="bootstrap"){
 
-				$page_class		= array("prev"=>"","pprev"=>"","next"=>"","nnext"=>"");
+				$page_class		= array("prev"=>"","pprev"=>" mb-mobile-hide","next"=>"","nnext"=>" mb-mobile-hide");
 				$page_link		= array("prev"=>"","pprev"=>"","next"=>"","nnext"=>"");
 
 				if($board_page == 1) $page_link["pprev"] = "";			
@@ -191,9 +254,9 @@ if(!function_exists('mbw_get_pagination_template')){
 					else $first_class		= "";
 
 					if($i == $board_page){
-						$link_page .= '<li class="active"><a class="btn-page-num'.$first_class.'">'.$i.'</a></li>' ;
+						$link_page .= '<li class="active"><a class="btn-page-num'.esc_attr($first_class).'">'.esc_html($i).'</a></li>' ;
 					}else{
-						$link_page .= '<li><a class="btn-page-num'.$first_class.'" href="'.mbw_get_url(array("board_pid"=>"","board_page"=>$i)).'">'.$i.'</a></li>';
+						$link_page .= '<li><a class="btn-page-num'.esc_attr($first_class).'" href="'.esc_url(mbw_get_url(array("board_pid"=>"","board_page"=>$i))).'">'.esc_html($i).'</a></li>';
 					}
 				}
 				if($board_block == $total_block) $page_link["next"] = "";
@@ -203,15 +266,15 @@ if(!function_exists('mbw_get_pagination_template')){
 				else $page_link["nnext"] = mbw_get_url(array("board_pid"=>"","board_page"=>$total_page));
 				
 				foreach($page_link as $key =>$value){
-					if(empty($page_link[$key])) $page_class[$key]		= ' class="disable"';
+					if(empty($page_link[$key])) $page_class[$key]		= ' class="mb-disabled'.esc_attr($page_class[$key]).'"';
 				}
 
 				$template_page	.= '<nav><ul class="pagination">';
-				$template_page	.= '<li'.$page_class["pprev"].'>'.mbw_get_btn_template(array("name"=>"First","href"=>$page_link["pprev"],"img"=>MBW_SKIN_URL."images/btn_paging_pprev.gif","class"=>"btn-start")).'</li>';
-				$template_page	.= '<li'.$page_class["prev"].'>'.mbw_get_btn_template(array("name"=>"Prev","href"=>$page_link["prev"],"img"=>MBW_SKIN_URL."images/btn_paging_prev.gif","class"=>"btn-prev")).'</li>';
+				$template_page	.= '<li'.$page_class["pprev"].'>'.mbw_get_btn_template(array("name"=>"First","href"=>$page_link["pprev"],"img"=>MBW_SKIN_URL."images/btn_paging_pprev.gif","class"=>"btn-start","img_style"=>"width:15px;")).'</li>';
+				$template_page	.= '<li'.$page_class["prev"].'>'.mbw_get_btn_template(array("name"=>"Prev","href"=>$page_link["prev"],"img"=>MBW_SKIN_URL."images/btn_paging_prev.gif","class"=>"btn-prev","img_style"=>"width:15px;")).'</li>';
 				$template_page	.= $link_page;
-				$template_page	.= '<li'.$page_class["next"].'>'.mbw_get_btn_template(array("name"=>"Next","href"=>$page_link["next"],"img"=>MBW_SKIN_URL."images/btn_paging_next.gif","class"=>"btn-next")).'</li>';
-				$template_page	.= '<li'.$page_class["nnext"].'>'.mbw_get_btn_template(array("name"=>"Last".$total_count,"href"=>$page_link["nnext"],"img"=>MBW_SKIN_URL."images/btn_paging_nnext.gif","class"=>"btn-end")).'</li>';
+				$template_page	.= '<li'.$page_class["next"].'>'.mbw_get_btn_template(array("name"=>"Next","href"=>$page_link["next"],"img"=>MBW_SKIN_URL."images/btn_paging_next.gif","class"=>"btn-next","img_style"=>"width:15px;")).'</li>';
+				$template_page	.= '<li'.$page_class["nnext"].'>'.mbw_get_btn_template(array("name"=>"Last".$total_count,"href"=>$page_link["nnext"],"img"=>MBW_SKIN_URL."images/btn_paging_nnext.gif","class"=>"btn-end","img_style"=>"width:15px;")).'</li>';
 				$template_page	.= '</ul><nav>';
 			}
 		}
@@ -219,6 +282,4 @@ if(!function_exists('mbw_get_pagination_template')){
 		return $template_page;
 	}
 }
-
-
 ?>

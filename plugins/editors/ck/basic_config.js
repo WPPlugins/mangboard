@@ -1,39 +1,39 @@
 /**
- * @license Copyright (c) 2003-2015, CKSource - Frederico Knabben. All rights reserved.
- * For licensing, see LICENSE.md or http://ckeditor.com/license
+ * @license Copyright (c) 2003-2020, CKSource - Frederico Knabben. All rights reserved.
+ * For licensing, see https://ckeditor.com/legal/ckeditor-oss-license
  */
 
 CKEDITOR.editorConfig = function( config ) {
-	// Define changes to default configuration here.
-	// For complete reference see:
-	// http://docs.ckeditor.com/#!/api/CKEDITOR.config
-
-	// The toolbar groups arrangement, optimized for a single toolbar row.
+	// Define changes to default configuration here. For example:
+	// config.language = 'fr';
+	// config.uiColor = '#AADC6E';
 	config.toolbarGroups = [
-		{ name: 'document',	   groups: [ 'mode', 'document', 'doctools' ] },
-		{ name: 'clipboard',   groups: [ 'clipboard', 'undo' ] },
-		{ name: 'editing',     groups: [ 'find', 'selection', 'spellchecker' ] },
-		{ name: 'forms' },
-		{ name: 'basicstyles', groups: [ 'basicstyles', 'cleanup' ] },
-		{ name: 'paragraph',   groups: [ 'list', 'indent', 'blocks', 'align', 'bidi' ] },
-		{ name: 'links' },
+		{ name: 'clipboard',   groups: [ 'clipboard', 'undo' ] },		
 		{ name: 'insert' },
+		{ name: 'forms' },
+		{ name: 'tools' },
+		{ name: 'basicstyles', groups: [ 'basicstyles', 'cleanup' ] },
+		{ name: 'links' },
+		{ name: 'editing',     groups: [ 'find', 'selection', 'spellchecker' ] },		
+		{ name: 'document',	   groups: [ 'document', 'mode' ] },
+		{ name: 'others' },		
+		'/',		
 		{ name: 'styles' },
 		{ name: 'colors' },
-		{ name: 'tools' },
-		{ name: 'others' },
+		
+		{ name: 'paragraph',   groups: [ 'align', 'list', 'indent'] },
 		{ name: 'about' }
 	];
+	config.height = '260px';
 
-	config.height = '320px';
-s
-	// The default plugins included in the basic setup define some buttons that
-	// are not needed in a basic editor. They are removed here.
-	config.removeButtons = 'Cut,Copy,Paste,Undo,Redo,Anchor,Underline,Strike,Subscript,Superscript';
+	config.removePlugins = 'print,save,bidi,blocks,forms,flash,iframe,pagebreak,about,maximize,showblocks,newpage,language,find,exportpdf';
+	config.removeButtons = 'Styles,ExportPdf,Preview,Copy,Format,Cut,Paste,Print,SelectAll,CreateDiv,Anchor,PasteText,PasteFromWord,Select,HiddenField,Underline,Subscript,Superscript,Scayt';
 
-	// Dialog windows are also simplified.
-	config.removeDialogTabs = 'link:advanced';
+	// Simplify the dialog windows.
+	config.removeDialogTabs = 'image:advanced;link:advanced';
 
 	config.extraAllowedContent = 'img[src,alt,width,height]';
 	config.allowedContent = true;
+	config.versionCheck	 = false;
+	config.clipboard_handleImages	= false;
 };

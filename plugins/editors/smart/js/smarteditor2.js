@@ -1560,7 +1560,7 @@ nhn.HuskyRange = jindo.$Class({
 	},
 
 	moveToBookmark : function(vBookmark){
-		if(typeof(vBookmark) != "object"){
+		if(typeof vBookmark  !== "object"){
 			return this.moveToStringBookmark(vBookmark);
 		}else{
 			return this.moveToXPathBookmark(vBookmark);
@@ -4469,7 +4469,7 @@ var nSE2Version = "4a256db";
 nhn.husky.SE_EditingAreaManager.version = {
 	revision : "4a256db",
 	type : "open",
-	number : "2.9.0"
+	number : "2.9.2"
 };
 /*[
  * ENABLE_WYSIWYG
@@ -10002,7 +10002,7 @@ nhn.husky.SE2M_Hyperlink = jindo.$Class({
 		this.oBtnConfirm = jindo.$$.getSingle("button.se2_apply", this.oHyperlinkLayer);
 		this.oBtnCancel = jindo.$$.getSingle("button.se2_cancel", this.oHyperlinkLayer);
 		
-		//this.oCbNewWin = jindo.$$.getSingle("INPUT[type=checkbox]", this.oHyperlinkLayer) || null;
+		this.oCbNewWin = jindo.$$.getSingle("INPUT[type=checkbox]", this.oHyperlinkLayer) || null;
 	},
 
 	_generateAutoLink : function(sAll, sBreaker, sURL, sWWWURL, sHTTPURL) {
@@ -20506,14 +20506,14 @@ nhn.husky.HuskyCore.mixin(nhn.husky.SE2M_Hyperlink, {
 		if (!oAnchor) {
 			oAnchor = this._getSelectedNode();
 		}
-		//this.oCbNewWin.checked = false;
+		this.oCbNewWin.checked=false;
 
 		if(oAnchor && !this.oSelection.collapsed){
 			this.oSelection.selectNode(oAnchor);
 			this.oSelection.select();
 			
 			var sTarget = oAnchor.target;
-			//if(sTarget && sTarget == "_blank"){this.oCbNewWin.checked = true;}
+			if(sTarget&&sTarget=="_blank"){this.oCbNewWin.checked = true;}
 
 			// href속성에 문제가 있을 경우, 예: href="http://na&nbsp;&nbsp; ver.com", IE에서 oAnchor.href 접근 시에 알수 없는 오류를 발생시킴
 			try{
@@ -20580,18 +20580,17 @@ nhn.husky.HuskyCore.mixin(nhn.husky.SE2M_Hyperlink, {
 		if(oAgent.ie){sBlank = "<span style=\"text-decoration:none;\">&nbsp;</span>";}
 
 		if(this._validateURL(sURL)){
-			//if(this.oCbNewWin.checked){
-			// if(false){
-				// sTarget = "_blank";
-			// }else{
+			if(this.oCbNewWin.checked){
+				 sTarget = "_blank";
+			 }else{
 				sTarget = "_self";
-			//}
+			}
 			
 			this.oApp.exec("RECORD_UNDO_BEFORE_ACTION", ["HYPERLINK", {sSaveTarget:(this.bModify ? "A" : null)}]);
 			
 			var sBM;
 			if(this.oSelection.collapsed){
-				var str = "<a href='" + sURL + "' target="+sTarget+">" + sURL + "</a>" + sBlank;
+				var str = "<a href='" + sURL + "' target="+sTarget+">" + nhn.husky.SE2M_Utils.replaceSpecialChar(sURL) + "</a>" + sBlank;
 				this.oSelection.pasteHTML(str);
 				sBM = this.oSelection.placeStringBookmark();
 			}else{

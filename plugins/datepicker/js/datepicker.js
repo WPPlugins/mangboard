@@ -20,7 +20,6 @@ jQuery(function($){
 		$.datepicker.setDefaults($.datepicker.regional["ko"]);
 	}
 });
-
 jQuery(document).ready(function() {
-	if(jQuery(".show-datepicker").datepicker) jQuery(".show-datepicker").datepicker({ changeMonth: true, changeYear: true, dateFormat: "yy-mm-dd", showButtonPanel: true, yearRange: "c-100:c+10"});
+	if(jQuery(".show-datepicker").datepicker) jQuery(".show-datepicker").datepicker({ changeMonth: true, changeYear: true, firstDay:0, dateFormat: "yy-mm-dd", showButtonPanel: true, yearRange: "c-100:c+10"});
 });

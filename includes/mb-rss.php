@@ -18,28 +18,27 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 	xmlns:taxo="http://purl.org/rss/1.0/modules/taxonomy/"
 	xmlns:activity="http://activitystrea.ms/spec/1.0/" >
 	<channel>
-		<title><?php echo bloginfo_rss('name');?></title>
-		<link><?php echo bloginfo_rss('url');?></link>
-		<description><?php bloginfo_rss('description') ?></description>
-		<language><?php bloginfo_rss( 'language' ); ?></language>
+		<title><?php echo esc_xml(get_bloginfo_rss('name'));?></title>
+		<link><?php echo esc_url_raw(get_bloginfo_rss('url'));?></link>
+		<description><?php echo esc_xml(get_bloginfo_rss('description')); ?></description>
+		<language><?php echo esc_xml(get_bloginfo_rss( 'language' )); ?></language>
 		<generator>WordPress Mangboard</generator>
-		<pubDate><?php echo gmdate(DATE_RSS, mbw_get_timestamp())?></pubDate>
+		<pubDate><?php echo gmdate(DATE_RSS, mbw_get_timestamp());// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped?></pubDate>
 <?php foreach($board_items as $item){
 			mbw_set_board_item($item); 			
 			if(intval(mbw_get_board_option("fn_view_level"))==0) $content		= mbw_get_board_item('fn_content');
-			else $content		= "";			
+			else $content		= "";
+			$content			= strip_tags($content);
 ?>
 		<item>
-			<author><![CDATA[<?php echo mbw_get_board_item('fn_user_name',false);?>]]></author>
-			<category><![CDATA[<?php echo mbw_get_board_item('fn_category1',false);?>]]></category>
-			<title><![CDATA[<?php echo mbw_htmlspecialchars_decode(mbw_get_board_item('fn_title',false));?>]]></title>
-			<link><![CDATA[<?php echo mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></link>
-			<guid><![CDATA[<?php echo mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),"");?>]]></guid>
-
-			<description><![CDATA[<?php echo $content;?>]]></description>			
-
-			<pubDate><?php echo gmdate(DATE_RSS, strtotime(mbw_get_board_item('fn_reg_date',false)))?></pubDate>
-			<tag><![CDATA[<?php echo mbw_get_board_item('fn_tag');?>]]></tag>
+			<author><![CDATA[<?php echo esc_xml(mbw_get_board_item('fn_user_name',false));?>]]></author>
+			<category><![CDATA[<?php echo esc_xml(mbw_get_board_item('fn_category1',false));?>]]></category>
+			<title><![CDATA[<?php echo esc_xml(mbw_htmlspecialchars_decode(mbw_get_board_item('fn_title',false)));?>]]></title>
+			<link><![CDATA[<?php echo esc_url_raw(mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),""));?>]]></link>
+			<guid><![CDATA[<?php echo esc_url_raw(mbw_get_url(array('vid'=>mbw_get_board_item('fn_pid')),get_permalink(mbw_get_board_option("fn_post_id")),""));?>]]></guid>
+			<description><![CDATA[<?php echo esc_xml($content);?>]]></description>
+			<pubDate><?php echo gmdate(DATE_RSS, strtotime(mbw_get_board_item('fn_reg_date',false)));// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped?></pubDate>
+			<tag><![CDATA[<?php echo esc_xml(mbw_get_board_item('fn_tag'));?>]]></tag>
 		</item>
 <?php }?>
 	</channel>
